@@ -14,6 +14,7 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/infrastructure/packed"
@@ -185,17 +186,19 @@ func TestTheExoplanetsFit(t *testing.T) {
 			r.BySize(year%2 == 0)
 			page(year)
 		}
-		for q, group := range r.Filters() {
+		all := exoplanets.Filter{}
+		for q, group := range r.Choices(all).Groups {
 			for i := range group.Labels {
-				r.Pick(q, i)
-				r.fits("filter", r.p.Filter(r.Filters()))
+				only := application.Answer(all, q, i)
+				r.fits("filter", r.p.Filter(r.Choices(only)))
+				r.Only(only)
 				page(group.Labels[i])
 			}
 		}
+		none := application.Choices{Groups: r.Choices(all).Groups, None: application.NoneLikeThat}
+		r.fits("a filter nothing passes", r.p.Filter(none))
 		// Every question answered at once is named in full.
-		r.Pick(0, 2)
-		r.Pick(1, 2)
-		r.Pick(2, 2)
+		r.Only(exoplanets.Filter{Way: 2, Width: 2, Distance: 2})
 		page("three answers")
 	})
 }

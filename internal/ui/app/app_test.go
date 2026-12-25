@@ -112,8 +112,17 @@ func TestTheExoplanets(t *testing.T) {
 	r.sees("filter [0 0 0]")
 	r.does(paint.Pick, 1)
 	r.sees("filter [1 0 0]")
+	// Back leaves everything as it was; only the button applies the answers.
 	r.does(paint.Back, 0)
+	r.sees("card " + testkit.Disputed)
+	r.does(paint.Go, layout.NavSecond)
+	r.sees("filter [0 0 0]")
+	r.does(paint.Pick, 1)
+	r.sees("filter [1 0 0]")
+	r.does(paint.Apply, 0)
 	r.sees("exoplanets 2004")
+	r.does(paint.Go, layout.NavSecond)
+	r.sees("filter [1 0 0]")
 }
 
 // FR-006 and FR-007: a page kept is there after a restart; one that cannot be

@@ -79,7 +79,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 
 		apart(t, name+" bookmarks", body, join([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
 		apart(t, name+" find", body, join([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
-		apart(t, name+" filter", body, join(append(g.Filter, bar)...)...)
+		apart(t, name+" filter", body, join(append(g.Filter, []image.Rectangle{g.Reader.StoryBack, g.Apply})...)...)
 		apart(t, name+" time", body, join(g.Time.Fields, boxes(g.Time.Keys), bar)...)
 		apart(t, name+" date", body, join(g.Date.Fields, boxes(g.Date.Keys), bar)...)
 		if len(g.Time.Fields) != len(application.AskTime(false).Fields) || len(g.Date.Fields) != len(application.AskDate(false).Fields) {

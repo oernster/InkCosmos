@@ -130,7 +130,7 @@ func TestBookmarks(t *testing.T) {
 	d.Keep()
 	d.Show(Exoplanets)
 	d.Keep()
-	d.Pick(0, 1)
+	d.Only(Answer(d.Filter(), 0, 1))
 	d.Keep()
 	d.Look(0)
 	d.Keep()

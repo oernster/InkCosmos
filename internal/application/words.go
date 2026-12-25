@@ -21,6 +21,7 @@ const (
 	compareDateTitle = "Compare with which date?"
 	FindTitle        = "Find a planet or its star"
 	FilterTitle      = "Show only some planets"
+	NoneLikeThat     = "No planet is like that."
 	BookmarksTitle   = "Bookmarks"
 
 	KeepLabel   = "Keep this page"

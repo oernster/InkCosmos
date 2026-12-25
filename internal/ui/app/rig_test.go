@@ -113,12 +113,12 @@ func (p drawn) Find(typed string, rows []application.Row, none string, page int)
 	return p.said(p.Painter.Find(typed, rows, none, page), "find %q, page %d: %s%s", typed, page, namesOf(rows), none)
 }
 
-func (p drawn) Filter(of []application.Group) paint.Drawn {
+func (p drawn) Filter(of application.Choices) paint.Drawn {
 	if p.boom {
 		panic("paint bug")
 	}
 	var on []int
-	for _, g := range of {
+	for _, g := range of.Groups {
 		on = append(on, g.On)
 	}
 	return p.said(p.Painter.Filter(of), "filter %v", on)

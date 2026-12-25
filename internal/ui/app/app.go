@@ -16,6 +16,7 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
 )
@@ -37,7 +38,7 @@ type Painter interface {
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(typed string, rows []application.Row, none string, page int) paint.Drawn
-	Filter(of []application.Group) paint.Drawn
+	Filter(of application.Choices) paint.Drawn
 	Pad(pad application.Pad) paint.Drawn
 	// PadOf is where the parts of a pad sit.
 	PadOf(pad application.Pad) layout.Pad
@@ -94,6 +95,7 @@ type view struct {
 	note  string // said until the next tap
 	typed string
 	pad   application.Pad
+	only  exoplanets.Filter // the answers, until they are applied
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -160,7 +162,7 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		rows, none := desk.Find(v.typed)
 		return p.Find(v.typed, rows, none, v.page)
 	case onFilter:
-		return p.Filter(desk.Filters())
+		return p.Filter(desk.Choices(v.only))
 	case onPad:
 		return p.Pad(v.pad)
 	case onArticle:

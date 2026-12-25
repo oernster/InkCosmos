@@ -113,8 +113,9 @@ type Geometry struct {
 	Card       Card
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
-	// question over it.
+	// question over it. Apply is beside Back.
 	Filter [][]image.Rectangle
+	Apply  image.Rectangle
 	// Time and Date are the pads.
 	Time, Date Pad
 }

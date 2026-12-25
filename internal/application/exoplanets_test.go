@@ -1,6 +1,7 @@
 package application_test
 
 import (
+	"fmt"
 	"math"
 	"strings"
 	"testing"
@@ -66,9 +67,19 @@ func TestTheFilter(t *testing.T) {
 	t.Parallel()
 	d := on(Exoplanets)
 	d.Year(2001)
-	d.Pick(1, exoplanets.MiddleWidth)
-	d.Pick(2, exoplanets.Near)
-	d.Pick(0, 1+int(exoplanets.RadialVelocity))
+	f := Answer(d.Filter(), 1, exoplanets.MiddleWidth)
+	f = Answer(f, 2, exoplanets.Near)
+	f = Answer(f, 0, 1+int(exoplanets.RadialVelocity))
+	same(t, "one", d.Choices(f).Apply, "Show 1 planet")
+	same(t, "nothing yet", d.Exoplanets().Chosen, "")
+	same(t, "all", d.Choices(d.Filter()).Apply, fmt.Sprintf("Show %d planets", len(d.Catalogue.Planets)))
+	none := d.Choices(Answer(f, 0, 1+int(exoplanets.Imaging)))
+	same(t, "none", none.Apply+none.None, NoneLikeThat)
+	d.Look(0)
+	d.Only(f)
+	if _, ok := d.Looking(); ok {
+		t.Error("a planet still covers what was chosen")
+	}
 	p := d.Exoplanets()
 	same(t, "named", p.Chosen, "Only those found by radial velocity, 1.5 to 4 Earths wide, within 50 light years")
 	total := 0
@@ -78,14 +89,14 @@ func TestTheFilter(t *testing.T) {
 	if total != 1 || len(p.Rows) != 1 || p.Rows[0].Name != "Ash c" {
 		t.Errorf("%d pass: %v", total, p.Rows)
 	}
-	for _, g := range d.Filters() {
+	for _, g := range d.Choices(d.Filter()).Groups {
 		if g.On == 0 || g.On >= len(g.Labels) || g.Title == "" {
 			t.Errorf("%s has %d chosen", g.Title, g.On)
 		}
 	}
 	d.Move(1)
 	same(t, "nothing passes", d.Exoplanets().None, "No planet found in 2002 is listed among those chosen.")
-	if len(d.Filters()[0].Labels) != 1+int(exoplanets.Ways) || d.Exoplanets().Chosen == "" {
+	if len(d.Choices(d.Filter()).Groups[0].Labels) != 1+int(exoplanets.Ways) || d.Exoplanets().Chosen == "" {
 		t.Error("the choices are gone")
 	}
 }

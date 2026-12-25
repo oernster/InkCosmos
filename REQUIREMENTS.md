@@ -136,7 +136,6 @@ Sources in the original plan that were turned down are in Appendix A.
 | ID | Assumption | Checked by | Confirm by |
 |---|---|---|---|
 | A-1 | The charts' areas of pure colour and the thin orbits read well on the panel | The user, on the tablet | The first build shown on the tablet |
-| A-2 | The launcher and header use an `app-icon.png` the user supplies; the ringed planet on the mock-ups stands in for it | The user | Before release 1.0.0 |
 
 ## 3. Requirements
 
@@ -366,9 +365,11 @@ Acceptance: "trap" lists TRAPPIST-1's planets.
 **FR-067 Filter** (Must)
 When the reader taps Filter, InkCosmos shall offer the way of finding, the width
 (smaller than 1.5 Earths, 1.5 to 4, larger) and the distance (within 50 light
-years, within 500, any) and apply those chosen to the charts and lists, naming
-them on the page.
-Acceptance: the chart's total is the number that pass the filter.
+years, within 500, any) with a button saying how many planets the answers let
+through. When the reader taps that button, InkCosmos shall apply the answers to
+the charts and lists and name them on the page; Back leaves everything as it was.
+Acceptance: the chart's total is the number that pass the filter; after an answer
+and Back, nothing is filtered.
 
 **FR-068 Nothing found** (Must; the failure path of FR-063, FR-066 and FR-067)
 If nothing matches, then InkCosmos shall say so and keep the letters or choices.

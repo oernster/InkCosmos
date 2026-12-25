@@ -47,6 +47,7 @@ const (
 	Planet                  // the planet's place in the catalogue
 	ToList                  // from a planet to its year
 	Pick                    // the answer; the question is over it in the hundreds
+	Apply                   // the filter's answers
 	Key                     // the key's place on the keyboard or pad showing
 	Field                   // the date's field
 	Keep                    // the page

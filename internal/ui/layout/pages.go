@@ -220,6 +220,8 @@ func (g *Geometry) filter() {
 		g.Filter = append(g.Filter, out)
 		y = out[n-1].Max.Y + between
 	}
+	back := g.Reader.StoryBack
+	g.Apply = image.Rect(back.Max.X+between, back.Min.Y, g.Right(), back.Max.Y)
 }
 
 // What the pads' own keys do: a unit by its place among the application's,

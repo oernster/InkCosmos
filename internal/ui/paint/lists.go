@@ -95,15 +95,21 @@ func (s *sheet) row(r image.Rectangle, row application.Row, act Act) {
 	s.Spot(tap, act, row.At)
 }
 
-// Filter draws the questions with the answers chosen in black (FR-067).
-func (p *Painter) Filter(of []application.Group) Drawn {
+// Filter draws the questions with the answers chosen in black and the button
+// that applies them, else says that no planet is like that (FR-067, FR-068).
+func (p *Painter) Filter(of application.Choices) Drawn {
 	s := p.titled(application.FilterTitle)
-	for q, group := range of {
+	for q, group := range of.Groups {
 		at := p.g.Filter[q]
 		s.StyledText(group.Title, at[0].Min.X, at[0].Min.Y-layout.FilterUp, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
 		for i, label := range group.Labels {
 			s.Button(at[i], label, i == group.On, Pick, q*answers+i)
 		}
+	}
+	if r := p.g.Apply; of.None == "" {
+		s.Button(r, of.Apply, false, Apply, 0)
+	} else {
+		s.warn(of.None, image.Pt(r.Min.X, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), r.Dx(), 1)
 	}
 	s.bar(0, 1)
 	return s.menu()

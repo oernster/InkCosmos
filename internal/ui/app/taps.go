@@ -86,7 +86,11 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 	case paint.ToList:
 		desk.Leave()
 	case paint.Pick:
-		desk.Pick(paint.Picked(s.At))
+		question, answer := paint.Picked(s.At)
+		v.only = application.Answer(v.only, question, answer)
+	case paint.Apply:
+		desk.Only(v.only)
+		a.view = view{}
 	case paint.Key:
 		a.key(s.At)
 	case paint.Field:
@@ -119,8 +123,7 @@ func (a *App) navigate(control int) {
 		case application.Exoplanets:
 			a.view = view{kind: onFind}
 			if second {
-				desk.Leave() // what is chosen shows on the charts and lists
-				a.view = view{kind: onFilter}
+				a.view = view{kind: onFilter, only: desk.Filter()}
 			}
 		}
 	}

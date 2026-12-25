@@ -264,9 +264,32 @@ type Group struct {
 // WayNames are how the charts name the ways of finding.
 var WayNames = [exoplanets.Ways]string{"Transit", "Radial velocity", "Microlensing", "Imaging", "Other"}
 
-// Filters are the filter's questions.
-func (d *Desk) Filters() []Group {
-	f := d.page.Exoplanets.Filter
+// Choices are the filter's page: its questions and the words of the button that
+// applies the answers; None stands in its place when no planet is like that.
+type Choices struct {
+	Groups      []Group
+	Apply, None string
+}
+
+// Filter is what the charts and lists let through.
+func (d *Desk) Filter() exoplanets.Filter { return d.page.Exoplanets.Filter }
+
+// Choices are the filter's page with f chosen, which changes nothing until it
+// is applied.
+func (d *Desk) Choices(f exoplanets.Filter) Choices {
+	c := Choices{Groups: groups(f)}
+	switch n := len(d.Catalogue.Known(d.Catalogue.Last, f)); n {
+	case 0:
+		c.None = NoneLikeThat
+	case 1:
+		c.Apply = "Show 1 planet"
+	default:
+		c.Apply = fmt.Sprintf("Show %s planets", Count(n))
+	}
+	return c
+}
+
+func groups(f exoplanets.Filter) []Group {
 	return []Group{
 		byWay:   {"How it was found", append([]string{"Any way"}, WayNames[:]...), f.Way},
 		byWidth: {"How wide it is, beside the Earth", []string{"Any width", "Under 1.5", "1.5 to 4", "Over 4"}, f.Width},
@@ -276,18 +299,24 @@ func (d *Desk) Filters() []Group {
 	}
 }
 
-// Pick answers a question of the filter.
-func (d *Desk) Pick(group, answer int) {
-	e := &d.page.Exoplanets
+// Answer is f with a question of the filter answered.
+func Answer(f exoplanets.Filter, group, answer int) exoplanets.Filter {
 	switch group {
 	case byWay:
-		e.Filter.Way = answer
+		f.Way = answer
 	case byWidth:
-		e.Filter.Width = answer
+		f.Width = answer
 	case byDistance:
-		e.Filter.Distance = answer
+		f.Distance = answer
 	}
-	e.From = 0
+	return f
+}
+
+// Only applies f and leaves the planet looked at, since what is chosen shows on
+// the charts and lists.
+func (d *Desk) Only(f exoplanets.Filter) {
+	e := &d.page.Exoplanets
+	e.Filter, e.From, e.Planet = f, 0, ""
 	d.went()
 }
 
