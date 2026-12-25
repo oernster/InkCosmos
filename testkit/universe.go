@@ -1,0 +1,137 @@
+// Package testkit holds what the atlas's tests share: a made-up Solar System,
+// made-up planets of made-up stars and made-up words. Only test files may
+// import it; the structural guard refuses it anywhere else.
+package testkit
+
+import (
+	"math"
+	"sync"
+	"time"
+
+	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/cosmos"
+	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/passage"
+	"inkcosmos/internal/domain/planets"
+)
+
+// Now is the tablet's clock in the tests.
+func Now() time.Time { return time.Date(2026, time.December, 25, 9, 0, 0, 0, time.UTC) }
+
+// circles are how far each made-up planet is from the Sun in AU and how many
+// days it takes to go round: near enough the real ones to be drawn as they are.
+var circles = [planets.Bodies]struct{ far, days float64 }{
+	{0.4, 88}, {0.7, 225}, {1, 365}, {1.5, 687}, {5, 4333}, {9.5, 10759}, {19, 30688}, {30, 60182},
+}
+
+// system is the made-up planets, each going round in a circle level with the
+// Earth's orbit from the same line on the first day held.
+var system = sync.OnceValue(func() *planets.System {
+	const (
+		terms = 13
+		step  = 20
+		parts = 4 // pieces of curve for each turn
+		tilt  = 23.4393 * math.Pi / 180
+	)
+	days := planets.Date{Year: planets.LastYear + 1, Month: 1, Day: 2}.Days()
+	var series [planets.Bodies]planets.Series
+	for b := range series {
+		c := circles[b]
+		series[b], _ = planets.Fit(days, planets.Series{Days: math.Ceil(c.days / parts), Step: step, Terms: terms}, func(day float64) (planets.Vec, error) {
+			sin, cos := math.Sincos(2 * math.Pi * day / c.days)
+			r := c.far * planets.AU
+			return planets.Vec{X: r * cos, Y: r * sin * math.Cos(tilt), Z: r * sin * math.Sin(tilt)}, nil
+		})
+	}
+	return planets.NewSystem(series)
+})
+
+// The planets of the made-up catalogue that tests look at by name.
+const (
+	Near     = "Ash b"
+	Limited  = "Birch b"
+	Disputed = "Cedar c"
+	Bare     = "Dogwood b"
+	Long     = "ELM-2004-BLG-10203 Lb B"
+)
+
+func exactly(v float64) exoplanets.Measure { return exoplanets.Measure{Known: true, Value: v} }
+
+func within(v, up, down float64) exoplanets.Measure {
+	return exoplanets.Measure{Known: true, Value: v, Up: up, Down: down}
+}
+
+// Planets are the made-up planets of other stars, found from 2001 to 2005 with
+// none in 2003.
+func Planets() []exoplanets.Planet {
+	return []exoplanets.Planet{
+		{
+			Name: Near, Star: "Ash", Year: 2001, Way: exoplanets.Transit, Method: "Transit", Orbit: 0.02,
+			Width: within(1.2, 0.1, 0.2), Mass: exactly(1.5), Period: within(0.5, 0.01, 0.01), Distance: exactly(4),
+			MassFrom: exoplanets.Least,
+		},
+		{
+			Name: "Ash c", Star: "Ash", Year: 2001, Way: exoplanets.RadialVelocity, Method: "Radial Velocity", Orbit: 0.1,
+			Width: exactly(3), Mass: within(8, 1, 1), Period: exactly(12), Distance: exactly(4),
+			WidthFrom: exoplanets.Estimated, MassFrom: exoplanets.Least,
+		},
+		{Name: "Ash d", Star: "Ash", Year: 2004, Way: exoplanets.Transit, Method: "Transit", Period: exactly(40), Distance: exactly(4)},
+		{
+			Name: Limited, Star: "Birch", Year: 2002, Way: exoplanets.Imaging, Method: "Imaging", Orbit: 40,
+			Width: exoplanets.Measure{Known: true, Value: 13, Bound: exoplanets.AtMost}, Mass: exoplanets.Measure{Known: true, Value: 900, Bound: exoplanets.AtLeast},
+			Period: exactly(120000), Distance: exactly(60),
+		},
+		{
+			Name: "Cedar b", Star: "Cedar", Year: 2002, Way: exoplanets.Microlensing, Method: "Microlensing", Orbit: 2,
+			Width: exactly(11), Mass: exactly(300), Period: exactly(1500), Distance: exactly(2000), WidthFrom: exoplanets.Estimated,
+		},
+		{
+			Name: Disputed, Star: "Cedar", Year: 2004, Way: exoplanets.RadialVelocity, Method: "Radial Velocity", Disputed: true, Orbit: 0.5,
+			Width: exactly(2), Mass: exactly(5), Period: exactly(130), Distance: exactly(2000), MassFrom: exoplanets.Estimated,
+		},
+		{Name: Bare, Star: "Dogwood", Year: 2005, Way: exoplanets.Other, Method: "Pulsar Timing"},
+		{
+			Name: Long, Star: "ELM-2004-BLG-10203 L", Year: 2005, Way: exoplanets.Microlensing, Method: "Microlensing", Orbit: 3,
+			Width: exactly(14), Mass: exactly(1200), Period: within(2500, 0.001, 0.001), Distance: exactly(7000),
+		},
+	}
+}
+
+// Text is what is said of a thing in the made-up book: two sentences of about
+// the length of the real ones.
+func text(of string) passage.Passage {
+	return passage.Passage{Article: of + " (made up)", Revision: 1, Sentences: []string{
+		"This is a sentence about " + of + " that nobody wrote anywhere else, made as long as such sentences are.",
+		"A second one follows it, so that the page has as much to hold as it will have with the real words of an article.",
+	}}
+}
+
+// Sources are the made-up universe. Its model is the real one, which holds no
+// one's data.
+func Sources() application.Sources {
+	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets())}
+	s.Catalogue.Dated = "1 January 2006"
+	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
+	for _, e := range s.Model.Events() {
+		s.Book.Events[e.Key] = text(e.Name)
+	}
+	for b := range planets.Bodies {
+		s.Book.Planets[b.String()] = text(b.String())
+	}
+	return s
+}
+
+// Kept is a store in memory that can be made to fail.
+type Kept struct {
+	State application.State
+	Err   error
+}
+
+func (k *Kept) Read() (application.State, error) { return k.State, k.Err }
+
+func (k *Kept) Write(s application.State) error {
+	if k.Err == nil {
+		k.State = s
+	}
+	return k.Err
+}

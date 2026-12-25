@@ -1,0 +1,126 @@
+package layout
+
+import (
+	"image"
+	"testing"
+
+	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/keys"
+
+	"inkcosmos/internal/application"
+)
+
+var both = []Geometry{Landscape, Portrait}
+
+// apart fails when any two of the places named overlap or one leaves within.
+func apart(t *testing.T, screen string, within image.Rectangle, places ...image.Rectangle) {
+	t.Helper()
+	for i, r := range places {
+		if r.Empty() || !r.In(within) {
+			t.Errorf("%s: place %d at %v leaves %v", screen, i, r, within)
+		}
+		for j, o := range places[:i] {
+			if r.Overlaps(o) {
+				t.Errorf("%s: places %d at %v and %d at %v overlap", screen, j, o, i, r)
+			}
+		}
+	}
+}
+
+func boxes(board []keys.Key) (out []image.Rectangle) {
+	for _, k := range board {
+		out = append(out, k.Box)
+	}
+	return out
+}
+
+func join(all ...[]image.Rectangle) (out []image.Rectangle) {
+	for _, a := range all {
+		out = append(out, a...)
+	}
+	return out
+}
+
+// Nothing on a screen lies on anything else or on the controls along the foot.
+func TestThePartsOfEachScreenStayApart(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		name := string(g.Layout)
+		page := image.Rect(Margin, 0, g.Right(), g.Foot())
+		bar := []image.Rectangle{g.Reader.StoryBack, g.Reader.StoryNext}
+		body := image.Rect(Margin, HeadRule, g.Right(), g.NavRule)
+
+		tiles := []image.Rectangle{g.Front.Mark}
+		for _, f := range g.Front.Tiles {
+			tiles = append(tiles, f.Box)
+			if !f.Art.In(f.Box) || !f.Name.In(f.Box) {
+				t.Errorf("%s: a tile's parts leave it", name)
+			}
+		}
+		apart(t, name+" front", image.Rect(Margin, 0, g.Right(), g.NavRule), tiles...)
+		if len(g.Front.Tiles) != len(application.Subjects) {
+			t.Errorf("%s: %d tiles", name, len(g.Front.Tiles))
+		}
+
+		arrows := []image.Rectangle{g.Icon, g.When.Earlier, g.When.Later}
+		apart(t, name+" history", page, append(arrows, g.History.Size, g.History.Epochs, g.History.Made)...)
+		apart(t, name+" solar", page, append(arrows, g.Solar.Map, g.Solar.Years.Box())...)
+		apart(t, name+" two dates", page, append(append(arrows, g.Pair.Maps[:]...), append(g.Pair.Steps[:], g.Pair.One, g.Pair.Years.Box())...)...)
+		e := g.Exoplanets
+		rows := []image.Rectangle{e.Chart, e.Toggles[0], e.Toggles[1], e.Arrow(0, 0), e.Arrow(1, 0)}
+		for i := range e.Count {
+			rows = append(rows, e.Row(i, 0))
+		}
+		apart(t, name+" exoplanets", page, append(arrows, rows...)...)
+		apart(t, name+" card", page, g.Icon, g.Card.Drawing, g.Card.Back)
+		for _, m := range []image.Rectangle{g.Solar.Map, g.Pair.Maps[0], g.Pair.Maps[1]} {
+			apart(t, name+" map", m, MapButton(m, 0), MapButton(m, 1), MapButton(m, 2))
+		}
+
+		apart(t, name+" bookmarks", body, join([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
+		apart(t, name+" find", body, join([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
+		apart(t, name+" filter", body, join(append(g.Filter, bar)...)...)
+		apart(t, name+" time", body, join(g.Time.Fields, boxes(g.Time.Keys), bar)...)
+		apart(t, name+" date", body, join(g.Date.Fields, boxes(g.Date.Keys), bar)...)
+		if len(g.Time.Fields) != len(application.AskTime(false).Fields) || len(g.Date.Fields) != len(application.AskDate(false).Fields) {
+			t.Errorf("%s: a pad has the wrong fields", name)
+		}
+		if !g.MenuControl.In(image.Rect(0, g.NavRule, g.Width, g.Height)) {
+			t.Errorf("%s: the menu's button is at %v", name, g.MenuControl)
+		}
+	}
+	if For(surface.Portrait).Wide() || !For(surface.Landscape).Wide() {
+		t.Error("the layouts are the wrong way round")
+	}
+}
+
+// Every key of a board enters or does something of its own; the middle of each
+// answers it.
+func TestEveryKeyAnswers(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		for name, board := range map[string][]keys.Key{"find": g.Lists.Keys, "time": g.Time.Keys, "date": g.Date.Keys} {
+			type answer struct {
+				types string
+				does  keys.Doing
+			}
+			seen := map[answer]bool{}
+			for _, k := range board {
+				a := answer{k.Types, k.Does}
+				if seen[a] || k.Types == "" && (k.Does == keys.Typing || k.Label == "") {
+					t.Errorf("%s: the key %+v of %s", g.Layout, k, name)
+				}
+				seen[a] = true
+			}
+		}
+	}
+}
+
+// NFR-LEGIBLE-001: what is read is 52 px or more and nothing is under 30.
+func TestTheSizesOfTheWords(t *testing.T) {
+	t.Parallel()
+	const read, least = 52, 30
+	if min(ReadPx, NamePx, TitlePx) < read || min(BigPx, LabelPx, AxisPx, CreditPx, LeastPx, Landscape.CreditPx, Portrait.CreditPx) < least {
+		t.Error("some words are too small")
+	}
+}

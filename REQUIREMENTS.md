@@ -1,0 +1,695 @@
+# InkCosmos: Requirements
+
+Appendix C will name the test behind each requirement as each is built.
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+An atlas of the universe for the reMarkable Paper Pro. It lets the reader move
+through time and distance, from the first hour after the Big Bang to the far
+future and from the planets to the galaxies; it always says whether what it
+shows was observed, calculated or modelled. The figures are built in, so they
+need no network.
+
+### 1.2 Intended audience
+
+Whoever reads it on the tablet and whoever builds and maintains it.
+
+### 1.3 Scope
+
+Nine subjects, in three phases. **All three phases are in scope.** Each phase
+ends in a release and the next one starts after it.
+
+| Phase | Release | Subjects |
+|---|---|---|
+| 1 | 1.0.0 | Cosmic history, Solar System, Exoplanets |
+| 2 | 1.1.0 | Life of a star, Nearby stars |
+| 3 | 1.2.0 | Galaxies, Far future, Sky from here, Eclipses |
+
+Won't this time:
+
+- Moons of other planets, comets, asteroids and spacecraft.
+- Constellation figures, until a source for them is checked as the others were.
+- Photographs of the sky or a map of the cosmic microwave background.
+- The path of an eclipse drawn on a map.
+- Star models of other compositions or of rotating stars.
+- Downloads of newer data: newer data comes with a new version of the app.
+
+Out of scope (decided, not deferred):
+
+- Positions outside the years the source covers or a value the source lacks.
+- Any claim that a planet could hold life.
+- Text written or summarised by AI.
+- Finding the reader's position by network, GPS or any means but their own entry.
+- Animation, accounts and telemetry.
+- Choosing the layout by hand: it follows the way the tablet is held (FR-008).
+- Any change to the reMarkable system partition made by this application.
+
+### 1.4 Definitions
+
+| Term | Meaning |
+|---|---|
+| Tablet | The reMarkable Paper Pro this runs on |
+| AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
+| Subject | One of the nine parts of the atlas |
+| Kind | What stands behind a figure: Catalogue (observed and listed), Calculated (from known motion), Modelled (from a physical model) or Hypothetical (from a theory not confirmed) |
+| Model | The flat ΛCDM model of the universe with the Planck 2018 figures |
+| Epoch | A named stretch of cosmic history, with its start and end |
+| Redshift | How much light has been stretched by expansion since it left |
+| au | The mean distance of the Earth from the Sun, 149,597,870.7 km |
+| Parsec (pc) | 3.26156 light years |
+| Track | One model star's changes from its birth to where its model stops |
+| Place | A latitude, a longitude and a time zone, chosen by the reader |
+| Kept | Stored on the tablet, readable with no network |
+
+### 1.5 References
+
+- ISO/IEC/IEEE 29148:2018 (requirement quality characteristics)
+- Planck 2018 results VI: <https://arxiv.org/abs/1807.06209>
+- JPL DE440: <https://ssd.jpl.nasa.gov/doc/de440_de441.html>; JPL Horizons:
+  <https://ssd-api.jpl.nasa.gov/doc/horizons.html>
+- NASA Exoplanet Archive: <https://exoplanetarchive.ipac.caltech.edu>
+- Sample MESA tracks for METISSE: <https://doi.org/10.5281/zenodo.17513335>
+- HYG star database, version 4.4: <https://codeberg.org/astronexus/hyg>
+- DESI Data Release 1: <https://data.desi.lbl.gov/doc/releases/dr1/>
+- NASA eclipse pages: <https://eclipse.gsfc.nasa.gov>
+- GeoNames: <https://www.geonames.org>
+- InkEpoch: REQUIREMENTS.md, the nearest app in shape
+- InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
+  (colours)
+- The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): the front
+  page as 1.0.0 has it, `-HISTORY`, `-SOLAR`, `-EXOPLANETS`; the front page with
+  all three phases (`-ALL`) and the city lookup (`-PLACE`)
+
+## 2. Overall description
+
+### 2.1 Product perspective
+
+A sixth AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch and
+WildFolio, sharing their code through the `reMarkablePro-common` module.
+
+### 2.2 User classes
+
+One: the reader.
+
+### 2.3 Operating environment
+
+The tablet as measured in InkBoard's section 2.3: aarch64, AppLoad 0.6.0 on
+xovi, one 1620 × 2160 qtfb surface in RGB565, taps in surface pixels and a
+rotation code on connecting and on every turn.
+
+The sources, measured on a computer on 2026-12-25:
+
+| What | What was measured |
+|---|---|
+| The model | 13.79 billion years to today; 2,932 K at 380,000 years |
+| Planets | The Sun, eight planets, Pluto and the Moon from 1900 to 2100 take 0.86 MB. Against DE440 the worst error is under 100 km, 3 km for the Moon |
+| DE440 as read here | Eight planets and the Moon agree with Horizons to 0.01 km on four dates |
+| Exoplanets | 6,488 planets of 4,877 stars, found from 1992 to 2026. 50 have no size, 31 no mass, 358 no period and 28 no distance; 59 are marked as disputed |
+| Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
+| Nearby stars | 3,071 within 25 pc, 323 within 10 pc; 1,328 of the 3,071 have a speed towards or away from the Sun |
+| Galaxies | DESI's list of bright nearby galaxies is 463 MB as published; its brightest part is 35 MB |
+| Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.1 MB |
+
+Sources in the original plan that were turned down are in Appendix A.
+
+### 2.4 Constraints
+
+- C-1: The application runs under AppLoad 0.6.0 on xovi. Its launcher is named
+  "InkCosmos"; its folder is `/home/root/xovi/exthome/appload/inkcosmos`.
+- C-2: All application files live under `/home`.
+- C-3: No API keys: every source is free and keyless.
+- C-4: No user-specific data in source code, documentation or tests.
+- C-5: Code the other apps share comes from `reMarkablePro-common` through a
+  `replace` directive to the sibling folder; a piece a second app needs moves
+  there rather than being copied.
+- C-6: Clean architecture as in the other apps: ui → application → domain ←
+  infrastructure, held by structural tests; domain and application at 100%
+  coverage.
+- C-7: All data is built into the application. Commands run by the maintainer
+  make it from named versions of the sources, each checked by its SHA-256.
+- C-8: No data is released until its source's terms allow it to be passed on.
+
+### 2.5 Assumptions and dependencies
+
+| ID | Assumption | Checked by | Confirm by |
+|---|---|---|---|
+| A-1 | The charts' areas of pure colour and the thin orbits read well on the panel | The user, on the tablet | The first build shown on the tablet |
+| A-2 | The launcher and header use an `app-icon.png` the user supplies; the ringed planet on the mock-ups stands in for it | The user | Before release 1.0.0 |
+
+## 3. Requirements
+
+Priorities use MoSCoW: Must, Should, Could, Won't. Within a phase every
+requirement is needed for that phase's release.
+
+### 3.1 Functional requirements: every subject
+
+**FR-001 Front page** (Must, phase 1)
+InkCosmos shall show a front page with one tile for each subject in that
+release, each tile of the same size; a tap on a tile opens its subject as it was
+last left.
+Acceptance: 1.0.0 shows three tiles, 1.1.0 five and 1.2.0 nine.
+
+**FR-002 Kind of figure** (Must, phase 1)
+InkCosmos shall show on every subject's page the word Catalogue, Calculated,
+Modelled or Hypothetical for what is showing.
+Acceptance: inspection of the golden images of every subject in both layouts.
+
+**FR-003 Credit** (Must, phase 1)
+InkCosmos shall name on every subject's page the source of its figures. Where
+Wikipedia's words show, it shall name Wikipedia and its licence as well.
+Acceptance: inspection of the golden images.
+
+**FR-004 About this data** (Must, phase 1)
+When the reader taps About these figures in the corner menu, InkCosmos shall show
+the subject's sources, their versions and licences, what they leave out and the
+model's assumptions.
+Acceptance: a test finds every source of figures on exactly one subject's page
+and Wikipedia on the page of each subject that has its words.
+
+**FR-005 Missing value** (Must, phase 1)
+If a source has no value for a figure, then InkCosmos shall write "not known" in
+its place.
+Acceptance: a planet with no mass shows "not known", never 0.
+
+**FR-006 Bookmarks** (Must, phase 1)
+InkCosmos shall list the bookmarks, the latest first, each with its subject and
+its time or object, offer "Keep this page" above them and a cross on each that
+removes it; a tap on one shows that page.
+Acceptance: a bookmark is there after a restart and shows the same page.
+
+**FR-007 Bookmark not saved** (Must, phase 1; the failure path of FR-006)
+If a bookmark cannot be saved, then InkCosmos shall say so on the screen and log
+the reason.
+Acceptance: with the folder read-only, the words are shown.
+
+**FR-008 Layout follows the tablet** (Must, phase 1)
+When AppLoad reports a rotation, InkCosmos shall draw whatever is showing again
+in the landscape layout for codes 1 and 2 and in the portrait layout for codes 0
+and 3, keeping the time, the object, the view and an article's page.
+Acceptance: a test per screen turning a fake screen and then tapping a control of
+the new layout.
+
+**FR-009 Where the reader left off** (Must, phase 1)
+When InkCosmos starts, it shall show the page last shown, else the front page.
+Acceptance: close on Mars in 1969, open on Mars in 1969.
+
+**FR-010 Corner menu** (Must, phase 1)
+InkCosmos shall offer in the shared corner menu: About these figures, About,
+Licence, Close InkCosmos and Back.
+Acceptance: Close returns to the tablet's interface.
+
+**FR-011 Words shown** (Must, phase 1)
+InkCosmos shall describe each epoch, each planet of the Solar System and each
+kind of event with whole sentences of its Wikipedia article, unchanged, taken
+from a revision whose number is recorded.
+Acceptance: a test compares every built-in sentence with its recorded revision.
+
+**FR-012 Read about it** (Must, phase 1)
+When the reader taps "Read about it", InkCosmos shall show the Wikipedia article
+of what is showing in the reader CurioVault uses (its credits at the
+end) and keep it with its pictures.
+Acceptance: Back returns to the same page; the article opens again with the
+network off.
+
+**FR-013 Article that cannot be had** (Must, phase 1; the failure path of FR-012)
+If an article is not kept and cannot be fetched, then InkCosmos shall say on the
+page whether Wi-Fi is needed, Wikipedia is busy or it has no such article.
+Acceptance: with the network off, the page says that Wi-Fi is needed to read it
+the first time.
+
+### 3.2 Phase 1: Cosmic history
+
+**FR-020 Two charts** (Must)
+InkCosmos shall draw, against one logarithmic line of time from one hour after
+the Big Bang to today, how big the universe was beside today and the shares of
+radiation, matter and dark energy in it, with a marker at the time shown.
+Acceptance: at 380,000 years the size is 1/1,076 of today's and matter is 76%.
+
+**FR-021 Named epochs** (Must)
+InkCosmos shall draw the epochs in their places along the line of time and shall
+write "about" before a start or an end that is not known to two figures.
+Acceptance: the Dark Ages end at "about 200 million years".
+
+**FR-022 Going to a time** (Must)
+When the reader taps a chart, InkCosmos shall show the time at that point.
+When the time is within 14 pixels of a named event's, the event's own time is
+shown.
+Acceptance: a tap beside the marker for recombination shows 380,000 years.
+
+**FR-023 Earlier and later** (Must)
+When the reader taps an arrow, InkCosmos shall show the nearest named event in
+that direction.
+Acceptance: from recombination the later arrow shows the Dark Ages.
+
+**FR-024 No further event** (Must; the failure path of FR-023)
+If there is no event in that direction, then InkCosmos shall draw that arrow in
+grey and stay where it is.
+Acceptance: today's later arrow is grey.
+
+**FR-025 Before the model** (Must)
+While the event showing is earlier than one hour after the Big Bang, InkCosmos
+shall show its words with no chart marker and say that the chart starts later.
+Acceptance: nucleosynthesis shows no figure for size.
+
+**FR-026 Figures at a time** (Must)
+InkCosmos shall show the temperature, the redshift and the size beside today at
+the time shown, each to at most four figures.
+Acceptance: today is 2.725 K, redshift 0 and size 1.
+
+**FR-027 Entering a time** (Must)
+When the reader taps Time, InkCosmos shall show a number pad with years,
+thousand, million and billion and show the time entered.
+Acceptance: 1, billion shows 1 billion years.
+
+**FR-028 Time out of range** (Must; the failure path of FR-027)
+If the time entered is under one hour or after today, then InkCosmos shall stay
+on the number pad and say which times it holds.
+Acceptance: 20 billion shows the words.
+
+**FR-029 Two times compared** (Must)
+When the reader taps Compare and gives a second time, InkCosmos shall show both
+markers on the charts and the figures of both times side by side, the earlier
+first.
+Acceptance: golden images in both layouts.
+
+### 3.3 Phase 1: Solar System
+
+**FR-040 Planets on a date** (Must)
+InkCosmos shall draw the Sun, the planets and their orbits as seen from above
+the Sun's north, at midnight universal time on the date shown, with the orbits
+to scale.
+Acceptance: on 25 December 2026 Mars is 246 million km from the Sun and 145
+million km from the Earth.
+
+**FR-041 Marks not to scale** (Must)
+InkCosmos shall say on the page that the Sun and the planets are drawn larger
+than they are beside their orbits.
+Acceptance: inspection of the golden images.
+
+**FR-042 Nearer and further** (Must)
+When the reader taps + or −, InkCosmos shall change the view between the orbits
+out to Mars, to Saturn and to Neptune; All shows the last of these. The button
+that can go no further is grey.
+Acceptance: Mercury's and Mars's marks do not touch in the nearest view.
+
+**FR-043 A planet's figures** (Must)
+When the reader taps a planet, InkCosmos shall ring it and show its words, its
+distances from the Sun and the Earth and how long its light takes to reach the
+Earth.
+Acceptance: Mars on 25 December 2026 gives 8.1 minutes.
+
+**FR-044 Moving through dates** (Must)
+When the reader taps an arrow, InkCosmos shall move the date by the day, month or
+year chosen on the page; when they tap the line of years, it shows that year with
+the same day and month.
+Acceptance: 31 January plus one month is 28 February (29 in a leap year).
+
+**FR-045 Entering a date** (Must)
+When the reader taps Date, InkCosmos shall show a pad for day, month and year
+with a button for today.
+Acceptance: 20, 7, 1969 shows 20 July 1969.
+
+**FR-046 Date out of range** (Must; the failure path of FR-044 and FR-045)
+If the date is not in the calendar or is outside 1900 to 2100, then InkCosmos
+shall keep the date shown and say why.
+Acceptance: 30 February is refused; the later arrow is grey on 31 December 2100.
+
+**FR-047 Two dates compared** (Must)
+When the reader taps Compare and gives a second date, InkCosmos shall show both
+dates' planets in the same view: side by side in landscape, one above the other
+in portrait.
+Acceptance: golden images in both layouts.
+
+### 3.4 Phase 1: Exoplanets
+
+**FR-060 Found each year** (Must)
+InkCosmos shall draw how many planets were found in each year, divided by the way
+they were found, with a marker on the year shown and the number known by its
+end.
+Acceptance: 2016 has 1,503 with 3,441 known by its end.
+
+**FR-061 What a year means** (Must)
+InkCosmos shall say on the page that the years are those of discovery as the
+catalogue lists them today.
+Acceptance: inspection of the golden images.
+
+**FR-062 Size and orbit** (Must)
+When the reader taps Size and orbit, InkCosmos shall draw every planet found up to
+the year shown by its width and its period on logarithmic axes (the Earth
+and Jupiter marked and named) and say how many are left out for want of a figure.
+Acceptance: the count drawn plus the count left out is the number known.
+
+**FR-063 The year's planets** (Must)
+InkCosmos shall list the planets found in the year shown, the nearest first and
+those with no distance last, a page at a time.
+Acceptance: 2016 starts with Proxima Cen b.
+
+**FR-064 One planet** (Must)
+When the reader taps a planet, InkCosmos shall show its star, width, mass, year's
+length, distance, the year and way it was found and the range of error the
+catalogue gives, with a drawing of its orbit beside those of the planets of the
+same star.
+Acceptance: TRAPPIST-1 b shows its star's other planets.
+
+**FR-065 Disputed planet** (Must)
+If the catalogue marks a planet as disputed, then InkCosmos shall say so on its
+page and in every list.
+Acceptance: 59 planets of the catalogue measured in 2.3 carry the word.
+
+**FR-066 Find** (Must)
+When the reader enters letters or figures, InkCosmos shall list the planets and
+stars with a word starting with them.
+Acceptance: "trap" lists TRAPPIST-1's planets.
+
+**FR-067 Filter** (Must)
+When the reader taps Filter, InkCosmos shall offer the way of finding, the width
+(smaller than 1.5 Earths, 1.5 to 4, larger) and the distance (within 50 light
+years, within 500, any) and apply those chosen to the charts and lists, naming
+them on the page.
+Acceptance: the chart's total is the number that pass the filter.
+
+**FR-068 Nothing found** (Must; the failure path of FR-063, FR-066 and FR-067)
+If nothing matches, then InkCosmos shall say so and keep the letters or choices.
+Acceptance: 1993 says that no planet of that year is listed.
+
+### 3.5 Phase 2: Life of a star
+
+**FR-080 A star's path** (Must)
+InkCosmos shall draw the track of a star of the mass chosen by brightness and
+surface temperature, hotter to the left, with the star's age marked on it and the
+Sun of today shown.
+Acceptance: the Sun's model at 4.58 billion years lies on the Sun's own mark to
+within 1% in width and 2% in brightness.
+
+**FR-081 The star drawn** (Must)
+InkCosmos shall draw the star at the age shown beside the Sun at one scale, else say
+how many times larger it is when both do not fit; beside it go its age, width, surface
+temperature, brightness and mass.
+Acceptance: golden images of a giant and of a star smaller than the Sun.
+
+**FR-082 Choosing a mass** (Must)
+When the reader taps + or − beside the mass, InkCosmos shall show the next mass
+that has a track of its own, keeping the age where the star still exists.
+Acceptance: every mass shown is one of the 85; none is worked out between two.
+
+**FR-083 Moving through a life** (Must)
+When the reader taps an arrow, InkCosmos shall show the next named stage of the
+star's life; when they tap the line of ages, the age there.
+Acceptance: the Sun's stages include its time as a red giant.
+
+**FR-084 Where the model stops** (Must; the failure path of FR-083)
+If the track ends, then InkCosmos shall say that the model stops there and shall
+not say what the star becomes as if the model showed it.
+Acceptance: the Sun's last stage says that no white dwarf is in this model.
+
+**FR-085 Two stars compared** (Must)
+When the reader taps Compare and gives a second mass, InkCosmos shall show both
+tracks and both stars at one age, saying so when one has ended by then.
+Acceptance: at 1 billion years a star of 5 Suns has ended.
+
+### 3.6 Phase 2: Nearby stars
+
+**FR-100 The neighbourhood** (Must)
+InkCosmos shall draw the stars within the distance chosen (15, 30 or 80 light
+years) around the Sun, seen from above the plane of the Galaxy, coloured by type
+with the type's letter in the key.
+Acceptance: the Sun is at the middle; Proxima Centauri is the nearest.
+
+**FR-101 A star's card** (Must)
+When the reader taps a star, InkCosmos shall ring it and show its name, distance,
+type, brightness seen from the Earth and beside the Sun; Read about it is offered
+for the stars that have an article.
+Acceptance: Sirius gives 8.6 light years.
+
+**FR-102 Stars that cannot be told apart** (Must; the failure path of FR-101)
+If more than one star lies within 30 pixels of a tap, then InkCosmos shall list
+them, the nearest to the tap first.
+Acceptance: a tap on Alpha Centauri lists its stars.
+
+**FR-103 Stars moving** (Must)
+When the reader taps an arrow, InkCosmos shall move the stars along their known
+motion by 1,000 years, up to 20,000 years either side of today. It leaves out,
+with their count shown, the stars whose speed towards or away from the Sun is not
+known.
+Acceptance: at today none is left out.
+
+**FR-104 Not every star** (Must)
+InkCosmos shall say on the page that the list is not complete and that faint stars
+are missing.
+Acceptance: inspection of the golden images.
+
+**FR-105 Finding a star** (Must)
+When the reader enters letters, InkCosmos shall list the stars with a word
+starting with them whatever their accents; it says so when there is none.
+Acceptance: "barn" lists Barnard's Star.
+
+### 3.7 Phase 3: Galaxies
+
+**FR-120 A slice of the universe** (Must)
+InkCosmos shall draw a thin slice of the galaxies DESI measured, by direction and
+distance with the Earth at the point. It says how thick the slice is and how many
+galaxies are drawn out of how many measured.
+Acceptance: the counts on the page match the built-in data.
+
+**FR-121 Looking back** (Must)
+When the reader taps the slice, InkCosmos shall show the redshift there, how long
+ago the light left and the distance today by the model.
+Acceptance: redshift 0.1 gives 1.35 billion years.
+
+**FR-122 What the slice is not** (Must)
+InkCosmos shall say on the page that each distance is seen at a different time and
+that empty edges are parts of the sky not measured.
+Acceptance: inspection of the golden images.
+
+### 3.8 Phase 3: Far future
+
+**FR-140 The line ahead** (Must)
+InkCosmos shall draw a logarithmic line from today with named events to come, each
+marked Modelled or Hypothetical, with its words and Read about it.
+Acceptance: the Sun's time as a red giant is Modelled; the decay of protons is
+Hypothetical.
+
+**FR-141 Expansion ahead** (Must)
+While the time shown is within 100 billion years of today, InkCosmos shall show
+the model's size and temperature, saying that it assumes dark energy stays as it
+is; after that it shows neither.
+Acceptance: a time past the limit shows the event's words alone.
+
+### 3.9 Phase 3: Sky from here
+
+**FR-160 Choosing a city** (Must)
+When the reader enters letters on the place screen, InkCosmos shall list the cities
+anywhere in the world with a word starting with them, whatever their accents, each
+with its region and country: names that start with the letters first, the most
+people first within that. A tap on one sets its latitude, longitude and time zone.
+Acceptance: "paris" lists Paris in France, then Paris in Texas; "sao p" lists São
+Paulo; no district of Paris is listed.
+
+**FR-161 Entering a position** (Must)
+When the reader taps "Enter latitude and longitude", InkCosmos shall take degrees
+north or south and east or west and use the time zone of the nearest listed city,
+naming that city.
+Acceptance: 51.5 north, 0.1 west gives London's zone.
+
+**FR-162 No such city or position** (Must; the failure path of FR-160 and FR-161)
+If no city matches, a latitude is over 90 or a longitude is over 180, then
+InkCosmos shall say so and keep what was entered.
+Acceptance: "zzzz" shows the words; 91 north is refused.
+
+**FR-163 The place stays here** (Must)
+InkCosmos shall keep the place in its own settings on the tablet, send it nowhere,
+write it in no log and offer "Forget this place".
+Acceptance: a test searches the log and every request for the place; after
+Forget, the settings do not hold it.
+
+**FR-164 The sky at a time** (Must)
+InkCosmos shall draw the sky over the place at the date and local time shown, with
+the horizon around it and north, east, south and west named: the Sun, the Moon,
+the planets and the stars brighter than magnitude 4.
+Acceptance: test positions agree with Horizons to within 0.5 degrees.
+
+**FR-165 Rising and setting** (Must)
+InkCosmos shall list when the Sun, the Moon and each planet rise and set at the
+place on the date shown, in its local time; for one that does not,
+it says so.
+Acceptance: test times agree with a published almanac to within 3 minutes; the
+Sun in Tromsø on 21 June does not set.
+
+**FR-166 No place yet** (Must)
+While no place is set, InkCosmos shall show the place screen when Sky from here is
+opened, saying what the place is for.
+Acceptance: the first opening shows it; no place is assumed.
+
+### 3.10 Phase 3: Eclipses
+
+**FR-180 Eclipses listed** (Must)
+InkCosmos shall list the eclipses of the Sun and the Moon from 1901 to 2100 from
+NASA's tables, starting with the next one, each with its date, kind and greatest
+time, with arrows to those before and after.
+Acceptance: 2 August 2027 is a total eclipse of the Sun.
+
+**FR-181 One eclipse** (Must)
+When the reader taps an eclipse, InkCosmos shall draw it at its greatest time
+(the Sun and Moon; for an eclipse of the Moon, the Earth's shadow) with how long it lasts and the parts
+of the world NASA names for it.
+Acceptance: golden images of a total, a partial and an annular eclipse.
+
+**FR-182 Seen from the place** (Must)
+While a place is set, InkCosmos shall say whether the eclipsed body is above the
+horizon there at the greatest time and that this does not say how much is covered.
+Acceptance: an eclipse of the Moon at local noon says it is below the horizon.
+
+### 3.11 Non-functional requirements
+
+| ID | Requirement | Measured by |
+|---|---|---|
+| NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
+| NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
+| NFR-ACCURATE-001 | Built-in positions are within 100 km of DE440 at 40,000 dates drawn at random per body, the pieces' joins included | A test over the packed data against kept reference positions; the full 40,000 whenever the data is made |
+| NFR-ACCURATE-002 | The model's age of the universe is 13.79 billion years to within 0.02; the shares add to 1 to within 1e-9; size rises with time throughout | Domain tests |
+| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; an article's pictures keep their own | A test over the theme, as InkEpoch's |
+| NFR-COLOUR-002 | Text on a colour is black with a white edge; without an edge it is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
+| NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
+| NFR-COLOUR-004 | Nothing is told by colour alone: a word, a shape or a place says it too | Greyscale review of the golden images |
+| NFR-LEGIBLE-001 | Sentences, buttons and figures are 52 px; labels on charts and drawings, notes, counts and credits may be smaller, never below 30 px | A test over the size table |
+| NFR-NET-001 | Nothing is fetched except an article the reader asks for, at CurioVault's pace and limits | A test counting requests |
+| NFR-AWAKE-001 | The tablet is kept awake only while an article is being fetched, for at most 30 seconds after it ends | The shared `awake` tests |
+| NFR-DATA-001 | Losing power during a save leaves the file as it was before or after it, never part of each | The shared atomic write's test |
+| NFR-PRIV-001 | Nothing leaves the tablet but requests for articles and pictures, each naming the app, its version and its public page, with nothing about the reader | A test of the request; review of every request |
+| NFR-LOG-001 | Failures go to a log under `/home`, capped as the other apps' is | The shared runtime's test |
+
+Not claimed: that it is fit for navigation, for pointing a telescope or for
+looking at the Sun safely. Universal time after today is not known to the second,
+since the Earth's turning cannot be foretold; the atlas is not that exact.
+
+### 3.12 External interfaces
+
+- Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
+- AppLoad's qtfb protocol through the shared module.
+
+### 3.13 Data requirements
+
+- **Planets:** positions from DE440 kept as short series of curves, for 1900 to
+  2100. Jupiter and the planets beyond it are the middle of each planet with its
+  moons.
+- **Exoplanets:** the archive's composite table, one row for each planet, with its
+  errors and missing values kept as they are.
+- **Cities:** places of over 5,000 people. Left out: those the source marks as a
+  section of a city, abandoned, destroyed or historical; a numbered part of a
+  larger city within 20 km that bears its name.
+- **State kept on the tablet:** the last page of each subject, bookmarks, articles
+  and the place. Kept articles stay until the reader deletes them, as
+  DEVELOPMENT.md shows; there is no storage limit.
+
+## 4. Other requirements
+
+### 4.1 Legal
+
+The app's own code is GPL-3.0. Each source keeps its own terms, which NOTICE.md
+sets out:
+
+| Source | Terms as read on 2026-12-25 |
+|---|---|
+| Planck 2018 figures | Published numbers, cited |
+| JPL DE440 | Files may be passed on; a changed one must not carry JPL's name as its maker |
+| NASA Exoplanet Archive | Asks for its acknowledgement; no licence found (OQ-1) |
+| METISSE star models | CC BY 4.0 |
+| HYG | CC BY-SA 4.0 |
+| DESI | CC BY 4.0 |
+| NASA eclipse tables | Not under copyright unless noted; credit asked for |
+| GeoNames | CC BY 4.0 |
+| Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
+
+InkCosmos is not connected with any of them and uses no emblem of theirs. Tests use
+made-up planets, stars and text.
+
+### 4.2 Localisation
+
+English only. Cities are written as GeoNames has them, accents included; they
+are found without them.
+
+### 4.3 Risk
+
+A personal reader; FMEA is disproportionate. The main risk is a figure that is
+wrong while looking exact. Positions and the model are tested against published
+values, every page says what kind of figure it shows and nothing is guessed past a
+source's end.
+
+## Appendix A: Where this differs from the original plan
+
+| Plan | Here | Why |
+|---|---|---|
+| Gaia for nearby stars | HYG | Gaia's data is licensed for non-commercial use only |
+| MIST for star models | METISSE's sample tracks | MIST states no licence |
+| MPA's grids as the other choice | METISSE's sample tracks | Those grids start at 3 to 5 Suns, so they hold no Sun |
+| SDSS for galaxies | DESI | No terms were found for the SDSS catalogue |
+| Data packs, downloaded apart | Built into the app | The largest is a few megabytes; the tablet has the space |
+| Requests to JPL from the app | None | Positions are built in |
+| Original articles | Wikipedia's own sentences and articles | No text written by AI |
+| Muted colours on off-white | Pure colours on white | Muted shades read as grey on this panel |
+| Observer's latitude and longitude typed in | A worldwide city lookup, with typing them as the other way | A city is what a reader knows |
+
+## Appendix B: Open questions
+
+| ID | Question | Answered by | Needed for |
+|---|---|---|---|
+| OQ-1 | May the app carry a copy of the exoplanet table? The archive will be asked | The user, by the archive's reply | Release 1.0.0 |
+| OQ-2 | Mock-ups of phase 2's pages | The user's approval | The start of phase 2 |
+| OQ-3 | Mock-ups of phase 3's pages, the city lookup aside | The user's approval | The start of phase 3 |
+
+## Appendix C: Traceability
+
+The test that fails when the requirement breaks. Paths are under `internal`
+unless they start with `cmd` or `tests`; the golden images are those of
+`cmd/screenshot`: `TestTheScreensMatchTheirGoldens`. Phases 2 and 3 are added as
+they are built.
+
+| Requirement | Test |
+|---|---|
+| FR-001 | `application`: `TestEverySubjectIsNamed`, `TestOpensWhereTheReaderLeftOff`; the golden images |
+| FR-002, FR-003 | the golden images |
+| FR-004 | `application`: `TestAboutTheseFigures` |
+| FR-005 | `application`: `TestAPlanetsCard` |
+| FR-006 | `application`: `TestBookmarks`; `ui/app`: `TestBookmarks` |
+| FR-007 | `application`: `TestABookmarkThatCannotBeSaved` |
+| FR-008 | `ui/app`: `TestTurning` |
+| FR-009 | `application`: `TestOpensWhereTheReaderLeftOff`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
+| FR-010 | `ui/app`: `TestTheMenu` |
+| FR-011 | `infrastructure/sources`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
+| FR-012 | `application`: `TestTheArticle`; `ui/app`: `TestReading`; the shared `reading` and `library` tests |
+| FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
+| FR-020 | `domain/cosmos`: `TestFiguresAtATime`, `TestTheLineOfTime`; the golden images |
+| FR-021 | `domain/cosmos`: `TestEpochsFollowOneAnother`; `application`: `TestTheHistoryAtATime`; the golden images |
+| FR-022 | `application`: `TestATapOnTheCharts`; `ui/app`: `TestTheHistory` |
+| FR-023, FR-024 | `application`: `TestTheHistorysArrows`; `ui/app`: `TestTheHistory` |
+| FR-025, FR-026 | `application`: `TestTheHistoryAtATime` |
+| FR-027, FR-028 | `application`: `TestTimesRefused`; `ui/app`: `TestTheHistory` |
+| FR-029 | `application`: `TestTwoTimes`; the golden images |
+| FR-040 | `domain/planets`: `TestPositionsAreTurnedToTheEarthsOrbit`; `infrastructure/packed`: `TestMarsOnADay`; the golden images |
+| FR-041 | the golden images |
+| FR-042 | `domain/planets`: `TestViews`; `ui/paint`: `TestTheNearestMarksNeverTouch`; `ui/app`: `TestTheSolarSystem` |
+| FR-043 | `application`: `TestTheSolarSystem`; `infrastructure/packed`: `TestMarsOnADay` |
+| FR-044 | `domain/planets`: `TestDates`; `application`: `TestMovingThroughDates` |
+| FR-045, FR-046 | `application`: `TestTheDatePad`, `TestMovingThroughDates`; `ui/app`: `TestTheSolarSystem` |
+| FR-047 | `application`: `TestTheDatePad`; the golden images |
+| FR-060, FR-061, FR-063 | `application`: `TestAYearOfExoplanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn`; the golden images |
+| FR-062 | `application`: `TestWidthAndOrbit`; the golden images |
+| FR-064, FR-065 | `application`: `TestAPlanetsCard`; `domain/exoplanets`: `TestAStarsPlanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn` |
+| FR-066 | `domain/exoplanets`: `TestFind`; `application`: `TestFind`; `ui/app`: `TestTheExoplanets` |
+| FR-067 | `domain/exoplanets`: `TestFilters`; `application`: `TestTheFilter`; `ui/app`: `TestTheExoplanets` |
+| FR-068 | `application`: `TestAYearOfExoplanets`, `TestFind`, `TestTheFilter` |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet |
+| NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
+| NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
+| NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |
+| NFR-COLOUR-002 | `ui/paint`: `TestWordsStandOutOnTheirColours` |
+| NFR-COLOUR-003 | the shared `TestTheRefreshModeMessages` |
+| NFR-COLOUR-004 | review of the golden images |
+| NFR-LEGIBLE-001 | `ui/layout`: `TestTheSizesOfTheWords` |
+| NFR-NET-001, NFR-AWAKE-001 | `ui/app`: `TestReading`, `TestAnArticleThatComesLate`; the shared `pace` and `awake` tests |
+| NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage` |
+| NFR-DATA-001, NFR-LOG-001 | the shared `atomic` and `runtime` tests |
+| C-6 | `tests/structural`: `TestTheTreeKeepsEveryInvariant` |
+| C-7 | the shared `pinned` tests; `infrastructure/packed`: `TestAMissingFileNamesItsCommand` |

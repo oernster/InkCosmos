@@ -1,0 +1,209 @@
+// Package app is the atlas's run loop: it draws what is showing in the layout
+// the tablet is held in, answers taps from the places the frame was drawn with
+// and has the articles asked for fetched beside it.
+package app
+
+import (
+	"context"
+	"fmt"
+	"image"
+	"time"
+
+	"remarkablepro-common/application/reading"
+	"remarkablepro-common/application/story"
+	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/ui/reader"
+	"remarkablepro-common/ui/screens"
+
+	"inkcosmos/internal/application"
+	"inkcosmos/internal/ui/layout"
+	"inkcosmos/internal/ui/paint"
+)
+
+// InternalFault titles the screen that says the app itself failed.
+const InternalFault = "InkCosmos hit a problem"
+
+// Painter draws the atlas's frames in one layout.
+type Painter interface {
+	screens.Drawer
+	Geometry() layout.Geometry
+	Message(title, detail string) paint.Drawn
+
+	Front() paint.Drawn
+	History(h application.HistoryPage, c application.Charts, credit, says string) paint.Drawn
+	Solar(of application.SolarPage, credit, says string) paint.Drawn
+	Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn
+	Card(c application.Card, credit string) paint.Drawn
+
+	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
+	Find(typed string, rows []application.Row, none string, page int) paint.Drawn
+	Filter(of []application.Group) paint.Drawn
+	Pad(pad application.Pad) paint.Drawn
+	// PadOf is where the parts of a pad sit.
+	PadOf(pad application.Pad) layout.Pad
+
+	Lay(v story.View) screens.StoryLayout
+	Article(r reading.Reading, l screens.StoryLayout, page int) paint.Drawn
+}
+
+// Painters are the painters for both layouts (FR-008).
+type Painters struct{ Landscape, Portrait Painter }
+
+// For is the painter for layout l.
+func (p Painters) For(l surface.Layout) Painter {
+	if l == surface.Portrait {
+		return p.Portrait
+	}
+	return p.Landscape
+}
+
+// Deps are the collaborators the composition root hands over.
+type Deps struct {
+	Desk  *application.Desk
+	Stock reading.Stock
+	// Has reports whether the font has a letter.
+	Has      func(rune) bool
+	Log      application.Logger
+	Painters Painters
+	Screen   screens.Screen
+	// After waits; time.After in production.
+	After func(time.Duration) <-chan time.Time
+	// Awake keeps the tablet from sleeping until release is called.
+	Awake func() (release func())
+	Info  screens.Info
+}
+
+// kind is what is showing.
+type kind int
+
+const (
+	// onPage is the desk's own page; the others open over it and Back goes
+	// back to it.
+	onPage kind = iota
+	onBookmarks
+	onFind
+	onFilter
+	onPad
+	onArticle
+)
+
+// view is what is showing with all it needs to be drawn again as it was left.
+type view struct {
+	kind  kind
+	page  int
+	note  string // said until the next tap
+	typed string
+	pad   application.Pad
+}
+
+// App runs one session. Only the run loop's goroutine touches it; the work
+// beside the loop answers through channels.
+type App struct {
+	d     Deps
+	view  view
+	spots []paint.Spot
+
+	pictures *reader.Loader
+	article  reader.Article
+	fetcher  *reader.Fetcher
+}
+
+// New builds the run loop, opening on the page last shown (FR-009).
+func New(d Deps) *App {
+	read := func(ctx context.Context, w reader.Want) (image.Image, error) {
+		return d.Stock.Pictures.Picture(ctx, w.Link)
+	}
+	return &App{d: d, pictures: reader.NewLoader(read, d.Awake, d.Log), fetcher: reader.NewFetcher(d.Stock, d.Awake, d.Log)}
+}
+
+// Run shows the atlas until ctx ends, the window closes or the menu closes it.
+func (a *App) Run(ctx context.Context) {
+	ctx, stop := context.WithCancel(ctx)
+	defer stop()
+	a.draw(ctx)
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-a.d.Screen.Closed():
+			return
+		case <-a.d.Screen.Turns():
+			a.draw(ctx)
+		case f := <-a.fetcher.Fetched():
+			a.guard(func() { a.tookArticle(ctx, f) })
+		case b := <-a.pictures.Loaded():
+			a.guard(func() { a.tookPictures(ctx, b) })
+		case p := <-a.d.Screen.Taps():
+			if a.tap(ctx, p) {
+				return
+			}
+		}
+	}
+}
+
+// draw shows what is showing in the layout the screen is in.
+func (a *App) draw(ctx context.Context) { a.guard(func() { a.show(a.frame(ctx)) }) }
+
+func (a *App) show(d paint.Drawn) {
+	a.spots = d.Spots
+	a.session().Show(d.Frame)
+}
+
+// frame is what is showing, drawn.
+func (a *App) frame(ctx context.Context) paint.Drawn {
+	p, desk, v := a.painter(), a.d.Desk, &a.view
+	switch v.kind {
+	case onBookmarks:
+		rows, keeps := desk.Bookmarks()
+		return p.Bookmarks(rows, keeps, v.note, v.page)
+	case onFind:
+		rows, none := desk.Find(v.typed)
+		return p.Find(v.typed, rows, none, v.page)
+	case onFilter:
+		return p.Filter(desk.Filters())
+	case onPad:
+		return p.Pad(v.pad)
+	case onArticle:
+		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
+		return p.Article(a.article.Reading, a.article.Laid, v.page)
+	}
+	credit := desk.Credit()
+	switch desk.Subject() {
+	case application.History:
+		return p.History(desk.History(), desk.Charts(), credit, a.fetcher.Says(desk.Article()))
+	case application.Solar:
+		return p.Solar(desk.Solar(), credit, a.fetcher.Says(desk.Article()))
+	case application.Exoplanets:
+		if c, ok := desk.Looking(); ok {
+			return p.Card(c, credit)
+		}
+		return p.Exoplanets(desk.Exoplanets(), credit)
+	}
+	return p.Front()
+}
+
+// painter is the painter for the layout the screen is in now.
+func (a *App) painter() Painter { return a.d.Painters.For(a.d.Screen.Layout()) }
+
+// session runs the shared screens on this app's screen.
+func (a *App) session() screens.Session {
+	return screens.Session{
+		Screen: a.d.Screen, Drawer: func() screens.Drawer { return a.painter() },
+		After: a.d.After, Guard: a.guard, Log: a.d.Log,
+	}
+}
+
+// guard runs work, turning a panic into a log line and a screen that says so.
+func (a *App) guard(work func()) {
+	defer func() {
+		if p := recover(); p != nil {
+			a.fault(fmt.Sprint(p))
+		}
+	}()
+	work()
+}
+
+func (a *App) fault(detail string) {
+	a.d.Log.Printf("panic: %s", detail)
+	a.show(a.painter().Message(InternalFault, detail))
+}

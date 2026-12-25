@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="2160" viewBox="0 0 1620 2160">
+<!-- Drawn to REQUIREMENTS.md. -->
+<rect width="1620" height="2160" fill="#fff"/>
+<circle cx="150.0" cy="120.0" r="54.6" fill="#ff8000" stroke="#000" stroke-width="5"/>
+<ellipse cx="150" cy="120" rx="88" ry="26.4" fill="none" stroke="#000" stroke-width="7" transform="rotate(-22 150 120)"/>
+<text x="810" y="128" font-size="120" text-anchor="middle" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-weight:bold">InkCosmos</text>
+<text x="810" y="196" font-size="44" text-anchor="middle" fill="#000" style="font-family:'DejaVu Serif',Georgia,serif;font-style:italic">Explore the universe through space and time</text>
+<rect x="40" y="250" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M90.0 459.1L99.8 429.2L109.7 418.2L119.5 410.0L129.3 403.2L139.2 397.3L149.0 392.1L158.8 387.3L168.7 382.8L178.5 378.7L188.3 374.8L198.2 371.1L208.0 367.5L217.8 364.2L227.7 361.0L237.5 357.9L247.3 354.9L257.2 352.0L267.0 349.2L276.8 346.5L286.7 343.9L296.5 341.3L306.3 338.8L316.2 336.4L326.0 334.0L335.8 331.7L345.7 329.5L355.5 327.2L365.3 325.1L375.2 322.9L385.0 320.8L394.8 318.8L404.7 316.8L414.5 314.8L424.3 312.8L434.2 310.9L444.0 309.0L453.8 307.2L463.7 305.3L473.5 303.5L483.3 301.7L483.3 663.6L473.5 661.8L463.7 660.0L453.8 658.2L444.0 656.3L434.2 654.4L424.3 652.5L414.5 650.6L404.7 648.6L394.8 646.6L385.0 644.5L375.2 642.4L365.3 640.3L355.5 638.1L345.7 635.9L335.8 633.6L326.0 631.3L316.2 628.9L306.3 626.5L296.5 624.0L286.7 621.4L276.8 618.8L267.0 616.1L257.2 613.3L247.3 610.4L237.5 607.5L227.7 604.4L217.8 601.1L208.0 597.8L198.2 594.3L188.3 590.6L178.5 586.7L168.7 582.5L158.8 578.1L149.0 573.3L139.2 568.0L129.3 562.1L119.5 555.3L109.7 547.1L99.8 536.2L90.0 506.3Z" fill="#ffff00" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="285.2" cy="394.8" r="7.9" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="324.3" cy="400.9" r="8.5" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="243.9" cy="462.7" r="7.3" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="451.5" cy="566.8" r="10.4" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="414.3" cy="408.0" r="9.9" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="358.5" cy="426.9" r="9.0" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="269.8" cy="398.1" r="7.7" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="280.0" cy="576.4" r="7.8" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="429.8" cy="566.5" r="10.1" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="422.9" cy="399.5" r="10.0" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="303.2" cy="511.7" r="8.2" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="406.2" cy="577.0" r="9.7" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="442.3" cy="368.1" r="10.3" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="375.4" cy="526.6" r="9.3" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="351.1" cy="403.1" r="8.9" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="343.2" cy="382.4" r="8.8" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="455.6" cy="585.5" r="10.5" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="361.2" cy="432.6" r="9.1" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="449.3" cy="502.9" r="10.4" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="442.8" cy="579.2" r="10.3" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="351.6" cy="461.4" r="8.9" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="373.7" cy="465.1" r="9.3" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="267.0" cy="441.1" r="7.7" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<circle cx="425.8" cy="358.3" r="10.0" fill="#8000ff" stroke="#000" stroke-width="2"/>
+<circle cx="239.0" cy="508.0" r="7.2" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<circle cx="296.1" cy="490.5" r="8.1" fill="#0000ff" stroke="#000" stroke-width="2"/>
+<text x="287" y="753" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Cosmic history</text>
+<rect x="563" y="250" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="810.0" cy="482.7" r="70.8" fill="none" stroke="#000" stroke-width="4"/>
+<circle cx="868.4" cy="522.6" r="9.8" fill="#ff0000" stroke="#000" stroke-width="4"/>
+<circle cx="810.0" cy="482.7" r="121.9" fill="none" stroke="#000" stroke-width="4"/>
+<circle cx="705.5" cy="545.5" r="16.7" fill="#0000ff" stroke="#000" stroke-width="4"/>
+<circle cx="810.0" cy="482.7" r="180.9" fill="none" stroke="#000" stroke-width="4"/>
+<circle cx="754.4" cy="310.5" r="23.6" fill="#ff8000" stroke="#000" stroke-width="4"/>
+<circle cx="810.0" cy="482.7" r="29.5" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<text x="810" y="753" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Solar System</text>
+<rect x="1087" y="250" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="1333.3" cy="482.7" r="167.2" fill="#ff8000" stroke="#000" stroke-width="4"/>
+<circle cx="1388.4" cy="522.0" r="39.3" fill="#000" stroke="#000" stroke-width="4"/>
+<text x="1333" y="753" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Exoplanets</text>
+<rect x="40" y="823" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="129.3" cy="1056.0" r="23.6" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<circle cx="231.6" cy="1056.0" r="35.4" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<circle cx="388.9" cy="1056.0" r="87.3" fill="#ff0000" stroke="#000" stroke-width="4"/>
+<text x="287" y="1327" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Life of a star</text>
+<rect x="563" y="823" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="716.6" cy="915.5" r="10.0" fill="#00ffff" stroke="#000" stroke-width="3"/>
+<circle cx="687.9" cy="902.5" r="10.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="916.4" cy="1149.9" r="7.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="730.9" cy="940.1" r="7.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="708.9" cy="1207.3" r="16.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="916.4" cy="947.5" r="10.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="854.9" cy="1138.1" r="10.0" fill="#ff0000" stroke="#000" stroke-width="3"/>
+<circle cx="932.1" cy="998.4" r="10.0" fill="#ff8000" stroke="#000" stroke-width="3"/>
+<circle cx="695.9" cy="1046.7" r="7.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="635.6" cy="982.3" r="16.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="933.2" cy="1059.0" r="10.0" fill="#00ffff" stroke="#000" stroke-width="3"/>
+<circle cx="845.0" cy="1031.6" r="7.0" fill="#ff8000" stroke="#000" stroke-width="3"/>
+<circle cx="741.0" cy="1166.7" r="7.0" fill="#ff0000" stroke="#000" stroke-width="3"/>
+<circle cx="649.4" cy="1100.7" r="10.0" fill="#00ffff" stroke="#000" stroke-width="3"/>
+<circle cx="881.1" cy="930.4" r="16.0" fill="#ff8000" stroke="#000" stroke-width="3"/>
+<circle cx="656.5" cy="1202.4" r="16.0" fill="#00ffff" stroke="#000" stroke-width="3"/>
+<circle cx="810.0" cy="1056.0" r="24.0" fill="#ffff00" stroke="#000" stroke-width="6"/>
+<text x="810" y="1327" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Nearby stars</text>
+<rect x="1087" y="823" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M1349.1 1059.0L1352.5 1060.6L1355.7 1062.5L1358.5 1064.8L1360.9 1067.3L1362.8 1070.1L1364.3 1073.2L1365.2 1076.4L1365.5 1079.8L1365.2 1083.3L1364.3 1086.9L1362.8 1090.5L1360.5 1094.2L1357.6 1097.8L1354.1 1101.3L1349.8 1104.7L1344.9 1107.9L1339.4 1110.9L1333.3 1113.7L1326.5 1116.2L1319.3 1118.3L1311.5 1120.0L1303.2 1121.4L1294.6 1122.3L1285.6 1122.8L1276.3 1122.7L1266.8 1122.1L1257.1 1121.0L1247.4 1119.4L1237.6 1117.1L1228.0 1114.3L1218.4 1110.9L1209.2 1107.0L1200.2 1102.4L1191.6 1097.3L1183.6 1091.6L1176.0 1085.4L1169.1 1078.7L1163.0 1071.5L1157.6 1063.9L1153.1 1055.9L1149.4 1047.4L1146.8 1038.7L1145.2 1029.6L1144.7 1020.4L1145.3 1010.9L1147.1 1001.4L1150.1 991.7L1154.3 982.1L1159.7 972.5L1166.3 963.1L1174.2 953.9L1183.4 944.9L1193.7 936.2L1205.2 927.9L1217.8 920.1L1231.6 912.8" fill="none" stroke="#0000ff" stroke-width="16" stroke-linejoin="round"/>
+<path d="M1317.6 1053.0L1314.1 1051.4L1311.0 1049.5L1308.2 1047.2L1305.8 1044.7L1303.8 1041.9L1302.4 1038.8L1301.5 1035.6L1301.1 1032.2L1301.4 1028.7L1302.3 1025.1L1303.9 1021.5L1306.1 1017.8L1309.0 1014.2L1312.6 1010.7L1316.8 1007.3L1321.7 1004.1L1327.2 1001.1L1333.4 998.3L1340.1 995.8L1347.4 993.7L1355.2 992.0L1363.4 990.6L1372.1 989.7L1381.1 989.2L1390.4 989.3L1399.9 989.9L1409.5 991.0L1419.3 992.6L1429.0 994.9L1438.7 997.7L1448.2 1001.1L1457.5 1005.0L1466.5 1009.6L1475.0 1014.7L1483.1 1020.4L1490.6 1026.6L1497.5 1033.3L1503.7 1040.5L1509.1 1048.1L1513.6 1056.1L1517.2 1064.6L1519.9 1073.3L1521.4 1082.4L1522.0 1091.6L1521.3 1101.1L1519.6 1110.6L1516.6 1120.3L1512.4 1129.9L1507.0 1139.5L1500.3 1148.9L1492.4 1158.1L1483.3 1167.1L1473.0 1175.8L1461.5 1184.1L1448.8 1191.9L1435.1 1199.2" fill="none" stroke="#0000ff" stroke-width="16" stroke-linejoin="round"/>
+<circle cx="1333.3" cy="1056.0" r="31.5" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<text x="1333" y="1327" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Galaxies</text>
+<rect x="40" y="1397" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="129.3" cy="1629.3" r="39.3" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<circle cx="208.0" cy="1629.3" r="34.6" fill="#ff8000" stroke="#000" stroke-width="4"/>
+<circle cx="286.7" cy="1629.3" r="29.9" fill="#ff0000" stroke="#000" stroke-width="4"/>
+<circle cx="365.3" cy="1629.3" r="25.2" fill="#888" stroke="#000" stroke-width="4"/>
+<circle cx="444.0" cy="1629.3" r="20.5" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="287" y="1900" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Far future</text>
+<rect x="563" y="1397" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<path d="M620.6 1770.9L621.2 1753.8L622.9 1736.7L625.8 1719.9L629.9 1703.4L635.0 1687.3L641.3 1671.7L648.5 1656.8L656.8 1642.5L666.0 1629.0L676.1 1616.4L687.0 1604.8L698.7 1594.1L711.0 1584.6L724.0 1576.2L737.5 1569.0L751.5 1563.1L765.8 1558.5L780.4 1555.1L795.1 1553.1L810.0 1552.4L824.9 1553.1L839.6 1555.1L854.2 1558.5L868.5 1563.1L882.5 1569.0L896.0 1576.2L909.0 1584.6L921.3 1594.1L933.0 1604.8L943.9 1616.4L954.0 1629.0L963.2 1642.5L971.5 1656.8L978.7 1671.7L985.0 1687.3L990.1 1703.4L994.2 1719.9L997.1 1736.7L998.8 1753.8L999.4 1770.9" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M613.3 1770.9L1006.7 1770.9" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="711.0" cy="1653.4" r="14.0" fill="#ffff00" stroke="#000" stroke-width="3"/>
+<circle cx="790.7" cy="1641.7" r="14.0" fill="#ff0000" stroke="#000" stroke-width="3"/>
+<circle cx="899.2" cy="1629.6" r="14.0" fill="#00ffff" stroke="#000" stroke-width="3"/>
+<circle cx="891.1" cy="1714.6" r="14.0" fill="#ff8000" stroke="#000" stroke-width="3"/>
+<text x="810" y="1900" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Sky from here</text>
+<rect x="1087" y="1397" width="493" height="543" fill="#fff" stroke="#000" stroke-width="4"/>
+<circle cx="1333.3" cy="1629.3" r="161.3" fill="#ffff00" stroke="#000" stroke-width="4"/>
+<circle cx="1274.3" cy="1605.7" r="157.3" fill="#000" stroke="#000" stroke-width="4"/>
+<text x="1333" y="1900" font-size="52" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif;font-weight:bold">Eclipses</text>
+<text x="810" y="1968" font-size="30" text-anchor="middle" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif"></text>
+<path d="M0.0 2004.0L1620.0 2004.0" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48.0 2052.0L84.0 2052.0L84.0 2112.0L66.0 2094.0L48.0 2112.0Z" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+<text x="114" y="2101" font-size="52" text-anchor="start" fill="#000" style="font-family:'DejaVu Sans',Verdana,sans-serif">Bookmarks</text>
+<path d="M1516.0 2062.0L1580.0 2062.0" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1516.0 2082.0L1580.0 2082.0" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1516.0 2102.0L1580.0 2102.0" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+</svg>

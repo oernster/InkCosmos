@@ -1,0 +1,69 @@
+# What each licence covers
+
+InkCosmos's own code is © Oliver Ernster, under the GNU General Public License,
+version 3: see [LICENSE](LICENSE). The data and words built into it are separate
+works by other people. They keep their own terms; the GPL does not replace them.
+None of their authors endorses InkCosmos.
+
+## Words
+
+`internal/infrastructure/packed/data/words.json` holds whole sentences of
+Wikipedia's articles, unchanged, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- **By:** Wikipedia's contributors. The file names each article with the number of
+  the revision its sentences are from; the article's history names who wrote it.
+- **Changed here:** nothing within a sentence; the sentences around it are left out.
+
+You may use them under CC BY-SA 4.0 alone, without the GPL.
+
+## Planets of the Solar System
+
+`internal/infrastructure/packed/data/planets.bin` holds positions fitted to
+[JPL's DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), in its short form
+DE440s. It is InkCosmos's own approximation, within 100 km from 1900 to 2100. It
+is not JPL's file and must not be passed on as one.
+
+- **Described in:** Park, Folkner, Williams and Boggs, "The JPL Planetary and Lunar
+  Ephemerides DE440 and DE441", The Astronomical Journal, 2021,
+  <https://doi.org/10.3847/1538-3881/abd414>.
+
+## Exoplanets
+
+The table of planets is the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu)'s
+Planetary Systems Composite Parameters. The archive asks for its acknowledgement:
+
+> This research has made use of the NASA Exoplanet Archive, which is operated by
+> the California Institute of Technology, under contract with the National
+> Aeronautics and Space Administration under the Exoplanet Exploration Program.
+
+No licence to pass on copies was found, so this repository does not hold the
+table; `cmd/packcosmos` fetches it.
+
+## Cosmic history
+
+The model uses published figures, cited: Planck 2018 results VI,
+<https://arxiv.org/abs/1807.06209>.
+
+## Articles
+
+Those a reader opens are Wikipedia's, under CC BY-SA 4.0; each picture has its own
+licence, shown with the article. They are fetched, not built in.
+
+## Libraries and fonts
+
+`golang.org/x` libraries are under the BSD 3-Clause licence. The DejaVu fonts are
+under [their own](https://github.com/oernster/reMarkablePro-common/blob/main/ui/canvas/fonts/LICENSE-DejaVu.txt),
+kept beside them in reMarkablePro-common. A built copy given to anybody else must
+have both licences with it.
+
+## Additional permission
+
+Under section 7 of the GNU General Public License, version 3, I give this
+additional permission for my own code here and in reMarkablePro-common:
+
+> You may combine this program with the material listed above and convey the
+> result, with that material under its own licence rather than under the GPL.
+> The GPL still governs the program's own code.
+
+You may leave this permission out of your own copy, as that section says.

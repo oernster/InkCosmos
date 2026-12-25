@@ -1,0 +1,162 @@
+{
+ "Events": {
+  "inflation": {
+   "Article": "Cosmic inflation",
+   "Revision": 1389976745,
+   "Sentences": [
+    "In physical cosmology, cosmic inflation, cosmological inflation, or just inflation, is a theory of exponential expansion of space in the very early universe."
+   ]
+  },
+  "quarks": {
+   "Article": "Quark epoch",
+   "Revision": 1347210089,
+   "Sentences": [
+    "Collisions between particles were too energetic to allow quarks to combine into mesons or baryons."
+   ]
+  },
+  "neutrinos": {
+   "Article": "Neutrino decoupling",
+   "Revision": 1386724965,
+   "Sentences": [
+    "Neutrino decoupling took place approximately one second after the Big Bang, when the temperature of the universe was approximately 10 billion kelvin, or 1 MeV."
+   ]
+  },
+  "nuclei": {
+   "Article": "Big Bang nucleosynthesis",
+   "Revision": 1388925308,
+   "Sentences": [
+    "Big Bang nucleosynthesis describes the production of atomic nuclei from protons and neutrons in the expanding and cooling early universe."
+   ]
+  },
+  "matter": {
+   "Article": "Scale factor (cosmology)",
+   "Revision": 1392895944,
+   "Sentences": [
+    "Later, with cooling from the expansion the roles of matter and radiation changed and the universe entered a matter-dominated era."
+   ]
+  },
+  "recombination": {
+   "Article": "Recombination (cosmology)",
+   "Revision": 1354779919,
+   "Sentences": [
+    "In cosmology, recombination refers to the epoch during which charged electrons and protons first became bound to form electrically neutral hydrogen atoms."
+   ]
+  },
+  "dark-ages": {
+   "Article": "Chronology of the universe",
+   "Revision": 1391198218,
+   "Sentences": [
+    "The hydrogen spin line is in the microwave range of frequencies, and within 3 million years, the CMB photons had redshifted out of visible light to infrared; from that time until the first stars, there were no visible light photons."
+   ]
+  },
+  "first-stars": {
+   "Article": "Chronology of the universe",
+   "Revision": 1391198218,
+   "Sentences": [
+    "The first generation of stars, known as Population III stars, formed within a few hundred million years after the inflation.",
+    "These stars were the first source of visible light in the universe after recombination."
+   ]
+  },
+  "reionization": {
+   "Article": "Reionization",
+   "Revision": 1391617067,
+   "Sentences": [
+    "In the fields of Big Bang theory and cosmology, reionization is the process that caused electrically neutral atoms in the primordial universe to reionize after the lapse of the \"dark ages\"."
+   ]
+  },
+  "milky-way": {
+   "Article": "Chronology of the universe",
+   "Revision": 1391198218,
+   "Sentences": [
+    "The thin disk of the Milky Way began to form when the universe was about 5 billion years old or 9 ± 2 Gya."
+   ]
+  },
+  "solar-system": {
+   "Article": "Formation and evolution of the Solar System",
+   "Revision": 1392502349,
+   "Sentences": [
+    "The formation of the Solar System began about 4.6 billion years ago with the gravitational collapse of a small part of a giant molecular cloud."
+   ]
+  },
+  "dark-energy": {
+   "Article": "Accelerating expansion of the universe",
+   "Revision": 1382263506,
+   "Sentences": [
+    "Observations show that the expansion of the universe is accelerating, such that the velocity at which a distant galaxy recedes from the observer is continuously increasing with time."
+   ]
+  },
+  "today": {
+   "Article": "Chronology of the universe",
+   "Revision": 1391198218,
+   "Sentences": [
+    "From 1 billion years, and for about 12.8 billion years, the universe has looked much as it does today and it will continue to appear very similar for many billions of years into the future."
+   ]
+  }
+ },
+ "Planets": {
+  "Mercury": {
+   "Article": "Mercury (planet)",
+   "Revision": 1392736566,
+   "Sentences": [
+    "Mercury is the first planet from the Sun and the smallest in the Solar System.",
+    "It is a rocky planet with a trace atmosphere and a surface gravity slightly lower than that of Mars."
+   ]
+  },
+  "Venus": {
+   "Article": "Venus",
+   "Revision": 1392270801,
+   "Sentences": [
+    "Venus is the second planet from the Sun.",
+    "Similar in size and mass to Earth, Venus has no liquid water, and its atmosphere is far thicker and denser than that of any other rocky body in the Solar System."
+   ]
+  },
+  "Earth": {
+   "Article": "Earth",
+   "Revision": 1392794855,
+   "Sentences": [
+    "Earth is the third planet from the Sun and the only astronomical object known to harbor life.",
+    "This is made possible by Earth being an ocean world, the only one in the Solar System sustaining liquid surface water."
+   ]
+  },
+  "Mars": {
+   "Article": "Mars",
+   "Revision": 1392803379,
+   "Sentences": [
+    "Mars is the fourth planet from the Sun.",
+    "It is also known as the \"Red Planet\", for its orange-red appearance."
+   ]
+  },
+  "Jupiter": {
+   "Article": "Jupiter",
+   "Revision": 1392275269,
+   "Sentences": [
+    "Jupiter is the fifth planet from the Sun, and the largest in the Solar System.",
+    "The diameter of Jupiter is 11 times that of Earth and a tenth that of the Sun."
+   ]
+  },
+  "Saturn": {
+   "Article": "Saturn",
+   "Revision": 1392815384,
+   "Sentences": [
+    "Saturn is the sixth planet from the Sun, and is the second largest planet in the Solar System, after Jupiter.",
+    "It is a gas giant, with an average radius of about 9 times that of Earth."
+   ]
+  },
+  "Uranus": {
+   "Article": "Uranus",
+   "Revision": 1393301567,
+   "Sentences": [
+    "Uranus is the seventh planet from the Sun.",
+    "Uranus has the third-largest diameter and fourth-largest mass among the Solar System's planets."
+   ]
+  },
+  "Neptune": {
+   "Article": "Neptune",
+   "Revision": 1391999761,
+   "Sentences": [
+    "Neptune is the eighth and farthest known planet orbiting the Sun.",
+    "It is 17 times the mass of Earth."
+   ]
+  }
+ }
+}

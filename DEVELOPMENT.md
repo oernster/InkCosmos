@@ -1,0 +1,193 @@
+# Development
+
+How to work on InkCosmos from source and put it on the tablet. Every command
+is PowerShell, run from the repository root unless it says otherwise. Every
+script also has a twin for macOS and Linux: `test.sh`, `build.sh`,
+`deploy.sh <tablet address>` and `common.sh --check`.
+
+## Tools
+
+| Tool | For | Where |
+|---|---|---|
+| Go 1.26 | building and testing | https://go.dev/dl/ |
+| Git | getting the source | https://git-scm.com/ |
+| OpenSSH client (`ssh`, `scp`) | deploying to the tablet | built into Windows 10 and 11 |
+
+`staticcheck` needs no install: the gate fetches it through `go run` the first
+time, so that first run needs the network. Deploying needs the tablet in
+developer mode with xovi and AppLoad 0.6.0, reachable over SSH by key; the
+shared module's
+[SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md)
+covers it step by step.
+
+## Getting the source
+
+```powershell
+git clone https://github.com/oernster/InkCosmos.git
+```
+
+```powershell
+Set-Location InkCosmos
+```
+
+It builds against the shared module, which `go.mod` reaches through a `replace`
+directive pointing at `../reMarkablePro-common`. `build.ps1`, `test.ps1` and
+`deploy.ps1` each run `common.ps1` first, which clones the module there when it
+is missing. A copy already there is used as it is; update it yourself:
+
+```powershell
+git -C ..\reMarkablePro-common pull
+```
+
+## Testing
+
+```powershell
+.\test.ps1
+```
+
+[TESTING.md](TESTING.md) says what it runs and how to read the result.
+
+## Building
+
+```powershell
+.\build.ps1
+```
+
+The steps are the shared module's `build-app.ps1`. In order, it:
+
+1. Runs `test.ps1`; a failure stops the build.
+2. Reads `VERSION`.
+3. Empties `build\inkcosmos`.
+4. Builds `cmd/inkcosmos` for `linux/arm64` with no C code into
+   `build\inkcosmos\inkcosmos`.
+5. Scales the logo into the launcher icon with `cmd/genicon`.
+6. Writes the AppLoad manifest from `appload\external.manifest.json` plus the
+   version.
+7. Lists the three files.
+
+## Deploying
+
+Close InkCosmos first, from its own menu: a running binary cannot be replaced.
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+It copies the three files to `/home/root/xovi/exthome/appload/inkcosmos/` and
+never touches what the app keeps. To be sure the tablet runs what you built,
+compare the two hashes:
+
+```powershell
+(Get-FileHash build\inkcosmos\inkcosmos).Hash.ToLower()
+```
+
+```powershell
+ssh root@<tablet address> "sha256sum /home/root/xovi/exthome/appload/inkcosmos/inkcosmos"
+```
+
+## Running and the log
+
+There is no way to run it on Windows: the screen exists only inside AppLoad,
+which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
+
+| What | Where |
+|---|---|
+| Articles and pictures | `/home/root/.cache/inkcosmos/` |
+| The log | `/home/root/.cache/inkcosmos/inkcosmos.log` |
+| The last pages and the bookmarks | `/home/root/.config/inkcosmos/state.json` |
+
+```powershell
+ssh root@<tablet address> "tail -n 40 /home/root/.cache/inkcosmos/inkcosmos.log"
+```
+
+Its screens can be drawn on a computer:
+
+```powershell
+go run ./cmd/screenshot -out build
+```
+
+## The data
+
+`internal/infrastructure/packed/data` is made by a command, never by hand. It
+downloads JPL's positions and the archive's table, checks each against the
+SHA-256 written in it, then checks every sentence of `words.json` against its
+article's revision:
+
+```powershell
+go run ./cmd/packcosmos
+```
+
+`-from <folder>` reads files already downloaded; else they are kept in
+`build\sources`.
+
+**The exoplanet table is not in this repository**, since its archive has not said
+that copies may be passed on. The archive serves only the table of today, so its
+SHA-256 soon differs from the one written here. To take today's:
+
+```powershell
+go run ./cmd/packcosmos -newer
+```
+
+It prints the new SHA-256. Write that and the day into `cmd/packcosmos/main.go`.
+The counts in the tests and the golden images of the exoplanet pages belong to the
+table they were made from, so they fail over another until they are brought up to
+date.
+
+To pick sentences for `words.json`, see an article's with its revision:
+
+```powershell
+go run ./cmd/packcosmos -tell "Mars"
+```
+
+## Removing it
+
+These delete the app, then everything it kept, bookmarks included. They cannot
+be undone.
+
+```powershell
+ssh root@<tablet address> "rm -r /home/root/xovi/exthome/appload/inkcosmos"
+```
+
+```powershell
+ssh root@<tablet address> "rm -r /home/root/.config/inkcosmos /home/root/.cache/inkcosmos"
+```
+
+## When something goes wrong
+
+| What you see | Why | What to do |
+|---|---|---|
+| "Needs Wi-Fi the first time" | the article is not kept yet and could not be fetched | turn Wi-Fi on, tap "Read about it" again; the log says why |
+| "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the rest of the atlas is not affected |
+| "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
+| "Copying the app failed" | the binary is in use | close InkCosmos, deploy again |
+| `exoplanets.bin: missing` | the table is not in this repository | see [The data](#the-data) |
+| A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
+
+## Versioning
+
+`VERSION` holds the only version. `files.go` embeds it for About, the log and
+the name the app gives when it fetches; the build writes it into the manifest.
+
+## Cutting a release
+
+1. Bump `VERSION`.
+2. Write the release notes in `NOTES.md` (kept out of git).
+3. `.\build.ps1` and read the exit code.
+4. Deploy and check the change on the tablet.
+5. Commit, tag and push.
+
+There is no packaged download: a release is the tagged source, built as above.
+
+## Standing rules
+
+- A rule the app follows is written in [REQUIREMENTS.md](REQUIREMENTS.md)
+  first, with a worked example.
+- A piece a second app needs moves to `reMarkablePro-common`; it is never
+  copied.
+- The domain and application layers stay at 100% coverage.
+- A golden image is redrawn only for a deliberate change, then looked at.
+- A figure the source does not have is "not known"; nothing is worked out past a
+  source's end.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the layers and
+[TESTING.md](TESTING.md) for the gate.

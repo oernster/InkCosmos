@@ -1,0 +1,174 @@
+package app
+
+import (
+	"context"
+	"image"
+
+	"remarkablepro-common/ui/keys"
+	"remarkablepro-common/ui/screens"
+	"remarkablepro-common/ui/spots"
+
+	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/ui/layout"
+	"inkcosmos/internal/ui/paint"
+)
+
+// tap answers a tap; gone reports that the run is over. A tap on nothing is
+// ignored. The controls along the foot and the menu answer a little beyond
+// their edges too.
+func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
+	s, ok := spots.Hit(a.spots, at, func(act paint.Act) bool { return act == paint.Go || act == paint.Menu })
+	if !ok {
+		return false
+	}
+	if s.Act == paint.Menu {
+		gone = a.menu(ctx)
+	} else {
+		faulted := true
+		a.guard(func() { a.answer(ctx, s, at); faulted = false })
+		if faulted {
+			return false // the screen that says so stays
+		}
+	}
+	if !gone {
+		a.draw(ctx)
+	}
+	return gone
+}
+
+// answer does what a tap asks.
+func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
+	desk, v := a.d.Desk, &a.view
+	if s.Act == paint.Read {
+		a.read(ctx)
+		return
+	}
+	// Whatever was being fetched or said of an article is let go.
+	a.fetcher.Forget()
+	v.note = ""
+	along := float64(at.X-s.Box.Min.X) / float64(s.Box.Dx())
+	switch s.Act {
+	case paint.Go:
+		a.navigate(s.At)
+	case paint.Back:
+		a.view = view{}
+	case paint.Turn:
+		v.page = s.At
+	case paint.Open:
+		desk.Show(application.Subjects[s.At])
+	case paint.Move:
+		desk.Move(s.At)
+	case paint.Alone:
+		desk.Alone()
+	case paint.Chart:
+		desk.Along(along, layout.Snap/float64(s.Box.Dx()))
+	case paint.Year:
+		desk.ToYear(along)
+	case paint.Body:
+		desk.Choose(planets.Body(s.At))
+	case paint.Zoom:
+		desk.Zoom(s.At)
+	case paint.Whole:
+		desk.Whole()
+	case paint.Stride:
+		desk.Stride(planets.Step(s.At))
+	case paint.Found:
+		c := desk.Catalogue
+		desk.Year(c.First + int(along*float64(c.Last-c.First+1)))
+	case paint.BySize:
+		desk.BySize(s.At == 1)
+	case paint.From:
+		desk.From(s.At)
+	case paint.Planet:
+		desk.Look(s.At)
+		a.view = view{}
+	case paint.ToList:
+		desk.Leave()
+	case paint.Pick:
+		desk.Pick(paint.Picked(s.At))
+	case paint.Key:
+		a.key(s.At)
+	case paint.Field:
+		v.pad = v.pad.In(s.At)
+	case paint.Keep:
+		v.note = desk.Keep()
+	case paint.Bookmark:
+		desk.Return(s.At)
+		a.view = view{}
+	case paint.Remove:
+		v.note = desk.Drop(s.At)
+	}
+}
+
+// navigate answers a control along the foot of a subject's page.
+func (a *App) navigate(control int) {
+	desk := a.d.Desk
+	switch control {
+	case layout.NavContents:
+		desk.Show(application.Front)
+	case layout.NavBookmarks:
+		a.view = view{kind: onBookmarks}
+	default:
+		second := control == layout.NavSecond
+		switch desk.Subject() {
+		case application.History:
+			a.view = view{kind: onPad, pad: application.AskTime(second)}
+		case application.Solar:
+			a.view = view{kind: onPad, pad: application.AskDate(second)}
+		case application.Exoplanets:
+			a.view = view{kind: onFind}
+			if second {
+				desk.Leave() // what is chosen shows on the charts and lists
+				a.view = view{kind: onFilter}
+			}
+		}
+	}
+}
+
+// key answers a key of the board showing.
+func (a *App) key(at int) {
+	v := &a.view
+	if v.kind == onFind {
+		k := a.painter().Geometry().Lists.Keys[at]
+		types := k.Types
+		if k.Does == keys.Space {
+			types = " "
+		}
+		v.typed, v.page = application.Entered(v.typed, types, k.Does == keys.Delete), 0
+		return
+	}
+	k, done := a.painter().PadOf(v.pad).Keys[at], false
+	switch {
+	case k.Does == keys.Typing:
+		v.pad = v.pad.Typed(k.Types)
+	case k.Does == keys.Delete:
+		v.pad = v.pad.Deleted()
+	case k.Does == layout.Enter:
+		v.pad, done = a.d.Desk.EnterDate(v.pad)
+	case k.Does == layout.Today:
+		v.pad, done = a.d.Desk.EnterToday(v.pad)
+	default:
+		v.pad, done = a.d.Desk.EnterTime(v.pad, int(k.Does-layout.Unit))
+	}
+	if done {
+		a.view = view{}
+	}
+}
+
+// menu shows the corner menu and does what was chosen (FR-010): the figures'
+// sources go back to it as About and the licence do.
+func (a *App) menu(ctx context.Context) (gone bool) {
+	for {
+		c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+		if c == layout.MenuFigures {
+			if c, _ = a.session().Licence(ctx, a.d.Desk.Figures(), nil, nil); c == screens.Back {
+				continue
+			}
+		} else if c == layout.MenuClose {
+			a.d.Log.Printf("closed from the menu")
+			return true
+		}
+		return c == screens.Gone
+	}
+}

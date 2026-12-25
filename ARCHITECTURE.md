@@ -1,0 +1,132 @@
+# Architecture
+
+The requirements live in [REQUIREMENTS.md](REQUIREMENTS.md). The approved screens
+are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
+
+## 1. Invariants
+
+| # | Invariant | Enforced by |
+|---|---|---|
+| I-1 | Dependencies point inwards: `ui → application → domain ← infrastructure`, across this module and the shared one alike | `tests/structural/structural_test.go`, which runs the shared guards (`remarkablepro-common/archtest`) |
+| I-2 | The domain imports no I/O, concurrency or randomness package and never reads the wall clock | the same guard |
+| I-3 | One home for colours, `internal/ui/theme`; pure hues, black, white and greys only | the same guard; `internal/ui/theme/theme_test.go` |
+| I-4 | No user-specific data in source, tests or docs | the same guard |
+| I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
+| I-6 | The data is made only from the source files whose SHA-256 is written in `cmd/packcosmos` | the shared `pinned` tests |
+| I-7 | Every built-in position is within 100 km of its source | `cmd/packcosmos` refuses a worse fit; `packed_test.go` (`TestPositionsAgreeWithTheirSource`) |
+| I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packcosmos` refuses any other; `sources/make_test.go` (`TestCheckingTheWords`) |
+| I-9 | A figure its source does not have is "not known", never 0 | `internal/application/exoplanets_test.go` (`TestAPlanetsCard`) |
+| I-10 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReading`) |
+| I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
+| I-12 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `reading_test.go` (`TestReadingFaults`), `app_test.go` (`TestAFault`) |
+| I-13 | Every screen draws exactly as its golden image; no word is cut or runs off its place | `cmd/screenshot/main_test.go`, `tests/fit/fit_test.go` |
+
+## 2. Layers
+
+```
+internal/domain/
+  cosmos                    the model of a flat universe: size, temperature and shares at
+                            a time; the named events and epochs; the line of time
+  planets                   dates; positions from series; the views out to Mars, Saturn
+                            and Neptune
+  exoplanets                the catalogue: years, ways of finding, filters, finding by
+                            letters, a star's planets
+  passage                   sentences of an article with its revision
+internal/application        what the app does: Desk (the page of each subject, the
+                            bookmarks, saved at every change), the pads, the lists and
+                            every word a page shows
+internal/infrastructure/
+  packed                    the data built in and the format it is written and read in
+  sources                   the published files made into that data
+internal/ui/
+  theme                     what each pure hue is used for, beside the shared hues
+  layout                    where everything sits in each layout; the type sizes
+  paint                     every page, list and pad
+  app                       the run loop
+  shot                      one of each screen in both layouts
+cmd/inkcosmos               the composition root
+cmd/packcosmos              makes the data from the published sources
+cmd/genicon                 the launcher icon, from assets/app-icon.png
+cmd/screenshot              writes the screens as pictures; holds the golden images
+files.go                    the files built in from the repository's root
+appload/                    the AppLoad manifest
+testkit/                    the small made-up universe the tests share
+tests/fit                   every page over the real data: nothing cut, every letter drawn
+tests/structural            the shared guards over this tree
+tests/speed                 the pages timed, run on the tablet
+```
+
+## 3. How it runs
+
+### 3.1 From the sources to the tablet
+
+`cmd/packcosmos` checks each source file's SHA-256. JPL's positions become short
+series of 13 terms for each planet from 1900 to 2100, each tried at 40,000 dates
+against the source. The archive's table becomes one record a planet, its errors,
+limits and missing values kept. The sentences are read against the articles they
+name.
+
+| File | Holds | Size |
+|---|---|---|
+| `planets.bin` | eight planets | 0.38 MB |
+| `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
+| `words.json` | 21 passages | 6 kB |
+
+`packed.Load` reads them at the start and trusts nothing in them: every count is
+capped before memory is set aside. Without the exoplanet table the code still
+compiles; the tests over the real data fail, naming the command that makes it.
+
+### 3.2 The model
+
+The history is worked out, not stored: the size of the universe is followed step
+by step from the expansion rate that its matter, radiation and dark energy give.
+It starts one hour after the Big Bang. Earlier events have words and no figures.
+
+### 3.3 The loop
+
+One goroutine, `app.Run`, owns the desk and the screen. A subject's page is at the
+bottom; a pad, a list or an article opens over it and Back returns to it. A page
+records the places on it that answer a tap as it draws them, so what is drawn and
+what answers cannot differ.
+
+An article is fetched beside the loop, the tablet held awake until it ends.
+Asking for another gives the first up.
+
+### 3.4 What is kept
+
+| File | Holds |
+|---|---|
+| `~/.config/inkcosmos/state.json` | the page last shown, each subject as it was left, the bookmarks |
+| `~/.cache/inkcosmos/articles/` | one file an article, with an index |
+| `~/.cache/inkcosmos/pictures/` | each picture as fetched |
+
+Every file is written whole or not at all. Nothing is ever removed to save space.
+
+## 4. What comes from the shared module
+
+| Shared piece | Used for |
+|---|---|
+| `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
+| `domain/letters`, `ui/keys` | finding by letters, the keys |
+| `infrastructure/packing`, `pinned`, `answers`, `wikipedia` | the data's format, its sources by SHA-256, checking the sentences |
+| `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
+| `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
+| `ui/canvas`, `ui/theme`, `ui/spots` | drawing, the pure hues, the places that answer a tap |
+| `ui/screens` | the menu, About, Licence, messages, the controls along the foot, the paged story that an article is |
+| `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
+| `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
+
+## 5. Design decisions
+
+| Decision | Chosen | Rejected | Why |
+|---|---|---|---|
+| Planets | JPL's positions, refitted and built in | asking JPL from the app | it works with no network and tells nobody what is looked at |
+| Past the source's end | nothing shown | working the motions out further | a guess would look as exact as the rest |
+| History | a model worked out as asked | a stored table | any time can be shown, not only the stored ones |
+| Words | Wikipedia's sentences, unchanged | text written for the app | each can be checked against its article |
+| Exoplanets | the archive's composite table, dated | the live table | every figure on screen can be traced to one version |
+| Kind of figure | a word on every page | one note in About | a model and a measurement look alike on a chart |
+| The orbits | to scale, with larger marks | everything to scale | a planet to scale is too small to see |
+
+See [TESTING.md](TESTING.md) for the gate and what each suite proves;
+[DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

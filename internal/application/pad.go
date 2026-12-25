@@ -1,0 +1,166 @@
+package application
+
+import (
+	"slices"
+	"strconv"
+	"strings"
+
+	"inkcosmos/internal/domain/planets"
+)
+
+// Pad is the number pad for a time or a date: the fields asked for with the
+// digits typed so far, the one being typed in and what is wrong with the last
+// one entered.
+type Pad struct {
+	Title  string
+	Fields []Field
+	At     int
+	Hint   string
+	Note   string
+	// Second says that the time entered is compared with the one showing.
+	Second bool
+}
+
+// Field is one number asked for. Name is empty when there is only one.
+type Field struct {
+	Name, Digits string
+	most         int
+}
+
+// Lengths of the longest numbers taken: 13.7871 billion years; a day or a
+// month; a year.
+const (
+	timeDigits = 7
+	dayDigits  = 2
+	yearDigits = 4
+)
+
+// Point is the key that parts a whole number from its fraction.
+const Point = "."
+
+// Units are what a time can be entered in, by the names on their keys.
+var Units = []struct {
+	Name  string
+	Years float64
+}{{"years", 1}, {"thousand", thousand}, {"million", million}, {"billion", billion}}
+
+// AskTime and AskDate are the pads as they open; second asks for the time to
+// compare with.
+func AskTime(second bool) Pad {
+	p := Pad{Title: timeTitle, Hint: timeHint, Second: second, Fields: []Field{{most: timeDigits}}}
+	if second {
+		p.Title = compareTimeTitle
+	}
+	return p
+}
+
+func AskDate(second bool) Pad {
+	p := Pad{Title: dateTitle, Hint: dateHint, Second: second, Fields: []Field{{"Day", "", dayDigits}, {"Month", "", dayDigits}, {"Year", "", yearDigits}}}
+	if second {
+		p.Title = compareDateTitle
+	}
+	return p
+}
+
+// Dates reports whether p asks for a date rather than a time.
+func (p Pad) Dates() bool { return len(p.Fields) > 1 }
+
+// with is p with the digits of the field being typed in changed.
+func (p Pad) with(digits string) Pad {
+	p.Fields = slices.Clone(p.Fields)
+	p.Fields[p.At].Digits = digits
+	p.Note = ""
+	return p
+}
+
+// Typed is p with a digit more: a full field takes no more and leads on to the
+// next. A number has one point at most.
+func (p Pad) Typed(digit string) Pad {
+	f := p.Fields[p.At]
+	if len(f.Digits) >= f.most || digit == Point && strings.Contains(f.Digits, Point) {
+		return p
+	}
+	p = p.with(f.Digits + digit)
+	if len(p.Fields[p.At].Digits) == f.most && p.At < len(p.Fields)-1 {
+		p.At++
+	}
+	return p
+}
+
+// Deleted is p without its last digit, whichever field that is in.
+func (p Pad) Deleted() Pad {
+	if p.Fields[p.At].Digits == "" && p.At > 0 {
+		p.At--
+	}
+	if d := p.Fields[p.At].Digits; d != "" {
+		return p.with(d[:len(d)-1])
+	}
+	return p
+}
+
+// In is p typing in the field in place i.
+func (p Pad) In(i int) Pad {
+	p.At = i
+	return p
+}
+
+// refused is p, emptied, saying why.
+func (p Pad) refused(note string) Pad {
+	p.Fields, p.At = slices.Clone(p.Fields), 0
+	for i := range p.Fields {
+		p.Fields[i].Digits = ""
+	}
+	p.Note = note
+	return p
+}
+
+// EnterTime does what the pad asks with its number in a unit (FR-027, FR-029).
+// It is false, with the reason on the pad, when it cannot (FR-028).
+func (d *Desk) EnterTime(p Pad, unit int) (Pad, bool) {
+	number, _ := strconv.ParseFloat(p.Fields[0].Digits, 64) // no digits is 0, which is not held
+	years := number * Units[unit].Years
+	h := &d.page.History
+	switch {
+	case !d.Model.Holds(years):
+		return p.refused(heldTimes(d.Model.Now())), false
+	case !p.Second:
+		h.Time = years
+	case years == h.Time:
+		return p.refused(d.named(years) + alreadyShowing), false
+	default:
+		h.Also = years
+	}
+	d.went()
+	return p, true
+}
+
+// EnterDate does what the pad asks with its date (FR-045, FR-047); false with
+// the reason on the pad when it cannot (FR-046).
+func (d *Desk) EnterDate(p Pad) (Pad, bool) {
+	part := func(i int) int {
+		n, _ := strconv.Atoi(p.Fields[i].Digits) // no digits is 0, which is in no calendar
+		return n
+	}
+	return d.enterDate(p, planets.Date{Day: part(0), Month: part(1), Year: part(2)})
+}
+
+// EnterToday answers the pad with today.
+func (d *Desk) EnterToday(p Pad) (Pad, bool) { return d.enterDate(p, d.Today()) }
+
+func (d *Desk) enterDate(p Pad, date planets.Date) (Pad, bool) {
+	s := &d.page.Solar
+	switch {
+	case !date.Real():
+		return p.refused(notADate), false
+	case !date.Held():
+		return p.refused(heldDates), false
+	case !p.Second:
+		s.Date = date
+	case date == s.Date:
+		return p.refused(dayOf(date) + alreadyShowing), false
+	default:
+		s.Also = date
+	}
+	d.went()
+	return p, true
+}

@@ -1,0 +1,8 @@
+{
+  "id": "inkcosmos",
+  "name": "InkCosmos",
+  "description": "An atlas of the universe: its history, the Solar System on any date from 1900 to 2100 and the planets of other stars, with no network needed for the figures.",
+  "application": "inkcosmos",
+  "qtfb": true,
+  "supportsRotation": true
+}

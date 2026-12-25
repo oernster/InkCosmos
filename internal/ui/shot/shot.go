@@ -1,0 +1,126 @@
+// Package shot draws the atlas's screens as the tablet shows them, one of each
+// in both layouts. They are the pictures in the README and on the project
+// site, written by cmd/screenshot; they are also how a change to a screen is
+// looked at.
+package shot
+
+import (
+	"image"
+	"time"
+
+	"remarkablepro-common/ui/canvas"
+	"remarkablepro-common/ui/screens"
+
+	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/ui/layout"
+	"inkcosmos/internal/ui/paint"
+)
+
+// Shot is one picture and the file name it is saved under.
+type Shot struct {
+	Name  string
+	Image *image.RGBA
+}
+
+// nowhere keeps no state.
+type nowhere struct{}
+
+func (nowhere) Read() (application.State, error) { return application.State{}, nil }
+func (nowhere) Write(application.State) error    { return nil }
+
+// landing is the day the pictures of the Solar System show.
+var landing = planets.Date{Year: 1969, Month: 7, Day: 20}
+
+// What else the pictures show.
+const (
+	firstLight  = 380000 // years after the Big Bang
+	foundIn     = 2017
+	sought      = "trap"
+	stars       = "180"      // million years after the Big Bang
+	comet       = "09021986" // Halley's last time nearest the Sun
+	sevenWorlds = "TRAPPIST-1 e"
+)
+
+// typed is p with digits typed in it.
+func typed(p application.Pad, digits string) application.Pad {
+	for _, r := range digits {
+		p = p.Typed(string(r))
+	}
+	return p
+}
+
+// Draw draws the screens over from.
+func Draw(from application.Sources, about screens.About, log application.Logger) ([]Shot, error) {
+	fonts, err := canvas.NewFonts()
+	if err != nil {
+		return nil, err
+	}
+	var out []Shot
+	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
+		p := paint.New(g, fonts, about)
+		d := application.Open(from, application.Ports{Store: nowhere{}, Log: log, Now: func() time.Time {
+			return time.Date(landing.Year, time.Month(landing.Month), landing.Day, 0, 0, 0, 0, time.UTC)
+		}})
+		add := func(name string, img *image.RGBA) {
+			out = append(out, Shot{"inkcosmos-" + name + "-" + string(g.Layout) + ".png", img})
+		}
+		add("front", p.Front().Frame)
+
+		d.Show(application.History)
+		history := func(name string) { add(name, p.History(d.History(), d.Charts(), d.Credit(), "").Frame) }
+		history("history")
+		d.Along(d.Model.Along(firstLight), 0)
+		d.Keep()
+		history("history-light")
+		pad := application.AskTime(true)
+		add("time", p.Pad(typed(pad, stars)).Frame)
+		const millions = 2
+		if _, ok := d.EnterTime(typed(pad, stars), millions); ok {
+			history("history-two")
+		}
+
+		d.Show(application.Solar)
+		solar := func(name string) { add(name, p.Solar(d.Solar(), d.Credit(), "").Frame) }
+		solar("solar")
+		d.Keep()
+		d.Zoom(1)
+		d.Choose(planets.Saturn)
+		solar("solar-saturn")
+		d.Whole()
+		d.Choose(planets.Neptune)
+		solar("solar-whole")
+		d.Zoom(-1)
+		d.Zoom(-1)
+		d.Choose(planets.Mars)
+		ask := application.AskDate(true)
+		add("date", p.Pad(typed(ask, comet)).Frame)
+		if _, ok := d.EnterDate(typed(ask, comet)); ok {
+			solar("solar-two")
+		}
+
+		d.Show(application.Exoplanets)
+		planet := func(name string) { add(name, p.Exoplanets(d.Exoplanets(), d.Credit()).Frame) }
+		d.Year(foundIn)
+		planet("exoplanets")
+		d.BySize(true)
+		planet("exoplanets-size")
+		if i, ok := d.Catalogue.Named(sevenWorlds); ok {
+			d.Look(i)
+			d.Keep()
+			c, _ := d.Looking()
+			add("planet", p.Card(c, d.Credit()).Frame)
+			d.Leave()
+		}
+		rows, none := d.Find(sought)
+		add("find", p.Find(sought, rows, none, 0).Frame)
+		const width, small = 1, 1
+		d.Pick(width, small)
+		add("filter", p.Filter(d.Filters()).Frame)
+		d.BySize(false)
+		planet("exoplanets-small")
+		marks, keeps := d.Bookmarks()
+		add("bookmarks", p.Bookmarks(marks, keeps, application.NoteKept, 0).Frame)
+	}
+	return out, nil
+}
