@@ -43,12 +43,14 @@ func (s Star) Dimmed(away float64) float64 {
 }
 
 // Sort is what a star of the neighbourhood is coloured by: its class, else White
-// for a white dwarf and Unlisted for one whose type says neither.
+// for a white dwarf, Cool for one cooler than M (most of them are brown dwarfs) and
+// Unlisted for one whose type says none of these.
 type Sort int
 
 // The sorts after those of the classes.
 const (
 	White = Sort(Classes) + iota
+	Cool
 	Unlisted
 	Sorts
 )
@@ -58,6 +60,8 @@ func (s Sort) Letter() string {
 	switch s {
 	case White:
 		return "D"
+	case Cool:
+		return "LTY"
 	case Unlisted:
 		return "?"
 	}
@@ -67,10 +71,16 @@ func (s Sort) Letter() string {
 // pale is a white dwarf's type up to the number its heat is told by.
 var pale = regexp.MustCompile(`^D[A-Z]*(?:\d+(?:\.\d)?)?`)
 
+// cooler is a type of those cooler than M: L, then T, then Y.
+var cooler = regexp.MustCompile(`^[LTY]\d(?:\.\d)?`)
+
 // Sort is the star's own with its type in short, empty where none is listed.
 func (s Star) Sort() (Sort, string) {
 	if s.dwarf() {
 		return White, pale.FindString(s.Type)
+	}
+	if short := cooler.FindString(s.Type); short != "" {
+		return Cool, short
 	}
 	c, into, _, ok := s.parts()
 	if !ok {
@@ -84,8 +94,9 @@ func (s Star) Sort() (Sort, string) {
 	return Sort(c), short
 }
 
-// Landmarks are neighbours whose names help a reader find their way.
-var Landmarks = []string{"Sirius", "Rigil Kentaurus", "Barnard's Star", "Procyon", "Wolf 359", "Ran", "Ross 128", "Ross 154", "Kapteyn's Star", "Groombridge 34"}
+// Landmarks are neighbours whose names help a reader find their way, those first
+// that a map must name before any other.
+var Landmarks = []string{"Proxima Centauri", "Sirius", "Procyon", "Vega", "Altair", "Fomalhaut", "Tau Ceti", "Ran", "Barnard's Star", "Wolf 359"}
 
 // Sorts are those the neighbours are of.
 func (c *Catalogue) Sorts() (out []Sort) {

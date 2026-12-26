@@ -39,13 +39,19 @@ Charon's circle round Pluto is InkCosmos's own fit to
 
 - **By:** astronexus.
 - **Changed here:** only the stars bright enough to see by eye and those within 80
-  light years are kept, each with its name, type, distance and brightness, the near ones with place and speed
+  light years are kept and the changes of `stars/neighbours.json`, below, are made; each has its name, type, distance and brightness, the near ones with place and speed
   turned to face the Galaxy's centre; distances
   are in light years; a companion with no name of its own is named after its main star;
   one with no speed of its own towards us or away is given its main star's. `night.bin` holds the
   names, brightness and directions of the 520 brighter than magnitude 4.
 
-You may use the files under CC BY-SA 4.0 alone, without the GPL.
+`stars/neighbours.json` holds the 34 stars and brown dwarfs added from Wikipedia's
+[List of nearest stars](https://en.wikipedia.org/w/index.php?oldid=1389954839), under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by Wikipedia's
+contributors, with 32 familiar names; it also names the nine stars left out. They are part of
+`stars.bin`. **Changed here:** names are shortened and only the figures the map needs are kept.
+
+You may use these files under CC BY-SA 4.0 alone, without the GPL.
 
 ## Lives of stars
 

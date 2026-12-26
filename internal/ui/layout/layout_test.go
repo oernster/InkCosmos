@@ -160,7 +160,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 func TestATapOnTheNearbyStars(t *testing.T) {
 	t.Parallel()
 	for _, g := range both {
-		x, y := g.Nearby.Sun()
+		x, y := g.Nearby.Middle()
 		right, down, near := g.Nearby.Touched(image.Pt(int(x)+TouchNear, int(y+g.Nearby.Radius())))
 		if right != near || down != 1 {
 			t.Errorf("%s: the tap is at %v, %v", g.Layout, right, down)

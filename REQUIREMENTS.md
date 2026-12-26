@@ -75,6 +75,8 @@ Out of scope (decided, not deferred):
 - NASA Exoplanet Archive: <https://exoplanetarchive.ipac.caltech.edu>
 - Sample MESA tracks for METISSE: <https://doi.org/10.5281/zenodo.17513335>
 - HYG star database, version 4.4: <https://codeberg.org/astronexus/hyg>
+- Wikipedia's List of nearest stars, revision 1389954839:
+  <https://en.wikipedia.org/w/index.php?oldid=1389954839>
 - DESI Data Release 1: <https://data.desi.lbl.gov/doc/releases/dr1/>
 - NASA eclipse pages: <https://eclipse.gsfc.nasa.gov>
 - GeoNames: <https://www.geonames.org>
@@ -477,7 +479,7 @@ years) around the Sun, seen from above the plane of the Galaxy, coloured by type
 with the type's letter in the key. Within 80 light years it draws those at least a
 tenth as bright as the Sun and says how many of how many that is.
 Acceptance: the Sun is at the middle; Proxima Centauri is the nearest; 777 of the
-2,945 within 80 light years are drawn.
+2,970 within 80 light years are drawn.
 
 **FR-101 A star's card** (Must)
 When the reader taps a star, InkCosmos shall ring it and show its name, distance,
@@ -505,7 +507,32 @@ Acceptance: inspection of the golden images.
 **FR-105 Finding a star** (Must)
 When the reader enters letters, InkCosmos shall list the stars with a word
 starting with them whatever their accents; it says so when there is none.
-Acceptance: "barn" lists Barnard's Star.
+Acceptance: "barn" lists Barnard's Star; "alpha cen" lists both its stars.
+
+**FR-106 Every near star named** (Must)
+InkCosmos shall name on the map every star it draws within 15 light years of the
+Sun, with a line from the name to the star where they cannot stand side by side.
+Stars going round each other that are drawn together share a line; on the whole
+map of 30 light years InkCosmos names Proxima Centauri with Alpha Centauri first,
+then the others there is room for. The name astronomers agreed comes first, the
+familiar one after it in brackets.
+Acceptance: at each of the 41 times the arrows reach, no name is left out within
+15 light years; "Rigil Kentaurus (Alpha Centauri A)" is named beside Proxima
+Centauri.
+
+**FR-107 Neighbours from two lists** (Must)
+Within 20 light years InkCosmos shall add to the HYG stars those of Wikipedia's
+List of nearest stars that HYG lacks, brown dwarfs with an entry of their own in
+the key. If the satellite Gaia puts a star HYG lists as near far away or finds
+none there, then InkCosmos shall leave it out and record why.
+Acceptance: 34 are added, among them both of Luhman 16; nine are left out, HIP
+82724 and HIP 82725 among them.
+
+**FR-108 A larger map** (Must)
+When the reader taps + on the map of 30 light years, InkCosmos shall draw it four
+times larger about the star told of and name every star whose dot is wholly on it;
+a tap on a star moves the map to that star; − shows the whole map again.
+Acceptance: about each of the 293 stars, in both layouts, no name is left out.
 
 ### 3.7 Phase 2: Nebulae
 
@@ -766,8 +793,8 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
 - **Planets:** positions of the eight planets and Pluto from DE440 kept as short
   series of curves, for 1900 to 2100. Jupiter and all beyond it are the middle of each
   with its moons. Charon's circle comes from JPL Horizons.
-- **Stars:** 11,272 of HYG 4.4: those bright enough to see by eye (magnitude 6.5) and
-  those within 80 light years, each with its name, type, distance and the light it gives
+- **Stars:** 11,297: those of HYG 4.4 bright enough to see by eye (magnitude 6.5) and
+  those within 80 light years, with the neighbours FR-107 adds, each with its name, type, distance and the light it gives
   that the eye can see; the near ones with where they are and how they move.
 - **Lives of stars:** METISSE's 85 sample tracks, from 0.1 to 300 Suns, each with its
   ages, mass, brightness, surface temperature and width and the points where its
@@ -827,7 +854,7 @@ source's end.
 
 | Plan | Here | Why |
 |---|---|---|
-| Gaia for nearby stars | HYG | Gaia's data is licensed for non-commercial use only |
+| Gaia for nearby stars | HYG with Wikipedia's nearest | Gaia's data is licensed for non-commercial use only; it only checked which stars are near |
 | MIST for star models | METISSE's sample tracks | MIST states no licence |
 | MPA's grids as the other choice | METISSE's sample tracks | Those grids start at 3 to 5 Suns, so they hold no Sun |
 | SDSS for galaxies | DESI | No terms were found for the SDSS catalogue |
@@ -901,6 +928,9 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-103 | `domain/stars`: `TestAStarMoves`; `application`: `TestTheStarsMove`; `infrastructure/sources`: `TestAStarsMotion`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
 | FR-104 | `application`: `TestTheNearbyStars`; the golden images |
 | FR-105 | `domain/stars`: `TestTheNeighbours`; `application`: `TestFindingAStar`; `infrastructure/sources`: `TestStarNames`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
+| FR-106 | `domain/stars`: `TestTheLinesOfASystem`, `TestWhatAStarIsCalled`; `application`: `TestTheNamesOnTheMap`; `tests/fit`: `TestEveryNearStarIsNamed`; the golden images |
+| FR-107 | `infrastructure/sources`: `TestWhatIsBesideTheCatalogue`, `TestAListBesideThatIsWrong`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
+| FR-108 | `application`: `TestALargerMap`; `ui/app`: `TestTheNearbyStars`; `tests/fit`: `TestEveryStarIsNamedOnTheLargerMap`; the golden images |
 | FR-110 | `domain/gallery`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestThePhotographsBuiltIn`; the golden images |
 | FR-111 | `application`: `TestANebula`; `ui/app`: `TestTheNebulae`; the golden images |
 | FR-112 | `infrastructure/packed`: `TestThePhotographsBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |

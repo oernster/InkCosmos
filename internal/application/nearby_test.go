@@ -85,7 +85,7 @@ func TestFindingAStar(t *testing.T) {
 	for _, c := range []struct{ name, reach, note string }{
 		{testkit.Ember, "80 light years", "Where stars overlap, a tap lists them all."},
 		{testkit.Frost, "15 light years", "Where stars overlap, a tap lists them all."},
-		{"Sand", "30 light years", "Where stars overlap, a tap lists them all."},
+		{"Sand", "30 light years", "Zoom in for every name. Where stars overlap, a tap lists them all."},
 		{"Hail", "30 light years", "Hail is further away than this map goes."},
 	} {
 		d.Look(star(t, d, c.name))

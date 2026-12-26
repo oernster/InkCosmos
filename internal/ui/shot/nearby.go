@@ -6,10 +6,12 @@ import (
 )
 
 // nearby draws the nearby stars: the nearest today, those a tap on Alpha
-// Centauri is on, those within 80 light years and the nearest long from now.
+// Centauri is on, those within 30 light years whole and larger, those within 80
+// and the nearest long from now.
 func nearby(d *application.Desk, p *paint.Painter) (out []Shot) {
 	const (
-		furthest = 2  // the place of 80 light years
+		further  = 1  // the place of 30 light years
+		furthest = 2  // that of 80
 		later    = 10 // steps of the arrows
 		double   = "Rigil Kentaurus"
 		barnard  = "Barnard's Star"
@@ -27,6 +29,10 @@ func nearby(d *application.Desk, p *paint.Painter) (out []Shot) {
 		}
 	}
 	add("find-star", p.Find(d.Find(sought), 0))
+	d.Reach(further)
+	page("nearby-30")
+	d.Zoom(true)
+	page("nearby-zoomed")
 	d.Reach(furthest)
 	page("nearby-80")
 	d.Reach(0)

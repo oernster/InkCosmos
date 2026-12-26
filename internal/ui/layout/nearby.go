@@ -9,6 +9,8 @@ type Nearby struct {
 	// KeyY and SortsY are the baselines of the key and of what explains it.
 	KeyY, SortsY int
 	Reaches      []image.Rectangle
+	// Zooms are the buttons that draw the map whole and larger, in its corner.
+	Zooms [2]image.Rectangle
 	// Column has the star's name with its words in one of Sizes; there are none
 	// where there is no room for them.
 	Column
@@ -32,20 +34,31 @@ const mapEdge = 24 // from the furthest ring to the edge of the map
 // Radius is how many pixels the map's reach is.
 func (n Nearby) Radius() float64 { return float64(n.Map.Dy())/2 - mapEdge }
 
-// Sun is where the Sun is on the map.
-func (n Nearby) Sun() (x, y float64) {
+// Taps are where a tap is on the map: all of it, else above and beside its
+// buttons.
+func (n Nearby) Taps(zooms bool) []image.Rectangle {
+	if !zooms {
+		return []image.Rectangle{n.Map}
+	}
+	above, beside, corner := n.Map, n.Map, n.Zooms[0].Min
+	above.Max.Y, beside.Min.Y, beside.Max.X = corner.Y, corner.Y, corner.X
+	return []image.Rectangle{above, beside}
+}
+
+// Middle is the map's, where Sol is on a whole one.
+func (n Nearby) Middle() (x, y float64) {
 	const middle = 2.0
 	return float64(n.Map.Min.X+n.Map.Max.X) / middle, float64(n.Map.Min.Y+n.Map.Max.Y) / middle
 }
 
-// Touched is where a tap is, right of the Sun and below it, with how near a star
-// must be, all in parts of the map's reach.
+// Touched is where a tap is, right of the map's middle and below it, with how near
+// a star must be, all in parts of its radius.
 func (n Nearby) Touched(at image.Point) (right, down, near float64) {
-	x, y := n.Sun()
+	x, y := n.Middle()
 	return (float64(at.X) - x) / n.Radius(), (float64(at.Y) - y) / n.Radius(), n.Near()
 }
 
-// Near is TouchNear in parts of the map's reach.
+// Near is TouchNear in parts of the map's radius.
 func (n Nearby) Near() float64 { return TouchNear / n.Radius() }
 
 const (
@@ -53,10 +66,16 @@ const (
 	keyDown        = 60 // from the map to the key's baseline
 	sortsDown      = 120
 	reachesDown    = 134
+	zoomSide       = 96
+	zoomApart      = 10
+	zoomInside     = 14 // from the map's edge
 )
 
 func (n *Nearby) under(tall int) {
 	bottom := n.Map.Max.Y
+	for i := range n.Zooms {
+		n.Zooms[i] = rect(n.Map.Max.X-zoomInside-(len(n.Zooms)-i)*(zoomSide+zoomApart)+zoomApart, bottom-zoomInside-zoomSide, zoomSide, zoomSide)
+	}
 	n.KeyY, n.SortsY = bottom+keyDown, bottom+sortsDown
 	n.Reaches = across(reachesOffered, reachesOffered, n.Map.Min.X, bottom+reachesDown, n.Map.Dx(), tall, massApart, 0)
 }

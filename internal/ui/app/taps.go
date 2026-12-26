@@ -127,6 +127,8 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Age(along, layout.Snap/float64(s.Box.Dx()))
 	case paint.Reach:
 		desk.Reach(s.At)
+	case paint.Zoom:
+		desk.Zoom(s.At == 1)
 	case paint.Touch:
 		a.touch(at)
 	case paint.Eclipsed:

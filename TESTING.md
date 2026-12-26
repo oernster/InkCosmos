@@ -79,7 +79,7 @@ kept, late or refused, a place asked for, entered and forgotten, a nebula fillin
 requests: none before an article is asked for. No request and no line of the log
 holds the place.
 
-`tests/fit` draws every event, every planet, every nebula, every galaxy with its maps, the quasar and the black holes, every kind of star, every stage of all 85 lives, every nearby star with an article, everything in the far future, every year of the
+`tests/fit` draws every event, every planet, every nebula, every galaxy with its maps, the quasar and the black holes, every kind of star, every stage of all 85 lives, every nearby star with an article, the map of 15 light years at every time and the larger map about each star within 30 with every star named, everything in the far future, every year of the
 catalogue, the 40 planets with the longest words, of each kind of eclipse those with the
 most to say, every eclipse as told from the longest-named town, that town with others like it on the pages of the sky and the sky from the far north to the far south, in both layouts: nothing may be cut. The font
 must hold every letter, those of every town included.

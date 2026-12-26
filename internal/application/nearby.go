@@ -3,7 +3,6 @@ package application
 import (
 	"cmp"
 	"fmt"
-	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -13,23 +12,11 @@ import (
 
 // NearbyAt is where the nearby stars stand: Far is the place of the distance
 // among those offered, Steps how many steps of the arrows from today and Star the
-// one told about.
+// one told about. A Zoomed map is drawn larger about that star.
 type NearbyAt struct {
 	Far, Steps int
 	Star       string
-}
-
-// reach is a distance the map may go out to, in light years, with its rings and
-// the least light, in Suns, of a star drawn on it (FR-100).
-type reach struct {
-	far, least float64
-	rings      []float64
-}
-
-var reaches = []reach{
-	{far: 15, rings: []float64{5, 10, 15}},
-	{far: 30, rings: []float64{10, 20, 30}},
-	{far: stars.Near, rings: []float64{20, 40, 60, 80}, least: 0.1},
+	Zoomed     bool
 }
 
 // The arrows move the stars by stepYears, up to mostSteps either side of today
@@ -52,6 +39,8 @@ const (
 	typeName      = "Type"
 	arrowsMove    = "arrows move 1,000 years"
 	starsOverlap  = "Where stars overlap, a tap lists them all."
+	zoomNames     = "Zoom in for every name. "
+	zoomedOn      = "A tap on a star moves the map to it."
 	motionUnknown = "%s has no speed listed, so it is not drawn."
 	starTooFar    = "%s is further away than this map goes."
 	starTooFaint  = "%s is too faint for this map."
@@ -60,7 +49,7 @@ const (
 	SeenName  = "Magnitude from here"
 	SeenShort = "Magnitude"
 	// KeyNote explains the key's letters, Centre the way the map faces.
-	KeyNote = "D is a white dwarf; ? is not listed. The hottest are B, the coolest M."
+	KeyNote = "From B, the hottest, to M, then LTY: brown dwarfs. D: white dwarf. ?: not listed."
 	Centre  = "↑ centre of the Galaxy"
 )
 
@@ -68,30 +57,28 @@ const (
 type NearbyPage struct {
 	Heading Heading
 	Reaches []Choice
-	// Rings are the circles about the Sun by their light years; Reach is how far
-	// the map goes.
-	Reach  float64
-	Rings  []float64
-	Stars  []MapStar
-	Chosen *MapStar // nil when it is not on the map
-	Key    []SortCount
+	// Rings are the circles about Sol by their light years; Reach is how far the
+	// map goes and Larger how many times larger than that it is drawn, Sol being
+	// at SolAcross and SolDown.
+	Reach, Larger      float64
+	SolAcross, SolDown float64
+	Rings              []float64
+	Stars              []MapStar
+	Chosen             *MapStar // nil when it is not on the map
+	Key                []SortCount
+	// Names are those to write, the ones that matter most first. EveryName says
+	// that each has its place, by a line to its star where it must; else those are
+	// written that there is room for beside theirs.
+	Names     []MapName
+	EveryName bool
+	// Zooms says that the map can be drawn larger and Zoomed that it is.
+	Zooms, Zoomed bool
 
 	Name, Words string
 	Facts       []Fact
 	Reads       bool // whether there is an article
 	Listed      string
 	Note        string
-}
-
-// MapStar is a star on the map: how far right of the Sun and below it in parts
-// of the map's reach. Size is 0 for a dim one to 2 for a bright one. Named says
-// that its name is worth the room.
-type MapStar struct {
-	Across, Down float64
-	Size         int
-	Sort         stars.Sort
-	Name         string
-	Named        bool
 }
 
 // SortCount is a sort of star with how many of it are on the map.
@@ -121,6 +108,7 @@ func (d *Desk) usableNearby(n NearbyAt) NearbyAt {
 		n.Far = 0
 	}
 	n.Steps = min(max(n.Steps, -mostSteps), mostSteps)
+	n.Zoomed = n.Zoomed && reaches[n.Far].zoom > 0
 	if _, ok := d.Stars.Named(n.Star); !ok {
 		on := d.mapped(NearbyAt{}).spots
 		first := slices.MinFunc(on, func(a, b spot) int { return cmp.Compare(a.i, b.i) })
@@ -167,39 +155,15 @@ func (d *Desk) absent(s stars.Star, n NearbyAt) string {
 func (d *Desk) Nearby() NearbyPage {
 	at := d.page.Nearby
 	r, m := reaches[at.Far], d.mapped(at)
-	p := NearbyPage{Reach: r.far, Rings: r.rings, Heading: Heading{Big: capital(moved(at.Steps)), Small: arrowsMove, Earlier: at.Steps > -mostSteps, Later: at.Steps < mostSteps}}
+	p := NearbyPage{Heading: Heading{Big: capital(moved(at.Steps)), Small: arrowsMove, Earlier: at.Steps > -mostSteps, Later: at.Steps < mostSteps}}
 	for i, o := range reaches {
 		p.Reaches = append(p.Reaches, Choice{of(Count(int(o.far)), "light year"), i == at.Far})
 	}
-	counts := [stars.Sorts]int{}
-	for _, sp := range m.spots {
-		s := d.Stars.All[sp.i]
-		one := MapStar{Name: s.Name, Named: at.Far == 0 && slices.Contains(stars.Landmarks, s.Name)}
-		one.Across, one.Down = across(sp.at, r.far)
-		one.Sort, _ = s.Sort()
-		counts[one.Sort]++
-		if s.Light >= dim {
-			one.Size++
-		}
-		if s.Light >= bright {
-			one.Size++
-		}
-		p.Stars = append(p.Stars, one)
-		if s.Name == at.Star {
-			p.Chosen = &one
-		}
-	}
-	for _, sort := range d.Stars.Sorts() {
-		p.Key = append(p.Key, SortCount{sort, Count(counts[sort])})
-	}
+	d.drawMap(&p, at, m)
 	p.Listed = m.said(r)
 	d.tellStar(&p, at)
 	return p
 }
-
-// across is where a place in space is on a map, seen from north of the Galaxy's
-// plane with its middle at the top.
-func across(at stars.Vec, far float64) (right, down float64) { return -at[1] / far, -at[0] / far }
 
 // said counts the stars on a map and owns to those missing (FR-104).
 func (m mapped) said(r reach) string {
@@ -221,11 +185,24 @@ func (d *Desk) tellStar(p *NearbyPage, at NearbyAt) {
 	_, far, ok := s.After(at.years())
 	away, seen := NotKnown, NotKnown
 	if ok {
-		away, seen = lightYears(far), magnitude(s.Dimmed(far))
+		away = lightYears(far)
 	}
-	p.Name, p.Words, p.Reads = s.Name, told.Text(), told.Article != ""
-	p.Facts = []Fact{{Name: distanceName, Value: away}, {Name: typeName, Value: cmp.Or(short, NotKnown)}, {Name: SeenName, Value: seen}, {Name: lightName, Value: suns(s.Light, few)}}
-	p.Note = cmp.Or(d.absent(s, at), starsOverlap)
+	if ok && s.Lit() {
+		seen = magnitude(s.Dimmed(far))
+	}
+	light := NotKnown
+	if s.Lit() {
+		light = suns(s.Light, few)
+	}
+	p.Name, p.Words, p.Reads = s.Full(), told.Text(), told.Article != ""
+	p.Facts = []Fact{{Name: distanceName, Value: away}, {Name: typeName, Value: cmp.Or(short, NotKnown)}, {Name: SeenName, Value: seen}, {Name: lightName, Value: light}}
+	p.Note = starsOverlap
+	if p.Zoomed {
+		p.Note = zoomedOn
+	} else if p.Zooms {
+		p.Note = zoomNames + p.Note
+	}
+	p.Note = cmp.Or(d.absent(s, at), p.Note)
 }
 
 func lightYears(v float64) string {
@@ -268,24 +245,8 @@ func (d *Desk) Reach(i int) {
 		d.reachGalaxies(i)
 		return
 	}
-	d.page.Nearby.Far = i
-}
-
-// Touched are the places in the catalogue of the stars on the map within near of
-// a point of it, all in parts of the map's reach, the nearest to it first
-// (FR-102).
-func (d *Desk) Touched(right, down, near float64) (out []int) {
-	at := d.page.Nearby
-	off := map[int]float64{}
-	for _, s := range d.mapped(at).spots {
-		x, y := across(s.at, reaches[at.Far].far)
-		if o := math.Hypot(x-right, y-down); o <= near {
-			off[s.i] = o
-			out = append(out, s.i)
-		}
-	}
-	slices.SortStableFunc(out, func(a, b int) int { return cmp.Compare(off[a], off[b]) })
-	return out
+	at := &d.page.Nearby
+	at.Far, at.Zoomed = i, false
 }
 
 // Which is the list of the stars touched, to choose one from.
@@ -303,7 +264,7 @@ func (d *Desk) starRows(of []int) (rows []Row) {
 		if s.Also != "" {
 			under += ", " + s.Also
 		}
-		rows = append(rows, Row{At: i, Name: s.Name, Under: under})
+		rows = append(rows, Row{At: i, Name: s.Full(), Under: under})
 	}
 	return rows
 }
@@ -316,7 +277,7 @@ func (d *Desk) lookStar(i int) {
 	at.Star = s.Name
 	for far := 0; far < len(reaches) && d.absent(s, *at) != ""; far++ {
 		if on := (NearbyAt{Far: far, Steps: at.Steps}); d.absent(s, on) == "" {
-			at.Far = far
+			at.Far, at.Zoomed = far, false
 		}
 	}
 }

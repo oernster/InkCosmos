@@ -6,6 +6,7 @@ import (
 	"compress/gzip"
 	"fmt"
 	"io"
+	"math"
 	"slices"
 
 	"inkcosmos/internal/domain/stars"
@@ -36,9 +37,10 @@ func hygRows(file []byte) ([]*row, error) {
 	return rows(table)
 }
 
-// ReadStars reads the HYG catalogue for the stars the atlas holds, those that
-// seem brightest first.
-func ReadStars(file []byte) ([]stars.Star, error) {
+// ReadStars reads the HYG catalogue for the stars the atlas holds with what the
+// list beside it gives, those that seem brightest first and those whose light to
+// the eye is not listed last.
+func ReadStars(file []byte, beside Neighbours) ([]stars.Star, error) {
 	lines, err := hygRows(file)
 	if err != nil {
 		return nil, err
@@ -48,12 +50,20 @@ func ReadStars(file []byte) ([]stars.Star, error) {
 		names[r.text("id")], motions[r.text("id")] = callings(r), r.motion()
 	}
 	var out []stars.Star
+	called, mains := map[string]string{}, map[string]string{} // by number the name, by name the main star's number
 	for _, r := range lines {
+		if beside.leaves(r.text("hip")) {
+			continue
+		}
 		far := r.number("dist")
 		s := stars.Star{Type: r.text("spect"), Away: far * lightYears, Light: r.number("lum"), Seen: r.number("mag")}
 		s.Name, s.Also = starNames(r, names)
 		if s.Away <= stars.Near {
 			s.Motion = together(motions[r.text("id")], motions[r.text("comp_primary")])
+			called[r.text("id")] = s.Name
+			if r.text("comp_primary") != r.text("id") {
+				mains[s.Name] = r.text("comp_primary")
+			}
 		}
 		if r.text("id") != theSun && far < unknownFar && (s.Away <= stars.Near || s.Seen <= stars.Eye) {
 			out = append(out, s)
@@ -62,7 +72,19 @@ func ReadStars(file []byte) ([]stars.Star, error) {
 			return nil, r.err
 		}
 	}
-	slices.SortStableFunc(out, func(a, b stars.Star) int { return cmp.Compare(a.Seen, b.Seen) })
+	for i := range out {
+		out[i].Main = called[mains[out[i].Name]]
+	}
+	if out, err = beside.given(out); err != nil {
+		return nil, err
+	}
+	seen := func(s stars.Star) float64 {
+		if s.Lit() {
+			return s.Seen
+		}
+		return math.Inf(1)
+	}
+	slices.SortStableFunc(out, func(a, b stars.Star) int { return cmp.Compare(seen(a), seen(b)) })
 	return out, nil
 }
 
@@ -76,10 +98,18 @@ var toGalaxy = [3][3]float64{
 
 // vec is three columns of parsecs in light years on the Galaxy's axes.
 func (r *row) vec(x, y, z string) (v stars.Vec) {
-	from := [3]float64{r.number(x), r.number(y), r.number(z)}
+	v = turned([3]float64{r.number(x), r.number(y), r.number(z)})
+	for i := range v {
+		v[i] *= lightYears
+	}
+	return v
+}
+
+// turned is a place on the axes of the Earth's equator on the Galaxy's.
+func turned(from [3]float64) (v stars.Vec) {
 	for i, axis := range toGalaxy {
 		for j, part := range axis {
-			v[i] += part * from[j] * lightYears
+			v[i] += part * from[j]
 		}
 	}
 	return v

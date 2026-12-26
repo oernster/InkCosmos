@@ -17,11 +17,14 @@ const (
 
 // Star is one of the catalogue: its spectral type as listed, how far away it is
 // in light years and how much light it gives beside the Sun's. Seen is its
-// magnitude from here, the less the brighter; Also another name it goes by,
-// empty for none. Motion is given for those within Near light years.
+// magnitude from here, the less the brighter; both mean nothing where Light is 0,
+// which is for one whose light to the eye is not listed. Also is another name it
+// goes by and Familiar the one readers know it by, each empty for none. Main is
+// the star it goes round with, empty for a main star. Motion is given for those
+// within Near light years.
 type Star struct {
-	Name, Also, Type  string
-	Away, Light, Seen float64
+	Name, Also, Familiar, Main, Type string
+	Away, Light, Seen                float64
 	Motion
 }
 
@@ -51,7 +54,7 @@ type Catalogue struct {
 func New(all []Star) *Catalogue {
 	c := &Catalogue{All: all, Neighbours: neighbours(all)}
 	for _, i := range c.Neighbours {
-		c.folded = append(c.folded, folding.Fold(all[i].Name+" "+all[i].Also))
+		c.folded = append(c.folded, folding.Fold(all[i].Name+" "+all[i].Also+" "+all[i].Familiar))
 	}
 	for _, s := range all {
 		if d, ok := s.dot(); ok {

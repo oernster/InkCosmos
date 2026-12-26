@@ -61,6 +61,7 @@ cmd/inkcosmos               the composition root
 cmd/packcosmos              makes the data from the published sources
 cmd/genicon                 the launcher icon, from assets/app-icon.png
 cmd/screenshot              writes the screens as pictures; holds the golden images
+stars/                      the neighbours, names and stars left out beside HYG's
 files.go                    the files built in from the repository's root
 appload/                    the AppLoad manifest
 testkit/                    the small made-up universe the tests share
@@ -78,7 +79,9 @@ series of 13 terms for each planet, Pluto and the Moon from 1900 to 2100, each t
 against the source. The archive's table becomes one record a planet, its errors,
 limits and missing values kept. HYG's stars that the eye can see or that are
 near are kept with their types, the near ones with where they are and how they move; those
-brighter than magnitude 4 are kept once more with their directions, for the sky. METISSE's 85 star models are cut to
+brighter than magnitude 4 are kept once more with their directions, for the sky.
+`stars/neighbours.json` stands beside HYG: the near stars it lacks, the familiar names and the
+stars it lists as near that are not, each with the reason. METISSE's 85 star models are cut to
 the figures shown, from where each star settles to burning hydrogen; where a track's ages
 step back, the earlier points go. NASA's tables of
 eclipses are joined by their dates, their clock turned to universal time and the short
@@ -95,8 +98,8 @@ on, then made smaller twice: whole and for the gallery.
 | `planets.bin` | eight planets, Pluto and the Moon | 0.53 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `tracks.bin` | the lives of 85 stars | 0.41 MB |
-| `words.json` | 528 passages, 481 of them of the nearby stars | 0.11 MB |
-| `stars.bin` | 11,272 stars | 0.24 MB |
+| `words.json` | 577 passages, 530 of them of the nearby stars | 0.13 MB |
+| `stars.bin` | 11,297 stars | 0.25 MB |
 | `night.bin` | the 520 stars of the sky | 7 kB |
 | `cities.bin` | 64,770 towns with their places and time zones | 1.35 MB |
 | `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
@@ -182,7 +185,8 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Kinds of star | drawn by the app where no free photograph shows the kind itself | a picture that only suggests it | most kinds are a point of light in any telescope |
 | Lives of stars | only the 85 masses the source worked out | masses between them | a life worked out between two could show a stage neither has |
 | Stars moving | in a straight line at the speed listed | leaving out every companion with no speed of its own | a companion goes with its main star, whose speed is listed |
-| Stars within 80 light years | those a tenth as bright as the Sun or more, counted on the page | all 2,945 | so many dots hide each other |
+| Stars within 80 light years | those a tenth as bright as the Sun or more, counted on the page | all 2,970 | so many dots hide each other |
+| Names on the map of the stars | each looks for the free place nearest its star, others move aside for one with none and a line joins the two | a number by each star with a list | a name can be read where the star is |
 | The chart of the stars | each by the type it is listed under | by a temperature worked out from its colour | the type is what the catalogue says |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

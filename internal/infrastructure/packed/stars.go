@@ -15,7 +15,7 @@ const (
 	StarsFile = "stars.bin"
 	KindsFile = "kinds.json"
 
-	starsMagic = "InkCosmos stars 2\n"
+	starsMagic = "InkCosmos stars 3\n"
 )
 
 // Magnitudes, places and speeds are written as whole numbers of these parts.
@@ -71,6 +71,8 @@ func EncodeStars(all []stars.Star) ([]byte, error) {
 	for _, s := range all {
 		w.Text(s.Name)
 		w.Text(s.Also)
+		w.Text(s.Familiar)
+		w.Text(s.Main)
 		w.Text(s.Type)
 		number(&w, s.Away)
 		number(&w, s.Light)
@@ -88,7 +90,7 @@ func DecodeStars(file []byte) (*stars.Catalogue, error) {
 	}
 	all := make([]stars.Star, r.Count(r.Left()))
 	for i := range all {
-		all[i] = stars.Star{Name: r.Text(), Also: r.Text(), Type: r.Text(), Away: readNumber(r), Light: readNumber(r), Seen: readParts(r, magnitudeParts), Motion: readMoves(r)}
+		all[i] = stars.Star{Name: r.Text(), Also: r.Text(), Familiar: r.Text(), Main: r.Text(), Type: r.Text(), Away: readNumber(r), Light: readNumber(r), Seen: readParts(r, magnitudeParts), Motion: readMoves(r)}
 	}
 	if len(all) == 0 {
 		r.Fail(errors.New("no star"))

@@ -117,6 +117,14 @@ article's revision and makes the photographs:
 go run ./cmd/packcosmos
 ```
 
+The near stars HYG lacks, the familiar names and the stars left out are kept by hand in
+`stars/neighbours.json`, each star left out with its reason. After changing it, make the stars
+again:
+
+```powershell
+go run ./cmd/packcosmos -stars
+```
+
 `-from <folder>` reads files already downloaded; else they are kept in
 `build\sources`.
 

@@ -25,7 +25,7 @@
 //
 //	go run ./cmd/packcosmos -positions
 //
-// or the stars:
+// or the stars, with what stars\neighbours.json gives them:
 //
 //	go run ./cmd/packcosmos -stars
 //
@@ -72,6 +72,8 @@ import (
 const (
 	target = "internal/infrastructure/packed/data"
 	kept   = "build/sources"
+	// neighbours is what the star catalogue is given beside its own lines.
+	neighbours = "stars/neighbours.json"
 	// credits is written with the photographs.
 	credits = "SOURCES.md"
 	// patience is how long everything may take.
@@ -203,7 +205,15 @@ func catalogue(ctx context.Context, from string) error {
 	if err != nil {
 		return err
 	}
-	all, err := sources.ReadStars(body)
+	list, err := os.ReadFile(neighbours)
+	if err != nil {
+		return err
+	}
+	beside, err := sources.ReadNeighbours(list)
+	if err != nil {
+		return err
+	}
+	all, err := sources.ReadStars(body, beside)
 	if err != nil {
 		return err
 	}

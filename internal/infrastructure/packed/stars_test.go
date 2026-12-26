@@ -14,7 +14,7 @@ import (
 func TestTheStarsBuiltIn(t *testing.T) {
 	t.Parallel()
 	d := loaded(t)
-	const all, dwarfs = 11272, 152
+	const all, dwarfs = 11297, 152
 	if n := len(d.Stars.All); n != all {
 		t.Errorf("%d stars", n)
 	}
@@ -87,7 +87,7 @@ func TestTheGuideBuiltIn(t *testing.T) {
 func TestTheNeighbourhoodBuiltIn(t *testing.T) {
 	t.Parallel()
 	all := loaded(t).Stars
-	const near, fifteen, thirty, bright, unknown = 2945, 49, 268, 777, 1443
+	const near, fifteen, thirty, bright, unknown = 2970, 59, 293, 777, 1443
 	const lit = 0.1 // of the Sun's light
 	within := func(far float64) (n int) {
 		for _, i := range all.Neighbours {
@@ -116,6 +116,11 @@ func TestTheNeighbourhoodBuiltIn(t *testing.T) {
 		if !s.Known {
 			still++
 		}
+		if s.Main != "" {
+			if _, ok := all.Named(s.Main); !ok {
+				t.Errorf("%s goes round %s, which is not listed", s.Name, s.Main)
+			}
+		}
 		if off := math.Abs(s.At.Long() - s.Away); off > s.Away/500 { // the catalogue rounds its distances
 			t.Errorf("%s is %.3f light years off its distance", s.Name, off)
 		}
@@ -139,6 +144,31 @@ func TestTheNeighbourhoodBuiltIn(t *testing.T) {
 	if s := named("Tau Ceti"); s.Also != "Gliese 71" {
 		t.Errorf("Tau Ceti is also %q", s.Also)
 	}
+	const further = 80 // light years: the furthest the map shows
+	words := loaded(t).Book.Stars
+	for name := range words {
+		if i, ok := all.Named(name); !ok || all.All[i].Away > further {
+			t.Errorf("no near star is called %s, which has words", name)
+		}
+	}
+	for name, familiar := range map[string]string{"Rigil Kentaurus": "Alpha Centauri A", "Toliman": "Alpha Centauri B", "Ran": "Epsilon Eridani"} {
+		if s := named(name); s.Familiar != familiar {
+			t.Errorf("%s is known as %q", name, s.Familiar)
+		}
+	}
+	if found := all.Find("alpha cen"); len(found) != 2 {
+		t.Errorf("alpha cen finds %v", found)
+	}
+	for name, sort := range map[string]stars.Sort{"Luhman 16 B": stars.Cool, "WISE 0855−0714": stars.Cool, "Teegarden's Star": stars.Sort(stars.M)} {
+		if got, _ := named(name).Sort(); got != sort {
+			t.Errorf("%s is of sort %s", name, got.Letter())
+		}
+	}
+	for _, wrong := range []string{"HIP 82724", "HIP 82725", "HIP 67593"} { // Gaia finds them far away or not at all
+		if _, ok := all.Named(wrong); ok {
+			t.Errorf("%s is near", wrong)
+		}
+	}
 	if found := all.Find("barn"); len(found) != 1 || all.All[found[0]].Name != "Barnard's Star" {
 		t.Errorf("barn finds %v", found)
 	}
@@ -147,8 +177,8 @@ func TestTheNeighbourhoodBuiltIn(t *testing.T) {
 func TestStarsAreReadAsPacked(t *testing.T) {
 	t.Parallel()
 	all := []stars.Star{
-		{Name: "Ash", Also: "Alpha Ceti", Type: "G2V", Away: 4.25, Light: 1.5, Seen: -1.44, Motion: stars.Motion{At: stars.Vec{-4, 1.5, 0.125}, Way: stars.Vec{0.0001, -0.0002, 0}, Known: true}},
-		{Name: "Birch", Type: "DA2", Away: 9, Light: 0.25, Motion: stars.Motion{At: stars.Vec{0, 9, 0}}},
+		{Name: "Ash", Also: "Alpha Ceti", Familiar: "Old Ash", Type: "G2V", Away: 4.25, Light: 1.5, Seen: -1.44, Motion: stars.Motion{At: stars.Vec{-4, 1.5, 0.125}, Way: stars.Vec{0.0001, -0.0002, 0}, Known: true}},
+		{Name: "Birch", Main: "Ash", Type: "DA2", Away: 9, Light: 0.25, Motion: stars.Motion{At: stars.Vec{0, 9, 0}}},
 		{Name: "Cedar", Type: "K2III", Away: 900, Light: 250, Seen: 6.25},
 	}
 	file, err := EncodeStars(all)

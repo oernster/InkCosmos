@@ -42,6 +42,7 @@ const (
 	Age                     // the place along a star's ages
 	Reach                   // the distance's place among those offered
 	Touch                   // the map of the nearby stars or of the galaxies, where it is tapped
+	Zoom                    // 1 to draw the map of the nearby stars larger, 0 whole
 	Eclipsed                // 0 for all eclipses, else one more than the body
 	Weigh                   // the star and whether less or more: Weighed tells
 	Orb                     // the Sun, the Moon or the planet on the sky

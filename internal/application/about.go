@@ -171,6 +171,8 @@ func (d *Desk) figuresOf(s Subject) []string {
 			aboutSol,
 			hyg.line(),
 			fmt.Sprintf("The map holds the %s stars of it within %d light years, seen from north of the plane of our Galaxy. How far a star is above or below that plane is not drawn but is in its distance.", Count(len(d.Stars.Neighbours)), stars.Near),
+			"Within 20 light years it is given those of Wikipedia's List of nearest stars that it lacks, most of them brown dwarfs. Where it gives no brightness for one of them, the page says that it is not known.",
+			"Nine stars it lists as near are left out: the satellite Gaia finds them hundreds to thousands of light years away or not at all.",
 			"The list is not complete. Faint stars are missing, more of them the further out the map goes, so it shows fewer faint stars far away than there are.",
 			fmt.Sprintf("The arrows move each star in a straight line at the speed listed. For %s of them no speed towards us or away is listed, nor for a main star they go with; they are shown today alone. Two stars going round each other are not turned about.", Count(still)),
 			fmt.Sprintf("Stars now more than %d light years away that will come nearer are not in it.", stars.Near),

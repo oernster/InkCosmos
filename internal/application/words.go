@@ -141,7 +141,7 @@ func (d *Desk) Credit() string {
 	case Lives:
 		return "Model: METISSE's sample MESA tracks, CC BY 4.0. Words: Wikipedia, CC BY-SA 4.0."
 	case Nearby:
-		return "Stars: HYG 4.4, CC BY-SA 4.0. Words: Wikipedia, CC BY-SA 4.0."
+		return "Stars: HYG 4.4 with Wikipedia's nearest. Words: Wikipedia. Both CC BY-SA 4.0."
 	case Future:
 		return "Model: flat ΛCDM, Planck 2018 figures. Words and times: Wikipedia, CC BY-SA 4.0."
 	case Eclipses:

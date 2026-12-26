@@ -48,7 +48,8 @@ likes to wander through the universe.
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
 - **Nearby stars:** the stars within 15, 30 or 80 light years around Sol (the Sun), seen from
-  above the Galaxy. Tap one to be told about it or find it by name. The arrows move them
+  above the Galaxy. Every one within 15 is named; so is every one within 30 on a map
+  four times larger. Tap one to be told about it or find it by name. The arrows move them
   up to 20,000 years either side of today.
 - **Life of a star:** how a star of any of 85 masses, from a tenth of Sol's to 300
   times it, changes in width, heat and brightness from its birth on, beside Sol.
@@ -94,7 +95,7 @@ this page, as Wikipedia asks. Your place stays on the tablet; Forget this place 
 | Planets, Moon | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
-| Nearby stars, Kinds of star, the stars of the sky | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
+| Nearby stars, Kinds of star, the stars of the sky | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4, with the nearest it lacks from Wikipedia's [List of nearest stars](https://en.wikipedia.org/wiki/List_of_nearest_stars) |
 | Places | [GeoNames](https://www.geonames.org): towns of over 5,000 people |
 | Eclipses | [NASA's tables](https://eclipse.gsfc.nasa.gov): Eclipse Predictions by Fred Espenak (NASA's GSFC) |
 | Maps of the galaxies | [DESI Data Release 1](https://data.desi.lbl.gov/doc/releases/dr1/): 2,140,653 galaxies and quasars measured |

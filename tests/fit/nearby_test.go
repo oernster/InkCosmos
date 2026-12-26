@@ -47,6 +47,35 @@ func TestTheNearbyStarsFit(t *testing.T) {
 	})
 }
 
+// FR-106: every star is named on the nearest map at any time. A name there is no
+// room for is one the page cuts.
+func TestEveryNearStarIsNamed(t *testing.T) {
+	over(t, func(r rig) {
+		const steps = 20 // of the arrows either way
+		r.Show(application.Nearby)
+		r.Move(-steps)
+		for range 1 + 2*steps {
+			r.fits(r.Nearby().Heading.Big, r.p.Nearby(r.Nearby(), r.Credit(), ""))
+			r.Move(1)
+		}
+	})
+}
+
+// FR-108: every star is named on the larger map about each star.
+func TestEveryStarIsNamedOnTheLargerMap(t *testing.T) {
+	over(t, func(r rig) {
+		const further = 1 // the place of 30 light years
+		r.Show(application.Nearby)
+		r.Reach(further)
+		r.Zoom(true)
+		for _, s := range r.Nearby().Stars {
+			i, _ := r.Stars.Named(s.Name)
+			r.Look(i)
+			r.fits("about "+s.Name, r.p.Nearby(r.Nearby(), r.Credit(), ""))
+		}
+	})
+}
+
 // mostTouched holds to the frame the list of the most stars a tap on one is on.
 func (r rig) mostTouched() {
 	r.Helper()

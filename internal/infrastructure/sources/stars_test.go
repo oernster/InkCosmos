@@ -39,7 +39,7 @@ func packedAs(t *testing.T, table string) []byte {
 // each by the best name it has.
 func TestReadingTheStars(t *testing.T) {
 	t.Parallel()
-	got, err := ReadStars(listed(t,
+	got, err := readStars(listed(t,
 		"0,,Sol,,1,0,G2V,0,-26.7,1"+unplaced,
 		"1,11,,,1,1,K2III,100,6.4,50"+unplaced, // far but seen by eye
 		"2,12,Ash,,1,2,A1V,2,-1.4,25"+unplaced,
@@ -74,7 +74,7 @@ func TestStarsThatCannotBeRead(t *testing.T) {
 		"no such figure":  listed(t, "1,11,,,1,1,K2III,far,6.4,50"+unplaced),
 		"a broken number": listed(t, "1,11,,,B,1,K2III,1,6.4,50"+unplaced),
 	} {
-		if _, err := ReadStars(file); !errors.Is(err, ErrSource) {
+		if _, err := readStars(file); !errors.Is(err, ErrSource) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
@@ -84,7 +84,7 @@ func TestStarsThatCannotBeRead(t *testing.T) {
 // the Sun is not listed moves with its main star, else its motion is not known.
 func TestAStarsMotion(t *testing.T) {
 	t.Parallel()
-	got, err := ReadStars(listed(t,
+	got, err := readStars(listed(t,
 		"1,,Ash,,1,1,G2V,1,1,1,-0.0548755604,-0.8734370902,-0.4838350155,0.001,0,0,9,,,",
 		"2,,,,2,1,M5V,1,2,1,0,0,1,0,0,0.5,0,,,",
 		"3,,,Gl 9,1,3,M5V,1,3,1,0,0,1,0,0,0.5,0,,,",
@@ -108,7 +108,7 @@ func TestAStarsMotion(t *testing.T) {
 func TestStarNames(t *testing.T) {
 	t.Parallel()
 	const middle = ",G2V,1,1,1,0,0,0,0,0,0,0,"
-	got, err := ReadStars(listed(t,
+	got, err := readStars(listed(t,
 		"1,11,Rigil,Gl 559A,1,1"+middle+"Alp-1,,Cen",
 		"2,,,Gl 71,1,2"+middle+"Tau,52,Cet",
 		"3,,,Gl 820A,1,3"+middle+",61,Cyg",

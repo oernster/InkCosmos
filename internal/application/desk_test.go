@@ -27,8 +27,13 @@ func opened(st State) desk { return clocked(st, testkit.Now) }
 
 // clocked is opened with the tablet's clock at now.
 func clocked(st State, now func() time.Time) desk {
+	return over(testkit.Sources(), st, now)
+}
+
+// over is clocked over other sources.
+func over(from Sources, st State, now func() time.Time) desk {
 	d := desk{kept: &testkit.Kept{State: st}, log: &commonkit.Log{}}
-	d.Desk = Open(testkit.Sources(), Ports{Store: d.kept, Log: d.log, Now: now, Zone: time.LoadLocation})
+	d.Desk = Open(from, Ports{Store: d.kept, Log: d.log, Now: now, Zone: time.LoadLocation})
 	return d
 }
 

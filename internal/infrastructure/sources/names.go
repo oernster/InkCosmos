@@ -54,8 +54,18 @@ func inConstellation(letter, number, constellation string) string {
 // called is what a star is called by itself and in its constellation.
 type called struct{ proper, there string }
 
+// spelt is a name whose constellation is written out: EZ Aqr is EZ Aquarii.
+func spelt(name string) string {
+	if at := strings.LastIndex(name, " "); at > 0 {
+		if of, ok := genitives[name[at+1:]]; ok {
+			return name[:at+1] + of
+		}
+	}
+	return name
+}
+
 func callings(r *row) called {
-	return called{r.text("proper"), inConstellation(r.text("bayer"), r.text("flam"), r.text("con"))}
+	return called{spelt(r.text("proper")), inConstellation(r.text("bayer"), r.text("flam"), r.text("con"))}
 }
 
 // starNames are the best name a star has and the next: its own, that in its
@@ -72,7 +82,7 @@ func starNames(r *row, of map[string]called) (name, also string) {
 	}
 	names := []string{own.proper, own.there}
 	if best := cmp.Or(bright.proper, bright.there); letter != "" && best != "" {
-		names = append(names, best+letter)
+		names = append(names, strings.TrimSuffix(best, " "+string(first))+letter)
 	}
 	names = append(names, strings.Replace(r.text("gl"), "Gl ", "Gliese ", 1), "HIP "+r.text("hip"))
 	names = slices.DeleteFunc(names, func(s string) bool { return s == "" || s == "HIP " })
