@@ -66,13 +66,13 @@ func TestHowTheSkyIsDrawn(t *testing.T) {
 	if at := p.Bodies[i].At; at[1] > -0.5 || math.Abs(at[0]) > 0.3 {
 		t.Errorf("the Sun at noon is drawn at %v, not to the south", at)
 	}
-	if !strings.Contains(p.Note, "The Sun is up") {
+	if !strings.Contains(p.Note, "Sol is up") {
 		t.Errorf("the note is %q", p.Note)
 	}
 	same(t, "the direction", p.Facts[1].Value, "South")
 	enterSky(t, d, "211220260000")
 	p = d.Sky()
-	if !strings.HasSuffix(p.Facts[0].Value, "° below the horizon") || strings.Contains(p.Note, "Sun is up") {
+	if !strings.HasSuffix(p.Facts[0].Value, "° below the horizon") || strings.Contains(p.Note, "Sol is up") {
 		t.Errorf("at midnight the Sun is %v: %s", p.Facts[0], p.Note)
 	}
 }
@@ -140,11 +140,11 @@ func TestAClockWithOddSeconds(t *testing.T) {
 func TestLookingAtTheSky(t *testing.T) {
 	t.Parallel()
 	d := on(Sky)
-	same(t, "with no place", d.Article(), "Sun (made up)")
+	same(t, "with no place", d.Article(), "Sol (made up)")
 	settle(t, d, testkit.Brook)
 	enterSky(t, d, "210620261200")
-	same(t, "at noon", d.Sky().Title, "Sun")
-	same(t, "its article", d.Article(), "Sun (made up)")
+	same(t, "at noon", d.Sky().Title, "Sol")
+	same(t, "its article", d.Article(), "Sol (made up)")
 	d.LookAt(sky.Jupiter)
 	p := d.Sky()
 	same(t, "the one chosen", p.Title, "Jupiter")
@@ -162,7 +162,7 @@ func TestLookingAtTheSky(t *testing.T) {
 	d.Show(Sky)
 	for range 30 {
 		if len(d.Sky().Bodies) == 0 {
-			same(t, "with none up", d.Sky().Title, "Sun")
+			same(t, "with none up", d.Sky().Title, "Sol")
 			return
 		}
 		d.Stride(int(ByDay))
@@ -307,10 +307,10 @@ func TestAnEclipseFromThePlace(t *testing.T) {
 	same(t, "with no place", here(sunWhole), "")
 	settle(t, d, testkit.Brook)
 	const ends = " when it is greatest. This does not say how much is covered there."
-	if got := here(sunWhole); !strings.HasPrefix(got, "At "+testkit.Brook+" the Sun is ") || !strings.HasSuffix(got, "° above the horizon"+ends) {
+	if got := here(sunWhole); !strings.HasPrefix(got, "At "+testkit.Brook+" Sol is ") || !strings.HasSuffix(got, "° above the horizon"+ends) {
 		t.Errorf("the Sun at 10:07 in January: %q", got)
 	}
-	if got := here(sunRing); got != "At "+testkit.Brook+" the Sun is below the horizon"+ends {
+	if got := here(sunRing); got != "At "+testkit.Brook+" Sol is below the horizon"+ends {
 		t.Errorf("the Sun at midnight: %q", got)
 	}
 	if got := here(moonHalf); !strings.Contains(got, " the Moon is ") {

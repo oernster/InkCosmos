@@ -79,6 +79,7 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Future:
 		return []string{
+			aboutSol,
 			planck.line(),
 			fmt.Sprintf("The size and temperature come from the same model as the cosmic history, followed %s on. They hold only if dark energy stays as it is, which nobody knows; further ahead neither is shown.", age(cosmos.Ahead)),
 			"When each thing comes is what its article gives. Those further off than the last stars are worked out from theory and could be wrong by many times over.",
@@ -87,13 +88,15 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Eclipses:
 		return []string{
+			aboutSol,
 			espenak.line(),
 			"Times are in universal time, to the nearest minute, for when the eclipse is greatest. The further ahead an eclipse is, the less surely its time is known, since the Earth does not turn quite evenly.",
 			"The parts of the world are those NASA names, their short forms written out. They are broad: a place in one of them may miss the eclipse.",
-			"The Sun is drawn as it looks where the eclipse is greatest. In the list the ring of an annular eclipse is drawn wider than it is, so that it can be seen. The Moon and the Earth's shadow are to one scale.",
+			"Sol is drawn as it looks where the eclipse is greatest. In the list the ring of an annular eclipse is drawn wider than it is, so that it can be seen. The Moon and the Earth's shadow are to one scale.",
 		}
 	case Sky:
 		return []string{
+			aboutSol,
 			de440.line(),
 			fmt.Sprintf("The Moon's position is within 100 km of its source too. Heights are to the middle of each as seen from your place, for %d to %d.", planets.FirstYear, planets.LastYear),
 			"Rising and setting are for the upper edge on a level horizon, with the air lifting what is there by 34 minutes of arc as almanacs take it. Hills, buildings, your own height and the weather change what you see. Heights leave the air out.",
@@ -107,9 +110,10 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Solar:
 		return []string{
+			aboutSol,
 			de440.line(),
 			fmt.Sprintf("Positions run from %d to %d and are within 100 km of their source. Nothing is worked out beyond those years.", planets.FirstYear, planets.LastYear),
-			"Each day is shown at midnight, universal time. The drawing is seen from above the Sun's north; how far a planet is above or below the Earth's orbit is not drawn but is in its distances. Jupiter and all beyond it are the middle of each with its moons. The dots of the asteroid belt show where it lies; none is an asteroid of its own.",
+			"Each day is shown at midnight, universal time. The drawing is seen from above Sol's north; how far a planet is above or below the Earth's orbit is not drawn but is in its distances. Jupiter and all beyond it are the middle of each with its moons. The dots of the asteroid belt show where it lies; none is an asteroid of its own.",
 			"Light takes the time given over the distance on that day. Pluto takes longer to go round than the years held, so its orbit is drawn as the ellipse it is on that day. Charon goes round Pluto on a circle fitted to JPL's satellite ephemeris PLU060. Other moons are left out.",
 			wikipedia.line(),
 		}
@@ -123,6 +127,7 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Galaxies:
 		return []string{
+			aboutSol,
 			desi.line(),
 			fmt.Sprintf("The map holds what DESI measured in two thin strips along the sky's equator, out of %s galaxies and quasars in the southern part of its first release. It is a slice and not the whole: where a strip has none, the telescope did not look or could not see.", Count(d.Survey.Measured)),
 			"A redshift is turned into a distance and a time by the model of the cosmic history. The distance is as it would be measured today; a galaxy is seen where it was when its light left.",
@@ -136,6 +141,7 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Kinds:
 		return []string{
+			aboutSol,
 			hyg.line(),
 			fmt.Sprintf("The chart shows %s stars of it: those bright enough to see by eye and those within %d light years. Each stands by the type it is listed under and by the light it gives that the eye can see, so it is a chart of the stars we notice and of our neighbours, not of all there are.", Count(len(d.Stars.Dots)), stars.Near),
 			"A white dwarf stands by the heat its type tells. The types come from many observers and some are rough.",
@@ -145,11 +151,12 @@ func (d *Desk) figuresOf(s Subject) []string {
 		}
 	case Lives:
 		return []string{
+			aboutSol,
 			metisse.line(),
-			fmt.Sprintf("Each of the %d masses has a track of its own, for a star made of much the same as the Sun. No track is worked out between two masses; between two points of one track the figures are.", len(d.Tracks.All)),
-			fmt.Sprintf("A track starts as the star settles to burning hydrogen, %s after it began to form for a star like the Sun. It stops where the model does, which is before a star like the Sun becomes a white dwarf and before a heavy one meets its end. Those of half a Sun and less are followed until they cool as white dwarfs.", old(d.Tracks.All[d.Tracks.Nearest(1)].Begins())),
-			"The ages of some tracks step back where two parts of them were joined, in most by less than ten thousand years. The points before such a step that are older than what follows are left out: a hundred each for the stars of 0.3 to 0.6 Suns, all from after the core's hydrogen is used up.",
-			"The Sun of today is drawn from its measured heat, light and width; the model's Sun at the same age is within 1% of each.",
+			fmt.Sprintf("Each of the %d masses has a track of its own, for a star made of much the same as Sol. No track is worked out between two masses; between two points of one track the figures are.", len(d.Tracks.All)),
+			fmt.Sprintf("A track starts as the star settles to burning hydrogen, %s after it began to form for a star like Sol. It stops where the model does, which is before a star like Sol becomes a white dwarf and before a heavy one meets its end. Those of half of Sol's mass and less are followed until they cool as white dwarfs.", old(d.Tracks.All[d.Tracks.Nearest(1)].Begins())),
+			"The ages of some tracks step back where two parts of them were joined, in most by less than ten thousand years. The points before such a step that are older than what follows are left out: a hundred each for the stars of 0.3 to 0.6 times Sol's mass, all from after the core's hydrogen is used up.",
+			"Sol as it is today is drawn from its measured heat, light and width; the model's Sol at the same age is within 1% of each.",
 			"Stars are drawn round and in the plain colour of their class. A real star loses its mass unevenly; two in a pair may change each other's lives, which these tracks leave out.",
 			wikipedia.line(),
 		}
@@ -161,6 +168,7 @@ func (d *Desk) figuresOf(s Subject) []string {
 			}
 		}
 		return []string{
+			aboutSol,
 			hyg.line(),
 			fmt.Sprintf("The map holds the %s stars of it within %d light years, seen from north of the plane of our Galaxy. How far a star is above or below that plane is not drawn but is in its distance.", Count(len(d.Stars.Neighbours)), stars.Near),
 			"The list is not complete. Faint stars are missing, more of them the further out the map goes, so it shows fewer faint stars far away than there are.",

@@ -34,7 +34,7 @@ var wandering = [Bodies]planets.Body{
 func (b Body) String() string {
 	switch b {
 	case Sun:
-		return "Sun"
+		return "Sol"
 	case Moon:
 		return "Moon"
 	}

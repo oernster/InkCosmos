@@ -33,12 +33,11 @@ func ranged(r stars.Range, unit string) string {
 
 // ClassShown is the page of the class chosen.
 func (d *Desk) ClassShown() ClassPage {
-	const suns = " Suns"
 	c := d.page.Kinds.Class
 	f, k := c.Figures(), d.Guide.Main[c]
 	p := ClassPage{Class: c, Name: k.Name, Words: k.Text(), Turning: turning(int(c), int(stars.Classes)), Facts: []Fact{
-		{Name: "Surface", Value: ranged(f.Surface, " K")}, {Name: "Mass", Value: ranged(f.Mass, suns)},
-		{Name: "Width", Value: ranged(f.Width, suns)}, {Name: "Brightness", Value: ranged(f.Light, suns)},
+		{Name: "Surface", Value: ranged(f.Surface, " K")}, {Name: "Mass", Value: ranged(f.Mass, inSol)},
+		{Name: "Width", Value: ranged(f.Width, inSol)}, {Name: "Brightness", Value: ranged(f.Light, inSol)},
 	}}
 	for _, c := range stars.AllClasses() {
 		p.Shares = append(p.Shares, strconv.FormatFloat(c.Figures().Share, 'f', -1, 64)+"%")

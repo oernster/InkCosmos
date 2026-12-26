@@ -20,7 +20,7 @@ const (
 	Bodies
 )
 
-func (b Body) String() string { return [Bodies]string{"Sun", "Moon"}[b] }
+func (b Body) String() string { return [Bodies]string{"Sol", "Moon"}[b] }
 
 // Kind is how an eclipse is at its greatest.
 type Kind int

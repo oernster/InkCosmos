@@ -21,7 +21,7 @@ const (
 )
 
 const (
-	lightAxis = "times the Sun's brightness"
+	lightAxis = "times Sol's brightness"
 	hotter    = "← hotter"
 	cooler    = "cooler →"
 	widths    = "Their widths, to scale"
@@ -44,7 +44,7 @@ type region struct {
 
 var regions = []region{
 	{"Supergiants", 3.05, 5.15, false}, {"Giants", 5.75, 3.3, false}, {"Main sequence", 1.2, -0.1, false},
-	{"Sun", 3.35, -0.75, true}, {"White dwarfs", 0.2, -5.1, true},
+	{application.SolName, 3.35, -0.75, true}, {"White dwarfs", 0.2, -5.1, true},
 }
 
 // sky draws the stars by class and light, on black since white and yellow

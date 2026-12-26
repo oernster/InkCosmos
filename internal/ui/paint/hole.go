@@ -115,7 +115,7 @@ func (s *sheet) parts(box image.Rectangle, x, y, radius float64) {
 		{"Disc", "falling gas", image.Pt(left, mid-overDisc), canvas.Start, [2]float64{float64(box.Min.X + alongDisc), y - in}},
 		{"Nearest steady orbit", "3 radii out: the disc starts here", image.Pt(left, bottom), canvas.Start, on(steady, 232)},
 		{"Event horizon", "1 radius out: no way back", image.Pt(right, bottom), canvas.End, on(horizon, 305)},
-		{"Schwarzschild radius", "30 km for ten Suns", image.Pt(left, mid+under), canvas.Start, [2]float64{x - radius*onLine, y}},
+		{"Schwarzschild radius", "30 km for 10 Sol", image.Pt(left, mid+under), canvas.Start, [2]float64{x - radius*onLine, y}},
 		{"Singularity", "", image.Pt(right, mid-overHole), canvas.End, [2]float64{x, y}},
 	} {
 		s.tagged(t.name, t.note, t.at, t.side, t.to)

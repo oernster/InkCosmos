@@ -9,7 +9,7 @@ import (
 // for each star that has the stage; what does not is told apart in stageName.
 var (
 	stageAt = [lives.Marks]string{
-		lives.Settled: "starts burning hydrogen", lives.Halfway: "core hydrogen half used", lives.Today: "as old as the Sun today",
+		lives.Settled: "starts burning hydrogen", lives.Halfway: "core hydrogen half used", lives.Today: "as old as Sol today",
 		lives.Spent: "core hydrogen used up", lives.Climbing: "becoming a red giant", lives.Brightest: "helium about to light",
 		lives.Helium: burnsHelium, lives.Burnt: "core helium used up", lives.Shells: twoShells,
 	}

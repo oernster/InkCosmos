@@ -69,7 +69,7 @@ func TestTheShadows(t *testing.T) {
 
 func TestTheNamesOfEclipses(t *testing.T) {
 	t.Parallel()
-	if Sun.String() != "Sun" || Moon.String() != "Moon" || Penumbral.String() != "Penumbral" || Partial.String() != "Partial" {
+	if Sun.String() != "Sol" || Moon.String() != "Moon" || Penumbral.String() != "Penumbral" || Partial.String() != "Partial" {
 		t.Error("the names are the wrong way round")
 	}
 }

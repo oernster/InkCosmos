@@ -28,7 +28,9 @@ type EclipsesPage struct {
 type EclipseRow struct {
 	At                     int
 	Date, Kind, Body, Time string
-	Drawn                  Shadowed
+	// Of is Body as it stands after the kind.
+	Of    string
+	Drawn Shadowed
 }
 
 // Shadowed is what is drawn of an eclipse at its greatest.
@@ -90,7 +92,9 @@ const readMany = "Read about eclipses"
 var general = [eclipses.Bodies]string{"Solar eclipse", "Lunar eclipse"}
 
 // whole names an eclipse.
-func whole(e eclipses.Eclipse) string { return e.Kind.String() + " eclipse of the " + e.Body.String() }
+func whole(e eclipses.Eclipse) string {
+	return e.Kind.String() + " eclipse of " + called(e.Body.String())
+}
 
 // next is the place of the next eclipse to come.
 func (d *Desk) next() int { return d.Shadows.Next(d.ports.Now()) }
@@ -132,12 +136,12 @@ func (d *Desk) Eclipses() EclipsesPage {
 	at := d.page.Eclipses
 	of := d.eclipsesOf(at.Only)
 	p := EclipsesPage{From: d.firstShown(of)}
-	for i, name := range []string{allEclipses, "The Sun", "The Moon"} {
+	for i, name := range []string{allEclipses, solTheSun, "The Moon"} {
 		p.Choices = append(p.Choices, Choice{name, i == at.Only})
 	}
 	for _, i := range of {
 		e := d.Shadows.All[i]
-		p.Rows = append(p.Rows, EclipseRow{At: i, Date: dayOf(e.Date), Kind: e.Kind.String(), Body: e.Body.String(), Time: clockOf(e.Second), Drawn: shadowed(e)})
+		p.Rows = append(p.Rows, EclipseRow{At: i, Date: dayOf(e.Date), Kind: e.Kind.String(), Body: e.Body.String(), Of: "of " + called(e.Body.String()), Time: clockOf(e.Second), Drawn: shadowed(e)})
 	}
 	first, last := d.Shadows.All[0].Date.Year, d.Shadows.All[len(d.Shadows.All)-1].Date.Year
 	p.Note = fmt.Sprintf("%d to %d are listed.", first, last)

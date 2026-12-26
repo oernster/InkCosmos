@@ -111,7 +111,7 @@ func TestADay(t *testing.T) {
 
 func TestNames(t *testing.T) {
 	t.Parallel()
-	for b, want := range map[Body]string{Sun: "Sun", Moon: "Moon", Venus: "Venus", Neptune: "Neptune"} {
+	for b, want := range map[Body]string{Sun: "Sol", Moon: "Moon", Venus: "Venus", Neptune: "Neptune"} {
 		if b.String() != want {
 			t.Errorf("%s, not %s", b, want)
 		}

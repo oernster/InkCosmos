@@ -124,7 +124,7 @@ func (f figure) neutron() {
 	f.star(0, 0, wide, theme.Compact)
 	f.measured(f.at(0, 0), wide*f.r)
 	f.tag("About 10 km", "from the middle to the surface", false, -0.88, -wide/2, 0)
-	f.tag("About 1.4 Suns of mass", "", true, 0.92, 0.25, 0.25)
+	f.tag("About 1.4 times Sol's mass", "", true, 0.92, 0.25, 0.25)
 }
 
 // measured draws a red line with ends from a middle to the left.

@@ -23,11 +23,11 @@ func TestALifeOpensOnTheSunToday(t *testing.T) {
 	d := on(Lives)
 	p := d.Lives()
 	same(t, "the age", p.Heading.Big, "4.58 billion years")
-	same(t, "the stage", p.Heading.Small, "as old as the Sun today")
-	same(t, "the width", p.Title, "As wide as the Sun")
-	same(t, "the mass", p.Masses[0].Name, "1 Sun")
-	same(t, "the masses", p.Masses[0].Of, "4 masses, 0.2 to 40 Suns")
-	same(t, "the figures", values(p.Facts), "Surface: 5,770 K; Brightness: 1 Sun; Mass left: 1 Sun")
+	same(t, "the stage", p.Heading.Small, "as old as Sol today")
+	same(t, "the width", p.Title, "As wide as Sol")
+	same(t, "the mass", p.Masses[0].Name, "1 Sol")
+	same(t, "the masses", p.Masses[0].Of, "4 masses, 0.2 to 40 Sol")
+	same(t, "the figures", values(p.Facts), "Surface: 5,770 K; Brightness: 1 Sol; Mass left: 1 Sol")
 	same(t, "the note", p.Note, "")
 	same(t, "the heats", names(p.Heats), "6,000; 5,000; 4,000; 3,000")
 	same(t, "the light", names(p.Lights), "0.1; 1; 10; 100; 1,000; 10,000")
@@ -37,7 +37,7 @@ func TestALifeOpensOnTheSunToday(t *testing.T) {
 	if at.Class != stars.G || today.Class != stars.G || at.Across-today.Across > 0.01 || today.Across <= 0 || today.Down <= 0 || today.Down >= 1 {
 		t.Errorf("the star is at %+v, the Sun at %+v", at, today)
 	}
-	if math.Abs(p.Pair[0].Width-1) > 1e-6 || p.Pair[1].Width != 1 || p.Pair[1].Name != "The Sun" {
+	if math.Abs(p.Pair[0].Width-1) > 1e-6 || p.Pair[1].Width != 1 || p.Pair[1].Name != "Sol" {
 		t.Errorf("the pair is %+v", p.Pair)
 	}
 	same(t, "the article", d.Article(), "sun (made up)")
@@ -71,7 +71,7 @@ func TestTheStagesOfTheSun(t *testing.T) {
 	p = d.Lives()
 	same(t, "the start", p.Heading.Small, "starts burning hydrogen")
 	same(t, "nothing is earlier", p.Heading.Earlier, false)
-	same(t, "the width", p.Title, "0.9 of the Sun's width")
+	same(t, "the width", p.Title, "0.9 of Sol's width")
 }
 
 // FR-083: a tap on the line of ages, near a stage and away from one.
@@ -102,17 +102,17 @@ func TestChangingTheMass(t *testing.T) {
 	d := on(Lives)
 	d.Mass(0, -1)
 	p := d.Lives()
-	same(t, "the mass", p.Masses[0].Name, "0.2 Suns")
+	same(t, "the mass", p.Masses[0].Name, "0.2 Sol")
 	same(t, "the age", p.Heading.Big, "4.58 billion years")
 	same(t, "there is less", p.Masses[0].Less, false)
 	same(t, "the article", d.Article(), "faint (made up)")
 	d.Mass(0, -1)
-	same(t, "the least mass", d.Lives().Masses[0].Name, "0.2 Suns")
+	same(t, "the least mass", d.Lives().Masses[0].Name, "0.2 Sol")
 	same(t, "the ages", names(p.Ages), "born; 500 billion years; 1,000")
 	d.Mass(0, 1)
 	d.Mass(0, 1)
 	p = d.Lives()
-	same(t, "the next mass", p.Masses[0].Name, "5 Suns")
+	same(t, "the next mass", p.Masses[0].Name, "5 Sol")
 	same(t, "its last age", p.Heading.Big, "110 million years")
 	same(t, "its ages", names(p.Ages), "born; 50 million years; 100")
 	d.Mass(0, 1)
@@ -159,8 +159,8 @@ func TestTwoLives(t *testing.T) {
 	d.Compare()
 	p := d.Lives()
 	same(t, "two show", d.Comparing(), true)
-	same(t, "the second", p.Masses[1].Name+", "+p.Masses[1].Of, "5 Suns, one of 4 masses")
-	same(t, "it has ended", p.Note, "The star of 5 Suns ended at 110 million years.")
+	same(t, "the second", p.Masses[1].Name+", "+p.Masses[1].Of, "5 Sol, one of 4 masses")
+	same(t, "it has ended", p.Note, "The star of 5 Sol ended at 110 million years.")
 	if p.Tracks[1].At != nil || p.Tracks[0].At == nil || p.Pair[1].Width != 0 || p.Compared[0].Of != [2]string{"1", "ended"} || p.Today != nil {
 		t.Errorf("the pair is %+v", p.Pair)
 	}
@@ -171,25 +171,25 @@ func TestTwoLives(t *testing.T) {
 	}
 	p = d.Lives()
 	same(t, "the age of a stage of the second", p.Heading.Big, "95 million years")
-	same(t, "both live", p.Note, "The star of 5 Suns ends at 110 million years in this model.")
+	same(t, "both live", p.Note, "The star of 5 Sol ends at 110 million years in this model.")
 	same(t, "its width", p.Compared[0].Of[1], "110")
 	d.Age(0.2, 0)
-	same(t, "one is not there yet", d.Lives().Note, "The star of 1 Sun forms until 60 million years.")
+	same(t, "one is not there yet", d.Lives().Note, "The star of 1 Sol forms until 60 million years.")
 	d.Mass(1, -1) // over the Sun
-	same(t, "the other's mass is passed over", d.Lives().Masses[1].Name, "0.2 Suns")
+	same(t, "the other's mass is passed over", d.Lives().Masses[1].Name, "0.2 Sol")
 	d.Mass(1, -1)
 	d.Mass(1, 1)
 	d.Mass(0, -1)
-	same(t, "the first passes over none", d.Lives().Masses[0].Name, "0.2 Suns")
+	same(t, "the first passes over none", d.Lives().Masses[0].Name, "0.2 Sol")
 	d.Compare()
-	same(t, "the second stays", d.Lives().Masses[1].Name, "5 Suns")
+	same(t, "the second stays", d.Lives().Masses[1].Name, "5 Sol")
 	d.Alone()
 	same(t, "one shows", d.Comparing(), false)
 	d.Mass(0, 1)
 	d.Mass(0, 1)
 	d.Compare()
-	same(t, "beside a star of 5", d.Lives().Masses[1].Name, "1 Sun")
-	same(t, "the one that ends first", d.Lives().Note, "The star of 5 Suns ends at 110 million years in this model.")
+	same(t, "beside a star of 5", d.Lives().Masses[1].Name, "1 Sol")
+	same(t, "the one that ends first", d.Lives().Note, "The star of 5 Sol ends at 110 million years in this model.")
 }
 
 // FR-006: a life is kept as it stands; one that cannot be is made whole.
@@ -200,17 +200,17 @@ func TestLivesKept(t *testing.T) {
 	d.Compare()
 	d.Keep()
 	rows, _ := d.Bookmarks()
-	same(t, "the first", rows[1].Name, "1 Sun at 4.58 billion years")
-	same(t, "the second", rows[0].Name, "1 Sun with 5 Suns at 4.58 billion years")
+	same(t, "the first", rows[1].Name, "1 Sol at 4.58 billion years")
+	same(t, "the second", rows[0].Name, "1 Sol with 5 Sol at 4.58 billion years")
 	d.Return(1)
 	same(t, "one again", d.Comparing(), false)
 	bad := opened(State{Bookmarks: []Page{{Subject: Lives, Lives: LivesAt{Mass: 41, Also: 39, Age: -4}}}})
 	bad.Return(0)
 	p := bad.Lives()
-	if bad.Comparing() || p.Masses[0].Name != "40 Suns" || p.Heading.Small != "starts burning hydrogen" {
+	if bad.Comparing() || p.Masses[0].Name != "40 Sol" || p.Heading.Small != "starts burning hydrogen" {
 		t.Errorf("it is %s of %s", p.Heading.Small, p.Masses[0].Name)
 	}
-	if text := d.Figures().Body; len(text) < 6 || !strings.Contains(text[2].Text, "Each of the 4 masses") {
+	if text := d.Figures().Body; len(text) < 7 || !strings.Contains(text[3].Text, "Each of the 4 masses") {
 		t.Errorf("the figures say %v", text)
 	}
 }

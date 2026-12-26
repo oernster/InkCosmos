@@ -123,7 +123,7 @@ func (c *chart) system(m application.Map) {
 		c.Spot(around(at, i), Body, int(p.Body))
 	}
 	if m.View == planets.Inner {
-		c.names.name("Sun", theSun)
+		c.names.name(application.SolName, theSun)
 	}
 	for i, p := range m.Planets {
 		c.names.name(p.Name, about[i])

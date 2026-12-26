@@ -96,7 +96,7 @@ type SkyHour struct {
 
 const (
 	overhead   = "The middle is overhead; the ring is the horizon."
-	daylight   = " The Sun is up, so the stars cannot be seen."
+	daylight   = " Sol is up, so the stars cannot be seen."
 	risingNote = "Grey is night. None means not on this day."
 	notToday   = "none"
 	notATime   = "There is no such time of day."
@@ -322,7 +322,7 @@ func (d *Desk) hereAt(b sky.Body, days float64) string {
 	if at.Height > 0 {
 		where = fmt.Sprintf("%.0f° above the horizon", at.Height)
 	}
-	return fmt.Sprintf("At %s the %s is %s when it is greatest. This does not say how much is covered there.", d.place.Name, b, where)
+	return fmt.Sprintf("At %s %s is %s when it is greatest. This does not say how much is covered there.", d.place.Name, called(b.String()), where)
 }
 
 // skyPassage is what is said of the body looked at.

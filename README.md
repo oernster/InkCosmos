@@ -47,11 +47,11 @@ likes to wander through the universe.
 - **Exoplanets:** the planets found in each year and how, their sizes and orbits,
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
-- **Nearby stars:** the stars within 15, 30 or 80 light years around the Sun, seen from
+- **Nearby stars:** the stars within 15, 30 or 80 light years around Sol (the Sun), seen from
   above the Galaxy. Tap one to be told about it or find it by name. The arrows move them
   up to 20,000 years either side of today.
-- **Life of a star:** how a star of any of 85 masses, from a tenth of the Sun's to 300
-  times it, changes in width, heat and brightness from its birth on, beside the Sun.
+- **Life of a star:** how a star of any of 85 masses, from a tenth of Sol's to 300
+  times it, changes in width, heat and brightness from its birth on, beside Sol.
 - **Nebulae:** 172 photographs by kind or by name, from the Horsehead to the Webb
   telescope's Cosmic Cliffs and the first from the Roman telescope. Each has a few
   words and its maker. Any of them fills the screen.
@@ -64,12 +64,12 @@ likes to wander through the universe.
 - **Far future:** ten things to come, from the Earth's oceans boiling away to the last black
   holes, on a line that reaches 10¹⁰⁰ years. Each says whether it is modelled or only
   hypothetical.
-- **Sky from here:** the Sun, the Moon, the planets and the 520 brightest stars over your place
+- **Sky from here:** Sol, the Moon, the planets and the 520 brightest stars over your place
   at any hour from 1900 to 2100 and when each rises and sets. Choose from 64,770 towns
   around the world by the first letters of their names or enter a latitude and longitude.
-- **Eclipses:** all 909 of the Sun and the Moon from 1901 to 2100, starting with the next.
+- **Eclipses:** all 909 of Sol and the Moon from 1901 to 2100, starting with the next.
   Each is drawn at its greatest with how long it lasts and the parts of the world that
-  see it. Once a place is set it says whether the Sun or the Moon is up there.
+  see it. Once a place is set it says whether Sol or the Moon is up there.
 - **Compare** puts two times, two dates or two stars side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.

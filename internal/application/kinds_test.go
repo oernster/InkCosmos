@@ -62,7 +62,7 @@ func TestAClass(t *testing.T) {
 	same(t, "the name", p.Name, "K stars")
 	same(t, "the article", d.Article(), "K stars (made up)")
 	same(t, "the place", p.Place, "6 of 7")
-	if want := []Fact{{Name: "Surface", Value: "3,900 to 5,300 K"}, {Name: "Mass", Value: "0.45 to 0.8 Suns"}, {Name: "Width", Value: "0.7 to 0.96 Suns"}, {Name: "Brightness", Value: "0.08 to 0.6 Suns"}}; !slices.Equal(p.Facts, want) {
+	if want := []Fact{{Name: "Surface", Value: "3,900 to 5,300 K"}, {Name: "Mass", Value: "0.45 to 0.8 Sol"}, {Name: "Width", Value: "0.7 to 0.96 Sol"}, {Name: "Brightness", Value: "0.08 to 0.6 Sol"}}; !slices.Equal(p.Facts, want) {
 		t.Errorf("the figures are %v", p.Facts)
 	}
 	if want := []string{"0.00003%", "0.12%", "0.61%", "3%", "7.6%", "12%", "76%"}; !slices.Equal(p.Shares, want) {
@@ -71,7 +71,7 @@ func TestAClass(t *testing.T) {
 	d.Move(1)
 	p = d.ClassShown()
 	same(t, "the last", p.Name, "M stars")
-	same(t, "its width", p.Facts[2].Value, "up to 0.7 Suns")
+	same(t, "its width", p.Facts[2].Value, "up to 0.7 Sol")
 	if !p.Earlier || p.Later {
 		t.Error("the arrows of the last are wrong")
 	}

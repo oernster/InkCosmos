@@ -48,7 +48,7 @@ func TestTheNearbyStars(t *testing.T) {
 	same(t, "the stars", onMap(p), "Drift, Spark, Frost")
 	same(t, "the key", key(p), "G 0, K 0, M 1, D 1, ? 1")
 	same(t, "the star told of", p.Name, testkit.Frost)
-	same(t, "its figures", values(p.Facts), "Distance: 9 light years; Type: DA2; Magnitude from here: −0.50; Brightness: 0.002 Suns")
+	same(t, "its figures", values(p.Facts), "Distance: 9 light years; Type: DA2; Magnitude from here: −0.50; Brightness: 0.002 Sol")
 	same(t, "how many", p.Listed, "3 stars are listed this near. The list is not complete: faint stars are missing.")
 	same(t, "what a tap does", p.Note, "Where stars overlap, a tap lists them all.")
 	if !p.Reads || p.Words == "" || d.Article() != testkit.Frost+" (made up)" {
@@ -65,7 +65,7 @@ func TestTheNearbyStars(t *testing.T) {
 	d.Reach(2)
 	p = d.Nearby()
 	same(t, "the brighter stars", onMap(p), "Coal, Ember, Sand, Drift")
-	same(t, "how many of how many", p.Listed, "4 of the 8 stars listed: a tenth as bright as the Sun or more. The list is not complete.")
+	same(t, "how many of how many", p.Listed, "4 of the 8 stars listed: a tenth as bright as Sol or more. The list is not complete.")
 	same(t, "a faint one", p.Note, testkit.Frost+" is too faint for this map.")
 	same(t, "a bright one's size", p.Stars[0].Size, 2)
 	if p.Chosen != nil {
@@ -138,7 +138,7 @@ func TestTheStarsMove(t *testing.T) {
 	d.Look(star(t, d, "Drift"))
 	p = d.Nearby()
 	same(t, "one not drawn", p.Note, "Drift has no speed listed, so it is not drawn.")
-	same(t, "its figures", values(p.Facts), "Distance: not known; Type: not known; Magnitude from here: not known; Brightness: 0.2 Suns")
+	same(t, "its figures", values(p.Facts), "Distance: not known; Type: not known; Magnitude from here: not known; Brightness: 0.2 Sol")
 	d.Keep()
 	for range 30 {
 		d.Move(1)

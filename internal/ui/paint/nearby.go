@@ -88,7 +88,7 @@ func (s *sheet) around(at layout.Nearby, of application.NearbyPage) {
 	if grains[0] == g { // further out the dots leave no room to keep clear of
 		names.taken = append(names.taken, marks...)
 	}
-	names.name(application.SunName, sunAt)
+	names.name(application.SolName, sunAt)
 	for i, star := range of.Stars {
 		if star.Named && (of.Chosen == nil || of.Chosen.Name != star.Name) {
 			names.clear(star.Name, marks[i])

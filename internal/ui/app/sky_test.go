@@ -182,7 +182,7 @@ func TestTheSkyAnswers(t *testing.T) {
 	r.sees("pad Enter a date and time [////] in 0")
 	r.types(momentKeys, "210620271230")
 	r.key(momentKeys, "", layout.Enter)
-	r.sees("21 Jun 2027, 12:30, Sun")
+	r.sees("21 Jun 2027, 12:30, Sol")
 	r.does(paint.View, 1)
 	r.sees("rising over " + testkit.Northend + " at 21 Jun 2027")
 	r.does(paint.Orb, int(sky.Jupiter))

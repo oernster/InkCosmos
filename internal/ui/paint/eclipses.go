@@ -20,9 +20,8 @@ func (p *Painter) Eclipses(of application.EclipsesPage, credit string) Drawn {
 	const (
 		choicePx            = 48
 		signX, signs, large = 100, 0.36, 50 // how much of a row a sign's half takes, at most
-		moonPart            = 0.62
-		ring                = 0.78 // of the Sun's width: wider than life, to be seen
-		half, trim          = 96, 5
+		ring                = 0.78          // of the Sun's width: wider than life, to be seen
+		half, trim          = 96, 6
 		baseDown, apart     = 18, 20
 	)
 	s, at := p.sheet(), p.g.Eclipses
@@ -34,7 +33,8 @@ func (p *Painter) Eclipses(of application.EclipsesPage, credit string) Drawn {
 		x, y := float64(r.Min.X+signX), float64(r.Min.Y+r.Dy()/2)
 		reach := math.Min(float64(r.Dy())*signs, large)
 		if e.Drawn.Moon {
-			s.moonIn(image.Rect(int(x)-half, r.Min.Y+trim, int(x)+half, r.Max.Y-trim), x, y, y+e.Drawn.Up*reach*moonPart, reach*moonPart, e.Drawn)
+			box := image.Rect(int(x)-half, r.Min.Y+trim, int(x)+half, r.Max.Y-trim)
+			s.moonIn(box, x, wholeShadow(box, e.Drawn), signEdge, e.Drawn)
 		} else {
 			if e.Drawn.Kind != eclipses.Partial && e.Drawn.Size < 1 {
 				e.Drawn.Size = ring
@@ -45,7 +45,7 @@ func (p *Painter) Eclipses(of application.EclipsesPage, credit string) Drawn {
 		s.label(e.Date, r.Min.X+at.DateX, base, at.KindX-at.DateX-apart, at.Px, canvas.SansBold, canvas.Start)
 		kind := e.Kind + ", " + e.Body
 		if s.g.Wide() {
-			kind = e.Kind + ", of the " + e.Body
+			kind = e.Kind + ", " + e.Of
 		}
 		s.label(kind, r.Min.X+at.KindX, base, at.TimeX-at.KindX-s.StyledWidth(e.Time, at.Px, canvas.Sans)-apart, at.Px, canvas.Sans, canvas.Start)
 		s.StyledText(e.Time, r.Min.X+at.TimeX, base, at.Px, canvas.Sans, theme.Black, canvas.End)
@@ -65,7 +65,7 @@ func (p *Painter) Eclipse(of application.EclipsePage, credit, says string) Drawn
 	s.head(application.Eclipses)
 	s.Panel(at.Box, 0, ruleWidth, theme.White, theme.Black)
 	if of.Drawn.Moon {
-		s.moonLarge(at, of.Drawn)
+		s.moonLarge(at.Box, of.Drawn)
 	} else {
 		s.sunLarge(at.Box, of.Drawn)
 	}
@@ -169,77 +169,90 @@ func (s *sheet) sunLarge(box image.Rectangle, of application.Shadowed) {
 	}
 	mx, my := int(x), int(y)
 	s.StyledText(moonName, mx, my-nameUp, namePx, canvas.SansBold, theme.White, canvas.Middle)
-	s.StyledText("the Sun is behind it:", mx, my+firstDown, layout.LabelPx, canvas.Sans, theme.White, canvas.Middle)
+	s.StyledText("Sol is behind it:", mx, my+firstDown, layout.LabelPx, canvas.Sans, theme.White, canvas.Middle)
 	s.StyledText("the yellow ring is its edge", mx, my+secondDown, layout.LabelPx, canvas.Sans, theme.White, canvas.Middle)
 }
 
-const moonName = "The Moon"
+const (
+	moonName   = "The Moon"
+	inItsPlace = "Moon" // on its own disc, where the room is small
+)
 
-// moonIn draws the Moon at x, y, r half its width, in the Earth's shadow whose
-// middle is at x, shadow; all of it within box.
-func (s *sheet) moonIn(box image.Rectangle, x, y, shadow, r float64, of application.Shadowed) {
-	const line, edge = 3, 5
+// theShadow is where the Moon and the Earth's shadow go: r is half the Moon's
+// width, moon and middle are how far down the Moon's middle and the shadow's are.
+type theShadow struct{ r, moon, middle float64 }
+
+// wholeShadow makes the whole of the Earth's shadow, with the Moon beside or in it,
+// as tall as box.
+func wholeShadow(box image.Rectangle, of application.Shadowed) theShadow {
+	const both = 2
+	// How far the drawing reaches over and under the shadow's middle, in halves of
+	// the Moon's width.
+	over, under := math.Max(of.Part, of.Up+1), math.Max(of.Part, 1-of.Up)
+	r := float64(box.Dy()) / (over + under)
+	middle := float64(box.Min.Y+box.Max.Y)/both + (over-under)*r/both
+	return theShadow{r, middle - of.Up*r, middle}
+}
+
+const (
+	signEdge = 3
+	pageEdge = 5
+)
+
+// moonIn draws the Moon, its middle at x, in the Earth's shadow, all within box.
+func (s *sheet) moonIn(box image.Rectangle, x float64, at theShadow, edge float64, of application.Shadowed) {
+	const line = 2
 	s.Paint(box, func(px, py float64) (color.RGBA, bool) {
-		switch far := math.Hypot(px-x, py-shadow); {
-		case far > of.Part*r:
+		switch far := math.Hypot(px-x, py-at.middle); {
+		case far > of.Part*at.r:
 			return theme.White, false
-		case far > of.Part*r-line, far <= of.Full*r && far > of.Full*r-line:
+		case far > of.Part*at.r-line, far <= of.Full*at.r && far > of.Full*at.r-line:
 			return theme.Black, true
-		case far > of.Full*r:
+		case far > of.Full*at.r:
 			return theme.PartShadow, true
 		}
 		return theme.FullShadow, true
 	})
-	s.dot(x, y, r, edge, theme.White)
-	inside := r - edge
-	s.Paint(squareAt(x, y, inside), func(px, py float64) (color.RGBA, bool) {
-		return theme.Covered, math.Hypot(px-x, py-y) < inside && math.Hypot(px-x, py-shadow) < of.Full*r
+	s.dot(x, at.moon, at.r, edge, theme.White)
+	inside := at.r - edge
+	s.Paint(squareAt(x, at.moon, inside), func(px, py float64) (color.RGBA, bool) {
+		return theme.Covered, math.Hypot(px-x, py-at.moon) < inside && math.Hypot(px-x, py-at.middle) < of.Full*at.r
 	})
 }
 
 // moonLarge is moonIn on a page of its own with its parts named.
-func (s *sheet) moonLarge(at layout.Eclipse, of application.Shadowed) {
+func (s *sheet) moonLarge(page image.Rectangle, of application.Shadowed) {
 	const (
-		halves                = 2.0
-		edge, clear           = 2, 24
-		moonDown              = 14
-		namePx, shadowPx, cap = 46, layout.ChoicePx, 31
-		fullIn, foot          = 60, 34
-		diagonal              = math.Sqrt2 / 2
+		halves           = 2.0
+		clear            = 26
+		namePx, shadowPx = 46, layout.ChoicePx
+		capPart          = 0.73 // how tall a capital is beside its size
+		apart            = 1.4  // from the shadow's middle to a Moon that leaves it free
 	)
-	box := at.Box.Inset(edge)
-	x, y, half := float64(box.Min.X+box.Dx()/2), float64(box.Min.Y+box.Dy()/2), float64(box.Dy())/halves
-	up := math.Abs(of.Up)
-	r := math.Min(at.Moon, (half-clear)/(up/halves+1))
-	shift := of.Up * r / halves
-	shadow := y + shift
-	s.moonIn(box, x, y-shift, shadow, r, of)
-	s.shrunk(moonName, image.Pt(int(x), int(y-shift)+moonDown), int(halves*r)-clear, canvas.SansBold, canvas.Middle, namePx, layout.LeastPx)
+	box := page.Inset(clear)
+	x, at := float64(box.Min.X+box.Dx()/2), wholeShadow(box, of)
+	s.moonIn(box, x, at, pageEdge, of)
 
-	// The shadows' names go on the side away from the Moon while they have room
-	// there: far is a baseline so far from the shadow's middle.
-	far := func(by float64) int {
-		if of.Up < 0 {
-			return int(shadow-by) + cap
+	// Each name is about the height y, as large as fits in room.
+	name := func(words string, y, room float64, from int, ink color.Color) {
+		px := from
+		for px > layout.LeastPx && s.StyledWidth(words, px, canvas.SansBold) > int(room) {
+			px--
 		}
-		return int(shadow + by)
+		s.StyledText(words, int(x), int(y+capPart*float64(px)/halves), px, canvas.SansBold, ink, canvas.Middle)
 	}
-	room := half - math.Abs(shift) // from the shadow's middle to the box's edge
-	full, part := of.Full*r, of.Part*r
-	name := func(words string, x, y int, ink color.Color) {
-		s.StyledText(words, x, y, shadowPx, canvas.SansBold, ink, canvas.Middle)
+	name(inItsPlace, at.moon, halves*at.r-clear, namePx, theme.Black)
+
+	// The shadows' names go on the side away from the Moon.
+	away, up := math.Copysign(at.r, of.Up), math.Abs(of.Up)
+	full := 0.0
+	if up < apart {
+		full = (1 - up + of.Full) / halves
 	}
-	if full < room {
-		name(fullShadow, int(x), far(full-fullIn), theme.White)
-	} else {
-		name(fullShadow, int(x), int(shadow)+moonDown, theme.White)
-	}
-	if by := math.Min((full+part)/halves+moonDown, room-foot); by-cap > full {
-		name(partShadow, int(x), far(by), theme.Black)
-		return
-	}
-	off := (full + part) / halves * diagonal
-	name(partShadow, int(x-off), int(shadow-math.Copysign(off, of.Up))+moonDown, theme.Black)
+	across := func(far, part float64) float64 { return halves * at.r * math.Sqrt(part*part-far*far) }
+	name(fullShadow, at.middle+away*full, across(full, of.Full)-clear, shadowPx, theme.White)
+	part := (of.Full + of.Part) / halves
+	name(partShadow, at.middle+away*part, across(part, of.Part)-clear, shadowPx, theme.Black)
 }
 
 const (

@@ -59,7 +59,7 @@ const (
 	holesNote   = "Event horizons, to scale, for black holes that do not spin."
 	// OrbitName is Neptune's path beside the black holes, OrbitScale how it is
 	// drawn and HoleTooSmall and HoleWithin what is said of ours.
-	OrbitName    = "Neptune's path round the Sun,"
+	OrbitName    = "Neptune's path round Sol,"
 	OrbitScale   = "at the same scale"
 	HoleTooSmall = "too small to see here:"
 	HoleWithin   = "less than Mercury's path"
@@ -275,7 +275,7 @@ func (d *Desk) GalaxyMap() MapPage {
 func (d *Desk) Quasar() QuasarPage {
 	return QuasarPage{
 		Views: d.galaxiesViews(), Parts: quasarParts, Note: quasarNote, Title: quasarTitle, Words: d.Book.Galaxies[QuasarTold].Text(), First: firstQuasar,
-		Facts: []Fact{{Name: distanceName, Value: lightYears(quasarAway)}, {Name: "Black hole", Value: large(quasarMass, few) + " Suns"}}, Photographs: d.Gallery().Cells,
+		Facts: []Fact{{Name: distanceName, Value: lightYears(quasarAway)}, {Name: "Black hole", Value: large(quasarMass, few) + inSol}}, Photographs: d.Gallery().Cells,
 	}
 }
 
@@ -286,7 +286,7 @@ func (d *Desk) Holes() HolesPage {
 	}
 	for _, g := range []galaxies.Giant{galaxies.Greatest, galaxies.OfM87, galaxies.Ours} {
 		p.Sizes = append(p.Sizes, HoleSize{g.Name, g.Radius() / galaxies.Greatest.Radius()})
-		p.Facts = append(p.Facts, Fact{Name: g.Name, Value: large(g.Suns, few) + " Suns", Under: "radius " + figure(g.Radius(), few) + " times the Earth to Sun distance"})
+		p.Facts = append(p.Facts, Fact{Name: g.Name, Value: large(g.Suns, few) + inSol, Under: "radius " + figure(g.Radius(), few) + " times the Earth to Sol distance"})
 	}
 	return p
 }

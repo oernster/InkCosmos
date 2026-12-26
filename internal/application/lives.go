@@ -81,20 +81,20 @@ const (
 	widthName   = "Width"
 	massName    = "Mass"
 	bothAges    = "two stars at one age"
-	inSuns      = "Width, brightness and mass in Suns"
+	inSuns      = "Width, brightness and mass: Sol is 1"
 	endedWord   = "ended"
 	notYetWord  = "not yet"
 )
 
-// TodayName is what the Sun's own mark is called; TooSmall stands where one of
+// TodayName is what Sol's own mark is called; TooSmall stands where one of
 // the two drawn is too small to be seen.
 const (
-	TodayName = "The Sun today"
+	TodayName = "Sol today"
 	TooSmall  = "The small one is not to scale."
 )
 
-// suns writes a number of Suns.
-func suns(v float64, figures int) string { return of(figure(v, figures), "Sun") }
+// suns writes a width, a brightness or a mass beside Sol's.
+func suns(v float64, figures int) string { return figure(v, figures) + inSol }
 
 // showing are the tracks showing; tracksOf those of l.
 func (d *Desk) showing() []lives.Track { return d.tracksOf(d.page.Lives) }

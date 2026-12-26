@@ -56,7 +56,7 @@ type PlaceRow struct{ Name, In string }
 
 const (
 	placeTitle   = "Where are you?"
-	placePurpose = "InkCosmos draws the sky over your place and tells when the Sun, the Moon and the planets rise and set there. Enter the start of your town's name."
+	placePurpose = "InkCosmos draws the sky over your place and tells when " + solTheSun + ", the Moon and the planets rise and set there. Enter the start of your town's name."
 	placeNote    = "Your place stays on this tablet. Cities: GeoNames, CC BY 4.0."
 	placeNow     = "Your place: %s"
 	noCity       = "No city has a word starting with %s."

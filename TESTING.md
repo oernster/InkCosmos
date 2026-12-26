@@ -87,7 +87,8 @@ must hold every letter, those of every town included.
 `cmd/screenshot` compares 63 screens in both layouts with their golden images,
 a plain stand-in in the photographs' places.
 
-`tests/structural` runs the shared guards over this tree. The guards' own tests
+`tests/structural` reads every word of the atlas's own, which may call our star the Sun
+in four places alone, then runs the shared guards over this tree. The guards' own tests
 plant a violation for each.
 
 ## What the tests never do

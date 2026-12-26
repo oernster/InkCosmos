@@ -114,13 +114,13 @@ const (
 	// AsWide stands beside the Earth and a white dwarf (FR-134).
 	Dwarf  = "A white dwarf"
 	World  = "Earth"
-	AsWide = "About as wide as the Earth. The Sun is 109 times wider: too wide for this page."
+	AsWide = "About as wide as the Earth. Sol is 109 times wider: too wide for this page."
 	// Unscaled stands on a star's life.
 	Unscaled = "Not to scale."
 )
 
 // StoryRows are what stands over each row of a star's life.
-var StoryRows = []string{"Every star begins", "Then a star of up to about 8 Suns", "Or a heavier one"}
+var StoryRows = []string{"Every star begins", "Then a star of up to about 8 times Sol's mass", "Or a heavier one"}
 
 // usableKinds is k without what the guide does not have.
 func (d *Desk) usableKinds(k KindsAt) KindsAt {

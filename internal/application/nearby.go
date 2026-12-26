@@ -62,7 +62,6 @@ const (
 	// KeyNote explains the key's letters, Centre the way the map faces.
 	KeyNote = "D is a white dwarf; ? is not listed. The hottest are B, the coolest M."
 	Centre  = "↑ centre of the Galaxy"
-	SunName = "Sun"
 )
 
 // NearbyPage is the map (FR-100, FR-104) with one star told about (FR-101).
@@ -206,7 +205,7 @@ func across(at stars.Vec, far float64) (right, down float64) { return -at[1] / f
 func (m mapped) said(r reach) string {
 	out := fmt.Sprintf("%s are listed this near. The list is not complete: faint stars are missing.", of(Count(m.listed), "star"))
 	if r.least > 0 {
-		out = fmt.Sprintf("%s of the %s listed: a tenth as bright as the Sun or more. The list is not complete.", Count(len(m.spots)), of(Count(m.listed), "star"))
+		out = fmt.Sprintf("%s of the %s listed: a tenth as bright as Sol or more. The list is not complete.", Count(len(m.spots)), of(Count(m.listed), "star"))
 	}
 	if m.left > 0 {
 		out += fmt.Sprintf(" Left out, as their speed is not listed: %s.", Count(m.left))

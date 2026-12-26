@@ -38,7 +38,7 @@ func TestTheListOfEclipses(t *testing.T) {
 	listed(t, d, "10 January 2027", 6)
 	same(t, "the note", p.Note, "The next ones. 2020 to 2027 are listed.")
 	r := p.Rows[p.From]
-	if r.At != sunWhole || r.Kind != "Total" || r.Body != "Sun" || r.Time != "10:07 UT" || r.Drawn.Moon || r.Drawn.Size != 1.05 {
+	if r.At != sunWhole || r.Kind != "Total" || r.Body != "Sol" || r.Of != "of Sol" || r.Time != "10:07 UT" || r.Drawn.Moon || r.Drawn.Size != 1.05 {
 		t.Errorf("the first is %+v", r)
 	}
 	same(t, "a time just before midnight", p.Rows[sunRing].Time, "23:59 UT")
@@ -54,7 +54,7 @@ func TestTheListOfEclipses(t *testing.T) {
 	listed(t, d, "20 July 2027", 6)
 	d.Of(2)
 	listed(t, d, "5 July 2027", 3) // none of the Moon's is as late
-	if c := d.Eclipses().Choices; len(c) != 3 || !c[2].On || c[0].On || c[1].Name != "The Sun" {
+	if c := d.Eclipses().Choices; len(c) != 3 || !c[2].On || c[0].On || c[1].Name != "Sol (the Sun)" {
 		t.Errorf("the choices are %v", c)
 	}
 	d.From(1)
@@ -68,12 +68,12 @@ func TestOneEclipse(t *testing.T) {
 	t.Parallel()
 	const eyes = "Never look at the Sun without proper eclipse glasses."
 	for i, want := range []struct{ date, kind, facts, where, warning, read, article string }{
-		{"1 March 2020", "Partial eclipse of the Sun", "Greatest at: 07:00 UT; Covered at most: 50% of its width", "Partial in: Farlands.", eyes, "Read about eclipses", "Solar eclipse"},
+		{"1 March 2020", "Partial eclipse of Sol", "Greatest at: 07:00 UT; Covered at most: 50% of its width", "Partial in: Farlands.", eyes, "Read about eclipses", "Solar eclipse"},
 		{"10 December 2026", "Penumbral eclipse of the Moon", "Greatest at: 03:00 UT; In part shadow for: 3 h 0 min", "Seen from: Farlands.", "", "Read about it", "December 2026 lunar eclipse"},
-		{"10 January 2027", "Total eclipse of the Sun", "Greatest at: 10:07 UT; All covered for: 2 min 5 s", "Total in: Nearlands. Partial in: Farlands, northern Nearlands.", eyes, "Read about it", "Solar eclipse of January 10, 2027"},
+		{"10 January 2027", "Total eclipse of Sol", "Greatest at: 10:07 UT; All covered for: 2 min 5 s", "Total in: Nearlands. Partial in: Farlands, northern Nearlands.", eyes, "Read about it", "Solar eclipse of January 10, 2027"},
 		{"24 January 2027", "Total eclipse of the Moon", "Greatest at: 05:00 UT; Total for: 1 h 0 min; Partial or total: 3 h 20 min", "", "", "Read about it", "January 2027 lunar eclipse"},
 		{"5 July 2027", "Partial eclipse of the Moon", "Greatest at: 06:00 UT; Partial for: 25 min", "Seen from: Nearlands.", "", "Read about eclipses", "Lunar eclipse"},
-		{"20 July 2027", "Annular eclipse of the Sun", "Greatest at: 23:59 UT; A ring for: 45 s", "Annular in: Farlands. Partial in: Nearlands.", eyes, "Read about eclipses", "Solar eclipse"},
+		{"20 July 2027", "Annular eclipse of Sol", "Greatest at: 23:59 UT; A ring for: 45 s", "Annular in: Farlands. Partial in: Nearlands.", eyes, "Read about eclipses", "Solar eclipse"},
 	} {
 		d := on(Eclipses)
 		if _, ok := d.EclipseShown(); ok {

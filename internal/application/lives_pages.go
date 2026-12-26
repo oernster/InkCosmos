@@ -70,7 +70,7 @@ func (d *Desk) oneLife(p *LivesPage, t lives.Track, line axis) {
 	for _, s := range t.Stages {
 		p.Stages = append(p.Stages, line.along(s.Age))
 	}
-	p.Pair = [2]StarDrawn{{"This star", q.Width, stars.ClassOf(q.Surface)}, {"The Sun", lives.Sun.Width, stars.ClassOf(lives.Sun.Surface)}}
+	p.Pair = [2]StarDrawn{{"This star", q.Width, stars.ClassOf(q.Surface)}, {SolName, lives.Sun.Width, stars.ClassOf(lives.Sun.Surface)}}
 	p.Title, p.Words = asWide(q.Width), d.passage().Text()
 	p.Facts = []Fact{
 		{Name: surfaceName, Value: figure(q.Surface, few) + " K"},
@@ -88,11 +88,11 @@ const wideTo = 2
 func asWide(width float64) string {
 	switch v := rounded(width, wideTo); {
 	case v == 1:
-		return "As wide as the Sun"
+		return "As wide as Sol"
 	case v < 1:
-		return figure(v, wideTo) + " of the Sun's width"
+		return figure(v, wideTo) + " of Sol's width"
 	}
-	return figure(width, wideTo) + " times the Sun's width"
+	return figure(width, wideTo) + " times Sol's width"
 }
 
 // modelStops says what the end of a track is not (FR-084).

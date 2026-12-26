@@ -59,6 +59,7 @@ Out of scope (decided, not deferred):
 | Model | The flat ΛCDM model of the universe with the Planck 2018 figures |
 | Epoch | A named stretch of cosmic history, with its start and end |
 | Redshift | How much light has been stretched by expansion since it left |
+| Sol | The star we call the Sun, as the atlas names it (FR-014); this document says the Sun |
 | au | The mean distance of the Earth from the Sun, 149,597,870.7 km |
 | Parsec (pc) | 3.26156 light years |
 | Track | One model star's changes from its birth to where its model stops |
@@ -233,6 +234,13 @@ If an article is not kept and cannot be fetched, then InkCosmos shall say on the
 page whether Wi-Fi is needed, Wikipedia is busy or it has no such article.
 Acceptance: with the network off, the page says that Wi-Fi is needed to read it
 the first time.
+
+**FR-014 Sol** (Must)
+InkCosmos shall call our star Sol wherever the words are its own, since every star is
+somebody's sun. The eclipse list, the place page, the Solar System's distances and About
+this data say that Sol is the Sun. The articles, the sentences taken from them and the
+warning about eclipse glasses say the Sun.
+Acceptance: no other words of the atlas name the Sun.
 
 ### 3.2 Phase 1: Cosmic history
 
@@ -707,14 +715,15 @@ Acceptance: the first opening shows it; no place is assumed.
 **FR-180 Eclipses listed** (Must)
 InkCosmos shall list the eclipses of the Sun and the Moon from 1901 to 2100 from
 NASA's tables, starting with the next one, each with its date, kind and greatest
-time in universal time, with arrows to those before and after. The reader can list
+time in universal time, with arrows to those before and after. The Moon and
+both of the Earth's shadows are drawn whole. The reader can list
 those of the Sun or of the Moon alone or start the list at a date.
 Acceptance: 2 August 2027 is a total eclipse of the Sun; a date outside the years
 held is refused, saying which are held.
 
 **FR-181 One eclipse** (Must)
 When the reader taps an eclipse, InkCosmos shall draw it at its greatest time
-(the Sun and Moon; for an eclipse of the Moon, the Earth's shadow) with how long it lasts and the parts
+(the Sun and Moon; for an eclipse of the Moon, the whole of the Earth's shadow) with how long it lasts and the parts
 of the world NASA names for it. On an eclipse of the Sun it warns never to look at the Sun
 without proper eclipse glasses.
 Acceptance: golden images of a total, a partial and an annular eclipse.
@@ -854,6 +863,7 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-011 | `infrastructure/sources`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
 | FR-012 | `application`: `TestTheArticle`; `ui/app`: `TestReading`; the shared `reading` and `library` tests |
 | FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
+| FR-014 | `tests/structural`: `TestOurStarIsCalledSol`; the golden images |
 | FR-020 | `domain/cosmos`: `TestFiguresAtATime`, `TestTheLineOfTime`; the golden images |
 | FR-021 | `domain/cosmos`: `TestEpochsFollowOneAnother`; `application`: `TestTheHistoryAtATime`; the golden images |
 | FR-022 | `application`: `TestATapOnTheCharts`; `ui/app`: `TestTheHistory` |
@@ -920,8 +930,8 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-164 | `domain/sky`: `TestWhereThingsStand`, `TestTheMoonsLight`; `application`: `TestTheSkyNow`, `TestHowTheSkyIsDrawn`; `infrastructure/packed`: `TestTheSkyAgreesWithHorizons`, `TestTheNightBuiltIn`; `ui/app`: `TestTheSkyAnswers`; `tests/fit`: `TestTheSkyFits`; the golden images |
 | FR-165 | `domain/sky`: `TestADay`; `application`: `TestRisingAndSetting`, `TestDaysOutOfTheOrdinary`; `infrastructure/packed`: `TestRisingAndSettingAgreeWithAnAlmanac`; the golden images |
 | FR-166 | `application`: `TestChoosingACity`; `ui/app`: `TestAPlaceIsAskedFor`; the golden images |
-| FR-180 | `domain/eclipses`: `TestTheEclipsesInOrder`, `TestTheNextEclipse`; `application`: `TestTheListOfEclipses`, `TestTurningThroughTheEclipses`, `TestADateOfEclipses`; `infrastructure/sources`: `TestReadingEclipses`; `infrastructure/packed`: `TestTheEclipsesBuiltIn`; `ui/app`: `TestTheEclipses` |
-| FR-181 | `domain/eclipses`: `TestTheShadows`; `application`: `TestOneEclipse`; `infrastructure/sources`: `TestEclipsesWithAnArticle`; `tests/fit`: `TestTheEclipsesFit`; the golden images |
+| FR-180 | `domain/eclipses`: `TestTheEclipsesInOrder`, `TestTheNextEclipse`; `application`: `TestTheListOfEclipses`, `TestTurningThroughTheEclipses`, `TestADateOfEclipses`; `infrastructure/sources`: `TestReadingEclipses`; `infrastructure/packed`: `TestTheEclipsesBuiltIn`; `ui/app`: `TestTheEclipses`; `ui/paint`: `TestTheShadowIsWhole` |
+| FR-181 | `domain/eclipses`: `TestTheShadows`; `ui/paint`: `TestTheShadowIsWhole`; `application`: `TestOneEclipse`; `infrastructure/sources`: `TestEclipsesWithAnArticle`; `tests/fit`: `TestTheEclipsesFit`; the golden images |
 | FR-182 | `application`: `TestAnEclipseFromThePlace`; `tests/fit`: `TestThePlacesFit`; the golden images |
 | NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 1.2 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |

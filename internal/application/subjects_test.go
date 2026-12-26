@@ -182,8 +182,8 @@ func TestTheSolarSystem(t *testing.T) {
 	if p.Heading.Big != "25 Dec 2026" || len(p.Maps[0].Planets) != 4 || !p.Views[0].On || p.Views[1].On {
 		t.Errorf("opens on %s with %d planets", p.Heading.Big, len(p.Maps[0].Planets))
 	}
-	same(t, "the Earth", values(p.Facts), "To the Sun: 150 million km; Sunlight takes: 8.3 minutes")
-	same(t, "its line", p.Maps[0].Line, "Earth: 150 million km to the Sun")
+	same(t, "the Earth", values(p.Facts), "To Sol, the Sun: 150 million km; Sol's light takes: 8.3 minutes")
+	same(t, "its line", p.Maps[0].Line, "Earth: 150 million km to Sol")
 	d.View(outer)
 	p = d.Solar()
 	m := p.Maps[0]
@@ -194,7 +194,7 @@ func TestTheSolarSystem(t *testing.T) {
 	if r := math.Hypot(n.At[0]-m.Sun[0], n.At[1]-m.Sun[1]) * m.View.Reach() / planets.AU; math.Abs(r-30) > 1e-3 {
 		t.Errorf("Neptune is drawn %v au from the Sun", r)
 	}
-	if got := values(p.Facts); !strings.HasPrefix(got, "To the Sun: 4.49 billion km; To Earth: 4.") || !strings.HasSuffix(got, " hours") {
+	if got := values(p.Facts); !strings.HasPrefix(got, "To Sol, the Sun: 4.49 billion km; To Earth: 4.") || !strings.HasSuffix(got, " hours") {
 		t.Errorf("Neptune is %s", got)
 	}
 }
@@ -332,7 +332,7 @@ func TestTheDatePad(t *testing.T) {
 		t.Errorf("two dates: %d maps", len(s.Maps))
 	}
 	d.Choose(planets.Mars)
-	if l := d.Solar().Maps[0].Line; !strings.HasPrefix(l, "Mars: 224 million km to the Sun, ") || !strings.HasSuffix(l, " km to the Earth") {
+	if l := d.Solar().Maps[0].Line; !strings.HasPrefix(l, "Mars: 224 million km to Sol, ") || !strings.HasSuffix(l, " km to the Earth") {
 		t.Errorf("Mars's line is %q", l)
 	}
 }

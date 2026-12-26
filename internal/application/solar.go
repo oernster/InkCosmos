@@ -201,9 +201,9 @@ func (d *Desk) solarFacts(s SolarAt) []Fact {
 		return []Fact{wide(planets.Pluto.String(), planets.PlutoHalf), wide(charonName, planets.CharonHalf)}
 	}
 	k := d.System.Known(s.Planet, s.Date)
-	toSun := Fact{Name: "To the Sun", Value: kilometres(k.Sun)}
+	toSun := Fact{Name: "To Sol, the Sun", Value: kilometres(k.Sun)}
 	if s.Planet == planets.Earth {
-		return []Fact{toSun, {Name: "Sunlight takes", Value: taking(k.Light)}}
+		return []Fact{toSun, {Name: "Sol's light takes", Value: taking(k.Light)}}
 	}
 	return []Fact{toSun, {Name: "To Earth", Value: kilometres(k.Earth)}, {Name: "Light takes", Value: taking(k.Light)}}
 }
@@ -231,7 +231,7 @@ func (d *Desk) mapOf(date planets.Date) Map {
 		m.Sun, m.Belt = s.View.Placed(planets.Vec{}), s.View.Belt()
 	}
 	k := d.System.Known(s.Planet, date)
-	m.Line = s.Planet.String() + ": " + kilometres(k.Sun) + " to the Sun"
+	m.Line = s.Planet.String() + ": " + kilometres(k.Sun) + " to Sol"
 	if s.Planet != planets.Earth {
 		m.Line += ", " + kilometres(k.Earth) + " to the Earth"
 	}

@@ -108,7 +108,7 @@ func TestAQuasar(t *testing.T) {
 		t.Errorf("the parts are %+v", p.Parts)
 	}
 	same(t, "its words", strings.Contains(p.Words, QuasarTold), true)
-	same(t, "its black hole", p.Facts[1].Value, "900 million Suns")
+	same(t, "its black hole", p.Facts[1].Value, "900 million Sol")
 	same(t, "its article", d.Article(), QuasarTold+" (made up)")
 	same(t, "the credit", strings.Contains(d.Credit(), "Hubble"), true)
 	d.Look(p.Photographs[1].At)
@@ -126,7 +126,7 @@ func TestTheGreatBlackHoles(t *testing.T) {
 	t.Parallel()
 	d := onView(GreatHoles)
 	p := d.Holes()
-	same(t, "M87*", p.Facts[1], Fact{Name: "M87*", Value: "6.5 billion Suns", Under: "radius 128 times the Earth to Sun distance"})
+	same(t, "M87*", p.Facts[1], Fact{Name: "M87*", Value: "6.5 billion Sol", Under: "radius 128 times the Earth to Sol distance"})
 	same(t, "the greatest", p.Sizes[0].Part, 1.)
 	if len(p.Sizes) != 3 || p.Orbit <= 0 || p.Orbit >= p.Sizes[1].Part {
 		t.Errorf("the sizes are %+v beside an orbit of %v", p.Sizes, p.Orbit)

@@ -19,9 +19,7 @@ type Eclipses struct {
 type Eclipse struct {
 	Box     image.Rectangle
 	Caption Said
-	// Moon is half the width the Moon is drawn at in the Earth's shadow.
-	Moon float64
-	Date Said
+	Date    Said
 	// Kind goes under the date, else at the end of its line.
 	Kind   Said
 	Beside bool
@@ -61,11 +59,11 @@ func (g *Geometry) eclipses(x, room, rows int) Eclipses {
 }
 
 func (g *Geometry) wideEclipses(side Column) {
-	const rows, atEnd = 8, 20
+	const rows, atEnd = 6, 20
 	g.Eclipses = g.eclipses(Margin, g.Room(), rows)
 	g.Eclipses.DateX, g.Eclipses.KindX, g.Eclipses.TimeX, g.Eclipses.Px = 230, 860, g.Room()-atEnd, ReadPx
 	e := Eclipse{
-		Box: rect(40, 150, 1290, 1140), Caption: Said{image.Pt(40, 1346), 1290, Size{LabelPx, 0, 1}}, Moon: 150,
+		Box: rect(40, 150, 1290, 1140), Caption: Said{image.Pt(40, 1346), 1290, Size{LabelPx, 0, 1}},
 		Date: Said{image.Pt(side.X, 206), side.Room, Size{NamePx, 0, 1}}, Kind: Said{image.Pt(side.X, 276), side.Room, Size{48, 0, 1}}, FactsY: 366,
 		Down: 16, WarningDown: 22, Sizes: []Size{{ChoicePx, 54, 10}, {AxisPx, 46, 10}, {LeastPx, 38, 10}},
 	}
@@ -78,7 +76,7 @@ func (g *Geometry) tallEclipses(side Column) {
 	g.Eclipses = g.eclipses(side.X, side.Room, rows)
 	g.Eclipses.DateX, g.Eclipses.KindX, g.Eclipses.TimeX, g.Eclipses.Px = 230, 760, side.Room-atEnd, 46
 	e := Eclipse{
-		Box: rect(60, 150, 1500, 900), Caption: Said{image.Pt(60, 1098), 1500, Size{38, 0, 1}}, Moon: 116,
+		Box: rect(60, 150, 1500, 900), Caption: Said{image.Pt(60, 1098), 1500, Size{38, 0, 1}},
 		Date: Said{image.Pt(side.X, 1184), 800, Size{58, 0, 1}}, Kind: Said{image.Pt(side.X+side.Room, 1184), 700, Size{LongPx, 0, 1}}, Beside: true, FactsY: 1274,
 		Down: 16, WarningDown: 22, Sizes: []Size{{LongPx, LongStep, 6}, {AxisPx, 46, 6}, {LeastPx, 38, 6}},
 	}
