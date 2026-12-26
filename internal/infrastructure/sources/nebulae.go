@@ -26,8 +26,9 @@ var (
 )
 
 // Entry is a nebula as the list names it: File is another file of Wikimedia
-// Commons than the article's main picture and Maker the part of what that file
-// says of its maker that names them, both empty where nothing needs saying.
+// Commons than the article's main picture and Maker the parts of what that file
+// says of its maker that name them, with a comma between them; both are empty
+// where nothing needs saying.
 type Entry struct {
 	Name, Article string
 	Revision      int64
@@ -86,7 +87,7 @@ func (m Nebulae) make(ctx context.Context, e Entry) (packed.Pictured, string, er
 	}
 	p := a.Main
 	if e.Maker != "" {
-		if !strings.Contains(p.Author, e.Maker) {
+		if !names(p.Author, e.Maker) {
 			return fail(fmt.Errorf("%w: %q, not %q", ErrMaker, p.Author, e.Maker))
 		}
 		p.Author = e.Maker
@@ -143,4 +144,15 @@ func Credits(all []packed.Pictured, files map[string]string) string {
 		out.WriteString(freepicture.Credit(freepicture.Cell(n.Name), n.Article, n.Revision, files[n.Key], n.Maker, n.Licence))
 	}
 	return out.String()
+}
+
+// names reports that author holds each of the makers, whatever its capitals.
+func names(author, makers string) bool {
+	author = strings.ToLower(author)
+	for maker := range strings.SplitSeq(strings.ToLower(makers), ", ") {
+		if !strings.Contains(author, maker) {
+			return false
+		}
+	}
+	return true
 }

@@ -72,6 +72,57 @@
   ]
  },
  {
+  "Name": "Cosmic Cliffs",
+  "Article": "NGC 3324",
+  "File": "NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg",
+  "Maker": "National Aeronautics and Space Administration, European Space Agency, Canadian Space Agency, Space Telescope Science Institute",
+  "Revision": 1390706798,
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Sentences": [
+   "The Hubble Space Telescope observed a western section of NGC 3324 in detail, and the same section was among the first observations of the James Webb Space Telescope for comparison in 2022, and then of the Nancy Grace Roman Space Telescope in 2026."
+  ]
+ },
+ {
+  "Name": "Carina by Roman",
+  "Article": "Carina Nebula",
+  "File": "Carina Nebula Complex (1532284 - 50-Cropped).jpg",
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "Revision": 1392706089,
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Sentences": [
+   "The nebula is approximately 8,500 light-years (2,600 pc) from Earth.",
+   "It was also the first of seven of the first raw images released from the Nancy Grace Roman Space Telescope, with the Cosmic Cliffs visible at the bottom of the central bubble."
+  ]
+ },
+ {
+  "Name": "Gabriela Mistral by Roman",
+  "Article": "NGC 3324",
+  "File": "Gabriela Mistral Nebula (NGC 3324) close-up (Nancy Grace Roman Space Telescope).jpg",
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "Revision": 1390706798,
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Sentences": [
+   "NGC 3324 is an open cluster in the southern constellation of Carina, located northwest of the Carina Nebula (NGC 3372) at a distance of 9,100 ly (2,800 pc) from Earth.",
+   "NGC 3324 was first catalogued by James Dunlop in 1826."
+  ]
+ },
+ {
+  "Name": "Orion by Roman",
+  "Article": "Orion Nebula",
+  "File": "Orion Nebula (1532485 - 50-Cropped).jpg",
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "Revision": 1389205955,
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Sentences": [
+   "The Orion Nebula is one of the most scrutinized and photographed objects in the night sky.",
+   "The nebula has revealed much about the process of how stars and planetary systems are formed from collapsing clouds of gas and dust."
+  ]
+ },
+ {
   "Name": "Iris Nebula",
   "Article": "Iris Nebula",
   "Revision": 1375893839,

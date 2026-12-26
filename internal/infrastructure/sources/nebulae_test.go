@@ -103,3 +103,14 @@ func TestAtMost(t *testing.T) {
 		}
 	}
 }
+
+// FR-115: several makers are credited together only when the file names each.
+func TestSeveralMakers(t *testing.T) {
+	t.Parallel()
+	const file = "Image: A Space Agency (https://example.com), Another Institute"
+	for makers, want := range map[string]bool{"A space agency, Another Institute": true, "A Space Agency, Nobody": false, "Another Institute": true} {
+		if got := names(file, makers); got != want {
+			t.Errorf("%s: %v", makers, got)
+		}
+	}
+}

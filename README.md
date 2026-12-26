@@ -38,8 +38,9 @@ likes to wander through the universe.
 - **Exoplanets:** the planets found in each year and how, their sizes and orbits,
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
-- **Nebulae:** 168 photographs, from the Horsehead to the Crab, by kind or by name,
-  each with a few words and its maker. Any of them fills the screen.
+- **Nebulae:** 172 photographs by kind or by name, from the Horsehead to the Webb
+  telescope's Cosmic Cliffs and the first from the Roman telescope. Each has a few
+  words and its maker. Any of them fills the screen.
 - **Compare** puts two times or two dates side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.

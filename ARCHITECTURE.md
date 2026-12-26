@@ -74,8 +74,8 @@ gallery.
 | `planets.bin` | eight planets | 0.38 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `words.json` | 21 passages | 6 kB |
-| `nebulae.json` | 168 nebulae with their words and credits | 0.1 MB |
-| `nebulae/` | two photographs of each | 58 MB |
+| `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
+| `nebulae/` | two photographs of each | 60 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside. Without the exoplanet table the code still

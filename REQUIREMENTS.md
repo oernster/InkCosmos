@@ -113,7 +113,7 @@ The sources, measured on a computer on 2026-12-25:
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
 | Nearby stars | 3,071 within 25 pc, 323 within 10 pc; 1,328 of the 3,071 have a speed towards or away from the Sun |
 | Galaxies | DESI's list of bright nearby galaxies is 463 MB as published; its brightest part is 35 MB |
-| Nebulae | 168 with a picture that may be passed on; whole and small copies take 58 MB |
+| Nebulae | 172 with a picture that may be passed on; whole and small copies take 60 MB |
 | Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.1 MB |
 
 Sources in the original plan that were turned down are in Appendix A.
