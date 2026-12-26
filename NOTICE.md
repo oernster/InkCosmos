@@ -40,6 +40,21 @@ Planetary Systems Composite Parameters. The archive asks for its acknowledgement
 No licence to pass on copies was found, so this repository does not hold the
 table; `cmd/packcosmos` fetches it.
 
+## Nebulae
+
+`internal/infrastructure/packed/data/nebulae.json` holds sentences of Wikipedia's
+articles on the same terms as the words above. The folder `nebulae` beside it holds
+photographs from [Wikimedia Commons](https://commons.wikimedia.org), each under its
+own licence: a Creative Commons one that allows passing it on or the public domain.
+None forbids commercial use or changes.
+
+- **By:** [SOURCES.md](SOURCES.md) names each picture's maker, file and licence; the
+  app shows the maker and licence under the picture.
+- **Changed here:** each is made smaller; the gallery's copy is cut to its middle
+  when shown.
+
+You may use each under its own licence alone, without the GPL.
+
 ## Cosmic history
 
 The model uses published figures, cited: Planck 2018 results VI,

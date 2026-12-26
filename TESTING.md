@@ -67,18 +67,20 @@ and broken.
 answers in its middle, no text is under its size.
 
 `internal/ui/paint`: no two planets' marks can touch in the nearest view; black
-words stand out on every colour they are on.
+words stand out on every colour they are on; a photograph that cannot be read is
+said to be so.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes:
 every control, each screen turned and then tapped, a restart, an article fetched,
-kept, late or refused, faults in drawing and beside the loop. It counts the
+kept, late or refused, a nebula filling the screen, faults in drawing and beside the loop. It counts the
 requests: none before an article is asked for.
 
-`tests/fit` draws every event, every planet, every year of the catalogue and the
-40 planets with the longest words in both layouts: nothing may be cut. The font
+`tests/fit` draws every event, every planet, every nebula, every year of the
+catalogue and the 40 planets with the longest words in both layouts: nothing may be cut. The font
 must hold every letter.
 
-`cmd/screenshot` compares 17 screens in both layouts with their golden images.
+`cmd/screenshot` compares 21 screens in both layouts with their golden images,
+a plain stand-in in the photographs' places.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.
@@ -106,7 +108,7 @@ go test ./cmd/screenshot/ -update
 
 ## Timing the pages on the tablet
 
-`tests/speed` times the front page, each chart and the loading of the data. It
+`tests/speed` times the front page, each chart, the photographs and the loading of the data. It
 holds no checks, so read the times against the 2 seconds of NFR-SPEED-001. Close
 every other app first:
 

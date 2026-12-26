@@ -111,7 +111,7 @@ go run ./cmd/screenshot -out build
 `internal/infrastructure/packed/data` is made by a command, never by hand. It
 downloads JPL's positions and the archive's table, checks each against the
 SHA-256 written in it, then checks every sentence of `words.json` against its
-article's revision:
+article's revision and makes the nebulae:
 
 ```powershell
 go run ./cmd/packcosmos
@@ -132,6 +132,17 @@ It prints the new SHA-256. Write that and the day into `cmd/packcosmos/main.go`.
 The counts in the tests and the golden images of the exoplanet pages belong to the
 table they were made from, so they fail over another until they are brought up to
 date.
+
+The nebulae are those of `nebulae/list.json`: each with its article, its revision
+and its sentences. Where the article's own picture will not do, it names another
+file of Wikimedia Commons. To make them alone, with SOURCES.md:
+
+```powershell
+go run ./cmd/packcosmos -nebulae
+```
+
+It names every nebula it refuses and why: a picture that may not be passed on, one
+with no maker or a sentence its article does not hold.
 
 To pick sentences for `words.json`, see an article's with its revision:
 

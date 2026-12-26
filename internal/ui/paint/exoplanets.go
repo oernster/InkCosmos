@@ -77,7 +77,7 @@ func (s *sheet) planet(r image.Rectangle, row application.Row) {
 	s.shrunk(row.Name, image.Pt(r.Min.X, r.Min.Y+nameDown), r.Dx(), canvas.SansBold, canvas.Start, namePx, layout.LeastPx)
 	s.label(row.Under, r.Min.X, r.Max.Y-underUp, r.Dx(), layout.LeastPx, canvas.Sans, canvas.Start)
 	s.thin(r.Min.X, r.Max.X, r.Max.Y)
-	s.Spot(r, Planet, row.At)
+	s.Spot(r, Look, row.At)
 }
 
 const (

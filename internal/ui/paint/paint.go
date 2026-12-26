@@ -12,6 +12,7 @@ import (
 	"remarkablepro-common/application/reading"
 	"remarkablepro-common/application/story"
 	"remarkablepro-common/domain/text"
+	"remarkablepro-common/ui/album"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/reader"
 	"remarkablepro-common/ui/screens"
@@ -44,8 +45,10 @@ const (
 	Found                   // the place along the chart of years
 	BySize                  // 1 for the chart of width and orbit
 	From                    // the list's first row
-	Planet                  // the planet's place in the catalogue
+	Look                    // the thing's place in its catalogue
 	ToList                  // from a planet to its year
+	Sort                    // the kind of nebula, 0 for all
+	Fill                    // the screen with the picture
 	Pick                    // the answer; the question is over it in the hundreds
 	Apply                   // the filter's answers
 	Key                     // the key's place on the keyboard or pad showing
@@ -83,6 +86,7 @@ var menuButtons = [layout.MenuButtons]string{
 var Credits = []screens.Credit{
 	{Project: "Positions: fitted to JPL's DE440", Terms: "Free to pass on"},
 	{Project: "Planets of other stars: NASA Exoplanet Archive", Terms: "Its acknowledgement is in About these figures"},
+	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Each one's maker and licence are under it"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
 
@@ -96,11 +100,15 @@ type Painter struct {
 	// icon and mark are the app's icon as drawn on the pages and on the front
 	// one; nil for none.
 	icon, mark image.Image
+	// whole and small are the nebulae's pictures.
+	whole, small *album.Album[string]
 }
 
-// New is a painter drawing in g with fonts for the app about describes.
-func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About) *Painter {
+// New is a painter drawing in g with fonts for the app about describes,
+// showing the nebulae's pictures.
+func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, pictures Pictures) *Painter {
 	p := &Painter{g: g, fonts: fonts, about: about, screens: screens.NewPainter(g.Geometry, fonts), reader: screens.NewPainter(g.Reader, fonts)}
+	p.whole, p.small = pictures.albums()
 	if m := about.Mark; m != nil {
 		at := func(r image.Rectangle) image.Image { return canvas.Fit(m, canvas.Inside(m.Bounds().Size(), r.Size())) }
 		p.icon, p.mark = at(g.Icon), at(g.Front.Mark)
@@ -185,12 +193,25 @@ const ruleWidth = 3
 // foot draws the credit over a subject's controls and answers the frame. y is
 // how far down the page's own parts reach, which is not into the credit.
 func (s *sheet) foot(of application.Subject, credit string, y int) Drawn {
+	return s.footed(controls[of], of.String(), credit, y)
+}
+
+// footed is foot for the page called name with its own controls.
+func (s *sheet) footed(of []control, name, credit string, y int) Drawn {
 	if y > s.g.Foot() {
-		s.Cut = append(s.Cut, fmt.Sprintf("the foot of %s by %d px", of, y-s.g.Foot()))
+		s.Cut = append(s.Cut, fmt.Sprintf("the foot of %s by %d px", name, y-s.g.Foot()))
 	}
 	s.label(credit, s.g.Width/2, s.g.CreditY, s.g.Room(), s.g.CreditPx, canvas.Sans, canvas.Middle)
 	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
-	s.Foot(s.p.screens, screens.Foot{Labels: navLabels[of], Sign: signs(of), Left: layout.Margin, Top: s.g.NavY, Menu: s.g.MenuControl}, screens.NoControl, Go, Menu)
+	labels, before := make([]string, len(of)), len(s.Spots)
+	for i, c := range of {
+		labels[i] = c.label
+	}
+	sign := func(c canvas.Canvas, i int, _ bool) { of[i].sign.draw(c) }
+	s.Foot(s.p.screens, screens.Foot{Labels: labels, Sign: sign, Left: layout.Margin, Top: s.g.NavY, Menu: s.g.MenuControl}, screens.NoControl, Go, Menu)
+	for i, c := range of { // what each is among the layout's, not its place
+		s.Spots[before+i].At = c.nav
+	}
 	return Drawn{Frame: s.Img, Spots: s.Spots, Cut: s.Cut}
 }
 

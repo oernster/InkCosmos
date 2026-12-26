@@ -31,6 +31,7 @@ internal/domain/
                             and Neptune
   exoplanets                the catalogue: years, ways of finding, filters, finding by
                             letters, a star's planets
+  nebulae                   the nebulae by kind and by letters
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, saved at every change), the pads, the lists and
@@ -64,17 +65,22 @@ tests/speed                 the pages timed, run on the tablet
 series of 13 terms for each planet from 1900 to 2100, each tried at 40,000 dates
 against the source. The archive's table becomes one record a planet, its errors,
 limits and missing values kept. The sentences are read against the articles they
-name.
+name. Each nebula's photograph is fetched from Wikimedia Commons, refused unless
+its licence lets it be passed on, then made smaller twice: whole and for the
+gallery.
 
 | File | Holds | Size |
 |---|---|---|
 | `planets.bin` | eight planets | 0.38 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `words.json` | 21 passages | 6 kB |
+| `nebulae.json` | 168 nebulae with their words and credits | 0.1 MB |
+| `nebulae/` | two photographs of each | 58 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside. Without the exoplanet table the code still
-compiles; the tests over the real data fail, naming the command that makes it.
+compiles; the tests over the real data fail, naming the command that makes it. Photographs are
+read only when a page shows them; a few are held ready.
 
 ### 3.2 The model
 
@@ -108,7 +114,8 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 |---|---|
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
 | `domain/letters`, `ui/keys` | finding by letters, the keys |
-| `infrastructure/packing`, `pinned`, `answers`, `wikipedia` | the data's format, its sources by SHA-256, checking the sentences |
+| `infrastructure/packing`, `pinned`, `answers`, `wikipedia`, `freepicture` | the data's format, its sources by SHA-256, checking the sentences, the photographs' licences and credits |
+| `ui/album` | the photographs held ready |
 | `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
 | `ui/canvas`, `ui/theme`, `ui/spots` | drawing, the pure hues, the places that answer a tap |
@@ -125,6 +132,7 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | History | a model worked out as asked | a stored table | any time can be shown, not only the stored ones |
 | Words | Wikipedia's sentences, unchanged | text written for the app | each can be checked against its article |
 | Exoplanets | the archive's composite table, dated | the live table | every figure on screen can be traced to one version |
+| Photographs | built in, made smaller | fetched when looked at | they are there with no network |
 | Kind of figure | a word on every page | one note in About | a model and a measurement look alike on a chart |
 | The orbits | to scale, with larger marks | everything to scale | a planet to scale is too small to see |
 

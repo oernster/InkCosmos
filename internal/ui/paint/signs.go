@@ -23,35 +23,34 @@ const (
 	glass
 	funnel
 	ribbon
+	framed
 )
 
-// control is one of a subject's along the foot.
+// control is one of a page's along the foot: nav is what it is among the
+// layout's.
 type control struct {
 	label string
 	sign  sign
+	nav   int
 }
 
-// controls are those of each subject in their places.
-var controls = map[application.Subject][layout.NavControls]control{
-	application.History:    {{"Contents", contents}, {"Time", clock}, {"Compare", two}, {"Bookmarks", ribbon}},
-	application.Solar:      {{"Contents", contents}, {"Date", clock}, {"Compare", two}, {"Bookmarks", ribbon}},
-	application.Exoplanets: {{"Contents", contents}, {"Find", glass}, {"Filter", funnel}, {"Bookmarks", ribbon}},
+var (
+	back       = control{"Contents", contents, layout.NavContents}
+	bookmarked = control{"Bookmarks", ribbon, layout.NavBookmarks}
+	compared   = control{"Compare", two, layout.NavSecond}
+	find       = control{"Find", glass, layout.NavFirst}
+)
+
+// controls are those of each subject from left to right; nebulaControls those
+// of one nebula.
+var controls = map[application.Subject][]control{
+	application.History:    {back, {"Time", clock, layout.NavFirst}, compared, bookmarked},
+	application.Solar:      {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
+	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
+	application.Nebulae:    {back, find, bookmarked},
 }
 
-var navLabels = func() map[application.Subject][]string {
-	out := map[application.Subject][]string{}
-	for s, all := range controls {
-		for _, c := range all {
-			out[s] = append(out[s], c.label)
-		}
-	}
-	return out
-}()
-
-// signs draws a subject's controls' signs about each one's origin.
-func signs(of application.Subject) func(c canvas.Canvas, i int, marked bool) {
-	return func(c canvas.Canvas, i int, _ bool) { controls[of][i].sign.draw(c) }
-}
+var nebulaControls = []control{back, {"All nebulae", framed, layout.NavAll}, bookmarked}
 
 var square = line{{-26, -26}, {-6, -26}, {-6, -6}, {-26, -6}, {-26, -26}}
 
@@ -79,6 +78,10 @@ func (k sign) draw(c canvas.Canvas) {
 		screens.GlassSign(c, signStroke)
 	case funnel:
 		strokes(line{{-28, -26}, {28, -26}, {6, 2}, {6, 28}, {-6, 28}, {-6, 2}, {-28, -26}})
+	case framed:
+		const half, dot = 25, 10
+		strokes(line{{-half, -half}, {half, -half}, {half, half}, {-half, half}, {-half, -half}})
+		c.Disc(0, 0, dot, theme.Black)
 	case ribbon:
 		strokes(line{{-18, -28}, {18, -28}, {18, 28}, {0, 12}, {-18, 28}, {-18, -28}})
 	}

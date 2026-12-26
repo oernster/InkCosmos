@@ -29,20 +29,13 @@ type Orbit struct {
 	Chosen bool
 }
 
-// Look opens a planet's card, with the list behind it that of its year; Leave
-// goes back to the list.
-func (d *Desk) Look(i int) {
+// lookPlanet opens a planet's card, with the list behind it that of its year.
+func (d *Desk) lookPlanet(i int) {
 	p, e := d.Catalogue.Planets[i], &d.page.Exoplanets
 	if e.Year != p.Year {
 		e.Year, e.From = p.Year, 0
 	}
 	e.Planet = p.Name
-	d.went()
-}
-
-func (d *Desk) Leave() {
-	d.page.Exoplanets.Planet = ""
-	d.went()
 }
 
 // Looking is the card open; false when there is none.

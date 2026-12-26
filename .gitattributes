@@ -3,3 +3,6 @@
 
 # So does Go source: the gate's gofmt check refuses any other.
 *.go text eol=lf
+
+# The nebulae's pictures are never changed.
+*.jpg binary

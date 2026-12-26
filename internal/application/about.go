@@ -18,6 +18,8 @@ var (
 	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are the atlas's own, fitted to it."}
 	table  = Source{"NASA Exoplanet Archive, Planetary Systems Composite Parameters", "The archive asks for its acknowledgement, given below."}
 
+	commons = Source{"Wikimedia Commons", "Each picture is under its own licence, given with its maker under it."}
+
 	// wikipedia is that of the words, on the page of each subject that has them.
 	wikipedia = Source{"Wikipedia", "Whole sentences of its articles, unchanged, under CC BY-SA 4.0. Each article opens with Read about it."}
 )
@@ -42,9 +44,10 @@ func (d *Desk) Figures() story.View {
 
 // kinds say what each word for a kind of figure means (FR-002).
 var kinds = map[string]string{
-	"Modelled":   "modelled, from equations and measured figures",
-	"Calculated": "calculated, from measured motions",
-	"Catalogue":  "a catalogue, as astronomers have published it",
+	"Modelled":    "modelled, from equations and measured figures",
+	"Calculated":  "calculated, from measured motions",
+	"Catalogue":   "a catalogue, as astronomers have published it",
+	"Photographs": "photographs, as astronomers have made them",
 }
 
 func (s Source) line() string { return "Source: " + s.Name + ". " + s.Terms }
@@ -65,6 +68,14 @@ func (d *Desk) figuresOf(s Subject) []string {
 			fmt.Sprintf("Positions run from %d to %d and are within 100 km of their source. Nothing is worked out beyond those years.", planets.FirstYear, planets.LastYear),
 			"Each day is shown at midnight, universal time. The drawing is seen from above the Sun's north; how far a planet is above or below the Earth's orbit is not drawn but is in its distances. Jupiter and the planets beyond it are the middle of each with its moons.",
 			"Light takes the time given over the distance on that day. Pluto and the moons are left out.",
+			wikipedia.line(),
+		}
+	case Nebulae:
+		return []string{
+			commons.line(),
+			fmt.Sprintf("The %d nebulae are those with a picture that may be passed on freely. Each picture is made smaller and otherwise as its maker left it; the gallery shows the middle of it and Fill the screen the whole.", len(d.Atlas.All)),
+			"Many are made of light the eye cannot see or of colours chosen to tell one gas from another, so the eye would not see a nebula as its picture shows it.",
+			"The pictures are not to one scale.",
 			wikipedia.line(),
 		}
 	}

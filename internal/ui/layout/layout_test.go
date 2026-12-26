@@ -73,6 +73,15 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		}
 		apart(t, name+" exoplanets", page, append(arrows, rows...)...)
 		apart(t, name+" card", page, g.Icon, g.Card.Drawing, g.Card.Back)
+		gallery := []image.Rectangle{g.Icon, g.Nebulae.Arrows[0], g.Nebulae.Arrows[1]}
+		for _, c := range g.Nebulae.Cells {
+			gallery = append(gallery, c.Box)
+			if !c.Picture.In(c.Box) || !c.Name.In(c.Box) {
+				t.Errorf("%s: a picture's parts leave its place", name)
+			}
+		}
+		apart(t, name+" nebulae", page, append(gallery, g.Nebulae.Kinds...)...)
+		apart(t, name+" nebula", page, g.Icon, g.Nebula.Picture, g.Nebula.Arrows[0], g.Nebula.Arrows[1])
 		for _, m := range []image.Rectangle{g.Solar.Map, g.Pair.Maps[0], g.Pair.Maps[1]} {
 			apart(t, name+" map", m, MapButton(m, 0), MapButton(m, 1), MapButton(m, 2))
 		}
@@ -120,7 +129,7 @@ func TestEveryKeyAnswers(t *testing.T) {
 func TestTheSizesOfTheWords(t *testing.T) {
 	t.Parallel()
 	const read, least = 52, 30
-	if min(ReadPx, NamePx, TitlePx) < read || min(BigPx, LabelPx, AxisPx, CreditPx, LeastPx, Landscape.CreditPx, Portrait.CreditPx) < least {
+	if min(ReadPx, NamePx, TitlePx) < read || min(BigPx, LabelPx, AxisPx, CreditPx, LeastPx, Landscape.CreditPx, Portrait.CreditPx, Landscape.Nebula.WordsPx, Portrait.Nebula.WordsPx) < least {
 		t.Error("some words are too small")
 	}
 }

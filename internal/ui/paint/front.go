@@ -15,7 +15,7 @@ import (
 
 // Front draws the front page: a tile for each subject (FR-001).
 func (p *Painter) Front() Drawn {
-	const edge, lines = 4, 4
+	const edge, inside = 4, 10
 	s, at := p.sheet(), p.g.Front
 	mid := s.g.Width / 2
 	s.picture(p.mark, at.Mark)
@@ -25,12 +25,7 @@ func (p *Painter) Front() Drawn {
 		t := at.Tiles[i]
 		s.Panel(t.Box, 0, edge, theme.White, theme.Black)
 		s.art(of, t.Art)
-		a := canvas.Start
-		if t.Middle {
-			a = canvas.Middle
-		}
-		s.label(of.String(), t.Name.X, t.Name.Y, t.Words.Room, layout.TitlePx, canvas.SansBold, a)
-		s.Block(of.Tile(), image.Pt(t.Words.X, t.Words.WordsY), t.Words.Room, layout.Step, lines, layout.ReadPx, canvas.Sans)
+		s.label(of.String(), t.Name.X, t.Name.Y, t.Box.Dx()-inside-inside, layout.NamePx, canvas.SansBold, canvas.Middle)
 		s.Spot(t.Box, Open, i)
 	}
 	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
@@ -41,7 +36,7 @@ func (p *Painter) Front() Drawn {
 // bookmarks draws the front page's one control along the foot.
 func (s *sheet) bookmarks() {
 	const signX, signY, wordX, wordY = 28, 38, 74, 57
-	word := controls[application.History][layout.NavBookmarks]
+	word := bookmarked
 	x, y := layout.Margin, s.g.NavY
 	word.sign.draw(s.Within(1, image.Pt(x+signX, y+signY)))
 	end := s.StyledText(word.label, x+wordX, y+wordY, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
@@ -61,6 +56,8 @@ func (s *sheet) art(of application.Subject, r image.Rectangle) {
 		const world, planetX, planetY, planet, edge = 0.85, 0.28, 0.2, 0.2, 4
 		s.dot(x, y, reach*world, edge, theme.World)
 		s.Disc(x+reach*planetX, y+reach*planetY, reach*planet, theme.Black)
+	case application.Nebulae:
+		s.photographs(s.p.whole, []string{FrontPicture}, []image.Rectangle{r})
 	}
 }
 

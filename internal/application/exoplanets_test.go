@@ -105,17 +105,18 @@ func TestTheFilter(t *testing.T) {
 func TestFind(t *testing.T) {
 	t.Parallel()
 	d := on(Exoplanets)
-	rows, none := d.Find("ash")
+	found := d.Find("ash")
+	rows, none := found.Rows, found.None
 	if len(rows) != 3 || none != "" || rows[0].Name != testkit.Near || rows[0].Under != "of Ash, 2001" {
 		t.Errorf("ash finds %v", rows)
 	}
-	if rows, _ := d.Find("cedar"); rows[1].Under != "disputed, of Cedar, 2004" {
+	if rows := d.Find("cedar").Rows; rows[1].Under != "disputed, of Cedar, 2004" {
 		t.Errorf("a disputed planet is %q", rows[1].Under)
 	}
-	if rows, none := d.Find("zz"); len(rows) != 0 || none != "No planet or star has a word starting with zz." {
-		t.Errorf("zz finds %v: %q", rows, none)
+	if s := d.Find("zz"); len(s.Rows) != 0 || s.None != "No planet or star has a word starting with zz." {
+		t.Errorf("zz finds %+v", s)
 	}
-	if rows, none := d.Find(""); len(rows) != 0 || none != "" {
+	if s := d.Find(""); len(s.Rows) != 0 || s.None != "" {
 		t.Error("nothing typed finds something")
 	}
 	same(t, "a letter", Entered("as", "h", false), "ash")

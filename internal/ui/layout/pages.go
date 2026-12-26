@@ -17,41 +17,31 @@ type Front struct {
 	Tiles       []Tile
 }
 
-// Tile is a subject's: its drawing with its name and words, in the middle of a
-// tile taller than it is wide, else beside the drawing.
+// Tile is a subject's: its drawing over the middle of its name's baseline.
 type Tile struct {
 	Box, Art image.Rectangle
 	Name     image.Point
-	Words    Column
-	Middle   bool
 }
 
 func (g *Geometry) front() {
 	const (
-		top, foot, gap = 250, 220, 30
-		markLeft       = 62
-		markTop        = 32
-		mark           = 176
+		top, foot, gap       = 250, 220, 30
+		markLeft, markTop    = 62, 32
+		mark                 = 176
+		side, artTop, nameUp = 50, 36, 40
+		wordsTall            = 114 // from the drawing to the tile's foot
 	)
 	g.Front = Front{Mark: rect(markLeft, markTop, mark, mark), NameY: 128, TagY: 196}
-	n := len(application.Subjects)
-	tall := g.Height - top - foot
+	n, across := len(application.Subjects), 2
+	if g.Wide() {
+		across = 3
+	}
+	rows := (n + across - 1) / across
+	w, h := (g.Room()-gap*(across-1))/across, (g.Height-top-foot-gap*(rows-1))/rows
 	for i := range n {
-		if g.Wide() {
-			w := (g.Room() - gap*(n-1)) / n
-			r := rect(Margin+i*(w+gap), top, w, tall)
-			g.Front.Tiles = append(g.Front.Tiles, Tile{
-				Box: r, Art: image.Rect(r.Min.X+60, r.Min.Y+60, r.Max.X-60, r.Max.Y-420), Middle: true,
-				Name: image.Pt(r.Min.X+w/2, r.Max.Y-320), Words: Column{X: r.Min.X + 50, Room: w - 90, WordsY: r.Max.Y - 230},
-			})
-			continue
-		}
-		h := (tall - gap*(n-1)) / n
-		r := rect(Margin, top+i*(h+gap), g.Room(), h)
-		x := r.Min.X + 740
+		r := rect(Margin+i%across*(w+gap), top+i/across*(h+gap), w, h)
 		g.Front.Tiles = append(g.Front.Tiles, Tile{
-			Box: r, Art: rect(r.Min.X+50, r.Min.Y+50, 620, h-100),
-			Name: image.Pt(x, r.Min.Y+180), Words: Column{X: x, Room: r.Dx() - 780, WordsY: r.Min.Y + 280},
+			Box: r, Art: image.Rect(r.Min.X+side, r.Min.Y+artTop, r.Max.X-side, r.Max.Y-wordsTall), Name: image.Pt(r.Min.X+w/2, r.Max.Y-nameUp),
 		})
 	}
 }

@@ -18,6 +18,7 @@ import (
 
 	"inkcosmos"
 	"inkcosmos/internal/infrastructure/packed"
+	"inkcosmos/internal/ui/paint"
 	"inkcosmos/internal/ui/shot"
 )
 
@@ -39,7 +40,7 @@ func run(out string) error {
 	if err != nil {
 		return err
 	}
-	shots, err := shot.Draw(data.Sources(), about, log.Default())
+	shots, err := shot.Draw(data.Sources(), about, paint.Pictures{Read: packed.Picture, Log: log.Default()})
 	if err != nil {
 		return err
 	}

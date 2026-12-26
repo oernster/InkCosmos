@@ -95,7 +95,7 @@ func TestTheExoplanets(t *testing.T) {
 	r.sees("exoplanets 2001, sizes false, from 0", testkit.Near)
 	r.does(paint.BySize, 1)
 	r.sees("sizes true")
-	r.does(paint.Planet, r.planet(testkit.Near))
+	r.does(paint.Look, r.planet(testkit.Near))
 	r.sees("card " + testkit.Near)
 	r.does(paint.ToList, 0)
 	r.sees("exoplanets 2001, sizes true")
@@ -106,7 +106,7 @@ func TestTheExoplanets(t *testing.T) {
 	r.sees(`find "ce "`)
 	r.key(letters, "", keys.Delete)
 	r.sees(`find "ce"`, testkit.Disputed)
-	r.does(paint.Planet, r.planet(testkit.Disputed))
+	r.does(paint.Look, r.planet(testkit.Disputed))
 	r.sees("card " + testkit.Disputed)
 	r.does(paint.Go, layout.NavSecond)
 	r.sees("filter [0 0 0]")
@@ -123,6 +123,36 @@ func TestTheExoplanets(t *testing.T) {
 	r.sees("exoplanets 2004")
 	r.does(paint.Go, layout.NavSecond)
 	r.sees("filter [1 0 0]")
+}
+
+// FR-110 to FR-113: the kinds, the gallery's pages, one nebula with its picture
+// filling the screen, its article and a search.
+func TestTheNebulae(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Nebulae)
+	r.does(paint.From, 12)
+	r.sees("from 12")
+	r.does(paint.Sort, 3)
+	r.sees("nebulae 2 of kind 3, from 0")
+	r.does(paint.Look, 2)
+	r.sees("nebula "+testkit.Lantern, "2 of 2")
+	r.does(paint.Move, -1)
+	r.sees("nebula "+testkit.Kettle, "1 of 2")
+	r.does(paint.Fill, 0)
+	r.sees("filled with " + testkit.Kettle)
+	r.does(paint.Back, 0)
+	r.sees("nebula " + testkit.Kettle)
+	r.does(paint.Read, 0)
+	r.sees("article " + testkit.Kettle)
+	r.does(paint.Back, 0)
+	r.sees("nebula " + testkit.Kettle)
+	r.does(paint.Go, layout.NavAll)
+	r.sees("nebulae 2 of kind 3")
+	r.does(paint.Go, layout.NavFirst)
+	r.sees(`find ""`)
+	r.types(letters, "teapot")
+	r.does(paint.Look, 1)
+	r.sees("nebula Teapot", "2 of 17")
 }
 
 // FR-006 and FR-007: a page kept is there after a restart; one that cannot be
@@ -180,7 +210,14 @@ func TestTurning(t *testing.T) {
 		"history":    {application.History, func(r *rig) { r.does(paint.Move, -1) }, "Dark energy", paint.Move, 1, "history Today"},
 		"solar":      {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.Zoom, 1, "Venus, by the 1, 25 December 2026 with 6"},
 		"exoplanets": {application.Exoplanets, func(r *rig) { r.does(paint.Move, -1) }, "exoplanets 2004", paint.BySize, 1, "exoplanets 2004, sizes true"},
-		"card":       {application.Exoplanets, func(r *rig) { r.does(paint.Planet, r.planet(testkit.Long)) }, "card " + testkit.Long, paint.ToList, 0, "exoplanets 2005"},
+		"card":       {application.Exoplanets, func(r *rig) { r.does(paint.Look, r.planet(testkit.Long)) }, "card " + testkit.Long, paint.ToList, 0, "exoplanets 2005"},
+		"nebulae":    {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "nebulae 17 of kind 0, from 12", paint.Sort, 1, "nebulae 1 of kind 1"},
+		"nebula":     {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "nebula Teapot", paint.Move, 1, "nebula " + testkit.Lantern},
+		"filled": {application.Nebulae, func(r *rig) {
+			r.does(paint.Look, 1)
+			r.sees("nebula")
+			r.does(paint.Fill, 0)
+		}, "filled with Teapot", paint.Back, 0, "nebula Teapot"},
 		"find": {application.Exoplanets, func(r *rig) {
 			r.does(paint.Go, layout.NavFirst)
 			r.sees("find")

@@ -52,19 +52,19 @@ func (p *Painter) Bookmarks(rows []application.Row, keeps bool, note string, pag
 }
 
 // Find draws the search: what has been typed, a page of what it found, else
-// none and the keyboard (FR-066, FR-068).
-func (p *Painter) Find(typed string, rows []application.Row, none string, page int) Drawn {
-	s, at := p.titled(application.FindTitle), p.g.Lists
-	keys.Typed(s.Canvas, at.Typed, typed, keys.Px)
-	pages := screens.Pages(len(rows), len(at.Found))
+// what is said when it finds none and the keyboard (FR-066, FR-068, FR-113).
+func (p *Painter) Find(of application.Search, page int) Drawn {
+	s, at := p.titled(of.Title), p.g.Lists
+	keys.Typed(s.Canvas, at.Typed, of.Typed, keys.Px)
+	pages := screens.Pages(len(of.Rows), len(at.Found))
 	page = min(page, pages-1)
-	from, to := screens.OnPage(len(rows), len(at.Found), page)
-	for i, row := range rows[from:to] {
-		s.row(at.Found[i], row, Planet)
+	from, to := screens.OnPage(len(of.Rows), len(at.Found), page)
+	for i, row := range of.Rows[from:to] {
+		s.row(at.Found[i], row, Look)
 	}
-	if none != "" {
+	if of.None != "" {
 		first := at.Found[0]
-		s.warn(none, image.Pt(first.Min.X, first.Min.Y+layout.Step), first.Dx(), 3)
+		s.warn(of.None, image.Pt(first.Min.X, first.Min.Y+layout.Step), first.Dx(), 3)
 	}
 	s.board(at.Keys)
 	s.bar(page, pages)

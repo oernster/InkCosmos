@@ -4,6 +4,8 @@
 package testkit
 
 import (
+	"fmt"
+	"image"
 	"math"
 	"sync"
 	"time"
@@ -11,6 +13,7 @@ import (
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 )
@@ -97,6 +100,29 @@ func Planets() []exoplanets.Planet {
 	}
 }
 
+// The made-up nebulae that tests look at by name: Kettle is the first of all and
+// the first of the dark ones, Lantern the second of those.
+const (
+	Kettle  = "Kettle Nebula"
+	Lantern = "Lantern Nebula"
+)
+
+// Clouds are the made-up nebulae: more than a page of the gallery holds.
+func Clouds() []nebulae.Nebula {
+	const more = 14
+	made := func(name string, kind nebulae.Kind) nebulae.Nebula {
+		return nebulae.Nebula{Key: name, Name: name, Kind: kind, In: "Orion", Passage: text(name), Maker: "Somebody", Licence: "CC BY 4.0"}
+	}
+	all := []nebulae.Nebula{made(Kettle, nebulae.Dark), made("Teapot Nebula", nebulae.Planetary), made(Lantern, nebulae.Dark)}
+	for i := range more {
+		all = append(all, made(fmt.Sprintf("Cloud %d", i+1), nebulae.Glowing))
+	}
+	return all
+}
+
+// Picture is a made-up picture for any key.
+func Picture(string, bool) (image.Image, error) { return image.NewGray(image.Rect(0, 0, 40, 30)), nil }
+
 // Text is what is said of a thing in the made-up book: two sentences of about
 // the length of the real ones.
 func text(of string) passage.Passage {
@@ -109,7 +135,7 @@ func text(of string) passage.Passage {
 // Sources are the made-up universe. Its model is the real one, which holds no
 // one's data.
 func Sources() application.Sources {
-	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets())}
+	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds())}
 	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
 	for _, e := range s.Model.Events() {

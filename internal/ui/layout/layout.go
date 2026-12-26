@@ -27,7 +27,7 @@ const (
 	NavFirst
 	NavSecond
 	NavBookmarks
-	NavControls
+	NavAll // from one of a list back to all of them
 )
 
 // Margin is the empty edge at each side of every screen.
@@ -41,6 +41,7 @@ const (
 	TitlePx  = 64
 	AppPx    = 120
 	BigPx    = 50
+	ChoicePx = 42
 	LabelPx  = 40
 	AxisPx   = 36
 	CreditPx = 32
@@ -111,6 +112,8 @@ type Geometry struct {
 	Pair       Pair
 	Exoplanets Exoplanets
 	Card       Card
+	Nebulae    Nebulae
+	Nebula     Nebula
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
 	// question over it. Apply is beside Back.
@@ -157,6 +160,7 @@ func base(l surface.Layout) Geometry {
 	g.Icon = rect(headLeft, headTop, headSide, headSide)
 	g.Reader = g.Paged(Margin, g.NavRule-barUp, 0)
 	g.front()
+	g.nebulae()
 	g.lists()
 	g.filter()
 	return g
@@ -190,6 +194,7 @@ func landscape() Geometry {
 	}
 	g.Exoplanets.List.TitleY = 200
 	g.Card = Card{Drawing: rect(40, 150, 1290, 1060), NoteY: 1264, Column: side, Back: rect(side.X, 1284, side.Room, 100), RowStep: 78}
+	g.Nebula = wideNebula(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -216,6 +221,7 @@ func portrait() Geometry {
 		List: at(1226, 0), HintStep: 40, RowsTop: 1286, RowH: 96, Count: 5,
 	}
 	g.Card = Card{Drawing: rect(60, 150, 1500, 700), NoteY: 896, Column: at(1000, 1072), Back: rect(side.X, 1810, side.Room, 96), RowStep: 72}
+	g.Nebula = tallNebula(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }

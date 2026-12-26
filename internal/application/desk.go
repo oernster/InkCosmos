@@ -4,6 +4,7 @@
 package application
 
 import (
+	"fmt"
 	"slices"
 	"time"
 
@@ -11,6 +12,7 @@ import (
 
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 )
@@ -18,7 +20,8 @@ import (
 // Logger is where failures go.
 type Logger = logging.Logger
 
-// Subject is a part of the atlas with a page of its own.
+// Subject is a part of the atlas with a page of its own. What is kept has its
+// number, so a new one goes at the end.
 type Subject int
 
 const (
@@ -27,11 +30,12 @@ const (
 	History
 	Solar
 	Exoplanets
+	Nebulae
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets}
+var Subjects = []Subject{History, Solar, Exoplanets, Nebulae}
 
 // HistoryAt is where the cosmic history stands: Also is the second time
 // compared, 0 for none.
@@ -63,6 +67,7 @@ type Page struct {
 	History    HistoryAt
 	Solar      SolarAt
 	Exoplanets ExoplanetsAt
+	Nebulae    NebulaeAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -76,6 +81,8 @@ func (p Page) alone() Page {
 	case Exoplanets:
 		one.Exoplanets = p.Exoplanets
 		one.Exoplanets.From = 0
+	case Nebulae:
+		one.Nebulae = p.Nebulae
 	}
 	return one
 }
@@ -94,11 +101,12 @@ type Store interface {
 }
 
 // Sources are what the pages show: the model, the planets' positions, the
-// catalogue and the words.
+// catalogue, the nebulae and the words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
+	Atlas     *nebulae.Atlas
 	Book      passage.Book
 }
 
@@ -145,6 +153,7 @@ func (d *Desk) usable(p Page) Page {
 		p.Subject = Front
 	}
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
+	p.Nebulae = d.usableNebulae(p.Nebulae)
 	return p
 }
 
@@ -170,8 +179,8 @@ func (d *Desk) Show(s Subject) {
 	d.went()
 }
 
-// Move answers the arrows by the time shown: n is -1 for earlier and 1 for
-// later. It stays where there is nothing further.
+// Move answers the arrows by the time or the nebula shown: n is -1 for earlier
+// and 1 for later. It stays where there is nothing further.
 func (d *Desk) Move(n int) {
 	switch d.page.Subject {
 	case History:
@@ -180,6 +189,8 @@ func (d *Desk) Move(n int) {
 		d.moveSolar(n)
 	case Exoplanets:
 		d.moveExoplanets(n)
+	case Nebulae:
+		d.moveNebulae(n)
 	}
 	d.went()
 }
@@ -207,8 +218,66 @@ func (d *Desk) passage() passage.Passage {
 		return d.Book.Events[d.eventShown().Key]
 	case Solar:
 		return d.Book.Planets[d.page.Solar.Planet.String()]
+	case Nebulae:
+		if i, ok := d.Atlas.Named(d.page.Nebulae.Nebula); ok {
+			return d.Atlas.All[i].Passage
+		}
 	}
 	return passage.Passage{}
+}
+
+// Look opens the planet or the nebula in a place of its catalogue; Leave goes
+// back to the list.
+func (d *Desk) Look(i int) {
+	if d.page.Subject == Nebulae {
+		d.lookNebula(i)
+	} else {
+		d.lookPlanet(i)
+	}
+	d.went()
+}
+
+func (d *Desk) Leave() {
+	if d.page.Subject == Nebulae {
+		d.page.Nebulae.Nebula = ""
+	} else {
+		d.page.Exoplanets.Planet = ""
+	}
+	d.went()
+}
+
+// From turns a list or the gallery to the page starting at a row.
+func (d *Desk) From(row int) {
+	if d.page.Subject == Nebulae {
+		d.page.Nebulae.From = row
+	} else {
+		d.page.Exoplanets.From = max(0, row)
+	}
+	d.went()
+}
+
+// Search is what a search shows: a row for each thing found; None is said in
+// their place when there are none.
+type Search struct {
+	Title, Typed string
+	Rows         []Row
+	None         string
+}
+
+// Find searches the subject showing for a word starting with typed (FR-066,
+// FR-068, FR-113).
+func (d *Desk) Find(typed string) Search {
+	s, none := Search{Title: findPlanet, Typed: typed}, "No planet or star has a word starting with %s."
+	if d.page.Subject == Nebulae {
+		s.Title, none = findNebula, "No nebula has a word starting with %s."
+		s.Rows = d.findNebulae(typed)
+	} else {
+		s.Rows = d.findPlanets(typed)
+	}
+	if len(s.Rows) == 0 && typed != "" {
+		s.None = fmt.Sprintf(none, typed)
+	}
+	return s
 }
 
 // Keep bookmarks the page showing (FR-006) and says what came of it (FR-007).
@@ -244,6 +313,8 @@ func (d *Desk) Return(i int) {
 		d.page.Solar = m.Solar
 	case Exoplanets:
 		d.page.Exoplanets = m.Exoplanets
+	case Nebulae:
+		d.page.Nebulae = m.Nebulae
 	}
 	d.went()
 }

@@ -146,12 +146,6 @@ func (d *Desk) BySize(on bool) {
 	d.went()
 }
 
-// From turns the list to the page starting at a row.
-func (d *Desk) From(row int) {
-	d.page.Exoplanets.From = max(0, row)
-	d.went()
-}
-
 // Exoplanets is the exoplanets' page (FR-060 to FR-063).
 func (d *Desk) Exoplanets() ExoplanetsPage {
 	e, c := d.page.Exoplanets, d.Catalogue
@@ -234,17 +228,13 @@ func (d *Desk) row(i int, under string) Row {
 	return Row{At: i, Name: p.Name, Under: under}
 }
 
-// Find are the planets typed finds (FR-066) and what is said when it finds none
-// (FR-068).
-func (d *Desk) Find(typed string) (rows []Row, none string) {
+// findPlanets are the planets typed finds (FR-066).
+func (d *Desk) findPlanets(typed string) (rows []Row) {
 	for _, i := range d.Catalogue.Find(typed) {
 		p := d.Catalogue.Planets[i]
 		rows = append(rows, d.row(i, fmt.Sprintf("of %s, %d", p.Star, p.Year)))
 	}
-	if len(rows) == 0 && typed != "" {
-		none = fmt.Sprintf("No planet or star has a word starting with %s.", typed)
-	}
-	return rows, none
+	return rows
 }
 
 // The parts of the filter in order (FR-067), as Group's place among them.

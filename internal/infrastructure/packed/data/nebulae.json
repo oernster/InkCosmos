@@ -1,0 +1,2264 @@
+[
+ {
+  "Key": "horsehead-nebula",
+  "Name": "Horsehead Nebula",
+  "Kind": "Dark nebula",
+  "In": "Orion",
+  "Article": "Horsehead Nebula",
+  "Revision": 1390346784,
+  "Sentences": [
+   "The Horsehead Nebula (also known as Barnard 33 or B33) is a small dark nebula located about 1,375 light-years (422 pc) from Earth in the constellation of Orion."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ring-nebula",
+  "Name": "Ring Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Lyra",
+  "Article": "Ring Nebula",
+  "Revision": 1390271257,
+  "Sentences": [
+   "The Ring Nebula is a planetary nebula in the northern constellation of Lyra, about mid-way between the prominent stars Beta and Gamma Lyrae.",
+   "It is also catalogued as Messier 57, M57 and NGC 6720."
+  ],
+  "Maker": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "orion-nebula",
+  "Name": "Orion Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Article": "Orion Nebula",
+  "Revision": 1389205955,
+  "Sentences": [
+   "The Orion Nebula (also known as Messier 42, M42, or NGC 1976) is a diffuse nebula in the Milky Way situated south of Orion's Belt in the constellation of Orion, and is known as the middle \"star\" in the \"sword\" of Orion."
+  ],
+  "Maker": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "crab-nebula",
+  "Name": "Crab Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Taurus",
+  "Article": "Crab Nebula",
+  "Revision": 1392517155,
+  "Sentences": [
+   "The Crab Nebula (catalogue designations M1, NGC 1952, Taurus A) is a supernova remnant and pulsar wind nebula in the constellation of Taurus."
+  ],
+  "Maker": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "helix-nebula",
+  "Name": "Helix Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Aquarius",
+  "Article": "Helix Nebula",
+  "Revision": 1392956365,
+  "Sentences": [
+   "The Helix Nebula (also known as NGC 7293 or Caldwell 63) is a planetary nebula (PN) located in the constellation Aquarius."
+  ],
+  "Maker": "NASA, ESA, C.R. O'Dell (Vanderbilt University), M. Meixner and P. McCullough (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "pillars-of-creation",
+  "Name": "Pillars of Creation",
+  "Kind": "Dark nebula",
+  "In": "Serpens",
+  "Article": "Pillars of Creation",
+  "Revision": 1392847879,
+  "Sentences": [
+   "Pillars of Creation is a photograph taken by the Hubble Space Telescope that depicts elephant trunks of interstellar gas and dust in the Eagle Nebula of the constellation Serpens, some 6,500–7,000 light-years (2,000–2,100 pc) from Earth."
+  ],
+  "Maker": "NASA, Jeff Hester, and Paul Scowen (Arizona State University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "carina-nebula",
+  "Name": "Carina Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "Carina Nebula",
+  "Revision": 1392706089,
+  "Sentences": [
+   "The Carina Nebula or Eta Carinae Nebula is a large, complex area of bright and dark nebulosity in the constellation Carina, located in the Carina–Sagittarius Arm of the Milky Way galaxy."
+  ],
+  "Maker": "Harel Boren",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "iris-nebula",
+  "Name": "Iris Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Cepheus",
+  "Article": "Iris Nebula",
+  "Revision": 1375893839,
+  "Sentences": [
+   "The Iris Nebula (also known as NGC 7023 or Caldwell 4) is a bright reflection nebula located about 1,300 light years from Earth in the constellation of Cepheus.",
+   "The nebula is illuminated by a magnitude +7.4 star designated HD 200775."
+  ],
+  "Maker": "Andreigusan",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "cat-s-eye-nebula",
+  "Name": "Cat's Eye Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Draco",
+  "Article": "Cat's Eye Nebula",
+  "Revision": 1392956640,
+  "Sentences": [
+   "The Cat's Eye Nebula (also known as NGC 6543 and Caldwell 6) is a planetary nebula in the northern constellation of Draco, discovered by William Herschel on February 15, 1786."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, Z. Tsvetanov",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "trifid-nebula",
+  "Name": "Trifid Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Sagittarius",
+  "Article": "Trifid Nebula",
+  "Revision": 1370790445,
+  "Sentences": [
+   "The Trifid Nebula (catalogued as Messier 20 or M20 and as NGC 6514) is an H II region in the north-west of Sagittarius in a star-forming region in the Milky Way's Scutum–Centaurus Arm."
+  ],
+  "Maker": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "butterfly-nebula",
+  "Name": "Butterfly Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Scorpius",
+  "Article": "NGC 6302",
+  "Revision": 1387731743,
+  "Sentences": [
+   "NGC 6302 (also known as the Bug Nebula, Butterfly Nebula, or Caldwell 69) is a bipolar type planetary nebula in the constellation Scorpius."
+  ],
+  "Maker": "NASA, ESA and the Hubble SM4 ERO Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "bubble-nebula",
+  "Name": "Bubble Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cassiopeia",
+  "Article": "Bubble Nebula",
+  "Revision": 1379048860,
+  "Sentences": [
+   "The Bubble Nebula, also known as NGC 7635, Sharpless 162, or Caldwell 11, is an H II region emission nebula in the constellation Cassiopeia.",
+   "It lies close to the open cluster Messier 52."
+  ],
+  "Maker": "NASA, ESA, Hubble Heritage Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "abell-39",
+  "Name": "Abell 39",
+  "Kind": "Planetary nebula",
+  "In": "Hercules",
+  "Article": "Abell 39",
+  "Revision": 1392944405,
+  "Sentences": [
+   "Abell 39 (PN A66 39) is a low surface brightness planetary nebula in the constellation of Hercules."
+  ],
+  "Maker": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "ant-nebula",
+  "Name": "Ant Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Norma",
+  "Article": "Mz 3",
+  "Revision": 1388066265,
+  "Sentences": [
+   "Mz 3 (Menzel 3) is a young bipolar planetary nebula (PN) in the constellation Norma that is composed of a bright core and four distinct high-velocity outflows that have been named lobes, columns, rays, and chakram."
+  ],
+  "Maker": "NASA, ESA \u0026 the Hubble Heritage Team (STScI/AURA). Acknowledgment: R. Sahai (Jet Propulsion Lab), B. Balick (University of Washington",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "barnard-175",
+  "Name": "Barnard 175",
+  "Kind": "Dark nebula",
+  "In": "Cepheus",
+  "Article": "Barnard 175",
+  "Revision": 1357131798,
+  "Sentences": [
+   "Barnard 175, also known as B175, is a cometary-shaped Bok globule located around 400 parsecs from Earth in the constellation of Cepheus.",
+   "It is embedded within the Cepheus Flare shell, a giant complex of molecular clouds."
+  ],
+  "Maker": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "barnard-68",
+  "Name": "Barnard 68",
+  "Kind": "Dark nebula",
+  "In": "Ophiuchus",
+  "Article": "Barnard 68",
+  "Revision": 1391412352,
+  "Sentences": [
+   "Barnard 68 is a molecular cloud, dark absorption nebula or Bok globule, towards the southern constellation Ophiuchus and well within the Milky Way galaxy at a distance of about 125 parsecs (407 light-years)."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "barnard-s-loop",
+  "Name": "Barnard's Loop",
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Article": "Barnard's Loop",
+  "Revision": 1370773455,
+  "Sentences": [
+   "Barnard's Loop (catalogue designation Sh 2-276) is an emission nebula in the constellation of Orion.",
+   "It is part of the Orion–Eridanus Superbubble, which itself belongs to the Orion molecular cloud complex."
+  ],
+  "Maker": "Hewholooks",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "barnard-s-merope-nebula",
+  "Name": "Barnard's Merope Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Taurus",
+  "Article": "IC 349",
+  "Revision": 1374473341,
+  "Sentences": [
+   "IC 349, also known as Barnard's Merope Nebula, is a nebula which lies 3500 AUs (0.06 light years) from the star Merope in the Pleiades cluster."
+  ],
+  "Maker": "Worldtraveller at English Wikipedia",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "blinking-planetary",
+  "Name": "Blinking Planetary",
+  "Kind": "Planetary nebula",
+  "In": "Cygnus",
+  "Article": "NGC 6826",
+  "Revision": 1390058558,
+  "Sentences": [
+   "NGC 6826 (also known as Caldwell 15) is a planetary nebula located in the constellation Cygnus.",
+   "It is commonly referred to as the \"Blinking Planetary\", although many other nebulae exhibit such \"blinking\"."
+  ],
+  "Maker": "Bruce Balick (University of Washington), Jason Alexander (University of Washington), Arsen Hajian (U.S. Naval Observatory), Yervant Terzian (Cornell University), Mario Perinotto (University of Florence, Italy), Patrizio Patriarchi (Arcetri Observatory, Italy) and NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "blue-horsehead-nebula",
+  "Name": "Blue Horsehead Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Scorpius",
+  "Article": "IC 4592",
+  "Revision": 1285467767,
+  "Sentences": [
+   "IC 4592 (also known as the Blue Horsehead Nebula) is a reflection nebula in the constellation of Scorpius that is lit by Nu Scorpii."
+  ],
+  "Maker": "Giuseppe Donatiello",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "blue-planetary",
+  "Name": "Blue Planetary",
+  "Kind": "Planetary nebula",
+  "In": "Centaurus",
+  "Article": "NGC 3918",
+  "Revision": 1195541733,
+  "Sentences": [
+   "NGC 3918 is a bright planetary nebula in the constellation Centaurus, nicknamed the \"Blue Planetary\" or \"The Southerner\".",
+   "It is the brightest of the far southern planetary nebulae."
+  ],
+  "Maker": "ESA/Hubble and NASA",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "blue-snowball-nebula",
+  "Name": "Blue Snowball Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Andromeda",
+  "Article": "NGC 7662",
+  "Revision": 1391559217,
+  "Sentences": [
+   "NGC 7662 is a planetary nebula located in the northern constellation Andromeda.",
+   "It is known as the Blue Snowball Nebula, Snowball Nebula, and Caldwell 22."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "boogeyman-nebula",
+  "Name": "Boogeyman Nebula",
+  "Kind": "Dark nebula",
+  "In": "Orion",
+  "Article": "LDN 1622",
+  "Revision": 1371406102,
+  "Sentences": [
+   "LDN 1622 (also known as Boogeyman Nebula) is a dark nebula and is part of Barnard's loop in the Orion Molecular Cloud Complex located in the constellation of Orion."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA/T. A. Rector Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani (NSF’s NOIRLab) \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "boomerang-nebula",
+  "Name": "Boomerang Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Centaurus",
+  "Article": "Boomerang Nebula",
+  "Revision": 1383044102,
+  "Sentences": [
+   "The Boomerang Nebula is a bipolar reflection young planetary nebula located approximately 5,000 light-years from Earth in the constellation Centaurus."
+  ],
+  "Maker": "ESA/NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "bow-tie-nebula",
+  "Name": "Bow-Tie Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Cepheus",
+  "Article": "NGC 40",
+  "Revision": 1389943647,
+  "Sentences": [
+   "NGC 40, also known as the Bow-Tie Nebula or Caldwell 2, is a planetary nebula located around 5280 light years (1619 parsecs) from Earth in the Constellation of Cepheus.",
+   "The nebula is about one light-year across."
+  ],
+  "Maker": "PanSTARRS \u0026 Melina Thévenot",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "box-nebula",
+  "Name": "Box Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Sagittarius",
+  "Article": "NGC 6445",
+  "Revision": 1392551082,
+  "Sentences": [
+   "NGC 6445, also known as the Little Gem Nebula or Box Nebula, is a planetary nebula in the constellation Sagittarius.",
+   "It was discovered by William Herschel on May 28, 1786."
+  ],
+  "Maker": "The Pan-STARRS1 Surveys (PS1)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "calabash-nebula",
+  "Name": "Calabash Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Puppis",
+  "Article": "Calabash Nebula",
+  "Revision": 1328477177,
+  "Sentences": [
+   "The Calabash Nebula, also known as the Rotten Egg Nebula or by its technical name OH 231.84 +4.22, is a protoplanetary nebula (PPN) 1.4 light-years (0.43 pc) long and located some 4,200 light-years (1,300 pc) from Earth in the constellation Puppis."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Judy Schmidt",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "california-nebula",
+  "Name": "California Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Perseus",
+  "Article": "California Nebula",
+  "Revision": 1391746155,
+  "Sentences": [
+   "The California Nebula (also known as NGC 1499 or Sh 2-220) is an emission nebula located in the constellation Perseus.",
+   "Its name comes from its resemblance in long exposure photographs to the outline of the U.S. state of California."
+  ],
+  "Maker": "Aroughroad",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "cassiopeia-a",
+  "Name": "Cassiopeia A",
+  "Kind": "Supernova remnant",
+  "In": "Cassiopeia",
+  "Article": "Cassiopeia A",
+  "Revision": 1370774186,
+  "Sentences": [
+   "The expanding cloud of material left over from the supernova now appears approximately 10 light-years (3 pc) across from Earth's perspective."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cat-s-paw-nebula",
+  "Name": "Cat's Paw Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Scorpius",
+  "Article": "NGC 6334",
+  "Revision": 1370785670,
+  "Sentences": [
+   "NGC 6334 is a massive emission nebula and star-forming region located in the constellation Scorpius.",
+   "It is colloquially known as the Cat's Paw Nebula, and can be found 3° to the west-northwest of the bright star Lambda Scorpii."
+  ],
+  "Maker": "NASA and the Space Telescope Science Institute (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "christmas-tree-cluster",
+  "Name": "Christmas Tree Cluster",
+  "Kind": "Glowing cloud",
+  "In": "Monoceros",
+  "Article": "NGC 2264",
+  "Revision": 1388235946,
+  "Sentences": [
+   "NGC 2264 is an open cluster of stars and an accompanying H II region, which are individually identified as the Christmas Tree Cluster and the Cone Nebula, respectively."
+  ],
+  "Maker": "NASA - NASA/JPL-Caltech/P.S. Teixeira (Center for Astrophysics)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "coalsack-nebula",
+  "Name": "Coalsack Nebula",
+  "Kind": "Dark nebula",
+  "In": "Crux",
+  "Article": "Coalsack Nebula",
+  "Revision": 1382650201,
+  "Sentences": [
+   "The Coalsack Nebula (Southern Coalsack, or simply the Coalsack) is a dark nebula, which is visible to the naked eye as a dark patch obscuring part of the Milky Way east of Acrux (Alpha Crucis) in the constellation of Crux."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cocoon-nebula",
+  "Name": "Cocoon Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "IC 5146",
+  "Revision": 1383025819,
+  "Sentences": [
+   "IC 5146 (also Caldwell 19, Sh 2-125, Barnard 168, and the Cocoon Nebula) is a reflection/emission nebula and Caldwell object in the constellation Cygnus."
+  ],
+  "Maker": "Outten Astrophotography",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cone-nebula",
+  "Name": "Cone Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Monoceros",
+  "Article": "Cone Nebula",
+  "Revision": 1389015479,
+  "Sentences": [
+   "The Cone Nebula is an H II region in the constellation of Monoceros.",
+   "It was discovered by William Herschel on December 26, 1785, at which time he designated it H V.27."
+  ],
+  "Maker": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M.Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "corona-australis",
+  "Name": "Corona Australis",
+  "Kind": "Dark nebula",
+  "In": "Corona Australis",
+  "Article": "Corona Australis Molecular Cloud",
+  "Revision": 1377746238,
+  "Sentences": [
+   "The Corona Australis molecular cloud, located at a distance of 130 parsecs (~430 ly), is a dark nebula of gas and dust and is one of the nearest star formation regions from Earth."
+  ],
+  "Maker": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA; Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), R. Colombari \u0026 M. Zamani (NSF NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cosmic-bat-nebula",
+  "Name": "Cosmic Bat Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Orion",
+  "Article": "NGC 1788",
+  "Revision": 1383594476,
+  "Sentences": [
+   "NGC 1788, also known as the Cosmic Bat Nebula or Foxface Nebula, is a reflection nebula in the constellation of Orion."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cosmic-keyhole",
+  "Name": "Cosmic Keyhole",
+  "Kind": "Reflection nebula",
+  "In": "Orion",
+  "Article": "NGC 1999",
+  "Revision": 1383591154,
+  "Sentences": [
+   "NGC 1999, also known as the 13th Pearl Nebula or Rubber Stamp Nebula, is a dust-filled bright nebula with a vast hole of empty space represented by a black patch of sky, as can be seen in the photograph."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "crescent-nebula",
+  "Name": "Crescent Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "Crescent Nebula",
+  "Revision": 1381380206,
+  "Sentences": [
+   "The Crescent Nebula (also known as NGC 6888, Caldwell 27, Sharpless 105) is an emission nebula in the constellation Cygnus, about 5000 light-years away from Earth.",
+   "It was discovered by William Herschel in 1792."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "crimson-butterfly-nebula",
+  "Name": "Crimson Butterfly Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Monoceros",
+  "Article": "NGC 2346",
+  "Revision": 1383438129,
+  "Sentences": [
+   "NGC 2346, also known as the Crimson Butterfly Nebula, is a planetary nebula near the celestial equator in the constellation of Monoceros, less than a degree to the ESE of Delta Monocerotis."
+  ],
+  "Maker": "AURA/STScI/NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "crystal-ball-nebula",
+  "Name": "Crystal Ball Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Taurus",
+  "Article": "NGC 1514",
+  "Revision": 1382111678,
+  "Sentences": [
+   "NGC 1514 is a planetary nebula located in the zodiac constellation of Taurus.",
+   "It is commonly known as the Crystal Ball Nebula."
+  ],
+  "Maker": "International Gemini Observatory/NOIRLab/NSF/AURA Image Processing: J. Miller \u0026 M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin \u0026 M. Zamani (NSF NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "cygnus-loop",
+  "Name": "Cygnus Loop",
+  "Kind": "Supernova remnant",
+  "In": "Cygnus",
+  "Article": "Cygnus Loop",
+  "Revision": 1321875220,
+  "Sentences": [
+   "The Cygnus Loop (radio source W78, or Sharpless 103) is a large supernova remnant (SNR) in the constellation Cygnus, an emission nebula measuring nearly 3° across."
+  ],
+  "Maker": "NASA/JPL-Caltech",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "dark-doodad-nebula",
+  "Name": "Dark Doodad Nebula",
+  "Kind": "Dark nebula",
+  "In": "Musca",
+  "Article": "Dark Doodad Nebula",
+  "Revision": 1374613315,
+  "Sentences": [
+   "The Dark Doodad Nebula is a dark nebula near the globular cluster NGC 4372, much closer than the centre of the galaxy and in the galactic plane, having a length of nearly three degrees of arc."
+  ],
+  "Maker": "Dylan O'Donnell, deography.com",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "diamond-ring-nebula",
+  "Name": "Diamond Ring Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Hydra",
+  "Article": "Abell 33",
+  "Revision": 1378068736,
+  "Sentences": [
+   "Abell 33 (Also called A33 or the Diamond ring nebula) is a faint spherical planetary nebula located 2700 light years away in the constellation of Hydra.",
+   "It lies just behind the star HD 83535 which has no relation to the nebula."
+  ],
+  "Maker": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "dolphin-head-nebula",
+  "Name": "Dolphin-Head Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Canis Major",
+  "Article": "Sh 2-308",
+  "Revision": 1370789083,
+  "Sentences": [
+   "Sh 2-308, also designated as Sharpless 308, RCW 11, or LBN 1052, and commonly known as the Dolphin-Head Nebula, is an H II region located near the center of the constellation Canis Major, composed of ionised hydrogen."
+  ],
+  "Maker": "Simbiosisgroup",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "double-bubble-nebula",
+  "Name": "Double Bubble Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Gemini",
+  "Article": "NGC 2371-2",
+  "Revision": 1378215773,
+  "Sentences": [
+   "NGC 2371-2 (consisting of NGC 2371 and NGC 2372) is a dual lobed planetary nebula located in the northern constellation of Gemini."
+  ],
+  "Maker": "Legacy Surveys / D.Lang (Perimeter Institute) \u0026 Meli thev",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "dragonfish-nebula",
+  "Name": "Dragonfish Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Crux",
+  "Article": "Dragonfish Nebula",
+  "Revision": 1291869650,
+  "Sentences": [
+   "The Dragonfish Nebula, as it is known for its appearance on infrared images, is a massive emission nebula and star-forming region 30,000 light-years from the Sun in the direction of the constellation Crux, the Southern Cross."
+  ],
+  "Maker": "NASA/JPL-Caltech/Univ. of Toronto",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "dumbbell-nebula",
+  "Name": "Dumbbell Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Vulpecula",
+  "Article": "Dumbbell Nebula",
+  "Revision": 1382882003,
+  "Sentences": [
+   "The Dumbbell Nebula (also known as the Apple Core Nebula, Messier 27, and NGC 6853) is a planetary nebula (nebulosity surrounding a white dwarf) in the constellation Vulpecula, at a distance of about 1360 light-years."
+  ],
+  "Maker": "REU program/NOIRLab/NSF/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "eagle-nebula",
+  "Name": "Eagle Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Serpens",
+  "Article": "Eagle Nebula",
+  "Revision": 1392848052,
+  "Sentences": [
+   "The Eagle Nebula is a young open cluster of stars in the constellation of Serpens.",
+   "Alternatively, it is catalogued as Messier 16, M16, or NGC 6611, and sometimes referred to as the Star Queen Nebula."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "egg-nebula",
+  "Name": "Egg Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Cygnus",
+  "Article": "Egg Nebula",
+  "Revision": 1341518468,
+  "Sentences": [
+   "The Egg Nebula (also known as RAFGL 2688 and CRL 2688) is a bipolar protoplanetary nebula approximately 3,000 light-years away from Earth."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, B. Balick (University of Washington)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "elephant-s-trunk-nebula",
+  "Name": "Elephant's Trunk Nebula",
+  "Kind": "Dark nebula",
+  "In": "Cepheus",
+  "Article": "Elephant's Trunk Nebula",
+  "Revision": 1380756357,
+  "Sentences": [
+   "The Elephant's Trunk Nebula (IC 1396A) is a concentration of interstellar gas and dust within the much larger ionized gas region IC 1396 located in the constellation Cepheus about 2,400 light years away from Earth."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "embryo-nebula",
+  "Name": "Embryo Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Perseus",
+  "Article": "NGC 1333",
+  "Revision": 1378912800,
+  "Sentences": [
+   "NGC 1333, also known as the Embryo Nebula and Phantom Tiara Nebula, is a reflection nebula located in the northern constellation Perseus, positioned next to the southern constellation border with Taurus and Aries."
+  ],
+  "Maker": "ESA/Webb, NASA \u0026 CSA, A. Scholz, K. Muzic, A. Langeveld, R. Jayawardhana",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "emerald-eye-nebula",
+  "Name": "Emerald Eye Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Ophiuchus",
+  "Article": "NGC 6572",
+  "Revision": 1383592594,
+  "Sentences": [
+   "NGC 6572 is a planetary nebula in the constellation Ophiuchus.",
+   "It was discovered in 1825 by the German astronomer Friedrich Georg Wilhelm von Struve."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "engraved-hourglass-nebula",
+  "Name": "Engraved Hourglass Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Musca",
+  "Article": "Engraved Hourglass Nebula",
+  "Revision": 1383051779,
+  "Sentences": [
+   "The Engraved Hourglass Nebula (also known as MyCn 18) is a young planetary nebula in the southern constellation Musca."
+  ],
+  "Maker": "Raghvendra Sahai and John Trauger (JPL), the WFPC2 science team, and NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "eskimo-nebula",
+  "Name": "Eskimo Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Gemini",
+  "Article": "Eskimo Nebula",
+  "Revision": 1391586742,
+  "Sentences": [
+   "NGC 2392 is a bipolar, double-shell planetary nebula (PN) in the northern constellation of Gemini."
+  ],
+  "Maker": "European Space Agency",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "flame-nebula",
+  "Name": "Flame Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Article": "Flame Nebula",
+  "Revision": 1383596723,
+  "Sentences": [
+   "The Flame Nebula is an emission nebula in the constellation Orion."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "flaming-star-nebula",
+  "Name": "Flaming Star Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Auriga",
+  "Article": "IC 405",
+  "Revision": 1334545428,
+  "Sentences": [
+   "IC 405 (also known as the Flaming Star Nebula, SH 2-229, or Caldwell 31) is an emission and reflection nebula in the constellation Auriga north of the celestial equator, surrounding the bluish, irregular variable star AE Aurigae."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "fleming-1",
+  "Name": "Fleming 1",
+  "Kind": "Planetary nebula",
+  "In": "Centaurus",
+  "Article": "Fleming 1",
+  "Revision": 1381484647,
+  "Sentences": [
+   "Fleming 1 is an unusual planetary nebula situated in the constellation Centaurus.",
+   "It has a pair of symmetrical jets spanning more than 2.8 pc and delineated with a number of knots."
+  ],
+  "Maker": "European Southern Astronomy (ESO)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "frosty-leo-nebula",
+  "Name": "Frosty Leo Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Leo",
+  "Article": "Frosty Leo Nebula",
+  "Revision": 1360508840,
+  "Sentences": [
+   "The Frosty Leo Nebula is a protoplanetary nebula (PPN) located roughly at 3000 light-years away from Earth in the direction of the constellation Leo.",
+   "It is a spectral bipolar nebula."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "g292-0-01-8",
+  "Name": "G292.0+01.8",
+  "Kind": "Supernova remnant",
+  "In": "Centaurus",
+  "Article": "G292.0+01.8",
+  "Revision": 1383751747,
+  "Sentences": [
+   "G292.0+01.8 is a supernova remnant located in the constellation Centaurus.",
+   "It first gained notice as a strong radio source, and eventually deep images revealed a hot optical nebula at the location.",
+   "It lies about 15,000 light years away."
+  ],
+  "Maker": "NASA/CXC/SAO",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "gabriela-mistral-nebula",
+  "Name": "Gabriela Mistral Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "NGC 3324",
+  "Revision": 1390706798,
+  "Sentences": [
+   "NGC 3324 is an open cluster in the southern constellation of Carina, located northwest of the Carina Nebula (NGC 3372) at a distance of 9,100 ly (2,800 pc) from Earth."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ghost-nebula",
+  "Name": "Ghost Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Cepheus",
+  "Article": "Ghost Nebula",
+  "Revision": 1390886685,
+  "Sentences": [
+   "The Ghost Nebula (designated Sh 2-136, VdB 141) is a reflection nebula located in the constellation Cepheus.",
+   "It lies near the cluster NGC 7023."
+  ],
+  "Maker": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "ghost-of-jupiter",
+  "Name": "Ghost of Jupiter",
+  "Kind": "Planetary nebula",
+  "In": "Hydra",
+  "Article": "NGC 3242",
+  "Revision": 1373792903,
+  "Sentences": [
+   "NGC 3242 is a planetary nebula located in the constellation Hydra.",
+   "Alternatively, it is known as the Ghost of Jupiter, Eye Nebula or Caldwell 59.",
+   "William Herschel discovered the nebula on February 7, 1785, and catalogued it as H IV.27."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "glowing-eye-nebula",
+  "Name": "Glowing Eye Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Aquila",
+  "Article": "NGC 6751",
+  "Revision": 1388788399,
+  "Sentences": [
+   "NGC 6751, also known as the Glowing Eye Nebula or the Dandelion Puff Ball Nebula, is a planetary nebula in the constellation Aquila.",
+   "It is estimated to be about 6,500 light-years (2.0 kiloparsecs) away."
+  ],
+  "Maker": "NASA, The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "gum-nebula",
+  "Name": "Gum Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Vela",
+  "Article": "Gum Nebula",
+  "Revision": 1387493347,
+  "Sentences": [
+   "The Gum Nebula (Gum 12) is an emission nebula that extends across 36° in the southern constellations Vela and Puppis.",
+   "It lies approximately 450 parsecs from the Earth."
+  ],
+  "Maker": "P. Horálek/ESO (cropped by Szczureq)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "headphone-nebula",
+  "Name": "Headphone Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Lynx",
+  "Article": "Jones-Emberson 1",
+  "Revision": 1337989532,
+  "Sentences": [
+   "Jones-Emberson 1 (PK 164+31.1), also known as the Headphone Nebula, is a 14th magnitude planetary nebula in the constellation Lynx at a distance of 1600 light years.",
+   "It is a larger planetary with low surface brightness."
+  ],
+  "Maker": "Outten Astrophotography",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "heart-nebula",
+  "Name": "Heart Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cassiopeia",
+  "Article": "Heart Nebula",
+  "Revision": 1390887223,
+  "Sentences": [
+   "The Heart Nebula (also known as the Running Dog Nebula, Sharpless 2-190) is an emission nebula, 7,500 light-years (2,300 pc) away from Earth and located in the Perseus Arm of the Galaxy in the constellation Cassiopeia."
+  ],
+  "Maker": "Ram samudrala",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "hen-2-47",
+  "Name": "Hen 2-47",
+  "Kind": "Planetary nebula",
+  "In": "Carina",
+  "Article": "Hen 2-47",
+  "Revision": 1336279539,
+  "Sentences": [
+   "Hen 2-47 is a young planetary nebula that lies about 6600 light years away from Earth in the southern constellation of Carina, the keel."
+  ],
+  "Maker": "NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "hind-s-variable-nebula",
+  "Name": "Hind's Variable Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Taurus",
+  "Article": "NGC 1555",
+  "Revision": 1390892770,
+  "Sentences": [
+   "NGC 1555, sometimes known as Hind's Variable Nebula, Sh2-238 or HH 155, is a variable nebula 4 light years across, illuminated by the star T Tauri, located in the constellation Taurus."
+  ],
+  "Maker": "T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "homunculus-nebula",
+  "Name": "Homunculus Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Carina",
+  "Article": "Homunculus Nebula",
+  "Revision": 1337614757,
+  "Sentences": [
+   "The Homunculus Nebula is a bipolar emission and reflection nebula surrounding the massive star system Eta Carinae, about 7,500 light-years (2,300 parsecs) from Earth."
+  ],
+  "Maker": "Nathan Smith (University of California, Berkeley), and NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "hubble-s-variable-nebula",
+  "Name": "Hubble's Variable Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Monoceros",
+  "Article": "NGC 2261",
+  "Revision": 1251449758,
+  "Sentences": [
+   "NGC 2261 (also known as Hubble's Variable Nebula or Caldwell 46) is a variable nebula located in the constellation Monoceros.",
+   "The nebula is illuminated by the star R Monocerotis (R Mon), which is not directly visible itself."
+  ],
+  "Maker": "Judy Schmidt from Fresh Meadows, NY, USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "ic-1396",
+  "Name": "IC 1396",
+  "Kind": "Glowing cloud",
+  "In": "Cepheus",
+  "Article": "IC 1396",
+  "Revision": 1379378526,
+  "Sentences": [
+   "IC 1396 is a large emission nebula, a region of ionized gas, located in the constellation Cepheus about 2,400 light years away from Earth."
+  ],
+  "Maker": "Ram samudrala",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ic-2631",
+  "Name": "IC 2631",
+  "Kind": "Reflection nebula",
+  "In": "Chamaeleon",
+  "Article": "IC 2631",
+  "Revision": 1293393574,
+  "Sentences": [
+   "IC 2631 or Chamaeleon Cloud is a bright reflection nebula in the southern constellation of Chamaeleon.",
+   "The nebula is lit up by a massive pre-main sequence star called HD 97300 at a distance of ~630 light years."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "jellyfish-nebula",
+  "Name": "Jellyfish Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Gemini",
+  "Article": "IC 443",
+  "Revision": 1385065317,
+  "Sentences": [
+   "IC 443 (also known as the Jellyfish Nebula and Sharpless 248 (Sh 2-248)) is a galactic supernova remnant (SNR) in the constellation Gemini.",
+   "On the plane of the sky, it is located near the star Eta Geminorum."
+  ],
+  "Maker": "Siderevs nuncivs",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "jewel-bug-nebula",
+  "Name": "Jewel Bug Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Cygnus",
+  "Article": "NGC 7027",
+  "Revision": 1383598854,
+  "Sentences": [
+   "NGC 7027 is one of the visually brightest planetary nebulae.",
+   "In a telescope with a 6\" aperture at a magnification of around 50× it appears as a relatively bright bluish star."
+  ],
+  "Maker": "geckzilla",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "kepler-s-supernova",
+  "Name": "Kepler's Supernova",
+  "Kind": "Supernova remnant",
+  "In": "Ophiuchus",
+  "Article": "Kepler's Supernova",
+  "Revision": 1379245142,
+  "Sentences": [
+   "SN 1604, also known as Kepler's Supernova, Kepler's Nova or Kepler's Star, was a Type Ia supernova that occurred in the Milky Way, in the constellation Ophiuchus."
+  ],
+  "Maker": "NASA/ESA/JHU/R.Sankrit \u0026 W.Blair",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "kissing-crescents-nebula",
+  "Name": "Kissing Crescents Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Orion",
+  "Article": "NGC 2022",
+  "Revision": 1383438109,
+  "Sentences": [
+   "NGC 2022, also known as the Collarbone Nebula or Kissing Crescents Nebula, is a planetary nebula in the equatorial constellation of Orion, located at a distance of 8.21 kilolight-years from the Sun."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, R. Wade",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "kohoutek-4-55",
+  "Name": "Kohoutek 4-55",
+  "Kind": "Planetary nebula",
+  "In": "Cygnus",
+  "Article": "Kohoutek 4-55",
+  "Revision": 1330720582,
+  "Sentences": [
+   "Kohoutek 4-55, or simply K 4-55, is a planetary nebula located around 4500 light years away from Earth in the constellation of Cygnus."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, K. Noll",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "lagoon-nebula",
+  "Name": "Lagoon Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Sagittarius",
+  "Article": "Lagoon Nebula",
+  "Revision": 1391637419,
+  "Sentences": [
+   "The Lagoon Nebula (catalogued as Messier 8 or M8, NGC 6523, Sharpless 25, RCW 146, and Gum 72) is a giant emission nebula with an H II region located in the constellation Sagittarius."
+  ],
+  "Maker": "ESO/VPHAS+ team",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "lawn-sprinkler-nebula",
+  "Name": "Lawn Sprinkler Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Corvus",
+  "Article": "NGC 4361",
+  "Revision": 1381802917,
+  "Sentences": [
+   "NGC 4361 (also known as the Lawn Sprinkler Nebula or Garden Sprinkler Nebula) is a planetary nebula in the constellation Corvus.",
+   "It is included in the Astronomical League's Herschel 400 Observing Program."
+  ],
+  "Maker": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "lemon-slice-nebula",
+  "Name": "Lemon Slice Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Camelopardalis",
+  "Article": "Lemon Slice Nebula",
+  "Revision": 1383592398,
+  "Sentences": [
+   "The Lemon Slice Nebula is one of the most simple nebulae known, with an almost perfectly spherical morphology.",
+   "The core of the nebula does not have a distinctly visible structure in formation and is mostly composed of ionized helium."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "little-dumbbell-nebula",
+  "Name": "Little Dumbbell Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Perseus",
+  "Article": "Little Dumbbell Nebula",
+  "Revision": 1347234530,
+  "Sentences": [
+   "The Little Dumbbell Nebula, also known as Messier 76, NGC 650/651, the Barbell Nebula, or the Cork Nebula, is a planetary nebula in the northern constellation of Perseus."
+  ],
+  "Maker": "Göran Nilsson, Wim van Berlo \u0026 The Liverpool Telescope",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "little-gem-nebula",
+  "Name": "Little Gem Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Sagittarius",
+  "Article": "NGC 6818",
+  "Revision": 1383593221,
+  "Sentences": [
+   "The Little Gem Nebula, also known as NGC 6818 or the Green Mars Nebula, is a planetary nebula located in the constellation of Sagittarius.",
+   "It has magnitude 10 and oval diameter of 15 to 22 arcseconds with a 15th magnitude central star."
+  ],
+  "Maker": "Credits: Robert Rubin (NASA Ames Research Center), Reginald Dufour and Matt Browning (Rice University), Patrick Harrington (University of Maryland), and NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "little-ghost-nebula",
+  "Name": "Little Ghost Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Ophiuchus",
+  "Article": "Little Ghost Nebula",
+  "Revision": 1386101489,
+  "Sentences": [
+   "Little Ghost Nebula (also known as NGC 6369) is a planetary nebula in the constellation Ophiuchus.",
+   "It was discovered by William Herschel in 1784.",
+   "Round and planet-shaped, the nebula is also relatively faint."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "little-lips-nebula",
+  "Name": "Little Lips Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Puppis",
+  "Article": "NGC 2440",
+  "Revision": 1383593921,
+  "Sentences": [
+   "NGC 2440, also known as the Albino Butterfly Nebula, Kiss Nebula, or Little Lips Nebula, is a planetary nebula, one of many in our galaxy."
+  ],
+  "Maker": "NASA, ESA, and K. Noll (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "m1-67",
+  "Name": "M1-67",
+  "Kind": "Glowing cloud",
+  "In": "Sagitta",
+  "Article": "WR 124",
+  "Revision": 1328742238,
+  "Sentences": [
+   "WR 124 is a Wolf–Rayet star in the constellation of Sagitta surrounded by a ring nebula of expelled material known as M1-67.",
+   "It is one of the fastest runaway stars in the Milky Way with a radial velocity around 200 km/s."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "medulla-nebula",
+  "Name": "Medulla Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Cassiopeia",
+  "Article": "CTB 1",
+  "Revision": 1356511133,
+  "Sentences": [
+   "CTB 1, also known as G116.9+00.1 and AJG 110, nicknamed the Medulla Nebula, is a supernova remnant located in the constellation Cassiopeia."
+  ],
+  "Maker": "Scott Lord",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "medusa-nebula",
+  "Name": "Medusa Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Gemini",
+  "Article": "Medusa Nebula",
+  "Revision": 1370783293,
+  "Sentences": [
+   "The Medusa Nebula is a planetary nebula in the constellation of Gemini.",
+   "It is also known as Abell 21 and Sharpless 2-274."
+  ],
+  "Maker": "Outten Astrophotography",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "merope-nebula",
+  "Name": "Merope Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Taurus",
+  "Article": "NGC 1435",
+  "Revision": 1285883819,
+  "Sentences": [
+   "The Merope Nebula (also known as Tempel's Nebula and NGC 1435) is a diffuse reflection nebula in the Pleiades star cluster, surrounding the 4th magnitude star Merope."
+  ],
+  "Maker": "NOIRLab/NSF/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "messier-43",
+  "Name": "Messier 43",
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Article": "Messier 43",
+  "Revision": 1347546707,
+  "Sentences": [
+   "Messier 43 or M43, also known as De Mairan's Nebula and NGC 1982, is a star-forming nebula with a prominent H II region in the equatorial constellation of Orion."
+  ],
+  "Maker": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "messier-78",
+  "Name": "Messier 78",
+  "Kind": "Reflection nebula",
+  "In": "Orion",
+  "Article": "Messier 78",
+  "Revision": 1383892526,
+  "Sentences": [
+   "Messier 78 (also known as M78 or NGC 2068) is a reflection nebula in the constellation Orion."
+  ],
+  "Maker": "ESO/Igor Chekalin",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "monkey-head-nebula",
+  "Name": "Monkey Head Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Orion",
+  "Article": "NGC 2174",
+  "Revision": 1379848327,
+  "Sentences": [
+   "NGC 2174 (also known as Monkey Head Nebula) is an H II emission nebula located in the constellation Orion and is associated with the open star cluster NGC 2175.",
+   "It was discovered on 6 February 1877 by French astronomer Édouard Stephan."
+  ],
+  "Maker": "Tal Achituv",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "mystic-mountain",
+  "Name": "Mystic Mountain",
+  "Kind": "Dark nebula",
+  "In": "Carina",
+  "Article": "Mystic Mountain",
+  "Revision": 1337973096,
+  "Sentences": [
+   "Mystic Mountain is a photograph and a term for a region in the Carina Nebula imaged by the Hubble Space Telescope."
+  ],
+  "Maker": "NASA, ESA, and M. Livio and the Hubble 20th Anniversary Team (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "n11",
+  "Name": "N11",
+  "Kind": "Glowing cloud",
+  "In": "Dorado",
+  "Article": "N11 (emission nebula)",
+  "Revision": 1381879300,
+  "Sentences": [
+   "N11 (also known as LMC N11, LHA 120-N 11) is the brightest emission nebula in the north-west part of the Large Magellanic Cloud in the constellation Dorado."
+  ],
+  "Maker": "NASA, ESA and Jesús Maíz Apellániz (Instituto de Astrofísica de Andalucía, Spain)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "n132d",
+  "Name": "N132D",
+  "Kind": "Supernova remnant",
+  "In": "Dorado",
+  "Article": "LMC N132D",
+  "Revision": 1372298925,
+  "Sentences": [
+   "LMC N132D (also known as SNR J052501-693842) is a prominent supernova remnant (SNR) located in the Large Magellanic Cloud (LMC), a satellite galaxy of the Milky Way Galaxy, in the constellation of Dorado."
+  ],
+  "Maker": "geckzilla",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "n44",
+  "Name": "N44",
+  "Kind": "Glowing cloud",
+  "In": "Dorado",
+  "Article": "N44 (emission nebula)",
+  "Revision": 1372299214,
+  "Sentences": [
+   "N44 is an emission nebula with superbubble structure located in the Large Magellanic Cloud, a satellite galaxy of the Milky Way in the constellation Dorado."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "necklace-nebula",
+  "Name": "Necklace Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Sagitta",
+  "Article": "Necklace Nebula",
+  "Revision": 1378228954,
+  "Sentences": [
+   "The Necklace Nebula (PN G054.2-03.4) is a 19-trillion-kilometre-wide (2.0 light-years-wide) planetary nebula located about 15,000 light-years away in the northern constellation Sagitta."
+  ],
+  "Maker": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-2014",
+  "Name": "NGC 2014",
+  "Kind": "Glowing cloud",
+  "In": "Dorado",
+  "Article": "NGC 2014",
+  "Revision": 1381364718,
+  "Sentences": [
+   "NGC 2014 is a red emission nebula surrounding an open cluster of stars in the Large Magellanic Cloud, at a distance of about 163,000 light-years.",
+   "The nebula was discovered on 3 August 1826 by Scottish astronomer James Dunlop."
+  ],
+  "Maker": "NASA, ESA, and STScI",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-2023",
+  "Name": "NGC 2023",
+  "Kind": "Reflection nebula",
+  "In": "Orion",
+  "Article": "NGC 2023",
+  "Revision": 1370784399,
+  "Sentences": [
+   "NGC 2023 is an emission and reflection nebula in the equatorial constellation of Orion.",
+   "It was discovered by the German-born astronomer William Herschel on 6 January 1785."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA/Adam Block",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-2438",
+  "Name": "NGC 2438",
+  "Kind": "Planetary nebula",
+  "In": "Puppis",
+  "Article": "NGC 2438",
+  "Revision": 1370784517,
+  "Sentences": [
+   "NGC 2438 is a planetary nebula in the southern constellation of Puppis.",
+   "Parallax measurements by Gaia put the central star at a distance of roughly 1,370 light years.",
+   "It was discovered by William Herschel on March 19, 1786."
+  ],
+  "Maker": "Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "ngc-2818",
+  "Name": "NGC 2818",
+  "Kind": "Planetary nebula",
+  "In": "Pyxis",
+  "Article": "NGC 2818",
+  "Revision": 1387251599,
+  "Sentences": [
+   "NGC 2818 is a planetary nebula located in the southern constellation Pyxis (The Compass)."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-2899",
+  "Name": "NGC 2899",
+  "Kind": "Planetary nebula",
+  "In": "Vela",
+  "Article": "NGC 2899",
+  "Revision": 1328170471,
+  "Sentences": [
+   "NGC 2899 is a planetary nebula in the southern constellation of Vela.",
+   "It was discovered by English astronomer John Herschel on February 27, 1835."
+  ],
+  "Maker": "NASA, ESA, STScI",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-346",
+  "Name": "NGC 346",
+  "Kind": "Glowing cloud",
+  "In": "Tucana",
+  "Article": "NGC 346",
+  "Revision": 1373118188,
+  "Sentences": [
+   "NGC 346 is a young open cluster of stars with associated nebula located in the Small Magellanic Cloud (SMC) that appears in the southern constellation of Tucana."
+  ],
+  "Maker": "NASA, ESA, CSA, N. Habel (JPL), P. Kavanagh (Maynooth University)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-3603",
+  "Name": "NGC 3603",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "NGC 3603",
+  "Revision": 1370784886,
+  "Sentences": [
+   "NGC 3603 is a nebula situated in the Carina–Sagittarius Arm of the Milky Way around 20,000 light-years away from the Solar System."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-5307",
+  "Name": "NGC 5307",
+  "Kind": "Planetary nebula",
+  "In": "Centaurus",
+  "Article": "NGC 5307",
+  "Revision": 1370785378,
+  "Sentences": [
+   "NGC 5307 is a planetary nebula in the southern constellation of Centaurus, positioned less than 3° to the northeast of the star Epsilon Centauri.",
+   "It was discovered by English astronomer John Herschel on April 15, 1836."
+  ],
+  "Maker": "NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-5315",
+  "Name": "NGC 5315",
+  "Kind": "Planetary nebula",
+  "In": "Circinus",
+  "Article": "NGC 5315",
+  "Revision": 1337119962,
+  "Sentences": [
+   "NGC 5315 is a planetary nebula in the southern constellation Circinus.",
+   "Of apparent magnitude 9.8 around a central star of magnitude 14.2, it is located 5.2 degrees west-southwest of Alpha Circini."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-5882",
+  "Name": "NGC 5882",
+  "Kind": "Planetary nebula",
+  "In": "Lupus",
+  "Article": "NGC 5882",
+  "Revision": 1243310110,
+  "Sentences": [
+   "NGC 5882 is a small planetary nebula in the southern constellation of Lupus, positioned about 1.5° to the southwest of the star Epsilon Lupi."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-602",
+  "Name": "NGC 602",
+  "Kind": "Glowing cloud",
+  "In": "Hydrus",
+  "Article": "NGC 602",
+  "Revision": 1375304029,
+  "Sentences": [
+   "NGC 602 is a young, bright open cluster of stars located in the Small Magellanic Cloud (SMC), a satellite galaxy to the Milky Way.",
+   "It was discovered on 1 August 1826 by Scottish astronomer James Dunlop."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "ngc-604",
+  "Name": "NGC 604",
+  "Kind": "Glowing cloud",
+  "In": "Triangulum",
+  "Article": "NGC 604",
+  "Revision": 1373715335,
+  "Sentences": [
+   "NGC 604 is a supergiant H II region inside the Triangulum Galaxy.",
+   "It was discovered by William Herschel on September 11, 1784."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-6326",
+  "Name": "NGC 6326",
+  "Kind": "Planetary nebula",
+  "In": "Ara",
+  "Article": "NGC 6326",
+  "Revision": 1249857039,
+  "Sentences": [
+   "NGC 6326 is a complex and irregularly structured planetary nebula located in the constellation Ara.",
+   "It was discovered by Scottish astronomer James Dunlop on 26 August 1826."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "ngc-6559",
+  "Name": "NGC 6559",
+  "Kind": "Glowing cloud",
+  "In": "Sagittarius",
+  "Article": "NGC 6559",
+  "Revision": 1343040742,
+  "Sentences": [
+   "NGC 6559 is a star-forming region located at a distance of about 5000 light-years from Earth, in the constellation of Sagittarius, showing both emission (red) and reflection (bluish) regions."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "ngc-6891",
+  "Name": "NGC 6891",
+  "Kind": "Planetary nebula",
+  "In": "Delphinus",
+  "Article": "NGC 6891",
+  "Revision": 1364591990,
+  "Sentences": [
+   "NGC 6891 is a bright, asymmetrical planetary nebula located in the northern constellation of Delphinus."
+  ],
+  "Maker": "Fabian RRRR",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "ngc-7354",
+  "Name": "NGC 7354",
+  "Kind": "Planetary nebula",
+  "In": "Cepheus",
+  "Article": "NGC 7354",
+  "Revision": 1370786064,
+  "Sentences": [
+   "NGC 7354 is a planetary nebula located in the northern circumpolar constellation of Cepheus, at a distance of approximately 5.5 kly from the Sun."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "north-america-nebula",
+  "Name": "North America Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "North America Nebula",
+  "Revision": 1382056053,
+  "Sentences": [
+   "The North America Nebula (NGC 7000 or Caldwell 20) is an emission nebula in the constellation Cygnus, close to Deneb (the tail of the swan and its brightest star) in the night sky.",
+   "It is named because its shape resembles North America."
+  ],
+  "Maker": "gjdonatiello",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "omega-nebula",
+  "Name": "Omega Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Sagittarius",
+  "Article": "Omega Nebula",
+  "Revision": 1347234185,
+  "Sentences": [
+   "The Omega Nebula is an H II region in the constellation Sagittarius.",
+   "It was discovered by Philippe Loys de Chéseaux in 1745.",
+   "Charles Messier catalogued it in 1764."
+  ],
+  "Maker": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "owl-nebula",
+  "Name": "Owl Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Ursa Major",
+  "Article": "Owl Nebula",
+  "Revision": 1384297011,
+  "Sentences": [
+   "The Owl Nebula (also known as Messier 97, M97 or NGC 3587) is a planetary nebula approximately 2,030 light years away in the constellation Ursa Major."
+  ],
+  "Maker": "NOIRLab / NSF / AURA",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "oyster-nebula",
+  "Name": "Oyster Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Camelopardalis",
+  "Article": "NGC 1501",
+  "Revision": 1383591877,
+  "Sentences": [
+   "NGC 1501, also known as the Blue Oyster Nebula, is a planetary nebula with a complex structure, located in the northern constellation of Camelopardalis.",
+   "It has the proper names Camel's Eye Nebula and the Oyster Nebula."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Marc Canale",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "pacman-nebula",
+  "Name": "Pacman Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cassiopeia",
+  "Article": "NGC 281",
+  "Revision": 1384524094,
+  "Sentences": [
+   "NGC 281, IC 11 or Sh2-184 is a bright emission nebula and part of an H II region in the northern constellation of Cassiopeia and is part of the Milky Way's Perseus Spiral Arm."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "pelican-nebula",
+  "Name": "Pelican Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "Pelican Nebula",
+  "Revision": 1380911793,
+  "Sentences": [
+   "The Pelican Nebula (also known as IC 5070) is an H II region associated with the North America Nebula in the constellation of Cygnus."
+  ],
+  "Maker": "Miodrag Sekulic",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "pencil-nebula",
+  "Name": "Pencil Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Vela",
+  "Article": "NGC 2736",
+  "Revision": 1301737765,
+  "Sentences": [
+   "NGC 2736 (also known as the Pencil Nebula) is a small part of the Vela Supernova Remnant, located near the Vela Pulsar in the constellation Vela.",
+   "The nebula's linear appearance triggered its popular name."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "pipe-nebula",
+  "Name": "Pipe Nebula",
+  "Kind": "Dark nebula",
+  "In": "Ophiuchus",
+  "Article": "Pipe Nebula",
+  "Revision": 1381718719,
+  "Sentences": [
+   "The Pipe Nebula (also known as Barnard 59, 65–67, and 78) is a dark nebula in the constellation Ophiuchus and a part of the Dark Horse Nebula."
+  ],
+  "Maker": "ESO/Yuri Beletsky",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "prawn-nebula",
+  "Name": "Prawn Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Scorpius",
+  "Article": "Prawn Nebula",
+  "Revision": 1374472950,
+  "Sentences": [
+   "Prawn Nebula, also known as IC 4628, is an emission nebula located in the Sagittarius Arm of the Milky Way, around 6,000 light-years from Earth in the constellation Scorpius."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "puppis-a",
+  "Name": "Puppis A",
+  "Kind": "Supernova remnant",
+  "In": "Puppis",
+  "Article": "Puppis A",
+  "Revision": 1392683170,
+  "Sentences": [
+   "Puppis A (Pup A) is a supernova remnant (SNR) about 100 light-years in diameter and roughly 6,500–7,000 light-years distant.",
+   "Its apparent angular diameter is about 1 degree."
+  ],
+  "Maker": "CTIO/NOIRLab/DOE/NSF/AURA Image Processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "rcw-103",
+  "Name": "RCW 103",
+  "Kind": "Supernova remnant",
+  "In": "Norma",
+  "Article": "RCW 103",
+  "Revision": 1348617021,
+  "Sentences": [
+   "It is approximately 2000 years old and contains x-ray source 1E 161348-5055 at its heart."
+  ],
+  "Maker": "NASA/CXC/Penn State/G.Garmire et al",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "rcw-120",
+  "Name": "RCW 120",
+  "Kind": "Glowing cloud",
+  "In": "Scorpius",
+  "Article": "RCW 120",
+  "Revision": 1387453742,
+  "Sentences": [
+   "RCW 120 is an emission nebula and H II region in the southern Milky Way and located some 4,300 light-years from Earth.",
+   "Its designation appears in the RCW Catalogue published in 1960, whose circular diameter size is 6 arcmin."
+  ],
+  "Maker": "ESO/APEX/DSS2/ SuperCosmos/ Deharveng(LAM)/ Zavagno(LAM)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "rcw-86",
+  "Name": "RCW 86",
+  "Kind": "Supernova remnant",
+  "In": "Circinus",
+  "Article": "SN 185",
+  "Revision": 1392202052,
+  "Sentences": [
+   "SN 185 (also known as RCW 86) was a transient astronomical event observed in the year AD 185, likely a supernova."
+  ],
+  "Maker": "CTIO/NOIRLab/DOE/NSF/AURA T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), J. Miller (Gemini Observatory/NSF’s NOIRLab), M. Zamani \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "red-rectangle",
+  "Name": "Red Rectangle",
+  "Kind": "Planetary nebula",
+  "In": "Monoceros",
+  "Article": "Red Rectangle",
+  "Revision": 1382275938,
+  "Sentences": [
+   "The Red Rectangle, so called because of its red color and unique rectangular shape, is a protoplanetary nebula in the constellation Monoceros."
+  ],
+  "Maker": "Mgmirkin at English Wikipedia",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "red-spider-nebula",
+  "Name": "Red Spider Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Sagittarius",
+  "Article": "Red Spider Nebula",
+  "Revision": 1390894600,
+  "Sentences": [
+   "The Red Spider Nebula (also catalogued as NGC 6537) is a planetary nebula located in the northwest of the constellation Sagittarius.",
+   "It was discovered by Edward Charles Pickering on 15 July 1882."
+  ],
+  "Maker": "European Space Agency",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "retina-nebula",
+  "Name": "Retina Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Lupus",
+  "Article": "IC 4406",
+  "Revision": 1242469247,
+  "Sentences": [
+   "IC 4406, sometimes known as the Retina Nebula, is a planetary nebula near the western border of the constellation Lupus, the Wolf.",
+   "It has dust clouds and has the shape of a torus."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA); Acknowledgment: C.R. O'Dell (Vanderbilt University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "rho-ophiuchi",
+  "Name": "Rho Ophiuchi",
+  "Kind": "Dark nebula",
+  "In": "Ophiuchus",
+  "Article": "Rho Ophiuchi cloud complex",
+  "Revision": 1390809548,
+  "Sentences": [
+   "The Rho Ophiuchi cloud complex is a complex of interstellar clouds with different nebulae, particularly a dark nebula which is centered 1° south of the star ρ Ophiuchi, which it among others extends to, of the constellation Ophiuchus."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "rosette-nebula",
+  "Name": "Rosette Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Monoceros",
+  "Article": "Rosette Nebula",
+  "Revision": 1387290453,
+  "Sentences": [
+   "The Rosette Nebula (also known as Caldwell 49) is an H II region located near one end of the Rosette Molecular Cloud in the Monoceros region of the Milky Way Galaxy."
+  ],
+  "Maker": "Lviatour",
+  "Licence": "CC BY-SA 2.5"
+ },
+ {
+  "Key": "running-chicken-nebula",
+  "Name": "Running Chicken Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Centaurus",
+  "Article": "IC 2944",
+  "Revision": 1322458341,
+  "Sentences": [
+   "IC 2944, also known as the Running Chicken Nebula, the Lambda Centauri Nebula or the λ Centauri Nebula, is an open cluster with an associated emission nebula found in the constellation Centaurus, near the star λ Centauri."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "running-man-nebula",
+  "Name": "Running Man Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Orion",
+  "Article": "Sh 2-279",
+  "Revision": 1392552699,
+  "Sentences": [
+   "Sh 2-279 is an HII region and bright nebulae that includes a reflection nebula located in the constellation Orion.",
+   "Alternatively, it is designated S279 or Sharpless 279."
+  ],
+  "Maker": "Ngc1535",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "saturn-nebula",
+  "Name": "Saturn Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Aquarius",
+  "Article": "Saturn Nebula",
+  "Revision": 1370788954,
+  "Sentences": [
+   "The Saturn Nebula (also known as NGC 7009 or Caldwell 55) is a planetary nebula in the constellation Aquarius.",
+   "It appears as a greenish-yellowish hue in a small amateur telescope."
+  ],
+  "Maker": "ESO/J. Walsh",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "seagull-nebula",
+  "Name": "Seagull Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Monoceros",
+  "Article": "IC 2177",
+  "Revision": 1381503524,
+  "Sentences": [
+   "IC 2177 is a region of nebulosity that lies along the border between the constellations Monoceros and Canis Major.",
+   "It is a roughly circular H II region centered on the Be star HD 53367."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "seahorse-nebula",
+  "Name": "Seahorse Nebula",
+  "Kind": "Dark nebula",
+  "In": "Cepheus",
+  "Article": "Seahorse Nebula",
+  "Revision": 1381310076,
+  "Sentences": [
+   "Barnard 150 is a dark nebula located in the constellation Cepheus 1200 light years away from Earth.",
+   "It is also known as the Seahorse Nebula or the Dark Seahorse Nebula due to its shape."
+  ],
+  "Maker": "Yann SAINTY",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "sh-2-106",
+  "Name": "Sh 2-106",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "Sh 2-106",
+  "Revision": 1339061083,
+  "Sentences": [
+   "Sh 2-106, also known as the Celestial Snow Angel, is an emission nebula and a star formation region in the constellation Cygnus."
+  ],
+  "Maker": "NASA \u0026 ESA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "skull-and-crossbones-nebula",
+  "Name": "Skull and Crossbones Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Puppis",
+  "Article": "NGC 2467",
+  "Revision": 1372716242,
+  "Sentences": [
+   "NGC 2467, nicknamed the \"Skull and Crossbones Nebula\", is a star-forming region whose appearance has occasionally also been likened to that of a colorful mandrill.",
+   "It includes areas where large clouds of hydrogen gas incubate new stars."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "skull-nebula",
+  "Name": "Skull Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Cetus",
+  "Article": "NGC 246",
+  "Revision": 1360399686,
+  "Sentences": [
+   "NGC 246 (also known as the Skull Nebula or Caldwell 56) is a planetary nebula in the constellation Cetus.",
+   "It was discovered in 1785 by William Herschel."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "sn-1006",
+  "Name": "SN 1006",
+  "Kind": "Supernova remnant",
+  "In": "Lupus",
+  "Article": "SN 1006",
+  "Revision": 1370788761,
+  "Sentences": [
+   "SN 1006 was a supernova that is likely the brightest observed stellar event in recorded history, reaching an estimated −7.5 visual magnitude, and exceeding roughly sixteen times the brightness of Venus."
+  ],
+  "Maker": "X-ray: NASA/CXC/Rutgers/G.Cassam-Chenaï, J.Hughes et al.; Radio: NRAO/AUI/NSF/GBT/VLA/Dyer, Maddalena \u0026 Cornwell; Optical: Middlebury College/F.Winkler, NOAO/AURA/NSF/CTIO Schmidt \u0026 DSS",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "sn-1987a",
+  "Name": "SN 1987A",
+  "Kind": "Supernova remnant",
+  "In": "Dorado",
+  "Article": "SN 1987A",
+  "Revision": 1385829349,
+  "Sentences": [
+   "SN 1987A was a Type II supernova in the Large Magellanic Cloud, a dwarf satellite galaxy of the Milky Way."
+  ],
+  "Maker": "NASA, ESA, CSA, M. Matsuura (Cardiff University), R. Arendt (NASA’s Goddard Spaceflight Center \u0026 University of Maryland, Baltimore County), C. Fransson (Stockholm University), J. Larsson (KTH Royal Institute of Technology), A. Pagan (STScI)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "snake-nebula",
+  "Name": "Snake Nebula",
+  "Kind": "Dark nebula",
+  "In": "Ophiuchus",
+  "Article": "Snake Nebula",
+  "Revision": 1390427975,
+  "Sentences": [
+   "The Snake Nebula (also known as Barnard 72) is a dark nebula in the constellation Ophiuchus."
+  ],
+  "Maker": "Friendlystar",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "snowglobe-nebula",
+  "Name": "Snowglobe Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Aquila",
+  "Article": "NGC 6781",
+  "Revision": 1383438352,
+  "Sentences": [
+   "NGC 6781, also known as the Snowglobe Nebula or Ghost of the Moon, is a planetary nebula located in the equatorial constellation of Aquila, about 2.5° east-northeast of the 5th magnitude star 19 Aquilae."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "snr-0509-67-5",
+  "Name": "SNR 0509−67.5",
+  "Kind": "Supernova remnant",
+  "In": "Dorado",
+  "Article": "SNR 0509−67.5",
+  "Revision": 1375185640,
+  "Sentences": [
+   "SNR 0509−67.5 is a remnant from a supernova in the Large Magellanic Cloud (LMC), that is 160,000 light years away in the constellation of Dorado.",
+   "It displays a clear shock wave shock shell pattern."
+  ],
+  "Maker": "NASA, ESA, CXC, SAO, the Hubble Heritage Team (STScI/AURA), and J. Hughes (Rutgers University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "soap-bubble-nebula",
+  "Name": "Soap Bubble Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Cygnus",
+  "Article": "Soap Bubble Nebula",
+  "Revision": 1387816777,
+  "Sentences": [
+   "The Soap Bubble Nebula, Ju 1 (also known as PN G075.5+01.7) is a planetary nebula in the constellation Cygnus, near the Crescent Nebula (NGC 6888)."
+  ],
+  "Maker": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "soul-nebula",
+  "Name": "Soul Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cassiopeia",
+  "Article": "Westerhout 5",
+  "Revision": 1378229683,
+  "Sentences": [
+   "Westerhout 5 (also known as W5, Sharpless 2-199, LBN 667, the Soul Nebula, or the Embryo Nebula) is an emission nebula located in Cassiopeia."
+  ],
+  "Maker": "NASA/JPL-Caltech/Harvard-Smithsonian",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "southern-ring-nebula",
+  "Name": "Southern Ring Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Vela",
+  "Article": "NGC 3132",
+  "Revision": 1382033880,
+  "Sentences": [
+   "NGC 3132 is a bright and extensively studied planetary nebula in the constellation Vela.",
+   "Alternatively, it is known as the Eight-Burst Nebula, the Southern Ring Nebula, or Caldwell 74."
+  ],
+  "Maker": "National Aeronautics and Space Administration",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "spaghetti-nebula",
+  "Name": "Spaghetti Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Taurus",
+  "Article": "Simeis 147",
+  "Revision": 1380819848,
+  "Sentences": [
+   "Simeis 147, also known as the Spaghetti Nebula, SNR G180.0-01.7 or Sharpless 2-240, is a supernova remnant (SNR) in the Milky Way, straddling the border between the constellations Auriga and Taurus."
+  ],
+  "Maker": "Georges Attard",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "spiral-planetary-nebula",
+  "Name": "Spiral Planetary Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Musca",
+  "Article": "NGC 5189",
+  "Revision": 1390318663,
+  "Sentences": [
+   "NGC 5189 is a planetary nebula in the constellation of Musca.",
+   "Alternatively, it is known as Gum 47 or IC 4274, and nicknamed Spiral Planetary Nebula."
+  ],
+  "Maker": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "spirograph-nebula",
+  "Name": "Spirograph Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Lepus",
+  "Article": "IC 418",
+  "Revision": 1383591758,
+  "Sentences": [
+   "IC 418, also known as the Spirograph Nebula, Raspberry Nebula, or Colored Contacts Nebula, is a bright planetary nebula located in the constellation of Lepus about 3,600 ly away from Earth.",
+   "It spans 0.3 light-years across."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "statue-of-liberty-nebula",
+  "Name": "Statue of Liberty Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "NGC 3576",
+  "Revision": 1370784867,
+  "Sentences": [
+   "NGC 3576 (also known as the Statue of Liberty Nebula) is a bright emission nebula and star-forming region in the southern constellation of Carina.",
+   "It was discovered by John Frederick William Herschel on 16 March 1834."
+  ],
+  "Maker": "Dylan O'Donnell",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "stingray-nebula",
+  "Name": "Stingray Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Ara",
+  "Article": "Stingray Nebula",
+  "Revision": 1380084820,
+  "Sentences": [
+   "The Stingray Nebula (Hen 3-1357) is the youngest-known planetary nebula, having appeared in the 1980s."
+  ],
+  "Maker": "Matt Bobrowsky, Orbital Sciences Corporation and NASA/ESA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "tarantula-nebula",
+  "Name": "Tarantula Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Dorado",
+  "Article": "Tarantula Nebula",
+  "Revision": 1372343305,
+  "Sentences": [
+   "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective)."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "thor-s-helmet",
+  "Name": "Thor's Helmet",
+  "Kind": "Glowing cloud",
+  "In": "Canis Major",
+  "Article": "NGC 2359",
+  "Revision": 1383595501,
+  "Sentences": [
+   "NGC 2359, also known as the Flying Eye Nebula or Duck Head Nebula, is an emission nebula in the constellation Canis Major.",
+   "It also known as Thor's Helmet."
+  ],
+  "Maker": "Kudoipenguin",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "toby-jug-nebula",
+  "Name": "Toby Jug Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Carina",
+  "Article": "IC 2220",
+  "Revision": 1383079687,
+  "Sentences": [
+   "IC 2220, also commonly known as the Toby Jug Nebula, is a reflection nebula located around 1200 light years away from Earth in the southern constellation of Carina."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "tulip-nebula",
+  "Name": "Tulip Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cygnus",
+  "Article": "Sh 2-101",
+  "Revision": 1373161132,
+  "Sentences": [
+   "Sharpless 101 (Sh 2-101) is a H II region emission nebula located in the constellation Cygnus.",
+   "It is sometimes also called the Tulip Nebula because it appears to resemble the outline of a tulip when imaged photographically."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "turtle-nebula",
+  "Name": "Turtle Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Hercules",
+  "Article": "NGC 6210",
+  "Revision": 1369249046,
+  "Sentences": [
+   "NGC 6210, sometimes also known as the Turtle Nebula or simply the Turtle, is a planetary nebula located approximately 5.4 ± 1.3 kly from the Sun in the constellation of Hercules.",
+   "It is a bright nebula."
+  ],
+  "Maker": "ESA/Hubble and NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "twin-jet-nebula",
+  "Name": "Twin Jet Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Ophiuchus",
+  "Article": "M2-9",
+  "Revision": 1369303085,
+  "Sentences": [
+   "Minkowski 2-9, abbreviated M2-9 (also known as Minkowski's Butterfly, Twin Jet Nebula or the Wings of a Butterfly Nebula) is a planetary nebula that is located about 2,100 light-years away from Earth in the direction of the constellation Ophiuchus."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Judy Schmidt",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "tycho-s-supernova",
+  "Name": "Tycho's Supernova",
+  "Kind": "Supernova remnant",
+  "In": "Cassiopeia",
+  "Article": "SN 1572",
+  "Revision": 1378413471,
+  "Sentences": [
+   "SN 1572 (also Tycho's Star, Tycho's Nova, or Tycho's Supernova), or B Cassiopeiae (B Cas), was a supernova of Type Ia in the constellation Cassiopeia, one of eight supernovae visible to the naked eye according to historical records."
+  ],
+  "Maker": "NASA/CXC/Rutgers/J.Warren \u0026 J.Hughes et al.",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "veil-nebula",
+  "Name": "Veil Nebula",
+  "Kind": "Supernova remnant",
+  "In": "Cygnus",
+  "Article": "Veil Nebula",
+  "Revision": 1321875694,
+  "Sentences": [
+   "The Veil Nebula is a cloud of heated and ionized gas and dust in the constellation Cygnus."
+  ],
+  "Maker": "Ken Crawford",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "vela-supernova-remnant",
+  "Name": "Vela supernova remnant",
+  "Kind": "Supernova remnant",
+  "In": "Vela",
+  "Article": "Vela supernova remnant",
+  "Revision": 1390167493,
+  "Sentences": [
+   "The Vela supernova remnant (Vela SNR) is a supernova remnant in the southern constellation Vela.",
+   "Its source Type II supernova exploded approximately 11,000 years ago (and was about 900 light-years away)."
+  ],
+  "Maker": "ESO/TIMER survey",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "w49b",
+  "Name": "W49B",
+  "Kind": "Supernova remnant",
+  "In": "Aquila",
+  "Article": "W49B",
+  "Revision": 1328159969,
+  "Sentences": [
+   "W49B (also known as SNR G043.3-00.2 or 3C 398) is a nebula in Westerhout 49 (W49).",
+   "The nebula is a supernova remnant, probably from a type Ib or Ic supernova that occurred around 1,000 years ago."
+  ],
+  "Maker": "X-ray: NASA/CXC/MIT/L.Lopez et al.; Infrared: Palomar; Radio: NSF/NRAO/VLA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "war-and-peace-nebula",
+  "Name": "War and Peace Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Scorpius",
+  "Article": "NGC 6357",
+  "Revision": 1388639533,
+  "Sentences": [
+   "NGC 6357 is a diffuse nebula near NGC 6334 in the constellation Scorpius."
+  ],
+  "Maker": "NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "westbrook-nebula",
+  "Name": "Westbrook Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Auriga",
+  "Article": "Westbrook Nebula",
+  "Revision": 1386799105,
+  "Sentences": [
+   "Westbrook Nebula (CRL 618) is a bipolar protoplanetary nebula which is located around 3600 light years from Earth in the constellation of Auriga."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "westerlund-2",
+  "Name": "Westerlund 2",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "Westerlund 2",
+  "Revision": 1370792045,
+  "Sentences": [
+   "Westerlund 2 is an obscured compact young star cluster (perhaps even a super star cluster) in the Milky Way, with an estimated age of about one or two million years."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "whirling-dervish-nebula",
+  "Name": "Whirling Dervish Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Carina",
+  "Article": "RCW 49",
+  "Revision": 1383584713,
+  "Sentences": [
+   "RCW 49, also known as NGC 3247, is a H II region nebula located 13,700 light years away.",
+   "Other designations for the RCW 49 region include NGC 3247 and G29 and it is commonly known as the Whirling Dervish Nebula."
+  ],
+  "Maker": "NASA/JPL-Caltech/E. Churchwell (University of Wisconsin)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "white-eyed-pea-nebula",
+  "Name": "White-Eyed Pea Nebula",
+  "Kind": "Planetary nebula",
+  "In": "Hercules",
+  "Article": "IC 4593",
+  "Revision": 1384173107,
+  "Sentences": [
+   "IC 4593 (also known as the White-Eyed Pea Nebula) is a planetary nebula in the constellation Hercules.",
+   "It was first discovered in 1907 by astronomer Williamina Fleming.",
+   "The nebula is approximately 0.96 light-years across."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "witch-head-nebula",
+  "Name": "Witch Head Nebula",
+  "Kind": "Reflection nebula",
+  "In": "Eridanus",
+  "Article": "IC 2118",
+  "Revision": 1381287574,
+  "Sentences": [
+   "IC 2118 (also known as Witch Head Nebula due to its shape) is an extremely faint reflection nebula believed to be an ancient supernova remnant or gas cloud illuminated by nearby supergiant star Rigel in the constellation of Orion."
+  ],
+  "Maker": "Sousajp7",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "wizard-nebula",
+  "Name": "Wizard Nebula",
+  "Kind": "Glowing cloud",
+  "In": "Cepheus",
+  "Article": "NGC 7380",
+  "Revision": 1387816108,
+  "Sentences": [
+   "NGC 7380 is a young open cluster of stars in the northern circumpolar constellation of Cepheus, discovered by Caroline Herschel in 1787."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC BY-SA 4.0"
+ }
+]

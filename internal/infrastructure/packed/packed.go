@@ -17,6 +17,7 @@ import (
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 )
@@ -53,12 +54,13 @@ type Reference struct {
 type Data struct {
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
+	Atlas     *nebulae.Atlas
 	Book      passage.Book
 }
 
 // Sources are d with the model of the cosmic history, which needs no file.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Book: d.Book}
+	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Book: d.Book}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -90,6 +92,7 @@ func Read(in fs.FS) (d Data, err error) {
 	}
 	read(PlanetsFile, func(raw []byte) (err error) { d.System, err = DecodePlanets(raw); return })
 	read(ExoplanetsFile, func(raw []byte) (err error) { d.Catalogue, err = DecodeExoplanets(raw); return })
+	read(NebulaeFile, func(raw []byte) (err error) { d.Atlas, err = decodeNebulae(raw); return })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
 	return d, err
 }

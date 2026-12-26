@@ -80,7 +80,11 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.BySize(s.At == 1)
 	case paint.From:
 		desk.From(s.At)
-	case paint.Planet:
+	case paint.Sort:
+		desk.Sort(s.At)
+	case paint.Fill:
+		a.view = view{kind: onPicture}
+	case paint.Look:
 		desk.Look(s.At)
 		a.view = view{}
 	case paint.ToList:
@@ -113,6 +117,8 @@ func (a *App) navigate(control int) {
 		desk.Show(application.Front)
 	case layout.NavBookmarks:
 		a.view = view{kind: onBookmarks}
+	case layout.NavAll:
+		desk.Leave()
 	default:
 		second := control == layout.NavSecond
 		switch desk.Subject() {
@@ -125,6 +131,8 @@ func (a *App) navigate(control int) {
 			if second {
 				a.view = view{kind: onFilter, only: desk.Filter()}
 			}
+		case application.Nebulae:
+			a.view = view{kind: onFind}
 		}
 	}
 }

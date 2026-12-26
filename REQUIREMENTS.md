@@ -18,20 +18,20 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-Nine subjects, in three phases. **All three phases are in scope.** Each phase
+Ten subjects, in three phases. **All three phases are in scope.** Each phase
 ends in a release and the next one starts after it.
 
 | Phase | Release | Subjects |
 |---|---|---|
 | 1 | 1.0.0 | Cosmic history, Solar System, Exoplanets |
-| 2 | 1.1.0 | Life of a star, Nearby stars |
+| 2 | 1.1.0 | Life of a star, Nearby stars, Nebulae |
 | 3 | 1.2.0 | Galaxies, Far future, Sky from here, Eclipses |
 
 Won't this time:
 
 - Moons of other planets, comets, asteroids and spacecraft.
 - Constellation figures, until a source for them is checked as the others were.
-- Photographs of the sky or a map of the cosmic microwave background.
+- Photographs of anything but nebulae or a map of the cosmic microwave background.
 - The path of an eclipse drawn on a map.
 - Star models of other compositions or of rotating stars.
 - Downloads of newer data: newer data comes with a new version of the app.
@@ -52,8 +52,8 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Subject | One of the nine parts of the atlas |
-| Kind | What stands behind a figure: Catalogue (observed and listed), Calculated (from known motion), Modelled (from a physical model) or Hypothetical (from a theory not confirmed) |
+| Subject | One of the ten parts of the atlas |
+| Kind | What stands behind a figure: Catalogue (observed and listed), Calculated (from known motion), Modelled (from a physical model), Hypothetical (from a theory not confirmed) or Photographs |
 | Model | The flat ΛCDM model of the universe with the Planck 2018 figures |
 | Epoch | A named stretch of cosmic history, with its start and end |
 | Redshift | How much light has been stretched by expansion since it left |
@@ -79,8 +79,11 @@ Out of scope (decided, not deferred):
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
   (colours)
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): the front
-  page as 1.0.0 has it, `-HISTORY`, `-SOLAR`, `-EXOPLANETS`; the front page with
-  all three phases (`-ALL`) and the city lookup (`-PLACE`)
+  page as first drawn, `-HISTORY`, `-SOLAR`, `-EXOPLANETS`; the front page with
+  all three phases (`-ALL`) and the city lookup (`-PLACE`). Phase 2's are the front
+  page (`-FRONT2`), `-STAR`, `-STARS2`, `-NEAR15`, `-NEAR80`, `-NEBULAE` and
+  `-NEBULA`
+- Wikimedia Commons: <https://commons.wikimedia.org>
 
 ## 2. Overall description
 
@@ -110,6 +113,7 @@ The sources, measured on a computer on 2026-12-25:
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
 | Nearby stars | 3,071 within 25 pc, 323 within 10 pc; 1,328 of the 3,071 have a speed towards or away from the Sun |
 | Galaxies | DESI's list of bright nearby galaxies is 463 MB as published; its brightest part is 35 MB |
+| Nebulae | 168 with a picture that may be passed on; whole and small copies take 58 MB |
 | Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.1 MB |
 
 Sources in the original plan that were turned down are in Appendix A.
@@ -148,11 +152,11 @@ requirement is needed for that phase's release.
 InkCosmos shall show a front page with one tile for each subject in that
 release, each tile of the same size; a tap on a tile opens its subject as it was
 last left.
-Acceptance: 1.0.0 shows three tiles, 1.1.0 five and 1.2.0 nine.
+Acceptance: 1.0.0 shows three tiles, 1.1.0 six and 1.2.0 ten.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkCosmos shall show on every subject's page the word Catalogue, Calculated,
-Modelled or Hypothetical for what is showing.
+Modelled, Hypothetical or Photographs for what is showing.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
 **FR-003 Credit** (Must, phase 1)
@@ -200,8 +204,8 @@ Licence, Close InkCosmos and Back.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
-InkCosmos shall describe each epoch, each planet of the Solar System and each
-kind of event with whole sentences of its Wikipedia article, unchanged, taken
+InkCosmos shall describe each epoch, each planet of the Solar System, each
+nebula and each kind of event with whole sentences of its Wikipedia article, unchanged, taken
 from a revision whose number is recorded.
 Acceptance: a test compares every built-in sentence with its recorded revision.
 
@@ -380,7 +384,8 @@ Acceptance: 1993 says that no planet of that year is listed.
 **FR-080 A star's path** (Must)
 InkCosmos shall draw the track of a star of the mass chosen by brightness and
 surface temperature, hotter to the left, with the star's age marked on it and the
-Sun of today shown.
+Sun of today shown. Each track starts as the star settles to burning hydrogen: 63
+million years for the Sun's.
 Acceptance: the Sun's model at 4.58 billion years lies on the Sun's own mark to
 within 1% in width and 2% in brightness.
 
@@ -407,7 +412,8 @@ Acceptance: the Sun's last stage says that no white dwarf is in this model.
 
 **FR-085 Two stars compared** (Must)
 When the reader taps Compare and gives a second mass, InkCosmos shall show both
-tracks and both stars at one age, saying so when one has ended by then.
+tracks and both stars at one age, saying so when one has ended by then. For an age
+greater than the universe's it says that no star has lived so long.
 Acceptance: at 1 billion years a star of 5 Suns has ended.
 
 ### 3.6 Phase 2: Nearby stars
@@ -415,8 +421,10 @@ Acceptance: at 1 billion years a star of 5 Suns has ended.
 **FR-100 The neighbourhood** (Must)
 InkCosmos shall draw the stars within the distance chosen (15, 30 or 80 light
 years) around the Sun, seen from above the plane of the Galaxy, coloured by type
-with the type's letter in the key.
-Acceptance: the Sun is at the middle; Proxima Centauri is the nearest.
+with the type's letter in the key. Within 80 light years it draws those at least a
+tenth as bright as the Sun and says how many of how many that is.
+Acceptance: the Sun is at the middle; Proxima Centauri is the nearest; 777 of the
+2,945 within 80 light years are drawn.
 
 **FR-101 A star's card** (Must)
 When the reader taps a star, InkCosmos shall ring it and show its name, distance,
@@ -431,10 +439,10 @@ Acceptance: a tap on Alpha Centauri lists its stars.
 
 **FR-103 Stars moving** (Must)
 When the reader taps an arrow, InkCosmos shall move the stars along their known
-motion by 1,000 years, up to 20,000 years either side of today. It leaves out,
-with their count shown, the stars whose speed towards or away from the Sun is not
-known.
-Acceptance: at today none is left out.
+motion by 1,000 years, up to 20,000 years either side of today. A companion whose
+speed towards or away from the Sun is not known moves with its main star; other
+such stars are left out, with their count shown.
+Acceptance: at today none is left out; Sirius B stays beside Sirius.
 
 **FR-104 Not every star** (Must)
 InkCosmos shall say on the page that the list is not complete and that faint stars
@@ -446,7 +454,45 @@ When the reader enters letters, InkCosmos shall list the stars with a word
 starting with them whatever their accents; it says so when there is none.
 Acceptance: "barn" lists Barnard's Star.
 
-### 3.7 Phase 3: Galaxies
+### 3.7 Phase 2: Nebulae
+
+**FR-110 The gallery** (Must)
+InkCosmos shall show the photographs of the nebulae, a page at a time, each with
+its name under it, all of them or those of the kind the reader taps (planetary,
+glowing, dark, reflection or supernova remnant), with how many there are of each.
+Acceptance: the first page shows the Horsehead Nebula; Dark shows 14.
+
+**FR-111 One nebula** (Must)
+When the reader taps a nebula, InkCosmos shall show its photograph, name, kind,
+constellation, words and place in the gallery, with arrows to the ones beside it.
+"Fill the screen" shows the whole photograph as large as the screen lets it be; a
+tap goes back.
+Acceptance: golden images in both layouts; the arrows stay within the kind chosen.
+
+**FR-112 A photograph's credit** (Must)
+InkCosmos shall show under each photograph who made it and its licence.
+Acceptance: a test over every nebula finds a maker, a licence that allows passing it
+on and room for both on the page.
+
+**FR-113 Finding a nebula** (Must)
+When the reader enters letters or figures, InkCosmos shall list the nebulae whose
+name or article's name has a word starting with them, whatever their accents; it
+says so when there is none.
+Acceptance: "but" lists the Butterfly Nebula, with NGC 6302 beside it.
+
+**FR-114 A photograph that cannot be read** (Must; the failure path of FR-110 and
+FR-111)
+If a photograph cannot be read, then InkCosmos shall say so in its place, log the
+reason and show the rest of the page.
+Acceptance: a test with pictures that cannot be read.
+
+**FR-115 Only free photographs** (Must)
+The command that makes the data shall refuse a photograph with no maker or under a
+licence that does not allow passing it on and changing it, naming each one refused.
+It shall list every one it takes in SOURCES.md.
+Acceptance: a test with a licence that forbids commercial use.
+
+### 3.8 Phase 3: Galaxies
 
 **FR-120 A slice of the universe** (Must)
 InkCosmos shall draw a thin slice of the galaxies DESI measured, by direction and
@@ -464,7 +510,7 @@ InkCosmos shall say on the page that each distance is seen at a different time a
 that empty edges are parts of the sky not measured.
 Acceptance: inspection of the golden images.
 
-### 3.8 Phase 3: Far future
+### 3.9 Phase 3: Far future
 
 **FR-140 The line ahead** (Must)
 InkCosmos shall draw a logarithmic line from today with named events to come, each
@@ -478,7 +524,7 @@ the model's size and temperature, saying that it assumes dark energy stays as it
 is; after that it shows neither.
 Acceptance: a time past the limit shows the event's words alone.
 
-### 3.9 Phase 3: Sky from here
+### 3.10 Phase 3: Sky from here
 
 **FR-160 Choosing a city** (Must)
 When the reader enters letters on the place screen, InkCosmos shall list the cities
@@ -523,7 +569,7 @@ While no place is set, InkCosmos shall show the place screen when Sky from here 
 opened, saying what the place is for.
 Acceptance: the first opening shows it; no place is assumed.
 
-### 3.10 Phase 3: Eclipses
+### 3.11 Phase 3: Eclipses
 
 **FR-180 Eclipses listed** (Must)
 InkCosmos shall list the eclipses of the Sun and the Moon from 1901 to 2100 from
@@ -542,7 +588,7 @@ While a place is set, InkCosmos shall say whether the eclipsed body is above the
 horizon there at the greatest time and that this does not say how much is covered.
 Acceptance: an eclipse of the Moon at local noon says it is below the horizon.
 
-### 3.11 Non-functional requirements
+### 3.12 Non-functional requirements
 
 | ID | Requirement | Measured by |
 |---|---|---|
@@ -550,7 +596,7 @@ Acceptance: an eclipse of the Moon at local noon says it is below the horizon.
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
 | NFR-ACCURATE-001 | Built-in positions are within 100 km of DE440 at 40,000 dates drawn at random per body, the pieces' joins included | A test over the packed data against kept reference positions; the full 40,000 whenever the data is made |
 | NFR-ACCURATE-002 | The model's age of the universe is 13.79 billion years to within 0.02; the shares add to 1 to within 1e-9; size rises with time throughout | Domain tests |
-| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; an article's pictures keep their own | A test over the theme, as InkEpoch's |
+| NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; photographs keep their own | A test over the theme, as InkEpoch's |
 | NFR-COLOUR-002 | Text on a colour is black with a white edge; without an edge it is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
 | NFR-COLOUR-003 | The screen is opened in AppLoad's content refresh mode, without which the panel shows green as grey | The shared `qtfb` test |
 | NFR-COLOUR-004 | Nothing is told by colour alone: a word, a shape or a place says it too | Greyscale review of the golden images |
@@ -565,18 +611,20 @@ Not claimed: that it is fit for navigation, for pointing a telescope or for
 looking at the Sun safely. Universal time after today is not known to the second,
 since the Earth's turning cannot be foretold; the atlas is not that exact.
 
-### 3.12 External interfaces
+### 3.13 External interfaces
 
 - Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
 - AppLoad's qtfb protocol through the shared module.
 
-### 3.13 Data requirements
+### 3.14 Data requirements
 
 - **Planets:** positions from DE440 kept as short series of curves, for 1900 to
   2100. Jupiter and the planets beyond it are the middle of each planet with its
   moons.
 - **Exoplanets:** the archive's composite table, one row for each planet, with its
   errors and missing values kept as they are.
+- **Nebulae:** a photograph at most 1,280 pixels wide and a smaller one for the
+  gallery, with its words, maker and licence.
 - **Cities:** places of over 5,000 people. Left out: those the source marks as a
   section of a city, abandoned, destroyed or historical; a numbered part of a
   larger city within 20 km that bears its name.
@@ -602,6 +650,7 @@ sets out:
 | NASA eclipse tables | Not under copyright unless noted; credit asked for |
 | GeoNames | CC BY 4.0 |
 | Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
+| Nebulae's photographs | Each its own, all allowing commercial use and changes; SOURCES.md lists them |
 
 InkCosmos is not connected with any of them and uses no emblem of theirs. Tests use
 made-up planets, stars and text.
@@ -626,7 +675,7 @@ source's end.
 | MIST for star models | METISSE's sample tracks | MIST states no licence |
 | MPA's grids as the other choice | METISSE's sample tracks | Those grids start at 3 to 5 Suns, so they hold no Sun |
 | SDSS for galaxies | DESI | No terms were found for the SDSS catalogue |
-| Data packs, downloaded apart | Built into the app | The largest is a few megabytes; the tablet has the space |
+| Data packs, downloaded apart | Built into the app | The largest is 58 MB; the tablet has the space |
 | Requests to JPL from the app | None | Positions are built in |
 | Original articles | Wikipedia's own sentences and articles | No text written by AI |
 | Muted colours on off-white | Pure colours on white | Muted shades read as grey on this panel |
@@ -637,7 +686,6 @@ source's end.
 | ID | Question | Answered by | Needed for |
 |---|---|---|---|
 | OQ-1 | May the app carry a copy of the exoplanet table? The archive will be asked | The user, by the archive's reply | Release 1.0.0 |
-| OQ-2 | Mock-ups of phase 2's pages | The user's approval | The start of phase 2 |
 | OQ-3 | Mock-ups of phase 3's pages, the city lookup aside | The user's approval | The start of phase 3 |
 
 ## Appendix C: Traceability
@@ -681,7 +729,13 @@ they are built.
 | FR-066 | `domain/exoplanets`: `TestFind`; `application`: `TestFind`; `ui/app`: `TestTheExoplanets` |
 | FR-067 | `domain/exoplanets`: `TestFilters`; `application`: `TestTheFilter`; `ui/app`: `TestTheExoplanets` |
 | FR-068 | `application`: `TestAYearOfExoplanets`, `TestFind`, `TestTheFilter` |
-| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.06 to 0.36 seconds a page, 0.24 to load the data |
+| FR-110 | `domain/nebulae`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestTheNebulaeBuiltIn`; the golden images |
+| FR-111 | `application`: `TestANebula`; `ui/app`: `TestTheNebulae`; the golden images |
+| FR-112 | `infrastructure/packed`: `TestTheNebulaeBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |
+| FR-113 | `application`: `TestFindingANebula`; `ui/app`: `TestTheNebulae` |
+| FR-114 | `ui/paint`: `TestAPhotographThatCannotBeRead` |
+| FR-115 | `infrastructure/sources`: `TestMakingANebula`, `TestNebulaeThatAreNotMade` |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.06 to 1.1 seconds a page, 0.27 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |

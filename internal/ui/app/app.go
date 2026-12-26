@@ -35,9 +35,12 @@ type Painter interface {
 	Solar(of application.SolarPage, credit, says string) paint.Drawn
 	Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn
 	Card(c application.Card, credit string) paint.Drawn
+	Nebulae(of application.NebulaePage, credit string) paint.Drawn
+	Nebula(n application.NebulaPage, credit, says string) paint.Drawn
+	Filled(n application.NebulaPage) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
-	Find(typed string, rows []application.Row, none string, page int) paint.Drawn
+	Find(of application.Search, page int) paint.Drawn
 	Filter(of application.Choices) paint.Drawn
 	Pad(pad application.Pad) paint.Drawn
 	// PadOf is where the parts of a pad sit.
@@ -86,6 +89,7 @@ const (
 	onFilter
 	onPad
 	onArticle
+	onPicture // a nebula's, filling the screen
 )
 
 // view is what is showing with all it needs to be drawn again as it was left.
@@ -159,8 +163,7 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		rows, keeps := desk.Bookmarks()
 		return p.Bookmarks(rows, keeps, v.note, v.page)
 	case onFind:
-		rows, none := desk.Find(v.typed)
-		return p.Find(v.typed, rows, none, v.page)
+		return p.Find(desk.Find(v.typed), v.page)
 	case onFilter:
 		return p.Filter(desk.Choices(v.only))
 	case onPad:
@@ -180,6 +183,15 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			return p.Card(c, credit)
 		}
 		return p.Exoplanets(desk.Exoplanets(), credit)
+	case application.Nebulae:
+		n, ok := desk.Nebula()
+		switch {
+		case !ok:
+			return p.Nebulae(desk.Nebulae(), credit)
+		case v.kind == onPicture:
+			return p.Filled(n)
+		}
+		return p.Nebula(n, credit, a.fetcher.Says(desk.Article()))
 	}
 	return p.Front()
 }

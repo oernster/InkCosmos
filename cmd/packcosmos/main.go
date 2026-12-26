@@ -11,8 +11,13 @@
 //
 //	go run ./cmd/packcosmos -newer
 //
-// It checks every sentence of words.json against its article's revision. To
-// pick sentences, see an article's:
+// It checks every sentence of words.json against its article's revision and
+// makes the nebulae of nebulae\list.json with their pictures and SOURCES.md. To
+// make the nebulae alone:
+//
+//	go run ./cmd/packcosmos -nebulae
+//
+// To pick sentences, see an article's:
 //
 //	go run ./cmd/packcosmos -tell "Mars" -revision 1392803379
 package main
@@ -22,6 +27,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"image"
 	"log"
 	"net/http"
 	"os"
@@ -29,9 +35,12 @@ import (
 	"time"
 
 	"remarkablepro-common/infrastructure/answers"
+	"remarkablepro-common/infrastructure/freepicture"
 	"remarkablepro-common/infrastructure/pace"
+	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/pinned"
 	"remarkablepro-common/infrastructure/wikipedia"
+	"remarkablepro-common/ui/canvas"
 
 	"inkcosmos"
 	"inkcosmos/internal/infrastructure/packed"
@@ -41,6 +50,9 @@ import (
 const (
 	target = "internal/infrastructure/packed/data"
 	kept   = "build/sources"
+	// list names the nebulae; credits is written with them.
+	list    = "nebulae/list.json"
+	credits = "SOURCES.md"
 	// patience is how long everything may take.
 	patience = 20 * time.Minute
 	// dated is the day the table was taken.
@@ -62,18 +74,25 @@ var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience
 func main() {
 	from := flag.String("from", "", "the folder holding the sources; they are downloaded when none is named")
 	newer := flag.Bool("newer", false, "take the exoplanet table whatever its SHA-256 and tell that")
+	only := flag.Bool("nebulae", false, "make the nebulae alone")
 	tell := flag.String("tell", "", "show the sentences of the article of this title instead")
 	revision := flag.Int64("revision", 0, "the revision to show")
 	flag.Parse()
 	ctx, stop := context.WithTimeout(context.Background(), patience)
 	defer stop()
 	paced := pace.New(http.DefaultTransport, rules, pace.SystemClock{}, inkcosmos.Agent())
-	wiki := wikipedia.New(&http.Client{Transport: answers.Kept{Folder: kept, Next: paced.Client(wikipedia.Kind).Transport}}, wikipedia.API, log.Default())
+	client := func(kind string) *http.Client {
+		return &http.Client{Transport: answers.Kept{Folder: kept, Next: paced.Client(kind).Transport}}
+	}
+	wiki, pictures := wikipedia.New(client(wikipedia.Kind), wikipedia.API, log.Default()), picture.New(client("image/"))
 	err := error(nil)
-	if *tell != "" {
+	switch {
+	case *tell != "":
 		err = wikipedia.Tell(ctx, os.Stdout, sources.Pinned{Articles: wiki, Revision: *revision}, *tell)
-	} else {
-		err = pack(ctx, wiki, *from, *newer)
+	case *only:
+		err = nebulae(ctx, wiki, pictures)
+	default:
+		err = pack(ctx, wiki, pictures, *from, *newer)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -81,11 +100,14 @@ func main() {
 	}
 }
 
-func pack(ctx context.Context, wiki wikipedia.Source, from string, newer bool) error {
+func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Images, from string, newer bool) error {
 	if err := ephemerides(ctx, from); err != nil {
 		return err
 	}
 	if err := exoplanets(ctx, from, newer); err != nil {
+		return err
+	}
+	if err := nebulae(ctx, wiki, pictures); err != nil {
 		return err
 	}
 	return words(ctx, wiki)
@@ -145,6 +167,37 @@ func exoplanets(ctx context.Context, from string, newer bool) error {
 		return err
 	}
 	return write(packed.ExoplanetsFile, raw)
+}
+
+// nebulae makes the nebulae listed with their pictures and credits (FR-011,
+// FR-115).
+func nebulae(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Images) error {
+	raw, err := os.ReadFile(list)
+	if err != nil {
+		return err
+	}
+	entries, err := sources.ReadList(raw)
+	if err != nil {
+		return fmt.Errorf("%s: %w", list, err)
+	}
+	filled := func(img image.Image, room image.Point) image.Image { return canvas.Fit(img, room) }
+	made, files, err := sources.Nebulae{
+		Articles: wiki,
+		Whole:    freepicture.Maker{Images: pictures, Room: sources.WholeRoom, Within: sources.AtMost(canvas.Whole), Quality: sources.NebulaQuality},
+		Small:    freepicture.Maker{Images: pictures, Room: sources.SmallRoom, Within: filled, Quality: sources.NebulaQuality},
+	}.All(ctx, entries)
+	if err != nil {
+		return err
+	}
+	size := 0
+	for _, n := range made {
+		size += len(n.Whole) + len(n.Small)
+	}
+	fmt.Println(len(made), "nebulae,", size, "bytes of pictures")
+	if err := packed.WriteNebulae(target, made); err != nil {
+		return err
+	}
+	return os.WriteFile(credits, []byte(sources.Credits(made, files)), 0o644)
 }
 
 // words checks what is said against the articles it is from (FR-011).

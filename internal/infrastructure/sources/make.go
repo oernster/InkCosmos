@@ -92,18 +92,23 @@ func (p Pinned) Article(ctx context.Context, t article.Topic) (article.Article, 
 func Check(ctx context.Context, from Articles, book passage.Book) error {
 	for _, about := range []map[string]passage.Passage{book.Events, book.Planets} {
 		for key, p := range about {
-			a, err := from.At(ctx, article.Topic{Title: p.Article}, p.Revision)
-			switch {
-			case err != nil:
-			case a.Name != p.Article:
-				err = fmt.Errorf("%w: %d is of %q, not %q", ErrArticle, p.Revision, a.Name, p.Article)
-			default:
-				err = wikipedia.Holds(a, p.Sentences)
-			}
-			if err != nil {
+			if _, err := held(ctx, from, article.Topic{Title: p.Article}, p); err != nil {
 				return fmt.Errorf("%s: %w", key, err)
 			}
 		}
 	}
 	return nil
+}
+
+// held is the article of t at p's revision, which must be p's own and hold every
+// sentence of it.
+func held(ctx context.Context, from Articles, t article.Topic, p passage.Passage) (article.Article, error) {
+	a, err := from.At(ctx, t, p.Revision)
+	if err != nil {
+		return a, err
+	}
+	if a.Name != p.Article {
+		return a, fmt.Errorf("%w: %d is of %q, not %q", ErrArticle, p.Revision, a.Name, p.Article)
+	}
+	return a, wikipedia.Holds(a, p.Sentences)
 }

@@ -40,6 +40,8 @@ const (
 	stars       = "180"      // million years after the Big Bang
 	comet       = "09021986" // Halley's last time nearest the Sun
 	sevenWorlds = "TRAPPIST-1 e"
+	horse       = "Horsehead Nebula"
+	pattern     = "but"
 )
 
 // typed is p with digits typed in it.
@@ -50,16 +52,16 @@ func typed(p application.Pad, digits string) application.Pad {
 	return p
 }
 
-// Draw draws the screens over from.
-func Draw(from application.Sources, about screens.About, log application.Logger) ([]Shot, error) {
+// Draw draws the screens over from with the nebulae's pictures.
+func Draw(from application.Sources, about screens.About, pictures paint.Pictures) ([]Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
 	var out []Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		p := paint.New(g, fonts, about)
-		d := application.Open(from, application.Ports{Store: nowhere{}, Log: log, Now: func() time.Time {
+		p := paint.New(g, fonts, about, pictures)
+		d := application.Open(from, application.Ports{Store: nowhere{}, Log: pictures.Log, Now: func() time.Time {
 			return time.Date(landing.Year, time.Month(landing.Month), landing.Day, 0, 0, 0, 0, time.UTC)
 		}})
 		add := func(name string, img *image.RGBA) {
@@ -112,14 +114,24 @@ func Draw(from application.Sources, about screens.About, log application.Logger)
 			add("planet", p.Card(c, d.Credit()).Frame)
 			d.Leave()
 		}
-		rows, none := d.Find(sought)
-		add("find", p.Find(sought, rows, none, 0).Frame)
+		add("find", p.Find(d.Find(sought), 0).Frame)
 		const width, small = 1, 1
 		only := application.Answer(d.Filter(), width, small)
 		add("filter", p.Filter(d.Choices(only)).Frame)
 		d.Only(only)
 		d.BySize(false)
 		planet("exoplanets-small")
+
+		d.Show(application.Nebulae)
+		add("nebulae", p.Nebulae(d.Nebulae(), d.Credit()).Frame)
+		if i, ok := d.Atlas.Named(horse); ok {
+			d.Look(i)
+			d.Keep()
+			n, _ := d.Nebula()
+			add("nebula", p.Nebula(n, d.Credit(), "").Frame)
+			add("nebula-filled", p.Filled(n).Frame)
+		}
+		add("find-nebula", p.Find(d.Find(pattern), 0).Frame)
 		marks, keeps := d.Bookmarks()
 		add("bookmarks", p.Bookmarks(marks, keeps, application.NoteKept, 0).Frame)
 	}

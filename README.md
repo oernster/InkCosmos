@@ -13,8 +13,8 @@ Pro. Its figures are built in, so it needs no network.
 > **Commercial licences available.** InkCosmos is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
 > closed-source product, a commercial licence can be bought from me separately.
-> It covers my own code; third-party libraries, the astronomical data and
-> Wikipedia's words keep their own licences. See
+> It covers my own code; third-party libraries, the astronomical data, the
+> photographs and Wikipedia's words keep their own licences. See
 > [commercial licensing](https://ernster.dev/commercial-licensing.html).
 
 ## Who it is for
@@ -38,14 +38,16 @@ likes to wander through the universe.
 - **Exoplanets:** the planets found in each year and how, their sizes and orbits,
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
+- **Nebulae:** 168 photographs, from the Horsehead to the Crab, by kind or by name,
+  each with a few words and its maker. Any of them fills the screen.
 - **Compare** puts two times or two dates side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
 - **Bookmarks** keep a page to come back to.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
-Every page says whether its figures are modelled, calculated or from a
-catalogue. A figure the source does not have is written "not known". About these
+Every page says whether it shows figures that are modelled, calculated or from a
+catalogue or shows photographs. A figure the source does not have is written "not known". About these
 figures, in the corner menu, gives the sources and what they leave out.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
@@ -54,7 +56,8 @@ this page, as Wikipedia asks.
 
 ## What is to come
 
-InkCosmos is built in three phases. The first is above.
+InkCosmos is built in three phases. The first is above, with
+the nebulae of the second.
 
 - **Second:** the life of a star; the nearby stars.
 - **Third:** galaxies, the far future, the sky from a city you choose, eclipses.
@@ -70,6 +73,7 @@ InkCosmos is built in three phases. The first is above.
 | Cosmic history | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
 | Planets | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
+| Nebulae | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 

@@ -44,15 +44,27 @@ func BenchmarkPages(b *testing.B) {
 			return p.Exoplanets(d.Exoplanets(), d.Credit())
 		}},
 		{"sizes", func() { d.BySize(true) }, func(p *paint.Painter) paint.Drawn { return p.Exoplanets(d.Exoplanets(), d.Credit()) }},
+		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Nebulae(d.Nebulae(), d.Credit()) }},
+		{"nebula", func() { d.Look(0) }, func(p *paint.Painter) paint.Drawn {
+			n, _ := d.Nebula()
+			return p.Nebula(n, d.Credit(), "")
+		}},
+		{"filled", func() {}, func(p *paint.Painter) paint.Drawn {
+			n, _ := d.Nebula()
+			return p.Filled(n)
+		}},
 	}
 	size := image.Pt(layout.Portrait.Width, layout.Portrait.Height)
 	surface := make([]byte, qtfb.Bytes(size))
 	for _, page := range pages {
 		page.to()
 		for turn, g := range map[qtfb.Turn]layout.Geometry{qtfb.TurnNone: layout.Portrait, qtfb.TurnLeft: layout.Landscape} {
-			p := paint.New(g, fonts, screens.About{})
 			b.Run(fmt.Sprintf("%s/%s", page.name, g.Layout), func(b *testing.B) {
 				for b.Loop() {
+					// A new painter holds no picture ready, as on a first visit.
+					b.StopTimer()
+					p := paint.New(g, fonts, screens.About{}, paint.Pictures{Read: packed.Picture, Log: log.Default()})
+					b.StartTimer()
 					if err := qtfb.Pack(surface, page.draw(p).Frame, size, turn); err != nil {
 						b.Fatal(err)
 					}

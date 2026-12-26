@@ -67,6 +67,7 @@ func run() int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
+	pictures := paint.Pictures{Read: packed.Picture, Log: log}
 	app.New(app.Deps{
 		Desk: application.Open(data.Sources(), application.Ports{
 			Store: statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), Log: log, Now: time.Now,
@@ -75,8 +76,8 @@ func run() int {
 		Has:   paint.Has(fonts),
 		Log:   log,
 		Painters: app.Painters{
-			Landscape: paint.New(layout.Landscape, fonts, info.About),
-			Portrait:  paint.New(layout.Portrait, fonts, info.About),
+			Landscape: paint.New(layout.Landscape, fonts, info.About, pictures),
+			Portrait:  paint.New(layout.Portrait, fonts, info.About, pictures),
 		},
 		Screen: session.Screen,
 		After:  time.After,

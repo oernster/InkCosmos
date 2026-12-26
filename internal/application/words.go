@@ -19,7 +19,8 @@ const (
 	compareTimeTitle = "Compare with which time?"
 	dateTitle        = "Go to a date"
 	compareDateTitle = "Compare with which date?"
-	FindTitle        = "Find a planet or its star"
+	findPlanet       = "Find a planet or its star"
+	findNebula       = "Find a nebula"
 	FilterTitle      = "Show only some planets"
 	NoneLikeThat     = "No planet is like that."
 	BookmarksTitle   = "Bookmarks"
@@ -74,18 +75,18 @@ func heading(when string) Heading {
 	return h
 }
 
-// words are a subject's name, what its tile says and the word for what kind of
-// figure it shows (FR-002).
-var words = [subjects]struct{ name, tile, kind string }{
-	History:    {"Cosmic history", "From the first hour to today, with what came before", "Modelled"},
-	Solar:      {"Solar System", "Where the planets are on any day from 1900 to 2100", "Calculated"},
-	Exoplanets: {"Exoplanets", "Worlds of other stars, year by year as they were found", "Catalogue"},
+// words are a subject's name and the word for what kind of figure it shows
+// (FR-002).
+var words = [subjects]struct{ name, kind string }{
+	History:    {"Cosmic history", "Modelled"},
+	Solar:      {"Solar System", "Calculated"},
+	Exoplanets: {"Exoplanets", "Catalogue"},
+	Nebulae:    {"Nebulae", "Photographs"},
 }
 
 func (s Subject) String() string { return words[s].name }
 
-// Tile is what a subject's tile says; Kind is what kind of figure it shows.
-func (s Subject) Tile() string { return words[s].tile }
+// Kind is what kind of figure a subject shows.
 func (s Subject) Kind() string { return words[s].kind }
 
 // Credit is the credit along the foot of the page showing (FR-003).
@@ -97,6 +98,11 @@ func (d *Desk) Credit() string {
 		return "Positions: from NASA JPL's DE440, 1900 to 2100. Words: Wikipedia, CC BY-SA 4.0."
 	case Exoplanets:
 		return fmt.Sprintf("Data: NASA Exoplanet Archive, %s confirmed planets, %s.", Count(len(d.Catalogue.Planets)), d.Catalogue.Dated)
+	case Nebulae:
+		if d.page.Nebulae.Nebula != "" {
+			return "Picture: from Wikimedia Commons. Words: Wikipedia, CC BY-SA 4.0."
+		}
+		return "Pictures: Wikimedia Commons, each credited on its own page. Words: Wikipedia, CC BY-SA 4.0."
 	}
 	return ""
 }
@@ -136,6 +142,8 @@ func (d *Desk) nameOf(m Page) string {
 			return pair(shortDay(m.Solar.Date), shortDay(m.Solar.Also))
 		}
 		return m.Solar.Planet.String() + ", " + dayOf(m.Solar.Date)
+	case Nebulae:
+		return nameNebulae(m.Nebulae)
 	}
 	if m.Exoplanets.Planet != "" {
 		return m.Exoplanets.Planet
