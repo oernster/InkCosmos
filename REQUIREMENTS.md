@@ -802,7 +802,7 @@ they are built.
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved` |
 | FR-008 | `ui/app`: `TestTurning` |
 | FR-009 | `application`: `TestOpensOnTheFrontPage`; `ui/app`: `TestBookmarks` |
-| FR-010 | `ui/app`: `TestTheMenu` |
+| FR-010 | `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
 | FR-011 | `infrastructure/sources`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
 | FR-012 | `application`: `TestTheArticle`; `ui/app`: `TestReading`; the shared `reading` and `library` tests |
 | FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
