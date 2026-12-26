@@ -81,7 +81,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	has := paint.Has(fonts)
-	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives} {
+	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives, data.Book.Stars} {
 		for key, p := range about {
 			for _, r := range p.Text() {
 				if !has(r) {
@@ -91,7 +91,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		}
 	}
 	for _, s := range data.Stars.All {
-		for _, r := range s.Name {
+		for _, r := range s.Name + s.Also {
 			if !has(r) {
 				t.Errorf("%s: the font has no %q", s.Name, r)
 			}
@@ -269,11 +269,13 @@ func TestTheNebulaeFit(t *testing.T) {
 func TestTheListsFit(t *testing.T) {
 	over(t, func(r rig) {
 		for _, second := range []bool{false, true} {
-			r.fits("time", r.p.Pad(application.AskTime(second)))
-			r.fits("date", r.p.Pad(application.AskDate(second)))
-			p, _ := r.EnterTime(application.AskTime(second), 0)
+			r.Show(application.History)
+			r.fits("time", r.p.Pad(r.Ask(second)))
+			p, _ := r.EnterTime(r.Ask(second), 0)
 			r.fits("a time refused", r.p.Pad(p))
-			q, _ := r.EnterDate(application.AskDate(second))
+			r.Show(application.Solar)
+			r.fits("date", r.p.Pad(r.Ask(second)))
+			q, _ := r.EnterDate(r.Ask(second))
 			r.fits("a date refused", r.p.Pad(q))
 		}
 		r.fits("front", r.p.Front())
@@ -285,7 +287,7 @@ func TestTheListsFit(t *testing.T) {
 		rows, keeps := r.Bookmarks()
 		r.fits("bookmarks", r.p.Bookmarks(rows, keeps, application.NoteNotKept, 0))
 		for _, typed := range []string{"", "k", "ogle", "zzzzzzzzzzzzzzzzzzzzzz"} {
-			for _, s := range []application.Subject{application.Exoplanets, application.Nebulae} {
+			for _, s := range []application.Subject{application.Exoplanets, application.Nebulae, application.Nearby} {
 				r.Show(s)
 				found := r.Find(typed)
 				for page := range min(3, 1+len(found.Rows)) {

@@ -4,6 +4,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	folding "remarkablepro-common/domain/letters"
 )
 
 // Which stars the catalogue holds: those within Near light years and those that
@@ -14,10 +16,13 @@ const (
 )
 
 // Star is one of the catalogue: its spectral type as listed, how far away it is
-// in light years and how much light it gives beside the Sun's.
+// in light years and how much light it gives beside the Sun's. Seen is its
+// magnitude from here, the less the brighter; Also another name it goes by,
+// empty for none. Motion is given for those within Near light years.
 type Star struct {
-	Name, Type  string
-	Away, Light float64
+	Name, Also, Type  string
+	Away, Light, Seen float64
+	Motion
 }
 
 // Dot is where a star stands on the chart: At along the classes from 0 to the
@@ -33,21 +38,47 @@ type Dot struct {
 func (d Dot) In(f Family) bool { return d.families&(1<<f) != 0 }
 
 // Catalogue is the stars, those that seem brightest first. Dots are of those
-// whose type says where they stand.
+// whose type says where they stand; Neighbours are the places in All of those
+// within Near light years, the nearest first.
 type Catalogue struct {
-	All  []Star
-	Dots []Dot
+	All        []Star
+	Dots       []Dot
+	Neighbours []int
+	folded     []string
 }
 
 // New is a catalogue of stars given those that seem brightest first.
 func New(all []Star) *Catalogue {
-	c := &Catalogue{All: all}
+	c := &Catalogue{All: all, Neighbours: neighbours(all)}
+	for _, i := range c.Neighbours {
+		c.folded = append(c.folded, folding.Fold(all[i].Name+" "+all[i].Also))
+	}
 	for _, s := range all {
 		if d, ok := s.dot(); ok {
 			c.Dots = append(c.Dots, d)
 		}
 	}
 	return c
+}
+
+// Find are the places in All of the neighbours with a word of a name starting with
+// typed (FR-105).
+func (c *Catalogue) Find(typed string) []int {
+	found := folding.Find(c.folded, typed)
+	for i, n := range found {
+		found[i] = c.Neighbours[n]
+	}
+	return found
+}
+
+// Named is the place in All of the neighbour of a name; false for none.
+func (c *Catalogue) Named(name string) (int, bool) {
+	for _, i := range c.Neighbours {
+		if c.All[i].Name == name {
+			return i, true
+		}
+	}
+	return 0, false
 }
 
 // Of are the stars of a family, those that seem brightest first.
@@ -95,7 +126,7 @@ func (s Star) dwarf() bool { return strings.HasPrefix(s.Type, "D") && s.Light < 
 // parts are the class of an ordinary star, how far into it the star is and what
 // its type says after that.
 func (s Star) parts() (c Class, into float64, after string, ok bool) {
-	m := classed.FindStringSubmatch(before.ReplaceAllString(s.Type, "$1"))
+	m := s.split()
 	if m == nil {
 		return 0, 0, "", false
 	}
@@ -106,6 +137,13 @@ func (s Star) parts() (c Class, into float64, after string, ok bool) {
 	}
 	return Class(strings.Index(letters, strings.ToUpper(m[1]))), digit / tenths, m[3], true
 }
+
+func (s Star) split() []string {
+	return classed.FindStringSubmatch(before.ReplaceAllString(s.Type, "$1"))
+}
+
+// tenth reports whether the type says how far into its class the star is.
+func (s Star) tenth() bool { return s.split()[2] != "" }
 
 func (s Star) dot() (d Dot, ok bool) {
 	d.Light, d.Dwarf = s.Light, s.dwarf()

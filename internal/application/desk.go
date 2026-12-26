@@ -35,11 +35,12 @@ const (
 	Nebulae
 	Kinds
 	Lives
+	Nearby
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Kinds, Lives, Nebulae}
+var Subjects = []Subject{History, Solar, Exoplanets, Nearby, Kinds, Lives, Nebulae}
 
 // HistoryAt is where the cosmic history stands: Also is the second time
 // compared, 0 for none.
@@ -74,6 +75,7 @@ type Page struct {
 	Nebulae    NebulaeAt
 	Kinds      KindsAt
 	Lives      LivesAt
+	Nearby     NearbyAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -93,6 +95,8 @@ func (p Page) alone() Page {
 		one.Kinds = p.Kinds
 	case Lives:
 		one.Lives = p.Lives
+	case Nearby:
+		one.Nearby = p.Nearby
 	}
 	return one
 }
@@ -164,7 +168,8 @@ func Open(from Sources, ports Ports) *Desk {
 // the first time.
 func (d *Desk) usable(p Page) Page {
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
-	p.Nebulae, p.Kinds, p.Lives = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds), d.usableLives(p.Lives)
+	p.Nebulae, p.Kinds = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds)
+	p.Lives, p.Nearby = d.usableLives(p.Lives), d.usableNearby(p.Nearby)
 	return p
 }
 
@@ -199,6 +204,8 @@ func (d *Desk) Move(n int) {
 		d.moveKinds(n)
 	case Lives:
 		d.moveLives(n)
+	case Nearby:
+		d.moveNearby(n)
 	}
 }
 
@@ -234,18 +241,22 @@ func (d *Desk) passage() passage.Passage {
 		return d.kindsPassage()
 	case Lives:
 		return d.livesPassage()
+	case Nearby:
+		return d.Book.Stars[d.page.Nearby.Star]
 	}
 	return passage.Passage{}
 }
 
-// Look opens the planet or the nebula in a place of its catalogue or the kind of
-// star in its group; Leave goes back to the list.
+// Look opens the planet, the nebula or the star in a place of its catalogue or the
+// kind of star in its group; Leave goes back to the list.
 func (d *Desk) Look(i int) {
 	switch d.page.Subject {
 	case Nebulae:
 		d.lookNebula(i)
 	case Kinds:
 		d.lookKind(i)
+	case Nearby:
+		d.lookStar(i)
 	default:
 		d.lookPlanet(i)
 	}
@@ -280,13 +291,18 @@ type Search struct {
 }
 
 // Find searches the subject showing for a word starting with typed (FR-066,
-// FR-068, FR-113).
+// FR-068, FR-105, FR-113).
 func (d *Desk) Find(typed string) Search {
-	s, none := Search{Title: findPlanet, Typed: typed}, "No planet or star has a word starting with %s."
-	if d.page.Subject == Nebulae {
+	s, none := Search{Typed: typed}, ""
+	switch d.page.Subject {
+	case Nebulae:
 		s.Title, none = findNebula, "No nebula has a word starting with %s."
 		s.Rows = d.findNebulae(typed)
-	} else {
+	case Nearby:
+		s.Title, none = findStar, "No nearby star has a word starting with %s."
+		s.Rows = d.starRows(d.Stars.Find(typed))
+	default:
+		s.Title, none = findPlanet, "No planet or star has a word starting with %s."
 		s.Rows = d.findPlanets(typed)
 	}
 	if len(s.Rows) == 0 && typed != "" {
@@ -334,5 +350,7 @@ func (d *Desk) Return(i int) {
 		d.page.Kinds = m.Kinds
 	case Lives:
 		d.page.Lives = m.Lives
+	case Nearby:
+		d.page.Nearby = m.Nearby
 	}
 }

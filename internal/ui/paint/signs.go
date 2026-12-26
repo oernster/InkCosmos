@@ -49,6 +49,7 @@ var controls = map[application.Subject][]control{
 	application.Solar:      {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
 	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
 	application.Nebulae:    {back, find, bookmarked},
+	application.Nearby:     {back, find, bookmarked},
 	application.Kinds:      {back, bookmarked},
 	application.Lives:      {back, compared, bookmarked},
 }

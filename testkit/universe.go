@@ -150,6 +150,7 @@ func Sources() application.Sources {
 	for _, key := range application.ToldLives {
 		s.Book.Lives[key] = text(key)
 	}
+	s.Book.Stars = map[string]passage.Passage{Frost: text(Frost)}
 	return s
 }
 

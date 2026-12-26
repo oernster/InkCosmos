@@ -44,6 +44,8 @@ func BenchmarkPages(b *testing.B) {
 			return p.Exoplanets(d.Exoplanets(), d.Credit())
 		}},
 		{"sizes", func() { d.BySize(true) }, func(p *paint.Painter) paint.Drawn { return p.Exoplanets(d.Exoplanets(), d.Credit()) }},
+		{"nearby", func() { d.Show(application.Nearby) }, func(p *paint.Painter) paint.Drawn { return p.Nearby(d.Nearby(), d.Credit(), "") }},
+		{"nearby far", func() { d.Reach(len(d.Nearby().Reaches) - 1) }, func(p *paint.Painter) paint.Drawn { return p.Nearby(d.Nearby(), d.Credit(), "") }},
 		{"kinds", func() { d.Show(application.Kinds) }, func(p *paint.Painter) paint.Drawn { return p.Kinds(d.Kinds(), d.Credit()) }},
 		{"life", func() { d.Show(application.Lives) }, func(p *paint.Painter) paint.Drawn { return p.Lives(d.Lives(), d.Credit(), "") }},
 		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Nebulae(d.Nebulae(), d.Credit()) }},

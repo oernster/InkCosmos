@@ -39,8 +39,10 @@ Charon's circle round Pluto is InkCosmos's own fit to
 
 - **By:** astronexus.
 - **Changed here:** only the stars bright enough to see by eye and those within 80
-  light years are kept, each with its name, type, distance and brightness; distances
-  are in light years; a companion with no name of its own is named after its main star.
+  light years are kept, each with its name, type, distance and brightness, the near ones with place and speed
+  turned to face the Galaxy's centre; distances
+  are in light years; a companion with no name of its own is named after its main star;
+  one with no speed of its own towards us or away is given its main star's.
 
 You may use the file under CC BY-SA 4.0 alone, without the GPL.
 

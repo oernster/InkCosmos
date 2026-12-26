@@ -12,17 +12,29 @@ const (
 	Frost = "Frost" // the nearest white dwarf
 )
 
-// Suns are the made-up stars, those that seem brightest first. Of the last the
-// type says nothing.
+// Suns are the made-up stars, those that seem brightest first. Of Fog and Drift
+// the type says nothing; nor has either a speed listed. Spark is beside Frost.
 func Suns() []stars.Star {
+	at := func(toMiddle, onward float64) stars.Motion {
+		return stars.Motion{At: stars.Vec{toMiddle, onward}, Known: true}
+	}
+	still := func(toMiddle, onward float64) stars.Motion {
+		m := at(toMiddle, onward)
+		m.Known = false
+		return m
+	}
+	frost := at(9, 0)
+	frost.Way = stars.Vec{0, 0.003} // light years a year
 	return []stars.Star{
-		{Name: Ember, Type: "K2III", Away: 36, Light: 170},
-		{Name: "Forge", Type: "B2IVe", Away: 500, Light: 4000},
-		{Name: "Coal", Type: "M3III", Away: 70, Light: 300},
-		{Name: "Sand", Type: "G2V", Away: 30, Light: 1.1},
-		{Name: "Hail", Type: "DA8", Away: 40, Light: 0.0002},
-		{Name: Frost, Type: "DA2", Away: 9, Light: 0.002},
-		{Name: "Fog", Type: "", Away: 60, Light: 0.01},
+		{Name: Ember, Type: "K2III", Away: 36, Light: 170, Seen: -2, Motion: at(36, 0)},
+		{Name: "Forge", Type: "B2IVe", Away: 500, Light: 4000, Seen: -1.5},
+		{Name: "Coal", Type: "M3III", Away: 70, Light: 300, Seen: -1, Motion: at(0, 70)},
+		{Name: "Sand", Type: "G2V", Away: 30, Light: 1.1, Seen: -0.9, Motion: at(-18, 24)},
+		{Name: "Hail", Type: "DA8", Away: 40, Light: 0.0002, Seen: -0.8, Motion: at(0, -40)},
+		{Name: Frost, Also: "Other Frost", Type: "DA2", Away: 9, Light: 0.002, Seen: -0.5, Motion: frost},
+		{Name: "Fog", Type: "", Away: 60, Light: 0.01, Seen: 1, Motion: still(-60, 0)},
+		{Name: "Spark", Type: "M5V", Away: 9, Light: 0.003, Seen: 2, Motion: at(9, 0.5)},
+		{Name: "Drift", Type: "", Away: 12, Light: 0.2, Seen: 3, Motion: still(0, -12)},
 	}
 }
 

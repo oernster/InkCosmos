@@ -2,6 +2,7 @@ package packed
 
 import (
 	"errors"
+	"math"
 	"reflect"
 	"testing"
 
@@ -82,9 +83,74 @@ func TestTheGuideBuiltIn(t *testing.T) {
 	}
 }
 
+// FR-100, FR-102, FR-103 and FR-105: the neighbourhood built in.
+func TestTheNeighbourhoodBuiltIn(t *testing.T) {
+	t.Parallel()
+	all := loaded(t).Stars
+	const near, fifteen, thirty, bright, unknown = 2945, 49, 268, 777, 1443
+	const lit = 0.1 // of the Sun's light
+	within := func(far float64) (n int) {
+		for _, i := range all.Neighbours {
+			if all.All[i].Away <= far {
+				n++
+			}
+		}
+		return n
+	}
+	if len(all.Neighbours) != near || within(15) != fifteen || within(30) != thirty {
+		t.Errorf("%d stars, %d within 30 and %d within 15", len(all.Neighbours), within(30), within(15))
+	}
+	if first := all.All[all.Neighbours[0]]; first.Name != "Proxima Centauri" {
+		t.Errorf("the nearest is %s", first.Name)
+	}
+	names, shining, still := map[string]bool{}, 0, 0
+	for _, i := range all.Neighbours {
+		s := all.All[i]
+		if names[s.Name] || s.Name == "" || s.Name == s.Also {
+			t.Errorf("two stars called %q, also %q", s.Name, s.Also)
+		}
+		names[s.Name] = true
+		if s.Light >= lit {
+			shining++
+		}
+		if !s.Known {
+			still++
+		}
+		if off := math.Abs(s.At.Long() - s.Away); off > s.Away/500 { // the catalogue rounds its distances
+			t.Errorf("%s is %.3f light years off its distance", s.Name, off)
+		}
+	}
+	if shining != bright || still < unknown {
+		t.Errorf("%d are a tenth as bright as the Sun, %d have no known motion", shining, still)
+	}
+	named := func(name string) stars.Star {
+		i, ok := all.Named(name)
+		if !ok {
+			t.Fatal("no star ", name)
+		}
+		return all.All[i]
+	}
+	main, dwarf := named("Sirius"), named("Sirius B")
+	at, _, ok := main.After(20000)
+	beside, _, also := dwarf.After(20000)
+	if !ok || !also || (stars.Vec{at[0] - beside[0], at[1] - beside[1], at[2] - beside[2]}).Long() > 0.01 {
+		t.Errorf("Sirius B is at %v and Sirius at %v", beside, at)
+	}
+	if s := named("Tau Ceti"); s.Also != "Gliese 71" {
+		t.Errorf("Tau Ceti is also %q", s.Also)
+	}
+	if found := all.Find("barn"); len(found) != 1 || all.All[found[0]].Name != "Barnard's Star" {
+		t.Errorf("barn finds %v", found)
+	}
+}
+
 func TestStarsAreReadAsPacked(t *testing.T) {
 	t.Parallel()
-	all := []stars.Star{{Name: "Ash", Type: "G2V", Away: 4.25, Light: 1.5}, {Name: "Birch", Type: "DA2", Away: 9, Light: 0.25}}
+	all := []stars.Star{
+		{Name: "Ash", Also: "Alpha Ceti", Type: "G2V", Away: 4.25, Light: 1.5, Seen: -1.44, Motion: stars.Motion{At: stars.Vec{-4, 1.5, 0.125}, Way: stars.Vec{0.0001, -0.0002, 0}, Known: true}},
+		{Name: "Birch", Type: "DA2", Away: 9, Light: 0.25, Motion: stars.Motion{At: stars.Vec{0, 9, 0}}},
+		{Name: "Cedar", Type: "K2III", Away: 900, Light: 250, Seen: 6.25},
+	}
 	file, err := EncodeStars(all)
 	if err != nil {
 		t.Fatal(err)

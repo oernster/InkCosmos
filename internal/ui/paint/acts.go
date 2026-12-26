@@ -40,6 +40,8 @@ const (
 	Stage                   // the stage of a star's life
 	Follow                  // to where the stage is told further
 	Age                     // the place along a star's ages
+	Reach                   // the distance's place among those offered
+	Touch                   // the map of the nearby stars, where it is tapped
 	Weigh                   // the star and whether less or more: Weighed tells
 )
 

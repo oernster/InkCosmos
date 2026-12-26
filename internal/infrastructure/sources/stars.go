@@ -38,46 +38,59 @@ func ReadStars(file []byte) ([]stars.Star, error) {
 	if err != nil {
 		return nil, err
 	}
-	proper := map[string]string{}
+	names, motions := map[string]called{}, map[string]stars.Motion{}
 	for _, r := range lines {
-		proper[r.text("id")] = r.text("proper")
+		names[r.text("id")], motions[r.text("id")] = callings(r), r.motion()
 	}
-	type seen struct {
-		stars.Star
-		magnitude float64 // the less, the brighter
-	}
-	var all []seen
+	var out []stars.Star
 	for _, r := range lines {
 		far := r.number("dist")
-		s := seen{stars.Star{Type: r.text("spect"), Away: far * lightYears, Light: r.number("lum")}, r.number("mag")}
-		if r.text("id") != theSun && far < unknownFar && (s.Away <= stars.Near || s.magnitude <= stars.Eye) {
-			s.Name = starName(r, proper)
-			all = append(all, s)
+		s := stars.Star{Type: r.text("spect"), Away: far * lightYears, Light: r.number("lum"), Seen: r.number("mag")}
+		s.Name, s.Also = starNames(r, names)
+		if s.Away <= stars.Near {
+			s.Motion = together(motions[r.text("id")], motions[r.text("comp_primary")])
+		}
+		if r.text("id") != theSun && far < unknownFar && (s.Away <= stars.Near || s.Seen <= stars.Eye) {
+			out = append(out, s)
 		}
 		if r.err != nil {
 			return nil, r.err
 		}
 	}
-	slices.SortStableFunc(all, func(a, b seen) int { return cmp.Compare(a.magnitude, b.magnitude) })
-	out := make([]stars.Star, len(all))
-	for i, s := range all {
-		out[i] = s.Star
-	}
+	slices.SortStableFunc(out, func(a, b stars.Star) int { return cmp.Compare(a.Seen, b.Seen) })
 	return out, nil
 }
 
-// starName is what a star is called: its own name, else its bright companion's
-// with a letter, else its number in a list.
-func starName(r *row, proper map[string]string) string {
-	if own := r.text("proper"); own != "" {
-		return own
+// toGalaxy turns the catalogue's axes, those of the Earth's equator in 2000, to
+// those of a stars.Vec.
+var toGalaxy = [3][3]float64{
+	{-0.0548755604, -0.8734370902, -0.4838350155},
+	{0.4941094279, -0.4448296300, 0.7469822445},
+	{-0.8676661490, -0.1980763734, 0.4559837762},
+}
+
+// vec is three columns of parsecs in light years on the Galaxy's axes.
+func (r *row) vec(x, y, z string) (v stars.Vec) {
+	from := [3]float64{r.number(x), r.number(y), r.number(z)}
+	for i, axis := range toGalaxy {
+		for j, part := range axis {
+			v[i] += part * from[j] * lightYears
+		}
 	}
-	const main, first = 1, 'A'
-	if place := int(r.number("comp")); place > main && proper[r.text("comp_primary")] != "" {
-		return proper[r.text("comp_primary")] + " " + string(rune(first+place-main))
+	return v
+}
+
+// motion is a star's own; its speed towards or away from the Sun is 0 where
+// nobody has listed one.
+func (r *row) motion() stars.Motion {
+	return stars.Motion{At: r.vec("x", "y", "z"), Way: r.vec("vx", "vy", "vz"), Known: r.number("rv") != 0}
+}
+
+// together is a star's motion, else its main star's where its own is not known
+// (FR-103).
+func together(own, main stars.Motion) stars.Motion {
+	if !own.Known {
+		own.Way, own.Known = main.Way, main.Known
 	}
-	if near := r.text("gl"); near != "" {
-		return near
-	}
-	return "HIP " + r.text("hip")
+	return own
 }

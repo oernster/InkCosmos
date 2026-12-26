@@ -19,8 +19,10 @@ type SolarPage struct {
 	Step         planets.Step
 	// Running says that the date is moving by itself (FR-051).
 	Running bool
-	// Years are the places of the dates along the line of years, 0 to 1.
+	// Years are the places of the dates along the line of years, 0 to 1; Ends
+	// the first day held and the last.
 	Years []float64
+	Ends  [2]string
 }
 
 // Map is a view on a date as seen from above the Sun's north (FR-040), Pluto and
@@ -161,6 +163,7 @@ func (d *Desk) Solar() SolarPage {
 			Earlier: s.Date.Moved(s.Step, -1).Held(), Later: s.Date.Moved(s.Step, 1).Held(),
 		},
 		Maps: []Map{d.mapOf(s.Date)}, Step: s.Step, Running: d.running, Years: []float64{s.Date.Along()},
+		Ends: [2]string{shortDay(planets.First), shortDay(planets.Last)},
 	}
 	for _, v := range planets.AllViews {
 		p.Views = append(p.Views, Choice{viewNames[v], v == s.View})

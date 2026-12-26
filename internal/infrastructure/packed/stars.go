@@ -3,6 +3,7 @@ package packed
 import (
 	"encoding/json"
 	"errors"
+	"math"
 
 	"remarkablepro-common/infrastructure/packing"
 
@@ -14,8 +15,54 @@ const (
 	StarsFile = "stars.bin"
 	KindsFile = "kinds.json"
 
-	starsMagic = "InkCosmos stars 1\n"
+	starsMagic = "InkCosmos stars 2\n"
 )
+
+// Magnitudes, places and speeds are written as whole numbers of these parts.
+const (
+	magnitudeParts = 1e2
+	placeParts     = 1e3
+	speedParts     = 1e8
+)
+
+func parts(w *packing.Writer, v, of float64) { w.Signed(int(math.Round(v * of))) }
+
+func readParts(r *packing.Reader, of float64) float64 { return float64(r.Signed()) / of }
+
+// moves writes where a star is and how it moves; one that is not a neighbour has
+// no place.
+func moves(w *packing.Writer, m stars.Motion) {
+	has := 0
+	if m.At != (stars.Vec{}) {
+		has = placed
+		if m.Known {
+			has += known
+		}
+	}
+	w.Count(has)
+	if has == 0 {
+		return
+	}
+	for i := range m.At {
+		parts(w, m.At[i], placeParts)
+		parts(w, m.Way[i], speedParts)
+	}
+}
+
+// placed is the bit beside known that says a star has a place.
+const placed = known << 1
+
+func readMoves(r *packing.Reader) (m stars.Motion) {
+	has := r.Count(known + placed)
+	if has&placed == 0 {
+		return m
+	}
+	m.Known = has&known != 0
+	for i := range m.At {
+		m.At[i], m.Way[i] = readParts(r, placeParts), readParts(r, speedParts)
+	}
+	return m
+}
 
 // EncodeStars packs the stars in the order given.
 func EncodeStars(all []stars.Star) ([]byte, error) {
@@ -23,9 +70,12 @@ func EncodeStars(all []stars.Star) ([]byte, error) {
 	w.Count(len(all))
 	for _, s := range all {
 		w.Text(s.Name)
+		w.Text(s.Also)
 		w.Text(s.Type)
 		number(&w, s.Away)
 		number(&w, s.Light)
+		parts(&w, s.Seen, magnitudeParts)
+		moves(&w, s.Motion)
 	}
 	return w.Packed(starsMagic)
 }
@@ -38,7 +88,7 @@ func DecodeStars(file []byte) (*stars.Catalogue, error) {
 	}
 	all := make([]stars.Star, r.Count(r.Left()))
 	for i := range all {
-		all[i] = stars.Star{Name: r.Text(), Type: r.Text(), Away: readNumber(r), Light: readNumber(r)}
+		all[i] = stars.Star{Name: r.Text(), Also: r.Text(), Type: r.Text(), Away: readNumber(r), Light: readNumber(r), Seen: readParts(r, magnitudeParts), Motion: readMoves(r)}
 	}
 	if len(all) == 0 {
 		r.Fail(errors.New("no star"))

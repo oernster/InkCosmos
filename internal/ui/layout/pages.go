@@ -252,7 +252,8 @@ const (
 type Pad struct {
 	Fields []image.Rectangle
 	Keys   []keys.Key
-	NoteY  int
+	// HeldY is the baseline of what may be entered, NoteY of what to do.
+	HeldY, NoteY int
 }
 
 // pads places the pads: digits in three columns, w by h each, with the keys
@@ -266,6 +267,7 @@ func (g *Geometry) pads(w, h, fieldsTop, top int) {
 		besideW = 440
 		fieldH  = 120
 		noteUp  = 60
+		heldBy  = 46 // under the fields
 	)
 	left := (g.Width - three*(w+apart) - besideW) / 2
 	digit := func(column, row, wide int) image.Rectangle {
@@ -281,7 +283,7 @@ func (g *Geometry) pads(w, h, fieldsTop, top int) {
 	digits = append(digits, keys.Key{Box: digit(0, three, 1), Types: "0"})
 	digits = digits[:len(digits):len(digits)] // each pad adds its own
 	width := three*(w+apart) + besideW
-	pad := Pad{NoteY: g.Reader.StoryBack.Min.Y - noteUp}
+	pad := Pad{HeldY: fieldsTop + fieldH + heldBy, NoteY: g.Reader.StoryBack.Min.Y - noteUp}
 
 	g.Time, g.Date = pad, pad
 	g.Time.Fields = []image.Rectangle{rect(left, fieldsTop, width, fieldH)}

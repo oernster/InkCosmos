@@ -284,10 +284,10 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, kinds); err != nil {
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(kinds), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

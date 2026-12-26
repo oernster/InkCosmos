@@ -25,6 +25,9 @@ func DateOf(t time.Time) Date {
 	return Date{y, int(m), d}
 }
 
+// First and Last are the days at either end of those held.
+var First, Last = Date{FirstYear, 1, 1}, Date{LastYear, months, 31}
+
 // Real reports whether d is in the calendar; Held whether the positions reach
 // it too.
 func (d Date) Real() bool { return DateOf(d.time()) == d }
@@ -33,7 +36,7 @@ func (d Date) Held() bool { return d.Real() && d.Year >= FirstYear && d.Year <= 
 
 // Days are those from the first day held to d.
 func (d Date) Days() float64 {
-	return float64(d.time().Sub(Date{FirstYear, 1, 1}.time()) / dayLength)
+	return float64(d.time().Sub(First.time()) / dayLength)
 }
 
 // Step is how far an arrow moves the date (FR-044).
@@ -75,7 +78,7 @@ func (d Date) inMonth() Date {
 func (d Date) Along() float64 { return d.Days() / lastDay() }
 
 func YearAlong(along float64) int {
-	return DateOf(Date{FirstYear, 1, 1}.time().Add(time.Duration(min(max(0, along), 1)*lastDay()) * dayLength)).Year
+	return DateOf(First.time().Add(time.Duration(min(max(0, along), 1)*lastDay()) * dayLength)).Year
 }
 
-func lastDay() float64 { return Date{LastYear, months, 31}.Days() }
+func lastDay() float64 { return Last.Days() }

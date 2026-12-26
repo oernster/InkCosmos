@@ -286,6 +286,20 @@ func TestMovingThroughDates(t *testing.T) {
 	same(t, "the last day", d.Solar().Maps[0].Date, "31 December 2100")
 }
 
+// FR-052: the first day held and the last are on the line of years; each pad says
+// what may be entered before anything is.
+func TestWhatTheAtlasHoldsIsSaid(t *testing.T) {
+	t.Parallel()
+	ends := on(Solar).Solar().Ends
+	same(t, "the first day", ends[0], "1 Jan 1900")
+	same(t, "the last day", ends[1], "31 Dec 2100")
+	for s, want := range map[Subject]string{
+		Solar: "The atlas runs from 1 January 1900 to 31 December 2100.", History: "The atlas runs from 1 hour to 13.79 billion years after the Big Bang.",
+	} {
+		same(t, "the pad", on(s).Ask(true).Held, want)
+	}
+}
+
 func enterDate(t *testing.T, d desk, second bool, digits string) {
 	t.Helper()
 	if p, ok := d.EnterDate(typed(AskDate(second), digits)); !ok {
@@ -298,7 +312,7 @@ func TestTheDatePad(t *testing.T) {
 	t.Parallel()
 	d := on(Solar)
 	for digits, note := range map[string]string{
-		"30022001": "There is no such day in the calendar.", "": "There is no such day in the calendar.", "01011899": "The atlas runs from 1900 to 2100.",
+		"30022001": "There is no such day in the calendar.", "": "There is no such day in the calendar.", "01011899": "The atlas runs from 1 January 1900 to 31 December 2100.",
 	} {
 		if p, ok := d.EnterDate(typed(AskDate(false), digits)); ok || p.Note != note || p.At != 0 {
 			t.Errorf("%q: %q", digits, p.Note)

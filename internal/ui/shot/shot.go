@@ -6,6 +6,7 @@ package shot
 
 import (
 	"image"
+	"slices"
 	"time"
 
 	"remarkablepro-common/ui/canvas"
@@ -75,7 +76,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.Along(d.Model.Along(firstLight), 0)
 		d.Keep()
 		history("history-light")
-		pad := application.AskTime(true)
+		pad := d.Ask(true)
 		add("time", p.Pad(typed(pad, firstStars)).Frame)
 		const millions = 2
 		if _, ok := d.EnterTime(typed(pad, firstStars), millions); ok {
@@ -94,7 +95,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		}
 		d.View(0)
 		d.Choose(planets.Mars)
-		ask := application.AskDate(true)
+		ask := d.Ask(true)
 		add("date", p.Pad(typed(ask, comet)).Frame)
 		if _, ok := d.EnterDate(typed(ask, comet)); ok {
 			solar("solar-two")
@@ -121,7 +122,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.BySize(false)
 		planet("exoplanets-small")
 
-		for _, s := range append(kinds(d, p), lives(d, p)...) {
+		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p)) {
 			add(s.Name, s.Image)
 		}
 

@@ -16,7 +16,9 @@ type Pad struct {
 	Fields []Field
 	At     int
 	Hint   string
-	Note   string
+	// Held says from when to when the atlas runs (FR-052).
+	Held string
+	Note string
 	// Second says that the time entered is compared with the one showing.
 	Second bool
 }
@@ -59,6 +61,19 @@ func AskDate(second bool) Pad {
 	if second {
 		p.Title = compareDateTitle
 	}
+	return p
+}
+
+// Ask is the pad of the subject showing, of dates for the Solar System and of
+// times else, saying what may be entered.
+func (d *Desk) Ask(second bool) (p Pad) {
+	if d.page.Subject == Solar {
+		p = AskDate(second)
+		p.Held = heldDates
+		return p
+	}
+	p = AskTime(second)
+	p.Held = heldTimes(d.Model.Now())
 	return p
 }
 

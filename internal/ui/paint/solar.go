@@ -32,7 +32,7 @@ func (p *Painter) Solar(of application.SolarPage, credit, says string) Drawn {
 	at := p.g.Solar
 	s.planets(at.Map, of.Maps[0])
 	s.views(at.Map, of.Views)
-	s.years(at.Years, of.Years)
+	s.years(at.Years, of)
 
 	s.title(at.Column, of.Title)
 	px, step := layout.ReadPx, layout.Step
@@ -87,7 +87,7 @@ func (s *sheet) pair(of application.SolarPage) int {
 		s.Block(m.Line, image.Pt(c.X, c.WordsY+layout.NamePx+layout.Margin), c.Room, layout.Step, 4, layout.ReadPx, canvas.Sans)
 	}
 	s.views(at.Maps[len(at.Maps)-1], of.Views)
-	s.years(at.Years, of.Years)
+	s.years(at.Years, of)
 	s.Button(at.One, aloneLabel, false, Alone, 0)
 	return s.steps(at.Steps, 0, of.Step)
 }
@@ -99,10 +99,12 @@ func (s *sheet) views(m image.Rectangle, of []application.Choice) {
 	}
 }
 
-// years draws the line of years with a marker on each of marks (FR-044).
-func (s *sheet) years(at layout.Years, marks []float64) {
+// years draws the line of years with a marker on each date shown (FR-044) and
+// the first day held and the last at its ends (FR-052).
+func (s *sheet) years(at layout.Years, of application.SolarPage) {
 	const (
 		every, named    = 25, 50
+		past            = 46 // an end's words reach this far beyond the line
 		width, tickEdge = 6, 4
 		half, down      = 14, 54
 		tip             = 4
@@ -112,11 +114,13 @@ func (s *sheet) years(at layout.Years, marks []float64) {
 	for year := planets.FirstYear; year <= planets.LastYear; year += every {
 		x := between(at.Left, at.Right, float64(year-planets.FirstYear)/float64(planets.LastYear-planets.FirstYear))
 		s.Line(x, y-half, x, y+half, tickEdge, theme.Black)
-		if year%named == 0 {
+		if year%named == 0 && year != planets.FirstYear && year != planets.LastYear {
 			s.StyledText(fmt.Sprint(year), int(x), at.Y+down, layout.AxisPx, canvas.Sans, theme.Black, canvas.Middle)
 		}
 	}
-	for _, m := range marks {
+	s.StyledText(of.Ends[0], at.Left-past, at.Y+down, layout.AxisPx, canvas.SansBold, theme.Black, canvas.Start)
+	s.StyledText(of.Ends[1], at.Right+past, at.Y+down, layout.AxisPx, canvas.SansBold, theme.Black, canvas.End)
+	for _, m := range of.Years {
 		s.marker(between(at.Left, at.Right, m), y-tip)
 	}
 	s.Spot(at.Box(), Year, 0)

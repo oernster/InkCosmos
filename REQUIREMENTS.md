@@ -359,6 +359,13 @@ the years held end. Decision: each step is a whole page drawn once, so this is n
 animation.
 Acceptance: on 31 December 2100 it stops by itself.
 
+**FR-052 The dates and times held are said** (Must)
+InkCosmos shall give the first day and the last it holds at the ends of the line
+of years; the pads for a date and for a time shall say what may be entered before
+anything is.
+Rationale: Decision: a reader should not have to be refused to learn the limits.
+Acceptance: the line of years starts at 1 Jan 1900 and ends at 31 Dec 2100.
+
 ### 3.4 Phase 1: Exoplanets
 
 **FR-060 Found each year** (Must)
@@ -717,7 +724,7 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
   with its moons. Charon's circle comes from JPL Horizons.
 - **Stars:** 11,272 of HYG 4.4: those bright enough to see by eye (magnitude 6.5) and
   those within 80 light years, each with its name, type, distance and the light it gives
-  that the eye can see.
+  that the eye can see; the near ones with where they are and how they move.
 - **Lives of stars:** METISSE's 85 sample tracks, from 0.1 to 300 Suns, each with its
   ages, mass, brightness, surface temperature and width and the points where its
   named stages start.
@@ -827,6 +834,7 @@ they are built.
 | FR-049 | `domain/planets`: `TestTheOrrery`; `application`: `TestAboutTheseFigures`; the golden images |
 | FR-050 | `domain/planets`: `TestCharonIsWhereItsSourceHasIt`; `application`: `TestTheOrreryAndPluto`; the golden images |
 | FR-051 | `application`: `TestRunningTheDate`; `ui/app`: `TestRunning` |
+| FR-052 | `application`: `TestWhatTheAtlasHoldsIsSaid`; the golden images |
 | FR-060, FR-061, FR-063 | `application`: `TestAYearOfExoplanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn`; the golden images |
 | FR-062 | `application`: `TestWidthAndOrbit`; the golden images |
 | FR-064, FR-065 | `application`: `TestAPlanetsCard`; `domain/exoplanets`: `TestAStarsPlanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn` |
@@ -839,6 +847,12 @@ they are built.
 | FR-083 | `domain/lives`: `TestStages`; `application`: `TestTheStagesOfTheSun`, `TestAnAgeOnTheLine`; `infrastructure/packed`: `TestWhatTheStagesAreCalled`; `ui/app`: `TestTheLifeOfAStar` |
 | FR-084 | `application`: `TestTheStagesOfTheSun`, `TestOtherLives` |
 | FR-085 | `application`: `TestTwoLives`; `ui/app`: `TestTheLifeOfAStar`; the golden images |
+| FR-100 | `domain/stars`: `TestTheSortOfAStar`, `TestTheNeighbours`; `application`: `TestTheNearbyStars`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn`; `tests/fit`: `TestTheNearbyStarsFit`; the golden images |
+| FR-101 | `domain/stars`: `TestAStarDims`; `application`: `TestTheNearbyStars`, `TestFindingAStar`; `ui/app`: `TestTheNearbyStars`; the golden images |
+| FR-102 | `application`: `TestStarsTouched`; `ui/app`: `TestTheNearbyStars`; the golden images |
+| FR-103 | `domain/stars`: `TestAStarMoves`; `application`: `TestTheStarsMove`; `infrastructure/sources`: `TestAStarsMotion`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
+| FR-104 | `application`: `TestTheNearbyStars`; the golden images |
+| FR-105 | `domain/stars`: `TestTheNeighbours`; `application`: `TestFindingAStar`; `infrastructure/sources`: `TestStarNames`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
 | FR-110 | `domain/nebulae`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestTheNebulaeBuiltIn`; the golden images |
 | FR-111 | `application`: `TestANebula`; `ui/app`: `TestTheNebulae`; the golden images |
 | FR-112 | `infrastructure/packed`: `TestTheNebulaeBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |

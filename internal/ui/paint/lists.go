@@ -71,6 +71,18 @@ func (p *Painter) Find(of application.Search, page int) Drawn {
 	return s.menu()
 }
 
+// Listed draws a page of a list to choose from (FR-102).
+func (p *Painter) Listed(of application.Search, page int) Drawn {
+	s, at := p.titled(of.Title), p.g.Lists.Rows
+	pages := screens.Pages(len(of.Rows), len(at))
+	from, to := screens.OnPage(len(of.Rows), len(at), page)
+	for i, row := range of.Rows[from:to] {
+		s.row(at[i], row, Look)
+	}
+	s.bar(page, pages)
+	return s.menu()
+}
+
 func (s *sheet) board(board []keys.Key) {
 	keys.Draw(s.Canvas, board)
 	for i, k := range board {
@@ -136,6 +148,7 @@ func (p *Painter) Pad(pad application.Pad) Drawn {
 	}
 	s.board(at.Keys)
 	left := at.Fields[0].Min.X
+	s.shrunk(pad.Held, image.Pt(left, at.HeldY), s.g.Width-left-left, canvas.SansBold, canvas.Start, layout.LabelPx, layout.LeastPx)
 	if pad.Note != "" {
 		s.warn(pad.Note, image.Pt(left, at.NoteY), s.g.Width-left-left, 2)
 	} else {

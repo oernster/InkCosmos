@@ -38,8 +38,8 @@ func TestTheChartOfTheKinds(t *testing.T) {
 	d := on(Kinds)
 	p := d.Kinds()
 	same(t, "the page", d.KindsView(), EveryKind)
-	same(t, "the dots", len(p.Dots), len(testkit.Suns())-1)
-	same(t, "the note", p.Note, "Each dot is one of 6 stars: those bright enough to see by eye and those within 80 light years.")
+	same(t, "the dots", len(p.Dots), len(testkit.Suns())-2) // two have no type
+	same(t, "the note", p.Note, "Each dot is one of 7 stars: those bright enough to see by eye and those within 80 light years.")
 	same(t, "the classes", len(p.Classes), int(stars.Classes))
 	same(t, "the hottest", p.Classes[0].Surface, "33,000 K and over")
 	same(t, "the next", p.Classes[1].Surface, "10,000 to 33,000 K")

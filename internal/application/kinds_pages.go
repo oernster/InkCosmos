@@ -97,7 +97,7 @@ func (d *Desk) litFacts(f stars.Family) []Fact {
 		one, how, where = stars.Nearest(listed), "Nearest", fmt.Sprintf("Listed to %d light years", stars.Near)
 	}
 	return []Fact{
-		{Name: how, Value: one.Name}, {Name: "Distance", Value: of(figure(one.Away, few), "light year")}, {Name: where, Value: Count(len(listed))},
+		{Name: how, Value: one.Name}, {Name: distanceName, Value: lightYears(one.Away)}, {Name: where, Value: Count(len(listed))},
 	}
 }
 

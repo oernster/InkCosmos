@@ -13,7 +13,8 @@ import (
 // its figures and the terms it is under.
 type Source struct{ Name, Terms string }
 
-// The sources of the figures, each on the page of one subject only (FR-004).
+// The sources of the figures, each on the pages of the subjects it is used for
+// alone (FR-004).
 var (
 	planck = Source{"Planck 2018 results VI, table 2 (arXiv:1807.06209)", "Published figures, cited."}
 	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are the atlas's own, fitted to it."}
@@ -100,6 +101,22 @@ func (d *Desk) figuresOf(s Subject) []string {
 			"The ages of some tracks step back where two parts of them were joined, in most by less than ten thousand years. The points before such a step that are older than what follows are left out: a hundred each for the stars of 0.3 to 0.6 Suns, all from after the core's hydrogen is used up.",
 			"The Sun of today is drawn from its measured heat, light and width; the model's Sun at the same age is within 1% of each.",
 			"Stars are drawn round and in the plain colour of their class. A real star loses its mass unevenly; two in a pair may change each other's lives, which these tracks leave out.",
+			wikipedia.line(),
+		}
+	case Nearby:
+		still := 0
+		for _, i := range d.Stars.Neighbours {
+			if !d.Stars.All[i].Known {
+				still++
+			}
+		}
+		return []string{
+			hyg.line(),
+			fmt.Sprintf("The map holds the %s stars of it within %d light years, seen from north of the plane of our Galaxy. How far a star is above or below that plane is not drawn but is in its distance.", Count(len(d.Stars.Neighbours)), stars.Near),
+			"The list is not complete. Faint stars are missing, more of them the further out the map goes, so it shows fewer faint stars far away than there are.",
+			fmt.Sprintf("The arrows move each star in a straight line at the speed listed. For %s of them no speed towards us or away is listed, nor for a main star they go with; they are shown today alone. Two stars going round each other are not turned about.", Count(still)),
+			fmt.Sprintf("Stars now more than %d light years away that will come nearer are not in it.", stars.Near),
+			"The magnitude tells how bright a star looks from here: the less it is, the brighter the star. Somebody with good eyes sees stars down to about 6.5 on a dark night.",
 			wikipedia.line(),
 		}
 	}

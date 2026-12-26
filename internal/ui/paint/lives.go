@@ -54,6 +54,16 @@ func (p *Painter) Lives(of application.LivesPage, credit, says string) Drawn {
 	return s.foot(application.Lives, credit, at.Button.Max.Y)
 }
 
+// sized is the first of sizes that room holds words in, else the last.
+func (s *sheet) sized(words string, room int, sizes []layout.Size) (size layout.Size) {
+	for _, size = range sizes {
+		if len(s.Wrapped(words, room, size.Most+1, size.Px, canvas.Sans)) <= size.Most {
+			break
+		}
+	}
+	return size
+}
+
 // noted says something in the colour of notes.
 func (s *sheet) noted(words string, at layout.Said) {
 	s.warned(words, at.Point, at.Room, at.Step, at.Most, at.Px)
@@ -269,13 +279,7 @@ func (s *sheet) twoStars(box image.Rectangle, of [2]application.StarDrawn) {
 func (s *sheet) oneStar(at layout.Life, of application.LivesPage) {
 	const factGap, apart = 24, 14
 	s.shrunk(of.Title, image.Pt(at.FactsX, at.TitleY), at.FactsRoom, canvas.SansBold, canvas.Start, layout.ReadPx, layout.LabelPx)
-	size := at.Sizes[0]
-	for _, z := range at.Sizes {
-		size = z
-		if len(s.Wrapped(of.Words, at.Room, z.Most+1, z.Px, canvas.Sans)) <= z.Most {
-			break
-		}
-	}
+	size := s.sized(of.Words, at.Room, at.Sizes)
 	y := s.Block(of.Words, image.Pt(at.X, at.WordsY), at.Room, size.Step, size.Most, size.Px, canvas.Sans) + factGap
 	if at.FactsY > 0 {
 		y = at.FactsY

@@ -119,6 +119,7 @@ type Geometry struct {
 	Nebula     Nebula
 	Kinds      Kinds
 	Lives      Lives
+	Nearby     Nearby
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
 	// question over it. Apply is beside Back.
@@ -204,6 +205,7 @@ func landscape() Geometry {
 	g.Nebula = wideNebula(side)
 	g.Kinds = wideKinds(side, g.NavRule-kindsFoot)
 	g.Lives = wideLives(side)
+	g.Nearby = wideNearby(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -233,6 +235,7 @@ func portrait() Geometry {
 	g.Nebula = tallNebula(side)
 	g.Kinds = tallKinds(side, g.NavRule-kindsFoot)
 	g.Lives = tallLives(side)
+	g.Nearby = tallNearby(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }

@@ -21,6 +21,7 @@ const (
 	compareDateTitle = "Compare with which date?"
 	findPlanet       = "Find a planet or its star"
 	findNebula       = "Find a nebula"
+	findStar         = "Find a nearby star"
 	FilterTitle      = "Show only some planets"
 	NoneLikeThat     = "No planet is like that."
 	BookmarksTitle   = "Bookmarks"
@@ -72,7 +73,7 @@ var Scales = [planets.Views][2]string{
 // Turn is how long Pluto and Charon take to go round once.
 var Turn = fmt.Sprintf("once in %.1f days", planets.CharonTurns)
 
-var heldDates = fmt.Sprintf("The atlas runs from %d to %d.", planets.FirstYear, planets.LastYear)
+var heldDates = fmt.Sprintf("The atlas runs from %s to %s.", dayOf(planets.First), dayOf(planets.Last))
 
 func heldTimes(now float64) string {
 	return fmt.Sprintf("The atlas runs from %s to %s after the Big Bang.", age(cosmos.Hour), age(now))
@@ -97,6 +98,7 @@ var words = [subjects]struct{ name, kind string }{
 	Nebulae:    {"Nebulae", "Photographs"},
 	Kinds:      {"Kinds of star", "Catalogue"},
 	Lives:      {"Life of a star", "Modelled"},
+	Nearby:     {"Nearby stars", "Catalogue"},
 }
 
 func (s Subject) String() string { return words[s].name }
@@ -125,6 +127,8 @@ func (d *Desk) Credit() string {
 		return d.kindsCredit()
 	case Lives:
 		return "Model: METISSE's sample MESA tracks, CC BY 4.0. Words: Wikipedia, CC BY-SA 4.0."
+	case Nearby:
+		return "Stars: HYG 4.4, CC BY-SA 4.0. Words: Wikipedia, CC BY-SA 4.0."
 	}
 	return ""
 }
@@ -170,6 +174,8 @@ func (d *Desk) nameOf(m Page) string {
 		return d.nameKinds(m.Kinds)
 	case Lives:
 		return nameLives(m.Lives)
+	case Nearby:
+		return nameNearby(m.Nearby)
 	}
 	if m.Exoplanets.Planet != "" {
 		return m.Exoplanets.Planet

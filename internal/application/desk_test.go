@@ -184,8 +184,7 @@ func TestABookmarkThatCannotBeSaved(t *testing.T) {
 	}
 }
 
-// FR-004: every source is on the page of one subject only, Wikipedia on each
-// that has its words; the front page has all of them. FR-003: each credit names
+// FR-004: every source is on the pages of the subjects it is used for alone; the front page has all of them. FR-003: each credit names
 // the same ones.
 func TestAboutTheseFigures(t *testing.T) {
 	t.Parallel()
@@ -198,7 +197,7 @@ func TestAboutTheseFigures(t *testing.T) {
 	}
 	all := said(Front)
 	for source, want := range map[string][]Subject{
-		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "HYG": {Kinds}, "METISSE": {Lives}, "Wikipedia": {History, Solar, Kinds, Lives, Nebulae},
+		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "HYG": {Kinds, Nearby}, "METISSE": {Lives}, "Wikipedia": {History, Solar, Nearby, Kinds, Lives, Nebulae},
 	} {
 		if !strings.Contains(all, source) {
 			t.Errorf("the front page's figures leave out %s", source)
@@ -220,7 +219,7 @@ func TestAboutTheseFigures(t *testing.T) {
 // FR-001 and FR-002: every subject has a name and a word for its kind.
 func TestEverySubjectIsNamed(t *testing.T) {
 	t.Parallel()
-	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs"}
+	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Nearby: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs"}
 	for _, s := range Subjects {
 		if s.String() == "" || s.Kind() != kinds[s] {
 			t.Errorf("subject %d is %q, %q", s, s, s.Kind())

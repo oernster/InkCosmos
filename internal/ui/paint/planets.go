@@ -52,7 +52,7 @@ func (s *sheet) planets(box image.Rectangle, m application.Map) {
 	room, largest := layout.MapRoom(box), layout.MapRoom(layout.Landscape.Solar.Map)
 	c := &chart{
 		sheet: s, x: float64(room.Min.X + room.Dx()/2), y: float64(room.Min.Y + room.Dy()/2), scale: float64(room.Dx()) / 2,
-		size: float64(room.Dx()) / float64(largest.Dx()), names: labels{s: s, within: box},
+		size: float64(room.Dx()) / float64(largest.Dx()), names: labels{s: s, within: box, px: layout.LabelPx},
 	}
 	for i := range planets.AllViews {
 		c.names.take(layout.MapButton(box, i))

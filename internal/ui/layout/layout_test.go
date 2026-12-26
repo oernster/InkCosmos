@@ -90,6 +90,11 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 				apart(t, name+" a mass", m, less, more)
 			}
 		}
+		around := append([]image.Rectangle{g.Nearby.Map}, g.Nearby.Reaches...)
+		if g.Nearby.Listed.Y > 0 { // the button has a place of its own
+			around = append(around, g.Nearby.Read)
+		}
+		apart(t, name+" nearby stars", page, append(arrows, around...)...)
 		for _, m := range []image.Rectangle{g.Solar.Map, g.Pair.Maps[0], g.Pair.Maps[1]} {
 			apart(t, name+" map", m, MapRoom(m), MapButton(m, 0), MapButton(m, 1), MapButton(m, 2), MapButton(m, 3))
 		}
@@ -108,6 +113,18 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 	}
 	if For(surface.Portrait).Wide() || !For(surface.Landscape).Wide() {
 		t.Error("the layouts are the wrong way round")
+	}
+}
+
+// FR-102: a tap on the map is told by how far it is from the Sun.
+func TestATapOnTheNearbyStars(t *testing.T) {
+	t.Parallel()
+	for _, g := range both {
+		x, y := g.Nearby.Sun()
+		right, down, near := g.Nearby.Touched(image.Pt(int(x)+TouchNear, int(y+g.Nearby.Radius())))
+		if right != near || down != 1 {
+			t.Errorf("%s: the tap is at %v, %v", g.Layout, right, down)
+		}
 	}
 }
 

@@ -111,6 +111,10 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Follow()
 	case paint.Age:
 		desk.Age(along, layout.Snap/float64(s.Box.Dx()))
+	case paint.Reach:
+		desk.Reach(s.At)
+	case paint.Touch:
+		a.touch(at)
 	case paint.Weigh:
 		desk.Mass(paint.Weighed(s.At))
 	case paint.Pick:
@@ -146,20 +150,30 @@ func (a *App) navigate(control int) {
 	default:
 		second := control == layout.NavSecond
 		switch desk.Subject() {
-		case application.History:
-			a.view = view{kind: onPad, pad: application.AskTime(second)}
-		case application.Solar:
-			a.view = view{kind: onPad, pad: application.AskDate(second)}
+		case application.History, application.Solar:
+			a.view = view{kind: onPad, pad: desk.Ask(second)}
 		case application.Exoplanets:
 			a.view = view{kind: onFind}
 			if second {
 				a.view = view{kind: onFilter, only: desk.Filter()}
 			}
-		case application.Nebulae:
+		case application.Nebulae, application.Nearby:
 			a.view = view{kind: onFind}
 		case application.Lives:
 			desk.Compare()
 		}
+	}
+}
+
+// touch tells of the star tapped on the map; of several it asks which (FR-102).
+func (a *App) touch(at image.Point) {
+	touched := a.d.Desk.Touched(a.painter().Geometry().Nearby.Touched(at))
+	switch len(touched) {
+	case 0:
+	case 1:
+		a.d.Desk.Look(touched[0])
+	default:
+		a.view = view{kind: onTouched, stars: touched}
 	}
 }
 

@@ -44,9 +44,11 @@ type Painter interface {
 	Kind(of application.KindPage, credit, says string) paint.Drawn
 	Life(v application.StoryPage, credit, says string) paint.Drawn
 	Lives(of application.LivesPage, credit, says string) paint.Drawn
+	Nearby(of application.NearbyPage, credit, says string) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
+	Listed(of application.Search, page int) paint.Drawn
 	Filter(of application.Choices) paint.Drawn
 	Pad(pad application.Pad) paint.Drawn
 	// PadOf is where the parts of a pad sit.
@@ -96,6 +98,7 @@ const (
 	onPad
 	onArticle
 	onPicture // a nebula's, filling the screen
+	onTouched // the stars a tap was on
 )
 
 // view is what is showing with all it needs to be drawn again as it was left.
@@ -106,6 +109,7 @@ type view struct {
 	typed string
 	pad   application.Pad
 	only  exoplanets.Filter // the answers, until they are applied
+	stars []int             // the places of those touched
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -197,6 +201,8 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Filter(desk.Choices(v.only))
 	case onPad:
 		return p.Pad(v.pad)
+	case onTouched:
+		return p.Listed(desk.Which(v.stars), v.page)
 	case onArticle:
 		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
 		return p.Article(a.article.Reading, a.article.Laid, v.page)
@@ -225,6 +231,8 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return a.kinds(p, credit)
 	case application.Lives:
 		return p.Lives(desk.Lives(), credit, a.fetcher.Says(desk.Article()))
+	case application.Nearby:
+		return p.Nearby(desk.Nearby(), credit, a.fetcher.Says(desk.Article()))
 	}
 	return p.Front()
 }

@@ -6,6 +6,7 @@
 tablet shows the [portrait page](cmd/screenshot/testdata/inkcosmos-solar-portrait.png).
 The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-history-light-landscape.png),
 [Exoplanets](cmd/screenshot/testdata/inkcosmos-exoplanets-landscape.png),
+[Nearby stars](cmd/screenshot/testdata/inkcosmos-nearby-landscape.png),
 [Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png) and
 [Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png).*
 
@@ -42,6 +43,9 @@ likes to wander through the universe.
 - **Exoplanets:** the planets found in each year and how, their sizes and orbits,
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
+- **Nearby stars:** the stars within 15, 30 or 80 light years around the Sun, seen from
+  above the Galaxy. Tap one to be told about it or find it by name. The arrows move them
+  up to 20,000 years either side of today.
 - **Life of a star:** how a star of any of 85 masses, from a tenth of the Sun's to 300
   times it, changes in width, heat and brightness from its birth on, beside the Sun.
 - **Nebulae:** 172 photographs by kind or by name, from the Horsehead to the Webb
@@ -65,13 +69,9 @@ this page, as Wikipedia asks.
 
 ## What is to come
 
-InkCosmos is built in three phases. The first is above, with
-the nebulae, the kinds of star and the life of a star of the second.
-
-- **Second:** the nearby stars.
-- **Third:** galaxies with their quasars and great black holes, the far future, the sky from a city you choose, eclipses.
-
-[REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
+InkCosmos is built in three phases. The first two are above. The third adds galaxies
+with their quasars and great black holes, the far future, the sky from a city you
+choose and eclipses. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 
 ## Built with
 
@@ -83,7 +83,7 @@ the nebulae, the kinds of star and the life of a star of the second.
 | Planets | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
-| Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
+| Nearby stars, Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
 | Nebulae | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
