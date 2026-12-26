@@ -44,6 +44,11 @@ const (
 	Touch                   // the map of the nearby stars or of the galaxies, where it is tapped
 	Eclipsed                // 0 for all eclipses, else one more than the body
 	Weigh                   // the star and whether less or more: Weighed tells
+	Orb                     // the Sun, the Moon or the planet on the sky
+	Place                   // the screen that asks for a place
+	City                    // the place of the city among those listed
+	Position                // the pad for a latitude and a longitude
+	Forget                  // the place
 )
 
 // answers is how far apart the questions' answers are numbered.

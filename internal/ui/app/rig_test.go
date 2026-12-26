@@ -162,6 +162,7 @@ type rig struct {
 	places *places
 	lib    *commonkit.Library
 	web    *commonkit.Web
+	asked  *heard
 	store  *testkit.Kept
 	boom   bool
 	holds  commonkit.Holds
@@ -170,7 +171,8 @@ type rig struct {
 }
 
 func newRig(t *testing.T) *rig {
-	return &rig{t: t, screen: commonkit.NewScreen(surface.Portrait), places: &places{}, lib: commonkit.NewLibrary(), web: commonkit.NewWeb(),
+	web := commonkit.NewWeb()
+	return &rig{t: t, screen: commonkit.NewScreen(surface.Portrait), places: &places{}, lib: commonkit.NewLibrary(), web: web, asked: &heard{Web: web},
 		store: &testkit.Kept{}, log: &commonkit.Log{}, done: make(chan struct{})}
 }
 
@@ -186,8 +188,8 @@ func (r *rig) start() {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	a := New(Deps{
-		Desk:  application.Open(testkit.Sources(), application.Ports{Store: r.store, Log: r.log, Now: testkit.Now}),
-		Stock: reading.Stock{Source: r.web, Library: r.lib, Pictures: r.web, Log: r.log},
+		Desk:  application.Open(testkit.Sources(), application.Ports{Store: r.store, Log: r.log, Now: testkit.Now, Zone: time.LoadLocation}),
+		Stock: reading.Stock{Source: r.asked, Library: r.lib, Pictures: r.asked, Log: r.log},
 		Has:   paint.Has(fonts), Log: r.log,
 		Painters: Painters{Landscape: painter(layout.Landscape), Portrait: painter(layout.Portrait)},
 		Screen:   r.screen, After: time.After, Awake: r.holds.Hold,
@@ -206,7 +208,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "Nebulae", application.Galaxies: "strip", application.Future: "future", application.Eclipses: "eclipses"}[s])
+		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "Nebulae", application.Galaxies: "strip", application.Future: "future", application.Eclipses: "eclipses", application.Sky: "place"}[s])
 	}
 	return r
 }

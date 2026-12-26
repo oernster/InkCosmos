@@ -131,6 +131,19 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" filter", body, join(append(g.Filter, []image.Rectangle{g.Reader.StoryBack, g.Apply})...)...)
 		apart(t, name+" time", body, join(g.Time.Fields, boxes(g.Time.Keys), bar)...)
 		apart(t, name+" date", body, join(g.Date.Fields, boxes(g.Date.Keys), bar)...)
+		apart(t, name+" moment", body, join(g.Moment.Fields, boxes(g.Moment.Keys), bar)...)
+		apart(t, name+" position", body, join(g.Position.Fields, boxes(g.Position.Keys), bar)...)
+		over := g.Sky
+		apart(t, name+" sky", page, append(arrows, join(over.Steps, over.Views, []image.Rectangle{over.Box, over.Change, over.Read})...)...)
+		apart(t, name+" rising", page, append(arrows, join(g.Rising.Rows, g.Rising.Views, []image.Rectangle{g.Rising.Change})...)...)
+		where := g.Place
+		apart(t, name+" place", image.Rect(Margin, 0, g.Right(), g.Height), join(where.Rows, boxes(where.Keys), []image.Rectangle{where.Typed, where.Position, where.Back})...)
+		if !where.Forget.In(image.Rect(Margin, where.Rows[0].Min.Y, g.Right(), where.Position.Min.Y)) {
+			t.Errorf("%s: the button that forgets the place is at %v", name, where.Forget)
+		}
+		if len(g.Moment.Fields) != len(application.AskMoment().Fields) || len(g.Position.Fields) != len(application.AskPosition().Fields) {
+			t.Errorf("%s: a pad has the wrong fields", name)
+		}
 		if len(g.Time.Fields) != len(application.AskTime(false).Fields) || len(g.Date.Fields) != len(application.AskDate(false).Fields) {
 			t.Errorf("%s: a pad has the wrong fields", name)
 		}
@@ -178,7 +191,7 @@ func TestATapOnTheGalaxies(t *testing.T) {
 func TestEveryKeyAnswers(t *testing.T) {
 	t.Parallel()
 	for _, g := range both {
-		for name, board := range map[string][]keys.Key{"find": g.Lists.Keys, "time": g.Time.Keys, "date": g.Date.Keys} {
+		for name, board := range map[string][]keys.Key{"find": g.Lists.Keys, "time": g.Time.Keys, "date": g.Date.Keys, "moment": g.Moment.Keys, "place": g.Place.Keys} {
 			type answer struct {
 				types string
 				does  keys.Doing

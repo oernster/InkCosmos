@@ -47,6 +47,7 @@ var Credits = []screens.Credit{
 	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
 	{Project: "Lives of stars: METISSE's sample MESA tracks", Terms: "CC BY 4.0"},
 	{Project: "Pictures of nebulae and galaxies: Wikimedia Commons", Terms: "Credited under each"},
+	{Project: "Cities: GeoNames", Terms: "CC BY 4.0"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
 
@@ -215,7 +216,7 @@ func (s *sheet) when(h application.Heading) {
 	at := s.g.When
 	s.Arrow(at.Earlier, -1, h.Earlier, Move, -1)
 	s.Arrow(at.Later, 1, h.Later, Move, 1)
-	s.shrunk(h.Big, at.Big, at.Room, canvas.SansBold, canvas.Middle, layout.BigPx, layout.LabelPx)
+	s.shrunk(h.Big, at.Big, at.Room, canvas.SansBold, canvas.Middle, layout.BigPx, layout.AxisPx)
 	s.label(h.Small, at.Small.X, at.Small.Y, at.Room, layout.LeastPx, canvas.Sans, canvas.Middle)
 }
 

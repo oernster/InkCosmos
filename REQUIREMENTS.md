@@ -774,7 +774,7 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
   its time, kind, size, how long it lasts and the parts of the world that see it.
 - **Cities:** places of over 5,000 people. Left out: those the source marks as a
   section of a city, abandoned, destroyed or historical; a numbered part of a
-  larger city within 20 km that bears its name.
+  larger city within 20 km that bears its name; one whose name has no Latin letters.
 - **State kept on the tablet:** the bookmarks, articles
   and the place. Kept articles stay until the reader deletes them, as
   DEVELOPMENT.md shows; there is no storage limit.
@@ -838,8 +838,7 @@ source's end.
 
 The test that fails when the requirement breaks. Paths are under `internal`
 unless they start with `cmd` or `tests`; the golden images are those of
-`cmd/screenshot`: `TestTheScreensMatchTheirGoldens`. Phases 2 and 3 are added as
-they are built.
+`cmd/screenshot`: `TestTheScreensMatchTheirGoldens`.
 
 | Requirement | Test |
 |---|---|
@@ -914,9 +913,17 @@ they are built.
 | FR-138 | `application`: `TestTheKindsAreCredited`; `tests/fit`: `TestTheKindsFit` |
 | FR-140 | `domain/cosmos`: `TestWhatLiesAhead`; `application`: `TestTheFarFuture`, `TestTheBandsAhead`; `infrastructure/packed`: `TestTheWordsOfTheFarFuture`; `ui/app`: `TestTheFarFuture`; `tests/fit`: `TestTheFarFutureFits`; the golden images |
 | FR-141 | `domain/cosmos`: `TestTheUniverseAhead`; `application`: `TestTheFarFuture`; the golden images |
+| FR-160 | `domain/cities`: `TestCitiesAreFound`; `application`: `TestChoosingACity`; `infrastructure/sources`: `TestReadingCities`; `infrastructure/packed`: `TestTheCitiesBuiltIn`; `ui/app`: `TestAPlaceIsAskedFor`; `tests/fit`: `TestThePlacesFit`, `TestEveryCityCanBeShown`; the golden images |
+| FR-161 | `domain/cities`: `TestTheNearestCity`; `application`: `TestEnteringAPosition`; `infrastructure/packed`: `TestTheCitiesBuiltIn`; `ui/app`: `TestAPositionIsEntered` |
+| FR-162 | `application`: `TestChoosingACity`, `TestEnteringAPosition`; `ui/app`: `TestAPlaceIsAskedFor`, `TestAPositionIsEntered` |
+| FR-163 | `application`: `TestThePlaceStaysHere`; `ui/app`: `TestThePlaceIsNeverSent`, `TestAPlaceThatCannotBeKept` |
+| FR-164 | `domain/sky`: `TestWhereThingsStand`, `TestTheMoonsLight`; `application`: `TestTheSkyNow`, `TestHowTheSkyIsDrawn`; `infrastructure/packed`: `TestTheSkyAgreesWithHorizons`, `TestTheNightBuiltIn`; `ui/app`: `TestTheSkyAnswers`; `tests/fit`: `TestTheSkyFits`; the golden images |
+| FR-165 | `domain/sky`: `TestADay`; `application`: `TestRisingAndSetting`, `TestDaysOutOfTheOrdinary`; `infrastructure/packed`: `TestRisingAndSettingAgreeWithAnAlmanac`; the golden images |
+| FR-166 | `application`: `TestChoosingACity`; `ui/app`: `TestAPlaceIsAskedFor`; the golden images |
 | FR-180 | `domain/eclipses`: `TestTheEclipsesInOrder`, `TestTheNextEclipse`; `application`: `TestTheListOfEclipses`, `TestTurningThroughTheEclipses`, `TestADateOfEclipses`; `infrastructure/sources`: `TestReadingEclipses`; `infrastructure/packed`: `TestTheEclipsesBuiltIn`; `ui/app`: `TestTheEclipses` |
 | FR-181 | `domain/eclipses`: `TestTheShadows`; `application`: `TestOneEclipse`; `infrastructure/sources`: `TestEclipsesWithAnArticle`; `tests/fit`: `TestTheEclipsesFit`; the golden images |
-| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 0.9 to load the data |
+| FR-182 | `application`: `TestAnEclipseFromThePlace`; `tests/fit`: `TestThePlacesFit`; the golden images |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 1.2 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |
@@ -925,7 +932,7 @@ they are built.
 | NFR-COLOUR-004 | review of the golden images |
 | NFR-LEGIBLE-001 | `ui/layout`: `TestTheSizesOfTheWords` |
 | NFR-NET-001, NFR-AWAKE-001 | `ui/app`: `TestReading`, `TestAnArticleThatComesLate`; the shared `pace` and `awake` tests |
-| NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage` |
+| NFR-PRIV-001 | the root's `TestTheAppNamesItselfAndItsPage`; `ui/app`: `TestThePlaceIsNeverSent` |
 | NFR-DATA-001, NFR-LOG-001 | the shared `atomic` and `runtime` tests |
 | C-6 | `tests/structural`: `TestTheTreeKeepsEveryInvariant` |
 | C-7 | the shared `pinned` tests; `infrastructure/packed`: `TestAMissingFileNamesItsCommand` |

@@ -11,6 +11,7 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
@@ -60,6 +61,9 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 	case paint.Go:
 		a.navigate(s.At)
 	case paint.Back:
+		if a.placing() && desk.NeedsPlace() {
+			desk.Show(application.Front)
+		}
 		a.view = view{}
 	case paint.Turn:
 		v.page = s.At
@@ -75,12 +79,22 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.ToYear(along)
 	case paint.Body:
 		desk.Choose(planets.Body(s.At))
+	case paint.Orb:
+		desk.LookAt(sky.Body(s.At))
+	case paint.Place:
+		a.view = view{kind: onPlace}
+	case paint.City:
+		a.settled(desk.Settle(v.typed, s.At))
+	case paint.Position:
+		a.view = view{kind: onPad, pad: application.AskPosition()}
+	case paint.Forget:
+		a.view = view{kind: onPlace, note: desk.Forget()}
 	case paint.View:
 		desk.View(s.At)
 	case paint.Run:
 		desk.Run()
 	case paint.Stride:
-		desk.Stride(planets.Step(s.At))
+		desk.Stride(s.At)
 	case paint.Found:
 		c := desk.Catalogue
 		desk.Year(c.First + int(along*float64(c.Last-c.First+1)))
@@ -139,6 +153,15 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 	}
 }
 
+// settled shows the sky over the place chosen; the place's screen stays to say so
+// when it could not be kept.
+func (a *App) settled(note string) {
+	a.view = view{}
+	if note != "" {
+		a.view = view{kind: onPlace, note: note}
+	}
+}
+
 // navigate answers a control along the foot of a subject's page.
 func (a *App) navigate(control int) {
 	desk := a.d.Desk
@@ -152,7 +175,7 @@ func (a *App) navigate(control int) {
 	default:
 		second := control == layout.NavSecond
 		switch desk.Subject() {
-		case application.History, application.Solar, application.Eclipses:
+		case application.History, application.Solar, application.Eclipses, application.Sky:
 			a.view = view{kind: onPad, pad: desk.Ask(second)}
 		case application.Exoplanets:
 			a.view = view{kind: onFind}
@@ -188,8 +211,13 @@ func (a *App) touch(at image.Point) {
 // key answers a key of the board showing.
 func (a *App) key(at int) {
 	v := &a.view
-	if v.kind == onFind {
-		k := a.painter().Geometry().Lists.Keys[at]
+	g := a.painter().Geometry()
+	board := g.Lists.Keys
+	if a.placing() {
+		board = g.Place.Keys
+	}
+	if v.kind == onFind || a.placing() {
+		k := board[at]
 		types := k.Types
 		if k.Does == keys.Space {
 			types = " "
@@ -203,10 +231,14 @@ func (a *App) key(at int) {
 		v.pad = v.pad.Typed(k.Types)
 	case k.Does == keys.Delete:
 		v.pad = v.pad.Deleted()
+	case k.Does == layout.Enter && v.pad.Position:
+		v.pad, done = a.d.Desk.EnterPosition(v.pad)
 	case k.Does == layout.Enter:
 		v.pad, done = a.d.Desk.EnterDate(v.pad)
 	case k.Does == layout.Today:
 		v.pad, done = a.d.Desk.EnterToday(v.pad)
+	case k.Does >= layout.Swap:
+		v.pad = v.pad.Turned(int(k.Does - layout.Swap))
 	default:
 		v.pad, done = a.d.Desk.EnterTime(v.pad, int(k.Does-layout.Unit))
 	}

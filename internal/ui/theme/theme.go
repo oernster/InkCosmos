@@ -10,6 +10,7 @@ import (
 
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -117,6 +118,21 @@ var (
 	FullShadow = shared.Grey
 	Covered    = shared.Red
 )
+
+// The hours of the night and the lights of the front page's sky.
+var (
+	NightHours = shared.Idle
+	Overhead   = [4]color.RGBA{shared.Yellow, shared.Red, shared.Cyan, shared.Orange}
+)
+
+// wanderers are those that move among the stars, about as they look.
+var wanderers = [sky.Bodies]color.RGBA{
+	sky.Sun: shared.Yellow, sky.Moon: shared.White, sky.Mercury: shared.Idle, sky.Venus: shared.White, sky.Mars: shared.Red,
+	sky.Jupiter: shared.Orange, sky.Saturn: shared.Yellow, sky.Uranus: shared.Cyan, sky.Neptune: shared.Blue,
+}
+
+// Wanderer is the colour of the Sun, the Moon or a planet on the sky.
+func Wanderer(b sky.Body) color.RGBA { return wanderers[b] }
 
 var classes = [stars.Classes]color.RGBA{
 	stars.O: shared.Purple, stars.B: shared.Blue, stars.A: shared.Cyan, stars.F: shared.White, stars.G: shared.Yellow, stars.K: shared.Orange, stars.M: shared.Red,

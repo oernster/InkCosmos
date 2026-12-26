@@ -33,7 +33,7 @@ Charon's circle round Pluto is InkCosmos's own fit to
 
 ## Stars
 
-`internal/infrastructure/packed/data/stars.bin` is a part of the
+`stars.bin` and `night.bin` in `internal/infrastructure/packed/data` are parts of the
 [HYG star database](https://codeberg.org/astronexus/hyg), version 4.4, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -42,9 +42,10 @@ Charon's circle round Pluto is InkCosmos's own fit to
   light years are kept, each with its name, type, distance and brightness, the near ones with place and speed
   turned to face the Galaxy's centre; distances
   are in light years; a companion with no name of its own is named after its main star;
-  one with no speed of its own towards us or away is given its main star's.
+  one with no speed of its own towards us or away is given its main star's. `night.bin` holds the
+  names, brightness and directions of the 520 brighter than magnitude 4.
 
-You may use the file under CC BY-SA 4.0 alone, without the GPL.
+You may use the files under CC BY-SA 4.0 alone, without the GPL.
 
 ## Lives of stars
 
@@ -70,6 +71,20 @@ this acknowledgement:
 
 - **Changed here:** only the eclipses from 1901 to 2100 are kept; their times are turned
   to universal time and the short forms of the parts of the world are written out.
+
+## Cities
+
+`internal/infrastructure/packed/data/cities.bin` is made from the
+[GeoNames](https://www.geonames.org) geographical database, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- **By:** GeoNames.
+- **Changed here:** only places of over 5,000 people are kept, without sections of a city,
+  abandoned or historical places and numbered parts of a larger city nearby; positions
+  are rounded to about 100 metres; words in letters that are not Latin are left out of
+  the names and a name that lists many townships is cut after the first.
+
+You may use the file under CC BY 4.0 alone, without the GPL.
 
 ## Exoplanets
 

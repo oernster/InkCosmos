@@ -7,6 +7,7 @@ import (
 
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -24,6 +25,8 @@ var (
 	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
 	metisse = Source{"METISSE's sample tracks of stars, made with MESA by Poojan Agrawal (doi 10.5281/zenodo.17513335)", "Under CC BY 4.0. The tracks here are a part of them, rounded."}
+
+	geonames = Source{"GeoNames, its cities of over 5,000 people", "Under CC BY 4.0. Sections of a city are left out here and places rounded to about 100 metres."}
 
 	espenak = Source{"NASA's tables of eclipses, 1901 to 2100", eclipseCredit}
 
@@ -88,6 +91,19 @@ func (d *Desk) figuresOf(s Subject) []string {
 			"Times are in universal time, to the nearest minute, for when the eclipse is greatest. The further ahead an eclipse is, the less surely its time is known, since the Earth does not turn quite evenly.",
 			"The parts of the world are those NASA names, their short forms written out. They are broad: a place in one of them may miss the eclipse.",
 			"The Sun is drawn as it looks where the eclipse is greatest. In the list the ring of an annular eclipse is drawn wider than it is, so that it can be seen. The Moon and the Earth's shadow are to one scale.",
+		}
+	case Sky:
+		return []string{
+			de440.line(),
+			fmt.Sprintf("The Moon's position is within 100 km of its source too. Heights are to the middle of each as seen from your place, for %d to %d.", planets.FirstYear, planets.LastYear),
+			"Rising and setting are for the upper edge on a level horizon, with the air lifting what is there by 34 minutes of arc as almanacs take it. Hills, buildings, your own height and the weather change what you see. Heights leave the air out.",
+			"What is above the horizon is drawn whether or not it is dark. Uranus is hard to see without help and Neptune cannot be.",
+			hyg.line(),
+			fmt.Sprintf("The %s stars are those brighter than magnitude %.0f, where they stood in 2000; the few that move the most have shifted by a tenth of a degree since or will.", Count(len(d.Night)), sky.Faintest),
+			geonames.line(),
+			"Clocks go by the time zones of the IANA. Future changes to them are not known, so a time far ahead may be an hour out.",
+			"Your place is kept in the atlas's own settings on this tablet. It is sent nowhere and written in no log.",
+			wikipedia.line(),
 		}
 	case Solar:
 		return []string{

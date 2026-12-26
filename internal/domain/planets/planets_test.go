@@ -53,7 +53,27 @@ func flat() *System {
 		s[b] = Series{Days: 1e5, Step: AU, Terms: 1, Curve: []int32{0, 0, int32(b + 1)}}
 	}
 	s[Earth].Curve = []int32{1, 0, 0}
-	return NewSystem(s)
+	return NewSystem(s, Series{Days: 1e5, Step: 1000, Terms: 1, Curve: []int32{0, 384, 0}})
+}
+
+// FR-164: seen from the Earth, the Sun is where it is not, the Moon where its own
+// series has it and a planet where it was when its light left.
+func TestSeenFromTheEarth(t *testing.T) {
+	t.Parallel()
+	s := flat()
+	if got := s.Sun(0); got != (Vec{X: -AU}) {
+		t.Errorf("the Sun is at %v", got)
+	}
+	if got := s.Moon(0); got != (Vec{Y: 384000}) {
+		t.Errorf("the Moon is at %v", got)
+	}
+	const each = 1e6 // km a day along Y
+	s.series[Mars] = Series{Days: 1e5, Step: each * 1e5 / 2, Terms: 2, Curve: []int32{0, 0, 1, 1, 0, 0}}
+	got := s.Seen(Mars, 1000)
+	took := got.To(Vec{}) / Light / secondsPerDay
+	if want := each * (1000 + ahead/secondsPerDay - took); math.Abs(got.Y-want) > 1 || got.X != -AU {
+		t.Errorf("Mars is seen at %v, not %.0f along", got, want)
+	}
 }
 
 // A series is summed as its Chebyshev polynomials are defined, piece by piece,
@@ -187,7 +207,7 @@ func TestALongOrbitIsAnEllipse(t *testing.T) {
 	}
 	var all [Bodies]Series
 	all[Pluto] = fitted
-	s := NewSystem(all)
+	s := NewSystem(all, Series{})
 	for _, d := range []Date{{1900, 1, 1}, {1990, 5, 6}, {2100, 12, 31}} {
 		round, least, most := s.Orbit(Pluto, d), math.Inf(1), 0.0
 		if off := round[0].To(s.At(Pluto, d)); len(round) != Points || off > 1 {

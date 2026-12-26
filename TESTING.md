@@ -43,7 +43,7 @@ passed.
 |---|---|---|
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through a hand-written store |
-| `internal/infrastructure` | none | measured at 97% and 99%; the lines left are failures that files built into the binary do not give |
+| `internal/infrastructure` | none | measured at 96% and 98%; the lines left are failures that files built into the binary do not give |
 | `internal/ui` | none | the run loop measures 97%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
 
 ## What each suite proves
@@ -51,7 +51,8 @@ passed.
 `internal/domain`: the model gives its source's age and shares; events and epochs
 are in order; dates, leap years and the years held; series summed and fitted;
 the catalogue counted, filtered and searched; every planet of a year in order; a star
-placed by its type; a star's figures at any age and its stages in order; Charon held against its source.
+placed by its type; a star's figures at any age and its stages in order; Charon held against its source;
+towns found by letters; where things stand over a place and when they rise and set.
 
 `internal/application`: every way each page changes, its words and what it saves;
 times and dates refused with the reason; a missing figure, a limit and a range
@@ -59,7 +60,8 @@ each told as such; a bookmark that cannot be saved is said to be.
 
 `internal/infrastructure/packed` reads the data built in. The positions are held
 against 200 of the source's own for each planet; the examples in REQUIREMENTS.md
-come out as written. A damaged file is refused.
+come out as written. The sky over three places is held against JPL's Horizons to within half a degree, rising
+and setting against a published almanac to within 3 minutes. A damaged file is refused.
 
 `internal/infrastructure/sources` makes the data from small made-up sources, whole
 and broken.
@@ -73,15 +75,16 @@ said to be so.
 
 `internal/ui/app` runs the real loop on a fake screen that taps, turns and closes:
 every control, each screen turned and then tapped, a restart, an article fetched,
-kept, late or refused, a nebula filling the screen, faults in drawing and beside the loop. It counts the
-requests: none before an article is asked for.
+kept, late or refused, a place asked for, entered and forgotten, a nebula filling the screen, faults in drawing and beside the loop. It counts the
+requests: none before an article is asked for. No request and no line of the log
+holds the place.
 
 `tests/fit` draws every event, every planet, every nebula, every galaxy with its maps, the quasar and the black holes, every kind of star, every stage of all 85 lives, every nearby star with an article, everything in the far future, every year of the
-catalogue, the 40 planets with the longest words and of each kind of eclipse those with the
-most to say, in both layouts: nothing may be cut. The font
-must hold every letter.
+catalogue, the 40 planets with the longest words, of each kind of eclipse those with the
+most to say, every eclipse as told from the longest-named town, that town with others like it on the pages of the sky and the sky from the far north to the far south, in both layouts: nothing may be cut. The font
+must hold every letter, those of every town included.
 
-`cmd/screenshot` compares 53 screens in both layouts with their golden images,
+`cmd/screenshot` compares 63 screens in both layouts with their golden images,
 a plain stand-in in the photographs' places.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests

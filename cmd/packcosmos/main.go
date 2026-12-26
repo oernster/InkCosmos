@@ -6,8 +6,8 @@
 //	go run ./cmd/packcosmos
 //	go run ./cmd/packcosmos -from C:\somewhere
 //
-// The archive of exoplanets serves its table of today only. To take a newer
-// one, say so; its SHA-256 is told, to be written here with the day:
+// The archive of exoplanets and GeoNames serve their tables of today only. To take
+// newer ones, say so; the SHA-256 of each is told, to be written here with the day:
 //
 //	go run ./cmd/packcosmos -newer
 //
@@ -21,13 +21,17 @@
 //
 //	go run ./cmd/packcosmos -galaxies
 //
-// or the planets' positions:
+// or the positions of the planets and the Moon:
 //
 //	go run ./cmd/packcosmos -positions
 //
 // or the stars:
 //
 //	go run ./cmd/packcosmos -stars
+//
+// or the cities:
+//
+//	go run ./cmd/packcosmos -cities
 //
 // or the eclipses:
 //
@@ -96,11 +100,12 @@ var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience
 
 func main() {
 	from := flag.String("from", "", "the folder holding the sources; they are downloaded when none is named")
-	newer := flag.Bool("newer", false, "take the exoplanet table whatever its SHA-256 and tell that")
+	newer := flag.Bool("newer", false, "take the tables of exoplanets and cities whatever their SHA-256 and tell it")
 	only := flag.Bool("pictures", false, "make the photographs alone")
 	far := flag.Bool("galaxies", false, "make the map of the galaxies alone")
-	places := flag.Bool("positions", false, "make the planets' positions alone")
+	places := flag.Bool("positions", false, "make the positions of the planets and the Moon alone")
 	suns := flag.Bool("stars", false, "make the stars alone")
+	towns := flag.Bool("cities", false, "make the cities alone")
 	aging := flag.Bool("lives", false, "make the lives of stars alone")
 	dark := flag.Bool("eclipses", false, "make the eclipses alone")
 	said := flag.Bool("words", false, "check the sentences alone")
@@ -126,6 +131,8 @@ func main() {
 		err = ephemerides(ctx, *from)
 	case *suns:
 		err = catalogue(ctx, *from)
+	case *towns:
+		err = gazetteer(ctx, *from, *newer)
 	case *aging:
 		err = lives(ctx, *from)
 	case *dark:
@@ -156,6 +163,9 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 	if err := catalogue(ctx, from); err != nil {
 		return err
 	}
+	if err := gazetteer(ctx, from, newer); err != nil {
+		return err
+	}
 	if err := lives(ctx, from); err != nil {
 		return err
 	}
@@ -163,6 +173,19 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 		return err
 	}
 	return photographs(ctx, wiki, pictures)
+}
+
+// newest is a source's file, whose SHA-256 is told where a newer one is asked for
+// and else must be the one named.
+func newest(ctx context.Context, of pinned.Source, from string, newer bool) ([]byte, error) {
+	if !newer {
+		return checked(ctx, of, from)
+	}
+	body, err := of.Read(ctx, from)
+	if err == nil {
+		fmt.Println(of.Name+"'s SHA-256 is", pinned.Sum(body))
+	}
+	return body, err
 }
 
 // checked is a source's file, which must be the version named.
@@ -184,12 +207,22 @@ func catalogue(ctx context.Context, from string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Println(len(all), "stars")
+	night, err := sources.ReadNight(body)
+	if err != nil {
+		return err
+	}
+	fmt.Println(len(all), "stars,", len(night), "of them in the sky's drawing")
 	raw, err := packed.EncodeStars(all)
 	if err != nil {
 		return err
 	}
-	return write(packed.StarsFile, raw)
+	if err := write(packed.StarsFile, raw); err != nil {
+		return err
+	}
+	if raw, err = packed.EncodeNight(night); err != nil {
+		return err
+	}
+	return write(packed.NightFile, raw)
 }
 
 // lives makes the lives of stars.
@@ -223,8 +256,8 @@ func ephemerides(ctx context.Context, from string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("the planets are kept within %.0f km, Mercury first\n", fitted.Worst)
-	raw, err := packed.EncodePlanets(fitted.Series)
+	fmt.Printf("the planets and the Moon are kept within %.0f km, Mercury first\n", fitted.Worst)
+	raw, err := packed.EncodePlanets(fitted.Series, fitted.Moon)
 	if err != nil {
 		return err
 	}
@@ -242,13 +275,8 @@ func ephemerides(ctx context.Context, from string) error {
 }
 
 func exoplanets(ctx context.Context, from string, newer bool) error {
-	body, err := table.Read(ctx, from)
+	body, err := newest(ctx, table, from, newer)
 	if err != nil {
-		return err
-	}
-	if newer {
-		fmt.Println("the table's SHA-256 is", pinned.Sum(body))
-	} else if err := pinned.Check(table.Name, table.Sum, body); err != nil {
 		return err
 	}
 	all, err := sources.ReadTable(body)
@@ -270,10 +298,10 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, d.Book.Galaxies, kinds); err != nil {
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, d.Book.Galaxies, d.Book.Sky, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(d.Book.Galaxies)+len(kinds), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(d.Book.Galaxies)+len(d.Book.Sky)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

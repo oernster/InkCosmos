@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
@@ -18,6 +19,7 @@ import (
 	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -27,29 +29,39 @@ func Now() time.Time { return time.Date(2026, time.December, 25, 9, 0, 0, 0, tim
 // circles are how far each made-up planet is from the Sun in AU and how many
 // days it takes to go round: near enough the real ones to be drawn as they are.
 var circles = [planets.Bodies]struct{ far, days float64 }{
-	{0.4, 88}, {0.7, 225}, {1, 365}, {1.5, 687}, {5, 4333}, {9.5, 10759}, {19, 30688}, {30, 60182}, {39.5, 90560},
+	{0.4, 88}, {0.7, 225}, {1, 365.2425}, {1.5, 687}, {5, 4333}, {9.5, 10759}, {19, 30688}, {30, 60182}, {39.5, 90560},
 }
 
 // system is the made-up planets, each going round in a circle level with the
-// Earth's orbit from the same line on the first day held.
+// Earth's orbit from the same line on the first day held, as the Moon goes round it.
+// The line is where the Earth itself is on a 1 January, so the seasons are the real
+// ones.
 var system = sync.OnceValue(func() *planets.System {
 	const (
 		terms = 13
 		step  = 20
 		parts = 4 // pieces of curve for each turn
 		tilt  = 23.4393 * math.Pi / 180
+
+		month   = 27.32  // days the Moon takes to go round
+		moonOff = 384400 // km
+		first   = 100.4 * math.Pi / 180
 	)
 	days := planets.Date{Year: planets.LastYear + 1, Month: 1, Day: 2}.Days()
 	var series [planets.Bodies]planets.Series
 	for b := range series {
 		c := circles[b]
 		series[b], _ = planets.Fit(days, planets.Series{Days: math.Ceil(c.days / parts), Step: step, Terms: terms}, func(day float64) (planets.Vec, error) {
-			sin, cos := math.Sincos(2 * math.Pi * day / c.days)
+			sin, cos := math.Sincos(first + 2*math.Pi*day/c.days)
 			r := c.far * planets.AU
 			return planets.Vec{X: r * cos, Y: r * sin * math.Cos(tilt), Z: r * sin * math.Sin(tilt)}, nil
 		})
 	}
-	return planets.NewSystem(series)
+	moon, _ := planets.Fit(days, planets.Series{Days: math.Ceil(month / parts), Step: step, Terms: terms}, func(day float64) (planets.Vec, error) {
+		sin, cos := math.Sincos(first + 2*math.Pi*day/month)
+		return planets.Vec{X: moonOff * cos, Y: moonOff * sin * math.Cos(tilt), Z: moonOff * sin * math.Sin(tilt)}, nil
+	})
+	return planets.NewSystem(series, moon)
 })
 
 // The planets of the made-up catalogue that tests look at by name.
@@ -195,7 +207,7 @@ func text(of string) passage.Passage {
 func Sources() application.Sources {
 	s := application.Sources{
 		Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Nebulae: atlas(gallery.Nebulae, Clouds()), Galaxies: atlas(gallery.Galaxies, Spirals()),
-		Centres: atlas(gallery.Centres, Middles()), Survey: Surveyed(), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows()),
+		Centres: atlas(gallery.Centres, Middles()), Survey: Surveyed(), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows()), Cities: cities.New(Towns()), Night: Night(),
 	}
 	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
@@ -206,6 +218,10 @@ func Sources() application.Sources {
 		s.Book.Planets[b.String()] = text(b.String())
 	}
 	s.Book.Planets[application.PairName] = text(application.PairName)
+	s.Book.Sky = map[string]passage.Passage{}
+	for _, b := range []sky.Body{sky.Sun, sky.Moon} {
+		s.Book.Sky[b.String()] = text(b.String())
+	}
 	s.Book.Ahead = map[string]passage.Passage{}
 	for _, e := range cosmos.Comings() {
 		s.Book.Ahead[e.Key] = text(e.Name)

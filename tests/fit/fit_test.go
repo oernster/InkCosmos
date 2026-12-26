@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"testing"
+	"time"
 
 	commonkit "remarkablepro-common/testkit"
 	"remarkablepro-common/ui/canvas"
@@ -44,7 +45,7 @@ func over(t *testing.T, test func(rig)) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			d := application.Open(data.Sources(), application.Ports{Store: &testkit.Kept{}, Now: testkit.Now, Log: &commonkit.Log{}})
+			d := application.Open(data.Sources(), application.Ports{Store: &testkit.Kept{}, Now: testkit.Now, Zone: time.LoadLocation, Log: &commonkit.Log{}})
 			test(rig{t, d, paint.New(g, fonts, screens.About{Title: "InkCosmos"}, paint.Pictures{Read: testkit.Picture, Log: &commonkit.Log{}})})
 		})
 	}

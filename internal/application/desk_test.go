@@ -23,9 +23,12 @@ type desk struct {
 }
 
 // opened is the desk over the made-up universe, with st kept from before.
-func opened(st State) desk {
+func opened(st State) desk { return clocked(st, testkit.Now) }
+
+// clocked is opened with the tablet's clock at now.
+func clocked(st State, now func() time.Time) desk {
 	d := desk{kept: &testkit.Kept{State: st}, log: &commonkit.Log{}}
-	d.Desk = Open(testkit.Sources(), Ports{Store: d.kept, Log: d.log, Now: testkit.Now})
+	d.Desk = Open(testkit.Sources(), Ports{Store: d.kept, Log: d.log, Now: now, Zone: time.LoadLocation})
 	return d
 }
 
@@ -76,7 +79,7 @@ func TestAStateThatCannotBeUsed(t *testing.T) {
 	t.Parallel()
 	kept, log := &testkit.Kept{Err: errFull}, &commonkit.Log{}
 	d := Open(testkit.Sources(), Ports{Store: kept, Log: log, Now: testkit.Now})
-	if d.Subject() != Front || !log.Says("the bookmarks: "+errFull.Error()) {
+	if d.Subject() != Front || !log.Says("the bookmarks and the place: "+errFull.Error()) {
 		t.Errorf("an unreadable state shows %v", d.Subject())
 	}
 	held := planets.Date{Year: 2000, Month: 2, Day: 3}
@@ -197,8 +200,8 @@ func TestAboutTheseFigures(t *testing.T) {
 	}
 	all := said(Front)
 	for source, want := range map[string][]Subject{
-		"Planck 2018": {History, Future, Galaxies}, "DESI": {Galaxies}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae, Galaxies}, "HYG": {Kinds, Nearby}, "METISSE": {Lives},
-		"Espenak": {Eclipses}, "Wikipedia": {History, Solar, Nearby, Kinds, Lives, Nebulae, Future, Galaxies},
+		"Planck 2018": {History, Future, Galaxies}, "DESI": {Galaxies}, "DE440": {Solar, Sky}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae, Galaxies}, "HYG": {Kinds, Nearby, Sky}, "GeoNames": {Sky}, "METISSE": {Lives},
+		"Espenak": {Eclipses}, "Wikipedia": {History, Solar, Nearby, Kinds, Lives, Nebulae, Future, Galaxies, Sky},
 	} {
 		if !strings.Contains(all, source) {
 			t.Errorf("the front page's figures leave out %s", source)
@@ -208,11 +211,17 @@ func TestAboutTheseFigures(t *testing.T) {
 			if strings.Contains(said(s), source) != has {
 				t.Errorf("%s: the figures name %s: %v", s, source, !has)
 			}
-			has = has && (s != Galaxies || source != "Wikimedia Commons") // their map has no photograph
+			// The galaxies' map has no photograph; the cities are credited where they are listed.
+			has = has && (s != Galaxies || source != "Wikimedia Commons") && source != "GeoNames"
 			if strings.Contains(on(s).Credit(), source) != has {
 				t.Errorf("%s: the credit names %s: %v", s, source, !has)
 			}
 		}
+	}
+	rising := on(Sky)
+	rising.View(1)
+	if c := rising.Credit(); !strings.Contains(c, "level horizon") || strings.Contains(c, "HYG") {
+		t.Errorf("rising and setting are credited as %q", c)
 	}
 	same(t, "the front page's credit", on(Front).Credit(), "")
 	same(t, "the credit", on(Exoplanets).Credit(), "Data: NASA Exoplanet Archive, 8 confirmed planets, 1 January 2006.")
@@ -221,7 +230,7 @@ func TestAboutTheseFigures(t *testing.T) {
 // FR-001 and FR-002: every subject has a name and a word for its kind.
 func TestEverySubjectIsNamed(t *testing.T) {
 	t.Parallel()
-	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Nearby: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs", Future: "Modelled", Eclipses: "Calculated", Galaxies: "Catalogue"}
+	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Nearby: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs", Future: "Modelled", Eclipses: "Calculated", Galaxies: "Catalogue", Sky: "Calculated"}
 	for _, s := range Subjects {
 		if s.String() == "" || s.Kind() != kinds[s] {
 			t.Errorf("subject %d is %q, %q", s, s, s.Kind())

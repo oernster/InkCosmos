@@ -23,14 +23,16 @@ type Eclipse struct {
 	Moon float64
 	Date Said
 	// Kind goes under the date, else at the end of its line.
-	Kind    Said
-	Beside  bool
-	FactsY  int
-	Where   Next
-	Warning Next
-	Read    image.Rectangle
-	Arrows  [2]image.Rectangle
-	Count   image.Point
+	Kind   Said
+	Beside bool
+	FactsY int
+	// What is told goes in the first of Sizes that leaves room for all of it, each
+	// part Down from the one before it.
+	Down, WarningDown int
+	Sizes             []Size
+	Read              image.Rectangle
+	Arrows            [2]image.Rectangle
+	Count             image.Point
 }
 
 const chosenBodies = 3 // both, the Sun and the Moon
@@ -65,7 +67,7 @@ func (g *Geometry) wideEclipses(side Column) {
 	e := Eclipse{
 		Box: rect(40, 150, 1290, 1140), Caption: Said{image.Pt(40, 1346), 1290, Size{LabelPx, 0, 1}}, Moon: 150,
 		Date: Said{image.Pt(side.X, 206), side.Room, Size{NamePx, 0, 1}}, Kind: Said{image.Pt(side.X, 276), side.Room, Size{48, 0, 1}}, FactsY: 366,
-		Where: Next{16, Size{ChoicePx, 54, 10}}, Warning: Next{22, Size{ChoicePx, 54, 2}},
+		Down: 16, WarningDown: 22, Sizes: []Size{{ChoicePx, 54, 10}, {AxisPx, 46, 10}, {LeastPx, 38, 10}},
 	}
 	e.Read, e.Arrows, e.Count = wideTurning(side)
 	g.Eclipse = e
@@ -78,7 +80,7 @@ func (g *Geometry) tallEclipses(side Column) {
 	e := Eclipse{
 		Box: rect(60, 150, 1500, 900), Caption: Said{image.Pt(60, 1098), 1500, Size{38, 0, 1}}, Moon: 116,
 		Date: Said{image.Pt(side.X, 1184), 800, Size{58, 0, 1}}, Kind: Said{image.Pt(side.X+side.Room, 1184), 700, Size{LongPx, 0, 1}}, Beside: true, FactsY: 1274,
-		Where: Next{16, Size{LongPx, LongStep, 6}}, Warning: Next{22, Size{LongPx, LongStep, 1}},
+		Down: 16, WarningDown: 22, Sizes: []Size{{LongPx, LongStep, 6}, {AxisPx, 46, 6}, {LeastPx, 38, 6}},
 	}
 	e.Read, e.Arrows, e.Count = tallTurning(side)
 	g.Eclipse = e

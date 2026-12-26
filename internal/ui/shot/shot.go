@@ -62,7 +62,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 	var out []Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
 		p := paint.New(g, fonts, about, pictures)
-		d := application.Open(from, application.Ports{Store: nowhere{}, Log: pictures.Log, Now: func() time.Time {
+		d := application.Open(from, application.Ports{Store: nowhere{}, Log: pictures.Log, Zone: time.LoadLocation, Now: func() time.Time {
 			return time.Date(landing.Year, time.Month(landing.Month), landing.Day, 0, 0, 0, 0, time.UTC)
 		}})
 		add := func(name string, img *image.RGBA) {
@@ -122,7 +122,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.BySize(false)
 		planet("exoplanets-small")
 
-		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p), galaxies(d, p)) {
+		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p), galaxies(d, p), overhead(d, p)) {
 			add(s.Name, s.Image)
 		}
 

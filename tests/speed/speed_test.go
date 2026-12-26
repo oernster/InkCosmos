@@ -7,6 +7,7 @@ import (
 	"image"
 	"log"
 	"testing"
+	"time"
 
 	"remarkablepro-common/infrastructure/qtfb"
 	"remarkablepro-common/ui/canvas"
@@ -29,7 +30,7 @@ func BenchmarkPages(b *testing.B) {
 	if err != nil {
 		b.Fatal(err)
 	}
-	d := application.Open(data.Sources(), application.Ports{Store: &testkit.Kept{}, Now: testkit.Now, Log: log.Default()})
+	d := application.Open(data.Sources(), application.Ports{Store: &testkit.Kept{}, Now: testkit.Now, Zone: time.LoadLocation, Log: log.Default()})
 	pages := []struct {
 		name string
 		to   func()
@@ -51,6 +52,9 @@ func BenchmarkPages(b *testing.B) {
 		{"galaxies near", func() { d.Show(application.Galaxies) }, func(p *paint.Painter) paint.Drawn { return p.GalaxyMap(d.GalaxyMap(), d.Credit(), "") }},
 		{"galaxies far", func() { d.Reach(1) }, func(p *paint.Painter) paint.Drawn { return p.GalaxyMap(d.GalaxyMap(), d.Credit(), "") }},
 		{"black holes", func() { d.View(int(application.GreatHoles)) }, func(p *paint.Painter) paint.Drawn { return p.Holes(d.Holes(), d.Credit(), "") }},
+		{"sky", func() { d.Show(application.Sky); d.Settle("paris", 0) }, func(p *paint.Painter) paint.Drawn { return p.Sky(d.Sky(), d.Credit(), "") }},
+		{"rising", func() { d.View(1) }, func(p *paint.Painter) paint.Drawn { return p.Sky(d.Sky(), d.Credit(), "") }},
+		{"place", func() {}, func(p *paint.Painter) paint.Drawn { return p.Place(d.Places("sa", len(p.Geometry().Place.Rows)), "") }},
 		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Gallery(d.Gallery(), d.Credit()) }},
 		{"nebula", func() { d.Look(0) }, func(p *paint.Painter) paint.Drawn {
 			n, _ := d.Photograph()

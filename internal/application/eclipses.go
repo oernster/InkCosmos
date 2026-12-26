@@ -6,6 +6,7 @@ import (
 
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 )
 
 // EclipsesAt is where the eclipses stand: Only is 0 for all of them, else one
@@ -51,6 +52,9 @@ type EclipsePage struct {
 	// Moon.
 	Where   []string
 	Warning string
+	// Here says whether what is eclipsed is up at the reader's place, empty while
+	// there is none (FR-182).
+	Here string
 	// Read is what the button that opens an article says.
 	Read string
 	Turning
@@ -200,6 +204,11 @@ func (d *Desk) EclipseShown() (EclipsePage, bool) {
 	if e.Day() == d.nextOf(of) {
 		p.Place = nextEclipse
 	}
+	days, eclipsed := e.Date.Days()+float64(e.Second)/(hoursPerDay*minutesPerHour*secondsPerMinute), sky.Sun
+	if e.Body == eclipses.Moon {
+		eclipsed = sky.Moon
+	}
+	p.Here = d.hereAt(eclipsed, days)
 	if e.Body == eclipses.Moon {
 		p.Where = parts("Seen from", e.Seen)
 		return p, true

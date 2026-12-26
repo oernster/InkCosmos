@@ -15,6 +15,8 @@ type labels struct {
 	taken  []image.Rectangle
 	// px is how tall the names are.
 	px int
+	// plain names are not bold.
+	plain bool
 }
 
 func (l *labels) take(r image.Rectangle) { l.taken = append(l.taken, r) }
@@ -42,16 +44,22 @@ func (l *labels) clear(words string, mark image.Rectangle) {
 	}
 }
 
-const nameStyle = canvas.SansBold
+func (l *labels) style() canvas.Style {
+	if l.plain {
+		return canvas.Sans
+	}
+	return canvas.SansBold
+}
 
-// beside is the place of a mark's name: to its right, else its left, under it or
-// over it, whichever is first to be clear or lies on the least, which is told.
+// beside is the place of a mark's name: to its right, else its left, under it,
+// over it or at one of its corners, whichever is first to be clear or lies on the least, which is told.
 func (l *labels) beside(words string, mark image.Rectangle) (best image.Rectangle, least int) {
 	const gap = 8
-	w, h := l.s.StyledWidth(words, l.px, nameStyle), l.px
+	w, h := l.s.StyledWidth(words, l.px, l.style()), l.px
 	x, y := (mark.Min.X+mark.Max.X-w)/2, (mark.Min.Y+mark.Max.Y-h)/2
 	least = -1
-	for _, at := range []image.Point{{mark.Max.X + gap, y}, {mark.Min.X - gap - w, y}, {x, mark.Max.Y}, {x, mark.Min.Y - h}} {
+	right, left, under, above := mark.Max.X+gap, mark.Min.X-gap-w, mark.Max.Y, mark.Min.Y-h
+	for _, at := range []image.Point{{right, y}, {left, y}, {x, under}, {x, above}, {right, under - h/2}, {right, above + h/2}, {left, under - h/2}, {left, above + h/2}, {mark.Min.X, under}, {mark.Min.X, above}, {mark.Max.X - w, under}, {mark.Max.X - w, above}} {
 		r := rectAt(at.X, at.Y, w, h)
 		if over := l.over(r); least < 0 || over < least {
 			best, least = r, over
@@ -63,7 +71,7 @@ func (l *labels) beside(words string, mark image.Rectangle) (best image.Rectangl
 func (l *labels) write(words string, at image.Rectangle) {
 	const drop, of = 17, 20 // the parts of a name's height its baseline is down
 	l.take(at)
-	l.s.edged(words, at.Min.X, at.Min.Y+l.px*drop/of, l.px, nameStyle, canvas.Start)
+	l.s.edged(words, at.Min.X, at.Min.Y+l.px*drop/of, l.px, l.style(), canvas.Start)
 }
 
 // squareAt is the square of half side r about x, y.

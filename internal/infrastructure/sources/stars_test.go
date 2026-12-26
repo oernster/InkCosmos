@@ -18,9 +18,15 @@ const unplaced = ",0,0,0,0,0,0,0,,,"
 // listed packs lines of a made-up star catalogue as the real one is.
 func listed(t *testing.T, lines ...string) []byte {
 	t.Helper()
+	return packedAs(t, starColumns+strings.Join(lines, "\n"))
+}
+
+// packedAs is a table packed as the star catalogue is.
+func packedAs(t *testing.T, table string) []byte {
+	t.Helper()
 	var out bytes.Buffer
 	w := gzip.NewWriter(&out)
-	if _, err := w.Write([]byte(starColumns + strings.Join(lines, "\n"))); err != nil {
+	if _, err := w.Write([]byte(table)); err != nil {
 		t.Fatal(err)
 	}
 	if err := w.Close(); err != nil {

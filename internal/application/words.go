@@ -37,9 +37,11 @@ const (
 	NoteKept    = "This page is kept."
 	NoteNotKept = "The bookmarks could not be saved."
 
-	timeHint = "Enter a number, then tap what it counts."
-	dateHint = "Day, month and year, as in 20 7 1969."
-	notADate = "There is no such day in the calendar."
+	timeHint    = "Enter a number, then tap what it counts."
+	momentTitle = "Enter a date and time"
+	momentHint  = "Without an hour, the time of day stays as it is."
+	dateHint    = "Day, month and year, as in 20 7 1969."
+	notADate    = "There is no such day in the calendar."
 
 	alreadyShowing = " is already showing."
 	aboutWord      = "About "
@@ -103,6 +105,7 @@ var words = [subjects]struct{ name, kind string }{
 	Future:     {"Far future", "Modelled"},
 	Eclipses:   {"Eclipses", "Calculated"},
 	Galaxies:   {"Galaxies", galaxyKinds[GalaxyMap]},
+	Sky:        {"Sky from here", "Calculated"},
 }
 
 func (s Subject) String() string { return words[s].name }
@@ -143,6 +146,8 @@ func (d *Desk) Credit() string {
 		return "Model: flat ΛCDM, Planck 2018 figures. Words and times: Wikipedia, CC BY-SA 4.0."
 	case Eclipses:
 		return eclipseCredit
+	case Sky:
+		return d.skyCredit()
 	}
 	return ""
 }
@@ -196,6 +201,8 @@ func (d *Desk) nameOf(m Page) string {
 		return d.coming(m.Future).Name
 	case Eclipses:
 		return d.nameEclipses(m.Eclipses)
+	case Sky:
+		return d.nameSky(m.Sky)
 	}
 	if m.Exoplanets.Planet != "" {
 		return m.Exoplanets.Planet

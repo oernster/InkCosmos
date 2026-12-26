@@ -4,6 +4,7 @@ import (
 	"image"
 	"image/color"
 	"math"
+	"slices"
 
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
@@ -85,21 +86,42 @@ func (p *Painter) Eclipse(of application.EclipsePage, credit, says string) Drawn
 		column.Room = at.Kind.X - at.Date.X
 	}
 	y := s.facts(of.Facts, column.X, at.FactsY, column.Room, layout.EclipseStep)
-	next := y
-	told := func(words string, how layout.Next, st canvas.Style) {
-		y = s.Block(words, image.Pt(column.X, y+how.Down), column.Room, how.Step, how.Most, how.Px, st)
-		next = y - how.Step
-	}
-	for _, words := range of.Where {
-		told(words, at.Where, canvas.Sans)
-	}
-	if of.Warning != "" {
-		told(of.Warning, at.Warning, canvas.SansBold)
-	}
-	s.above(of.Date, next, at.Read)
+	s.above(of.Date, s.toldIn(column, y, at, of), at.Read)
 	s.Button(at.Read, of.Read, false, Read, 0)
 	s.stepped(at.Arrows, at.Count, of.Turning)
 	return s.footed(eclipseControls, of.Date, credit, at.Arrows[0].Max.Y)
+}
+
+// toldIn tells where an eclipse is seen from in a column from y down, all of it in
+// the first size that leaves the article's button clear; it answers the last
+// baseline.
+func (s *sheet) toldIn(c layout.Column, y int, at layout.Eclipse, of application.EclipsePage) int {
+	const clear = 14
+	type told struct {
+		words string
+		down  int
+		st    canvas.Style
+	}
+	var all []told
+	for _, words := range append(slices.Clone(of.Where), of.Here) {
+		all = append(all, told{words, at.Down, canvas.Sans})
+	}
+	all = append(all, told{of.Warning, at.WarningDown, canvas.SansBold})
+	all = slices.DeleteFunc(all, func(t told) bool { return t.words == "" })
+	var size layout.Size
+	for _, size = range at.Sizes {
+		end := y - size.Step
+		for _, t := range all {
+			end += t.down + size.Step*len(s.Wrapped(t.words, c.Room, size.Most, size.Px, t.st))
+		}
+		if end+clear <= at.Read.Min.Y {
+			break
+		}
+	}
+	for _, t := range all {
+		y = s.Block(t.words, image.Pt(c.X, y+t.down), c.Room, size.Step, size.Most, size.Px, t.st)
+	}
+	return y - size.Step
 }
 
 // sunIn draws the Sun, r half its width, with the Moon before it.

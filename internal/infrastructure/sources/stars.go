@@ -23,9 +23,8 @@ const (
 	largestTable = 1 << 28
 )
 
-// ReadStars reads the HYG catalogue, packed with gzip, for the stars the atlas
-// holds, those that seem brightest first.
-func ReadStars(file []byte) ([]stars.Star, error) {
+// hygRows are the lines of the HYG catalogue, packed with gzip.
+func hygRows(file []byte) ([]*row, error) {
 	packed, err := gzip.NewReader(bytes.NewReader(file))
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrSource, err)
@@ -34,7 +33,13 @@ func ReadStars(file []byte) ([]stars.Star, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrSource, err)
 	}
-	lines, err := rows(table)
+	return rows(table)
+}
+
+// ReadStars reads the HYG catalogue for the stars the atlas holds, those that
+// seem brightest first.
+func ReadStars(file []byte) ([]stars.Star, error) {
+	lines, err := hygRows(file)
 	if err != nil {
 		return nil, err
 	}

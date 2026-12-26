@@ -231,13 +231,13 @@ func (d *Desk) reachGalaxies(i int) {
 
 // galaxyDots are those of a strip where the map has them, worked out the first time.
 func (d *Desk) galaxyDots(far int) []MapDot {
-	if d.sky[far] == nil {
+	if d.strips[far] == nil {
 		out := galaxies.Strips[far].Out
 		for _, dot := range d.Survey.Strips[far] {
-			d.sky[far] = append(d.sky[far], MapDot{dot.Turn, d.Model.Away(dot.Redshift) / out, dot.Sort})
+			d.strips[far] = append(d.strips[far], MapDot{dot.Turn, d.Model.Away(dot.Redshift) / out, dot.Sort})
 		}
 	}
-	return d.sky[far]
+	return d.strips[far]
 }
 
 // GalaxyMap is the map as it stands.

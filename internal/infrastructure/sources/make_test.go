@@ -17,6 +17,9 @@ import (
 func still(t *testing.T, drift float64, without int) Ephemeris {
 	t.Helper()
 	all := []made{{body: sun, centre: sunAndAll}, {body: earth, centre: earthAndMoon, at: [planets.Axes]float64{100}}}
+	if without != moon {
+		all = append(all, made{body: moon, centre: earthAndMoon, at: [planets.Axes]float64{100, 384000}, drift: drift})
+	}
 	for b := range planets.Bodies {
 		if int(b) != without {
 			all = append(all, made{body: int(b) + 1, centre: sunAndAll, at: [planets.Axes]float64{1000 * float64(b+1)}, drift: drift})
@@ -40,7 +43,7 @@ func TestFitting(t *testing.T) {
 		t.Errorf("fitted within %v: %v", got.Worst, err)
 	}
 	refs, err := e.References()
-	if err != nil || len(refs) != each*int(planets.Bodies) || refs[0].At.X != 1000 {
+	if err != nil || len(refs) != each*(int(planets.Bodies)+1) || refs[0].At.X != 1000 {
 		t.Errorf("%d references: %v", len(refs), err)
 	}
 	broken := still(t, 0, int(planets.Venus))
@@ -49,6 +52,13 @@ func TestFitting(t *testing.T) {
 	}
 	if _, err := broken.References(); !errors.Is(err, ErrSource) {
 		t.Errorf("refers to no Venus: %v", err)
+	}
+	moonless := still(t, 0, moon)
+	if _, err := moonless.Fit(); !errors.Is(err, ErrSource) {
+		t.Errorf("fits without the Moon: %v", err)
+	}
+	if _, err := moonless.References(); !errors.Is(err, ErrSource) {
+		t.Errorf("refers to no Moon: %v", err)
 	}
 	// Half way through the years held the made-up planets jump back.
 	const jump = 1e8

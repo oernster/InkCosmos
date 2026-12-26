@@ -51,6 +51,8 @@ type Painter interface {
 	Future(of application.FuturePage, credit, says string) paint.Drawn
 	Eclipses(of application.EclipsesPage, credit string) paint.Drawn
 	Eclipse(of application.EclipsePage, credit, says string) paint.Drawn
+	Sky(of application.SkyPage, credit, says string) paint.Drawn
+	Place(of application.PlacePage, says string) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
@@ -105,6 +107,7 @@ const (
 	onArticle
 	onPicture // a photograph, filling the screen
 	onTouched // the stars a tap was on
+	onPlace   // the screen that asks for a place
 )
 
 // view is what is showing with all it needs to be drawn again as it was left.
@@ -213,6 +216,9 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		v.page = a.article.Turn(ctx, a.pictures, nil, a.d.Screen.Layout(), p.Lay, v.page)
 		return p.Article(a.article.Reading, a.article.Laid, v.page)
 	}
+	if a.placing() {
+		return p.Place(desk.Places(v.typed, len(p.Geometry().Place.Rows)), v.note)
+	}
 	credit := desk.Credit()
 	switch desk.Subject() {
 	case application.History:
@@ -239,8 +245,16 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			return p.Eclipse(e, credit, a.fetcher.Says(desk.Article()))
 		}
 		return p.Eclipses(desk.Eclipses(), credit)
+	case application.Sky:
+		return p.Sky(desk.Sky(), credit, a.fetcher.Says(desk.Article()))
 	}
 	return p.Front()
+}
+
+// placing reports whether the screen that asks for a place is showing, as it is in
+// place of the sky while there is none (FR-166).
+func (a *App) placing() bool {
+	return a.view.kind == onPlace || a.view.kind == onPage && a.d.Desk.NeedsPlace()
 }
 
 // photographs is the page of the nebulae or of the galaxies that is showing.

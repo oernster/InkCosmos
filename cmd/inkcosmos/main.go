@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"syscall"
 	"time"
+	_ "time/tzdata" // the clocks of every place, which the tablet may not have
 
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/launch"
@@ -70,7 +71,7 @@ func run() int {
 	pictures := paint.Pictures{Read: packed.Picture, Log: log}
 	app.New(app.Deps{
 		Desk: application.Open(data.Sources(), application.Ports{
-			Store: statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), Log: log, Now: time.Now,
+			Store: statefile.New[application.State](filepath.Join(session.Config, stateFile), stateFormat), Log: log, Now: time.Now, Zone: time.LoadLocation,
 		}),
 		Stock: shelf.Open(session.Cache, inkcosmos.Agent(), log),
 		Has:   paint.Has(fonts),

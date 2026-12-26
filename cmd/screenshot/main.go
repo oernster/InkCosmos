@@ -13,6 +13,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	_ "time/tzdata" // the clock of the place pictured
 
 	"remarkablepro-common/ui/screens"
 

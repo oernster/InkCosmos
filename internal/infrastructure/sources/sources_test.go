@@ -60,7 +60,7 @@ func spk(kind int, all ...made) []byte {
 }
 
 func whole() []made {
-	out := []made{{body: sun, at: [3]float64{1000, 0, 0}}, {body: earth, centre: earthAndMoon, at: [3]float64{0, 50, 0}}}
+	out := []made{{body: sun, at: [3]float64{1000, 0, 0}}, {body: earth, centre: earthAndMoon, at: [3]float64{0, 50, 0}}, {body: moon, centre: earthAndMoon, at: [3]float64{0, 50, 384000}}}
 	for b := range planets.Bodies {
 		out = append(out, made{body: int(b) + 1, at: [3]float64{float64(b+1) * 1e8, 2e7, 3e7}, drift: 500})
 	}
@@ -83,6 +83,9 @@ func TestAnEphemerisIsRead(t *testing.T) {
 			t.Errorf("%s is at %v, not %v: %v", b, got, want, err)
 		}
 	}
+	if got, err := e.Moon(quarter); err != nil || got != (planets.Vec{Z: 384000}) {
+		t.Errorf("the Moon is at %v from the Earth: %v", got, err)
+	}
 	s, err := e.Series(planets.Neptune)
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +106,7 @@ func TestAnEphemerisThatWillNotDo(t *testing.T) {
 	if _, err := ReadEphemeris(spk(chebyshev, whole()...)[:3000]); !errors.Is(err, ErrSource) {
 		t.Errorf("cut short: %v", err)
 	}
-	for _, without := range []int{0, 1, 4} { // the Sun, the Earth's own place, the Earth and Moon
+	for _, without := range []int{0, 1, 5} { // the Sun, the Earth's own place, the Earth and Moon
 		all := whole()
 		e, err := ReadEphemeris(spk(chebyshev, append(all[:without:without], all[without+1:]...)...))
 		if err != nil {

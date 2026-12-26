@@ -94,7 +94,7 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 |---|---|
 | Articles and pictures | `/home/root/.cache/inkcosmos/` |
 | The log | `/home/root/.cache/inkcosmos/inkcosmos.log` |
-| The bookmarks | `/home/root/.config/inkcosmos/state.json` |
+| The bookmarks and the place | `/home/root/.config/inkcosmos/state.json` |
 
 ```powershell
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/inkcosmos/inkcosmos.log"
@@ -109,7 +109,7 @@ go run ./cmd/screenshot -out build
 ## The data
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It
-downloads JPL's positions, the archive's table, the HYG stars, the star models, NASA's 44 pages of eclipses and three tables of DESI's (232 MB), checks each against
+downloads JPL's positions, the archive's table, the HYG stars, the star models, NASA's 44 pages of eclipses, GeoNames' towns and three tables of DESI's (232 MB), checks each against
 the SHA-256 written in it, then checks every sentence of `words.json` and `kinds.json` against its
 article's revision and makes the photographs:
 
@@ -129,6 +129,8 @@ go run ./cmd/packcosmos -newer
 ```
 
 It prints the new SHA-256. Write that and the day into `cmd/packcosmos/main.go`.
+GeoNames changes its towns every day; the same command takes today's and tells their SHA-256,
+which goes into `cmd/packcosmos/cities.go`.
 The counts in the tests and the golden images of the exoplanet pages belong to the
 table they were made from, so they fail over another until they are brought up to
 date.
@@ -146,7 +148,7 @@ It names every one it refuses and why: a picture that may not be passed on, one
 with no maker or a sentence its article does not hold. Commons makes no smaller copy of a
 JPEG over 512 MiB: name a smaller file there of the same picture.
 
-The positions, the stars, their lives, the eclipses, the maps of the galaxies or the check of the sentences can be
+The positions, the stars, their lives, the eclipses, the towns, the maps of the galaxies or the check of the sentences can be
 run alone:
 
 ```powershell
@@ -170,6 +172,10 @@ go run ./cmd/packcosmos -galaxies
 ```
 
 ```powershell
+go run ./cmd/packcosmos -cities
+```
+
+```powershell
 go run ./cmd/packcosmos -words
 ```
 
@@ -181,7 +187,7 @@ go run ./cmd/packcosmos -tell "Mars"
 
 ## Removing it
 
-These delete the app, then everything it kept, bookmarks included. They cannot
+These delete the app, then everything it kept, bookmarks and the place included. They cannot
 be undone.
 
 ```powershell

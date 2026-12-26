@@ -114,9 +114,14 @@ func (d *Desk) Tick() {
 	d.running = s.Date.Moved(s.Step, 1).Held()
 }
 
-// Stride chooses how far the arrows move the date (FR-044).
-func (d *Desk) Stride(s planets.Step) {
-	d.page.Solar.Step = s
+// Stride chooses how far the arrows move the date or the sky, by its place among
+// those offered (FR-044, FR-164).
+func (d *Desk) Stride(s int) {
+	if d.page.Subject == Sky {
+		d.page.Sky.Step = SkyStep(s)
+		return
+	}
+	d.page.Solar.Step = planets.Step(s)
 }
 
 // ToYear goes to the year at a place along the line of years, on the same day
@@ -126,11 +131,15 @@ func (d *Desk) ToYear(along float64) {
 }
 
 // View chooses the view offered in place i (FR-042), else the page of the
-// galaxies. Charon goes round in days, so the date moves by the day there and by
+// galaxies or of the sky. Charon goes round in days, so the date moves by the day there and by
 // the month again elsewhere.
 func (d *Desk) View(i int) {
-	if d.page.Subject == Galaxies {
+	switch d.page.Subject {
+	case Galaxies:
 		d.viewGalaxies(GalaxiesView(i))
+		return
+	case Sky:
+		d.page.Sky.Rising = i == 1
 		return
 	}
 	s, to := &d.page.Solar, planets.AllViews[i]

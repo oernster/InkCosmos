@@ -53,6 +53,7 @@ var controls = map[application.Subject][]control{
 	application.Kinds:      {back, bookmarked},
 	application.Lives:      {back, compared, bookmarked},
 	application.Future:     {back, bookmarked},
+	application.Sky:        {back, {"Date", clock, layout.NavFirst}, bookmarked},
 	application.Eclipses:   {back, {"Date", clock, layout.NavFirst}, bookmarked},
 }
 

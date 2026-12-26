@@ -19,13 +19,16 @@ type Pad struct {
 	// Held says from when to when the atlas runs (FR-052).
 	Held string
 	Note string
-	// Second says that the time entered is compared with the one showing.
-	Second bool
+	// Second says that the time entered is compared with the one showing and
+	// Position that a latitude and a longitude are asked for.
+	Second, Position bool
 }
 
-// Field is one number asked for. Name is empty when there is only one.
+// Field is one number asked for. Name is empty when there is only one; Other says
+// that it is counted to the south or to the west.
 type Field struct {
 	Name, Digits string
+	Other        bool
 	most         int
 }
 
@@ -35,6 +38,8 @@ const (
 	timeDigits = 7
 	dayDigits  = 2
 	yearDigits = 4
+
+	dateFields = 3
 )
 
 // Point is the key that parts a whole number from its fraction.
@@ -57,19 +62,30 @@ func AskTime(second bool) Pad {
 }
 
 func AskDate(second bool) Pad {
-	p := Pad{Title: dateTitle, Hint: dateHint, Second: second, Fields: []Field{{"Day", "", dayDigits}, {"Month", "", dayDigits}, {"Year", "", yearDigits}}}
+	p := Pad{Title: dateTitle, Hint: dateHint, Second: second, Fields: []Field{{Name: "Day", most: dayDigits}, {Name: "Month", most: dayDigits}, {Name: "Year", most: yearDigits}}}
 	if second {
 		p.Title = compareDateTitle
 	}
 	return p
 }
 
-// Ask is the pad of the subject showing, of dates for the Solar System and the
-// eclipses and of times else, saying what may be entered.
+// AskMoment is the pad for a date with a time of day.
+func AskMoment() Pad {
+	p := AskDate(false)
+	p.Title, p.Hint = momentTitle, momentHint
+	p.Fields = append(p.Fields, Field{Name: "Hour", most: dayDigits}, Field{Name: "Minute", most: dayDigits})
+	return p
+}
+
+// Ask is the pad of the subject showing, of dates for the Solar System, the sky and
+// the eclipses and of times else, saying what may be entered.
 func (d *Desk) Ask(second bool) (p Pad) {
 	switch d.page.Subject {
-	case Solar:
+	case Solar, Sky:
 		p = AskDate(second)
+		if d.page.Subject == Sky && !d.page.Sky.Rising {
+			p = AskMoment()
+		}
 		p.Held = heldDates
 		return p
 	case Eclipses:
@@ -82,8 +98,11 @@ func (d *Desk) Ask(second bool) (p Pad) {
 	return p
 }
 
-// Dates reports whether p asks for a date rather than a time.
-func (p Pad) Dates() bool { return len(p.Fields) > 1 }
+// Dates reports whether p asks for a date.
+func (p Pad) Dates() bool { return len(p.Fields) > 1 && !p.Position }
+
+// Timed reports whether it asks for the time of day as well.
+func (p Pad) Timed() bool { return len(p.Fields) > dateFields }
 
 // with is p with the digits of the field being typed in changed.
 func (p Pad) with(digits string) Pad {
@@ -156,19 +175,31 @@ func (d *Desk) EnterTime(p Pad, unit int) (Pad, bool) {
 // EnterDate does what the pad asks with its date (FR-045, FR-047); false with
 // the reason on the pad when it cannot (FR-046).
 func (d *Desk) EnterDate(p Pad) (Pad, bool) {
-	part := func(i int) int {
-		n, _ := strconv.Atoi(p.Fields[i].Digits) // no digits is 0, which is in no calendar
-		return n
-	}
-	return d.enterDate(p, planets.Date{Day: part(0), Month: part(1), Year: part(2)})
+	return d.enterDate(p, planets.Date{Day: p.number(0), Month: p.number(1), Year: p.number(2)})
 }
 
-// EnterToday answers the pad with today.
-func (d *Desk) EnterToday(p Pad) (Pad, bool) { return d.enterDate(p, d.Today()) }
+// number is what is typed in the field in place i: 0, which is no day, month or
+// year, for nothing.
+func (p Pad) number(i int) int {
+	n, _ := strconv.Atoi(p.Fields[i].Digits)
+	return n
+}
+
+// EnterToday answers the pad with today; for the sky, with the clock's own moment.
+func (d *Desk) EnterToday(p Pad) (Pad, bool) {
+	if d.page.Subject == Sky {
+		d.page.Sky.Minute = 0
+		return p, true
+	}
+	return d.enterDate(p, d.Today())
+}
 
 func (d *Desk) enterDate(p Pad, date planets.Date) (Pad, bool) {
-	if d.page.Subject == Eclipses {
+	switch d.page.Subject {
+	case Eclipses:
 		return d.enterEclipses(p, date)
+	case Sky:
+		return d.enterSky(p, date)
 	}
 	s := &d.page.Solar
 	switch {

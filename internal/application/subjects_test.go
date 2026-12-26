@@ -256,7 +256,7 @@ func TestRunningTheDate(t *testing.T) {
 	d.Halt()
 	same(t, "halted", d.Running(), false)
 	enterDate(t, d, false, "30122100")
-	d.Stride(planets.Day)
+	d.Stride(int(planets.Day))
 	d.Run()
 	d.Tick()
 	if p := d.Solar(); p.Running || p.Heading.Big != "31 Dec 2100" {
@@ -272,7 +272,7 @@ func TestMovingThroughDates(t *testing.T) {
 	enterDate(t, d, false, "31012001")
 	d.Move(1)
 	same(t, "a month on", d.Solar().Maps[0].Date, "28 February 2001")
-	d.Stride(planets.Day)
+	d.Stride(int(planets.Day))
 	d.Move(1)
 	same(t, "a day on", d.Solar().Maps[0].Date, "1 March 2001")
 	d.ToYear(0)

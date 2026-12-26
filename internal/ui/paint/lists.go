@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"slices"
 
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/keys"
@@ -160,7 +161,19 @@ func (p *Painter) Pad(pad application.Pad) Drawn {
 
 // PadOf is where the parts of pad sit.
 func (p *Painter) PadOf(pad application.Pad) layout.Pad {
-	if pad.Dates() {
+	switch {
+	case pad.Position:
+		at := p.g.Position
+		at.Keys = slices.Clone(at.Keys)
+		for i, k := range at.Keys {
+			if n := int(k.Does - layout.Swap); n >= 0 && n < len(pad.Fields) {
+				at.Keys[i].Label = pad.Instead(n)
+			}
+		}
+		return at
+	case pad.Timed():
+		return p.g.Moment
+	case pad.Dates():
 		return p.g.Date
 	}
 	return p.g.Time

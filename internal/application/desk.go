@@ -10,6 +10,7 @@ import (
 
 	"remarkablepro-common/application/logging"
 
+	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
@@ -18,6 +19,7 @@ import (
 	"inkcosmos/internal/domain/lives"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -48,7 +50,10 @@ type ExoplanetsAt struct {
 }
 
 // State is what the atlas remembers when it is closed.
-type State struct{ Bookmarks []Page }
+type State struct {
+	Bookmarks []Page
+	Place     Place
+}
 
 // Store keeps the state.
 type Store interface {
@@ -60,7 +65,8 @@ type Store interface {
 // Sources are what the pages show: the model, the planets' positions, the
 // catalogue, the photographs of nebulae, of galaxies and of what is at the centre
 // of galaxies, the survey of galaxies, the stars with the guide to their kinds,
-// the lives of stars, the eclipses and the words.
+// the lives of stars, the eclipses, the cities, the stars drawn on the sky and the
+// words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
@@ -73,14 +79,17 @@ type Sources struct {
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
 	Shadows   *eclipses.Catalogue
+	Cities    *cities.Atlas
+	Night     []sky.Star
 	Book      passage.Book
 }
 
-// Ports are the desk's ways out.
+// Ports are the desk's ways out. Zone is a time zone by its name.
 type Ports struct {
 	Store Store
 	Log   Logger
 	Now   func() time.Time
+	Zone  func(name string) (*time.Location, error)
 }
 
 // Desk is what is showing. Only the run loop uses it.
@@ -93,22 +102,30 @@ type Desk struct {
 	scale  Scale
 	page   Page
 	marks  []Page
-	// sky is what each strip of galaxies has on its map, once it has been shown.
-	sky [][]MapDot
+	// place is where the reader is and zone the clock there; nil while there is no
+	// place.
+	place Place
+	zone  *time.Location
+	// strips are what each strip of galaxies has on its map, once it has been
+	// shown.
+	strips [][]MapDot
 	// running says that the Solar System's date is moving by itself.
 	running bool
 }
 
 // Open is the desk on the front page with every subject as it first shows
-// (FR-009) and the bookmarks. A state that cannot be read is logged and leaves
-// none of them.
+// (FR-009), the bookmarks and the place. A state that cannot be read is logged and
+// leaves none of them.
 func Open(from Sources, ports Ports) *Desk {
 	st, err := ports.Store.Read()
 	if err != nil {
-		ports.Log.Printf("the bookmarks: %v", err)
+		ports.Log.Printf("the bookmarks and the place: %v", err)
 	}
-	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings(), sky: make([][]MapDot, len(galaxies.Strips))}
+	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings(), strips: make([][]MapDot, len(galaxies.Strips)), place: st.Place}
 	d.charts, d.scale = d.drawCharts(), d.measureScale()
+	if d.zone = d.zoneOf(st.Place); d.zone == nil {
+		d.place = Place{}
+	}
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
 		if m.Subject > Front && m.Subject < subjects {
@@ -118,11 +135,11 @@ func Open(from Sources, ports Ports) *Desk {
 	return d
 }
 
-// save keeps the bookmarks, logging a failure.
+// save keeps the bookmarks and the place, logging a failure.
 func (d *Desk) save() error {
-	err := d.ports.Store.Write(State{Bookmarks: d.marks})
+	err := d.ports.Store.Write(State{Bookmarks: d.marks, Place: d.place})
 	if err != nil {
-		d.ports.Log.Printf("keeping the bookmarks: %v", err)
+		d.ports.Log.Printf("keeping the bookmarks and the place: %v", err)
 	}
 	return err
 }
@@ -155,6 +172,8 @@ func (d *Desk) Move(n int) {
 		d.moveFuture(n)
 	case Eclipses:
 		d.moveEclipses(n)
+	case Sky:
+		d.moveSky(n)
 	}
 }
 
@@ -199,6 +218,8 @@ func (d *Desk) passage() passage.Passage {
 		return d.Book.Ahead[d.page.Future.Event]
 	case Eclipses:
 		return passage.Passage{Article: d.eclipseArticle()}
+	case Sky:
+		return d.skyPassage()
 	}
 	return passage.Passage{}
 }
@@ -285,6 +306,9 @@ func (d *Desk) Find(typed string) Search {
 // Keep bookmarks the page showing (FR-006) and says what came of it (FR-007).
 func (d *Desk) Keep() string {
 	before, mark := d.marks, d.page.alone()
+	if mark.Subject == Sky { // the moment kept is this one and not whenever it is looked at
+		mark.Sky.Minute = minuteOf(d.skyTime(mark.Sky))
+	}
 	d.marks = append([]Page{mark}, slices.DeleteFunc(slices.Clone(d.marks), func(m Page) bool { return m == mark })...)
 	if d.save() != nil {
 		d.marks = before

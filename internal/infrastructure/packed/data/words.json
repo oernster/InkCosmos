@@ -3710,5 +3710,23 @@
     "Observational evidence indicates that almost every large galaxy has a supermassive black hole at its center."
    ]
   }
+ },
+ "Sky": {
+  "Sun": {
+   "Article": "Sun",
+   "Revision": 1393024114,
+   "Sentences": [
+    "The Sun is the star located at the centre of the Solar System.",
+    "It is the main source of energy for life on Earth."
+   ]
+  },
+  "Moon": {
+   "Article": "Moon",
+   "Revision": 1393163357,
+   "Sentences": [
+    "The Moon is the only natural satellite of Earth.",
+    "It completes an orbit (lunar month) in relation to Earth and the Sun (synodically) every 29.5 days."
+   ]
+  }
  }
 }

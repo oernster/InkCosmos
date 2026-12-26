@@ -15,6 +15,7 @@ import (
 	"remarkablepro-common/infrastructure/packing"
 
 	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
@@ -23,6 +24,7 @@ import (
 	"inkcosmos/internal/domain/lives"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -46,7 +48,10 @@ var ErrMissing = errors.New("missing: go run ./cmd/packcosmos makes it")
 // which are not built in: a test holds the packed ones against them.
 const References = "testdata/references.json"
 
-// Reference is where a planet is so many days after the first held, in the
+// TheMoon is the Moon's place after the planets', about the Earth and not the Sun.
+const TheMoon = planets.Bodies
+
+// Reference is where a planet or the Moon is so many days after the first held, in the
 // source's own clock and axes.
 type Reference struct {
 	Body planets.Body
@@ -66,6 +71,8 @@ type Data struct {
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
 	Shadows   *eclipses.Catalogue
+	Cities    *cities.Atlas
+	Night     []sky.Star
 	Book      passage.Book
 }
 
@@ -73,7 +80,7 @@ type Data struct {
 func (d Data) Sources() application.Sources {
 	return application.Sources{
 		Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Nebulae: d.Nebulae, Galaxies: d.Galaxies, Centres: d.Centres, Survey: d.Survey,
-		Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Book: d.Book,
+		Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Cities: d.Cities, Night: d.Night, Book: d.Book,
 	}
 }
 
@@ -116,6 +123,8 @@ func Read(in fs.FS) (d Data, err error) {
 	read(StarsFile, func(raw []byte) (err error) { d.Stars, err = DecodeStars(raw); return })
 	read(TracksFile, func(raw []byte) (err error) { d.Tracks, err = DecodeTracks(raw); return })
 	read(EclipsesFile, func(raw []byte) (err error) { d.Shadows, err = DecodeEclipses(raw); return })
+	read(CitiesFile, func(raw []byte) (err error) { d.Cities, err = DecodeCities(raw); return })
+	read(NightFile, func(raw []byte) (err error) { d.Night, err = DecodeNight(raw); return })
 	read(KindsFile, func(raw []byte) (err error) { d.Guide, err = decodeKinds(raw); return })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
 	return d, err
@@ -123,7 +132,7 @@ func Read(in fs.FS) (d Data, err error) {
 
 // The first line of each packed file, which names its format.
 const (
-	planetsMagic    = "InkCosmos planets 2\n"
+	planetsMagic    = "InkCosmos planets 3\n"
 	exoplanetsMagic = "InkCosmos exoplanets 1\n"
 )
 
@@ -135,11 +144,14 @@ const (
 	mostYear  = 9999
 )
 
-// EncodePlanets packs a series for each planet. Each term is written as how
-// far it is from the same term a piece before, which packs small.
-func EncodePlanets(series [planets.Bodies]planets.Series) ([]byte, error) {
+// curves are the planets' series with the Moon's last.
+type curves = [planets.Bodies + 1]planets.Series
+
+// EncodePlanets packs a series for each planet and one for the Moon. Each term is
+// written as how far it is from the same term a piece before, which packs small.
+func EncodePlanets(series [planets.Bodies]planets.Series, moon planets.Series) ([]byte, error) {
 	var w packing.Writer
-	for _, s := range series {
+	for _, s := range append(series[:], moon) {
 		each := s.Terms * planets.Axes
 		w.Count(int(s.Days))
 		w.Count(int(s.Step))
@@ -162,10 +174,10 @@ func DecodePlanets(file []byte) (*planets.System, error) {
 	if err != nil {
 		return nil, err
 	}
-	return planets.NewSystem(series), nil
+	return planets.NewSystem([planets.Bodies]planets.Series(series[:TheMoon]), series[TheMoon]), nil
 }
 
-func decodeSeries(file []byte) (series [planets.Bodies]planets.Series, err error) {
+func decodeSeries(file []byte) (series curves, err error) {
 	r, err := packing.Open(file, planetsMagic)
 	if err != nil {
 		return series, err

@@ -16,6 +16,7 @@ import (
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/sky"
 	"inkcosmos/testkit"
 )
 
@@ -53,11 +54,11 @@ func TestPositionsAgreeWithTheirSource(t *testing.T) {
 	for _, r := range refs {
 		seen[r.Body]++
 		if off := series[r.Body].Equatorial(r.Day).To(r.At); off > furthest {
-			t.Errorf("%s is %.0f km out on day %.1f", r.Body, off, r.Day)
+			t.Errorf("series %d is %.0f km out on day %.1f", r.Body, off, r.Day)
 		}
 	}
-	if len(seen) != int(planets.Bodies) {
-		t.Errorf("references for %d planets", len(seen))
+	if len(seen) != len(series) {
+		t.Errorf("references for %d planets and the Moon", len(seen))
 	}
 }
 
@@ -143,14 +144,17 @@ func TestTheWordsBuiltIn(t *testing.T) {
 	for b := range planets.Bodies {
 		keys = append(keys, b.String())
 	}
-	keys = append(keys, application.PairName)
-	if len(d.Book.Events)+len(d.Book.Planets) != len(keys) {
-		t.Errorf("%d passages for %d things", len(d.Book.Events)+len(d.Book.Planets), len(keys))
+	keys = append(keys, application.PairName, sky.Sun.String(), sky.Moon.String())
+	if said := len(d.Book.Events) + len(d.Book.Planets) + len(d.Book.Sky); said != len(keys) {
+		t.Errorf("%d passages for %d things", said, len(keys))
 	}
 	for _, key := range keys {
 		p, ok := d.Book.Events[key]
 		if !ok {
-			p = d.Book.Planets[key]
+			p, ok = d.Book.Planets[key]
+		}
+		if !ok {
+			p = d.Book.Sky[key]
 		}
 		if p.Article == "" || p.Revision == 0 || len(p.Sentences) == 0 {
 			t.Errorf("nothing is said of %s", key)
@@ -172,12 +176,12 @@ func TestPackingAndDamage(t *testing.T) {
 	if want := exoplanets.New(testkit.Planets()); !reflect.DeepEqual(c.Planets, want.Planets) || c.Dated != "a day" {
 		t.Errorf("read back as %+v", c.Planets)
 	}
-	var series [planets.Bodies]planets.Series
+	var series curves
 	for b := range series {
 		series[b] = planets.Series{Days: 40000, Step: 20, Terms: 1, Curve: []int32{1, 2, int32(b), 4, 5, 6}}
 		series[b].Days = 900
 	}
-	curves, err := EncodePlanets(series)
+	curves, err := EncodePlanets([planets.Bodies]planets.Series(series[:TheMoon]), series[TheMoon])
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -10,7 +10,8 @@ The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-histor
 [Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png),
 [Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png),
 [Galaxies](cmd/screenshot/testdata/inkcosmos-galaxies-near-landscape.png),
-[Far future](cmd/screenshot/testdata/inkcosmos-future-landscape.png) and
+[Far future](cmd/screenshot/testdata/inkcosmos-future-landscape.png),
+[Sky from here](cmd/screenshot/testdata/inkcosmos-sky-landscape.png) and
 [Eclipses](cmd/screenshot/testdata/inkcosmos-eclipse-total-landscape.png).*
 
 Explore the universe through space and time: an atlas for the reMarkable Paper
@@ -63,9 +64,12 @@ likes to wander through the universe.
 - **Far future:** ten things to come, from the Earth's oceans boiling away to the last black
   holes, on a line that reaches 10¹⁰⁰ years. Each says whether it is modelled or only
   hypothetical.
+- **Sky from here:** the Sun, the Moon, the planets and the 520 brightest stars over your place
+  at any hour from 1900 to 2100 and when each rises and sets. Choose from 64,770 towns
+  around the world by the first letters of their names or enter a latitude and longitude.
 - **Eclipses:** all 909 of the Sun and the Moon from 1901 to 2100, starting with the next.
   Each is drawn at its greatest with how long it lasts and the parts of the world that
-  see it.
+  see it. Once a place is set it says whether the Sun or the Moon is up there.
 - **Compare** puts two times, two dates or two stars side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
@@ -78,13 +82,7 @@ figures, in the corner menu, gives the sources and what they leave out.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
-this page, as Wikipedia asks.
-
-## What is to come
-
-InkCosmos is built in three phases. The first two are above with the galaxies, the far
-future and the eclipses from the third, which will also add the sky from a city you
-choose. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
+this page, as Wikipedia asks. Your place stays on the tablet; Forget this place removes it.
 
 ## Built with
 
@@ -93,10 +91,11 @@ choose. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 | Language | Go 1.26, one binary with no C code |
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Cosmic history, Far future | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
-| Planets | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
+| Planets, Moon | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
-| Nearby stars, Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
+| Nearby stars, Kinds of star, the stars of the sky | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
+| Places | [GeoNames](https://www.geonames.org): towns of over 5,000 people |
 | Eclipses | [NASA's tables](https://eclipse.gsfc.nasa.gov): Eclipse Predictions by Fred Espenak (NASA's GSFC) |
 | Maps of the galaxies | [DESI Data Release 1](https://data.desi.lbl.gov/doc/releases/dr1/): 2,140,653 galaxies and quasars measured |
 | Nebulae, Galaxies | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |

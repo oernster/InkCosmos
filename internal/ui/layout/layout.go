@@ -125,13 +125,17 @@ type Geometry struct {
 	Future     Future
 	Eclipses   Eclipses
 	Eclipse    Eclipse
+	Sky        Sky
+	Rising     Rising
+	Place      Place
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
 	// question over it. Apply is beside Back.
 	Filter [][]image.Rectangle
 	Apply  image.Rectangle
-	// Time and Date are the pads.
-	Time, Date Pad
+	// Time, Date, Moment and Position are the pads; Moment is a date with a time of
+	// day.
+	Time, Date, Moment, Position Pad
 }
 
 // Wide reports whether g is the landscape layout.
@@ -176,6 +180,7 @@ func base(l surface.Layout) Geometry {
 	g.nebulae()
 	g.lists()
 	g.filter()
+	g.place()
 	return g
 }
 
@@ -214,6 +219,7 @@ func landscape() Geometry {
 	g.Future = wideFuture(side)
 	g.wideEclipses(side)
 	g.wideGalaxies(side)
+	g.wideSky(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -247,6 +253,7 @@ func portrait() Geometry {
 	g.Future = tallFuture(side)
 	g.tallEclipses(side)
 	g.tallGalaxies(side)
+	g.tallSky(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }

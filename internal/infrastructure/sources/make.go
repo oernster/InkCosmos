@@ -30,11 +30,12 @@ const (
 	each = 200
 )
 
-// Positions are the planets' places fitted from an ephemeris with how far each
-// strays from it at worst, in kilometres.
+// Positions are the planets' places and the Moon's fitted from an ephemeris with
+// how far each strays from it at worst, in kilometres, the Moon's last.
 type Positions struct {
 	Series [planets.Bodies]planets.Series
-	Worst  [planets.Bodies]float64
+	Moon   planets.Series
+	Worst  [planets.Bodies + 1]float64
 }
 
 // Fit fits every planet's place, refusing one that strays too far.
@@ -52,17 +53,29 @@ func (e Ephemeris) Fit() (Positions, error) {
 			return out, fmt.Errorf("%w: %s by %.0f km, more than %d", ErrFar, b, out.Worst[b], furthest)
 		}
 	}
-	return out, nil
+	var err error
+	if out.Moon, err = planets.Fit(Days, moonly, e.Moon); err != nil {
+		return out, err
+	}
+	worst, err := strays(out.Moon, e.Moon)
+	if err == nil && worst > furthest {
+		err = fmt.Errorf("%w: the Moon by %.0f km, more than %d", ErrFar, worst, furthest)
+	}
+	out.Worst[packed.TheMoon] = worst
+	return out, err
 }
 
-// References are where the source has each planet at moments spread over the
-// years held.
+// References are where the source has each planet and the Moon at moments spread
+// over the years held.
 func (e Ephemeris) References() ([]packed.Reference, error) {
 	var out []packed.Reference
-	for b := range planets.Bodies {
+	for b := range planets.Bodies + 1 {
 		for i := range each {
 			day := Days * float64(i) / each
-			at, err := e.Place(b, day)
+			at, err := e.Moon(day)
+			if b != packed.TheMoon {
+				at, err = e.Place(b, day)
+			}
 			if err != nil {
 				return nil, err
 			}

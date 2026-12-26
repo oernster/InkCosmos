@@ -41,9 +41,12 @@ internal/domain/
   lives                     the tracks of the stars: a star at an age, its named stages
   eclipses                  the eclipses in order, the next one, how wide the Earth's
                             shadows are
+  cities                    finding a town by letters; the one nearest to a position
+  sky                       where the Sun, the Moon, the planets and the stars stand over a
+                            place; when they rise and set; how much of the Moon is lit
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
-                            bookmarks, saved at every change), the pads, the lists and
+                            bookmarks, the place, saved at every change), the pads, the lists and
                             every word a page shows
 internal/infrastructure/
   packed                    the data built in and the format it is written and read in
@@ -71,27 +74,31 @@ tests/speed                 the pages timed, run on the tablet
 ### 3.1 From the sources to the tablet
 
 `cmd/packcosmos` checks each source file's SHA-256. JPL's positions become short
-series of 13 terms for each planet and Pluto from 1900 to 2100, each tried at 40,000 dates
+series of 13 terms for each planet, Pluto and the Moon from 1900 to 2100, each tried at 40,000 dates
 against the source. The archive's table becomes one record a planet, its errors,
 limits and missing values kept. HYG's stars that the eye can see or that are
-near are kept with their types, the near ones with where they are and how they move. METISSE's 85 star models are cut to
+near are kept with their types, the near ones with where they are and how they move; those
+brighter than magnitude 4 are kept once more with their directions, for the sky. METISSE's 85 star models are cut to
 the figures shown, from where each star settles to burning hydrogen; where a track's ages
 step back, the earlier points go. NASA's tables of
 eclipses are joined by their dates, their clock turned to universal time and the short
 forms of the parts of the world written out; Wikipedia is asked which eclipses have an
 article of their own. The sentences are read against the articles they
-name. Of the galaxies and quasars DESI measured, those in two thin strips of the sky
+name. GeoNames' towns lose the sections of a city, the abandoned and historical ones and
+the numbered parts of a larger one, then are put in order of their people. Of the galaxies and quasars DESI measured, those in two thin strips of the sky
 are kept with their direction, redshift and sort. Each photograph of a nebula or a
 galaxy is fetched from Wikimedia Commons, refused unless its licence lets it be passed
 on, then made smaller twice: whole and for the gallery.
 
 | File | Holds | Size |
 |---|---|---|
-| `planets.bin` | eight planets and Pluto | 0.39 MB |
+| `planets.bin` | eight planets, Pluto and the Moon | 0.53 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `tracks.bin` | the lives of 85 stars | 0.41 MB |
-| `words.json` | 526 passages, 481 of them of the nearby stars | 0.11 MB |
+| `words.json` | 528 passages, 481 of them of the nearby stars | 0.11 MB |
 | `stars.bin` | 11,272 stars | 0.24 MB |
+| `night.bin` | the 520 stars of the sky | 7 kB |
+| `cities.bin` | 64,770 towns with their places and time zones | 1.35 MB |
 | `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
 | `eclipses.json` | 909 eclipses | 0.23 MB |
 | `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
@@ -114,7 +121,15 @@ same model runs on for 100 billion years past today, taking dark energy to stay 
 It also turns a redshift into a distance today and the time since the light left, for the
 maps of the galaxies.
 
-### 3.3 The loop
+### 3.3 The sky
+
+The day is taken from the place's own clock, by the time zone tables built into the
+binary, then turned to universal time. A body's place comes from the same series as the
+Solar System's, seen from the Earth's surface at the place, which moves the Moon by up to
+a degree. Rising and setting are when its upper edge meets a level horizon, the air lifting it by 34
+minutes of arc as almanacs take it. A day is walked in steps, then each crossing is closed in on.
+
+### 3.4 The loop
 
 One goroutine, `app.Run`, owns the desk and the screen. A subject's page is at the
 bottom; a pad, a list or an article opens over it and Back returns to it. A page
@@ -127,11 +142,11 @@ Asking for another gives the first up.
 While the Solar System runs, the loop draws a page, waits, then moves the date a step.
 A tap that is no choice of view, planet or step stops it.
 
-### 3.4 What is kept
+### 3.5 What is kept
 
 | File | Holds |
 |---|---|
-| `~/.config/inkcosmos/state.json` | the bookmarks |
+| `~/.config/inkcosmos/state.json` | the bookmarks; the place, until it is forgotten |
 | `~/.cache/inkcosmos/articles/` | one file an article, with an index |
 | `~/.cache/inkcosmos/pictures/` | each picture as fetched |
 

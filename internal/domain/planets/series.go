@@ -49,8 +49,10 @@ const (
 // to the north of the Earth's orbit.
 type Vec struct{ X, Y, Z float64 }
 
-// To is the distance from v to o.
+// To is the distance from v to o; From the way from o to v.
 func (v Vec) To(o Vec) float64 { return math.Hypot(math.Hypot(v.X-o.X, v.Y-o.Y), v.Z-o.Z) }
+
+func (v Vec) From(o Vec) Vec { return Vec{v.X - o.X, v.Y - o.Y, v.Z - o.Z} }
 
 // Axes are those a series is kept along.
 const Axes = 3
@@ -120,11 +122,14 @@ func Fit(days float64, of Series, place func(day float64) (Vec, error)) (Series,
 	return of, nil
 }
 
-// System is the planets' positions.
-type System struct{ series [Bodies]Series }
+// System is the planets' positions about the Sun with the Moon's about the Earth.
+type System struct {
+	series [Bodies]Series
+	moon   Series
+}
 
-// NewSystem is a system of a series for each planet.
-func NewSystem(series [Bodies]Series) *System { return &System{series} }
+// NewSystem is a system of a series for each planet and one for the Moon.
+func NewSystem(series [Bodies]Series, moon Series) *System { return &System{series, moon} }
 
 // at is where b is so many days after the first day held began, beside the
 // Earth's orbit.
