@@ -11,6 +11,7 @@ import (
 	"remarkablepro-common/application/logging"
 
 	"inkcosmos/internal/domain/cosmos"
+	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/lives"
 	"inkcosmos/internal/domain/nebulae"
@@ -21,26 +22,6 @@ import (
 
 // Logger is where failures go.
 type Logger = logging.Logger
-
-// Subject is a part of the atlas with a page of its own. What is kept has its
-// number, so a new one goes at the end.
-type Subject int
-
-const (
-	// Front is the front page, which is no subject.
-	Front Subject = iota
-	History
-	Solar
-	Exoplanets
-	Nebulae
-	Kinds
-	Lives
-	Nearby
-	subjects
-)
-
-// Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Nearby, Kinds, Lives, Nebulae}
 
 // HistoryAt is where the cosmic history stands: Also is the second time
 // compared, 0 for none.
@@ -65,42 +46,6 @@ type ExoplanetsAt struct {
 	Planet string
 }
 
-// Page is what is showing with where every subject was left since the atlas
-// opened. A bookmark is one with its own subject's place alone.
-type Page struct {
-	Subject    Subject
-	History    HistoryAt
-	Solar      SolarAt
-	Exoplanets ExoplanetsAt
-	Nebulae    NebulaeAt
-	Kinds      KindsAt
-	Lives      LivesAt
-	Nearby     NearbyAt
-}
-
-// alone is p with nothing of the subjects not showing.
-func (p Page) alone() Page {
-	one := Page{Subject: p.Subject}
-	switch p.Subject {
-	case History:
-		one.History = p.History
-	case Solar:
-		one.Solar = p.Solar
-	case Exoplanets:
-		one.Exoplanets = p.Exoplanets
-		one.Exoplanets.From = 0
-	case Nebulae:
-		one.Nebulae = p.Nebulae
-	case Kinds:
-		one.Kinds = p.Kinds
-	case Lives:
-		one.Lives = p.Lives
-	case Nearby:
-		one.Nearby = p.Nearby
-	}
-	return one
-}
-
 // State is what the atlas remembers when it is closed.
 type State struct{ Bookmarks []Page }
 
@@ -113,7 +58,7 @@ type Store interface {
 
 // Sources are what the pages show: the model, the planets' positions, the
 // catalogue, the nebulae, the stars with the guide to their kinds, the lives of
-// stars and the words.
+// stars, the eclipses and the words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
@@ -122,6 +67,7 @@ type Sources struct {
 	Stars     *stars.Catalogue
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
+	Shadows   *eclipses.Catalogue
 	Book      passage.Book
 }
 
@@ -137,6 +83,7 @@ type Desk struct {
 	Sources
 	ports  Ports
 	events []cosmos.Event
+	ahead  []cosmos.Coming
 	charts Charts
 	scale  Scale
 	page   Page
@@ -153,7 +100,7 @@ func Open(from Sources, ports Ports) *Desk {
 	if err != nil {
 		ports.Log.Printf("the bookmarks: %v", err)
 	}
-	d := &Desk{Sources: from, ports: ports, events: from.Model.Events()}
+	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings()}
 	d.charts, d.scale = d.drawCharts(), d.measureScale()
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
@@ -162,15 +109,6 @@ func Open(from Sources, ports Ports) *Desk {
 		}
 	}
 	return d
-}
-
-// usable is p with whatever does not hold replaced by where its subject opens
-// the first time.
-func (d *Desk) usable(p Page) Page {
-	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
-	p.Nebulae, p.Kinds = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds)
-	p.Lives, p.Nearby = d.usableLives(p.Lives), d.usableNearby(p.Nearby)
-	return p
 }
 
 // save keeps the bookmarks, logging a failure.
@@ -206,6 +144,10 @@ func (d *Desk) Move(n int) {
 		d.moveLives(n)
 	case Nearby:
 		d.moveNearby(n)
+	case Future:
+		d.moveFuture(n)
+	case Eclipses:
+		d.moveEclipses(n)
 	}
 }
 
@@ -243,12 +185,17 @@ func (d *Desk) passage() passage.Passage {
 		return d.livesPassage()
 	case Nearby:
 		return d.Book.Stars[d.page.Nearby.Star]
+	case Future:
+		return d.Book.Ahead[d.page.Future.Event]
+	case Eclipses:
+		return passage.Passage{Article: d.eclipseArticle()}
 	}
 	return passage.Passage{}
 }
 
-// Look opens the planet, the nebula or the star in a place of its catalogue or the
-// kind of star in its group; Leave goes back to the list.
+// Look opens the planet, the nebula, the star or the eclipse in a place of its
+// catalogue, the kind of star in its group or what lies ahead in its place; Leave
+// goes back to the list.
 func (d *Desk) Look(i int) {
 	switch d.page.Subject {
 	case Nebulae:
@@ -257,6 +204,10 @@ func (d *Desk) Look(i int) {
 		d.lookKind(i)
 	case Nearby:
 		d.lookStar(i)
+	case Future:
+		d.page.Future.Event = d.ahead[i].Key
+	case Eclipses:
+		d.page.Eclipses.Day = d.Shadows.All[i].Day()
 	default:
 		d.lookPlanet(i)
 	}
@@ -268,6 +219,8 @@ func (d *Desk) Leave() {
 		d.page.Nebulae.Nebula = ""
 	case Kinds:
 		d.leaveKind()
+	case Eclipses:
+		d.leaveEclipse()
 	default:
 		d.page.Exoplanets.Planet = ""
 	}
@@ -275,9 +228,12 @@ func (d *Desk) Leave() {
 
 // From turns a list or the gallery to the page starting at a row.
 func (d *Desk) From(row int) {
-	if d.page.Subject == Nebulae {
+	switch d.page.Subject {
+	case Nebulae:
 		d.page.Nebulae.From = row
-	} else {
+	case Eclipses:
+		d.eclipsesFrom(row)
+	default:
 		d.page.Exoplanets.From = max(0, row)
 	}
 }
@@ -331,26 +287,4 @@ func (d *Desk) Drop(i int) string {
 		return NoteNotKept
 	}
 	return ""
-}
-
-// Return shows the bookmark in place i.
-func (d *Desk) Return(i int) {
-	m := d.marks[i]
-	d.page.Subject = m.Subject
-	switch m.Subject {
-	case History:
-		d.page.History = m.History
-	case Solar:
-		d.page.Solar = m.Solar
-	case Exoplanets:
-		d.page.Exoplanets = m.Exoplanets
-	case Nebulae:
-		d.page.Nebulae = m.Nebulae
-	case Kinds:
-		d.page.Kinds = m.Kinds
-	case Lives:
-		d.page.Lives = m.Lives
-	case Nearby:
-		d.page.Nearby = m.Nearby
-	}
 }

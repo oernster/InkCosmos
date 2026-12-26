@@ -115,6 +115,8 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Reach(s.At)
 	case paint.Touch:
 		a.touch(at)
+	case paint.Eclipsed:
+		desk.Of(s.At)
 	case paint.Weigh:
 		desk.Mass(paint.Weighed(s.At))
 	case paint.Pick:
@@ -150,7 +152,7 @@ func (a *App) navigate(control int) {
 	default:
 		second := control == layout.NavSecond
 		switch desk.Subject() {
-		case application.History, application.Solar:
+		case application.History, application.Solar, application.Eclipses:
 			a.view = view{kind: onPad, pad: desk.Ask(second)}
 		case application.Exoplanets:
 			a.view = view{kind: onFind}

@@ -45,6 +45,7 @@ const (
 	LongPx   = 44
 	ChoicePx = 42
 	LabelPx  = 40
+	ComingPx = 38 // the list of what is ahead
 	AxisPx   = 36
 	CreditPx = 32
 	LeastPx  = 30
@@ -120,6 +121,9 @@ type Geometry struct {
 	Kinds      Kinds
 	Lives      Lives
 	Nearby     Nearby
+	Future     Future
+	Eclipses   Eclipses
+	Eclipse    Eclipse
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
 	// question over it. Apply is beside Back.
@@ -206,6 +210,8 @@ func landscape() Geometry {
 	g.Kinds = wideKinds(side, g.NavRule-kindsFoot)
 	g.Lives = wideLives(side)
 	g.Nearby = wideNearby(side)
+	g.Future = wideFuture(side)
+	g.wideEclipses(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -236,6 +242,8 @@ func portrait() Geometry {
 	g.Kinds = tallKinds(side, g.NavRule-kindsFoot)
 	g.Lives = tallLives(side)
 	g.Nearby = tallNearby(side)
+	g.Future = tallFuture(side)
+	g.tallEclipses(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }

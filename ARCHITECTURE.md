@@ -26,7 +26,8 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 ```
 internal/domain/
   cosmos                    the model of a flat universe: size, temperature and shares at
-                            a time; the named events and epochs; the line of time
+                            a time; the named events and epochs; the line of time; what
+                            lies ahead
   planets                   dates; positions from series; the inner and outer
                             planets, Pluto with Charon and the orrery
   exoplanets                the catalogue: years, ways of finding, filters, finding by
@@ -36,6 +37,8 @@ internal/domain/
                             kinds, a black hole's parts, the stages of a life; the
                             neighbours of the Sun and how they move
   lives                     the tracks of the stars: a star at an age, its named stages
+  eclipses                  the eclipses in order, the next one, how wide the Earth's
+                            shadows are
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, saved at every change), the pads, the lists and
@@ -71,7 +74,10 @@ against the source. The archive's table becomes one record a planet, its errors,
 limits and missing values kept. HYG's stars that the eye can see or that are
 near are kept with their types, the near ones with where they are and how they move. METISSE's 85 star models are cut to
 the figures shown, from where each star settles to burning hydrogen; where a track's ages
-step back, the earlier points go. The sentences are read against the articles they
+step back, the earlier points go. NASA's tables of
+eclipses are joined by their dates, their clock turned to universal time and the short
+forms of the parts of the world written out; Wikipedia is asked which eclipses have an
+article of their own. The sentences are read against the articles they
 name. Each nebula's photograph is fetched from Wikimedia Commons, refused unless
 its licence lets it be passed on, then made smaller twice: whole and for the
 gallery.
@@ -81,9 +87,10 @@ gallery.
 | `planets.bin` | eight planets and Pluto | 0.39 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `tracks.bin` | the lives of 85 stars | 0.41 MB |
-| `words.json` | 514 passages, 481 of them of the nearby stars | 0.11 MB |
+| `words.json` | 524 passages, 481 of them of the nearby stars | 0.11 MB |
 | `stars.bin` | 11,272 stars | 0.24 MB |
 | `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
+| `eclipses.json` | 909 eclipses | 0.23 MB |
 | `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
 | `nebulae/` | two photographs of each | 60 MB |
 
@@ -96,7 +103,8 @@ read only when a page shows them; a few are held ready.
 
 The history is worked out, not stored: the size of the universe is followed step
 by step from the expansion rate that its matter, radiation and dark energy give.
-It starts one hour after the Big Bang. Earlier events have words and no figures.
+It starts one hour after the Big Bang. Earlier events have words and no figures. The
+same model runs on for 100 billion years past today, taking dark energy to stay as it is.
 
 ### 3.3 The loop
 

@@ -12,6 +12,7 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
+	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
@@ -136,7 +137,7 @@ func text(of string) passage.Passage {
 // Sources are the made-up universe. Its model is the real one, which holds no
 // one's data.
 func Sources() application.Sources {
-	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds()), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives()}
+	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds()), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows())}
 	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
 	for _, e := range s.Model.Events() {
@@ -146,6 +147,10 @@ func Sources() application.Sources {
 		s.Book.Planets[b.String()] = text(b.String())
 	}
 	s.Book.Planets[application.PairName] = text(application.PairName)
+	s.Book.Ahead = map[string]passage.Passage{}
+	for _, e := range cosmos.Comings() {
+		s.Book.Ahead[e.Key] = text(e.Name)
+	}
 	s.Book.Lives = map[string]passage.Passage{}
 	for _, key := range application.ToldLives {
 		s.Book.Lives[key] = text(key)

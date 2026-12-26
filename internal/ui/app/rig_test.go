@@ -206,7 +206,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "nebulae"}[s])
+		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "nebulae", application.Future: "future", application.Eclipses: "eclipses"}[s])
 	}
 	return r
 }

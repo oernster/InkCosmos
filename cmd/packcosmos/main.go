@@ -25,6 +25,10 @@
 //
 //	go run ./cmd/packcosmos -stars
 //
+// or the eclipses:
+//
+//	go run ./cmd/packcosmos -eclipses
+//
 // or to check the sentences of words.json and kinds.json alone:
 //
 //	go run ./cmd/packcosmos -words
@@ -73,7 +77,7 @@ const (
 
 // The sources: JPL's planetary ephemeris DE440 in its short form, the NASA
 // Exoplanet Archive's composite table, the HYG star database and METISSE's sample
-// tracks of stars.
+// tracks of stars. NASA's tables of eclipses are in eclipses.go.
 var (
 	ephemeris = pinned.Source{Name: "de440s.bsp", Address: "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
 		Sum: "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"}
@@ -95,6 +99,7 @@ func main() {
 	places := flag.Bool("positions", false, "make the planets' positions alone")
 	suns := flag.Bool("stars", false, "make the stars alone")
 	aging := flag.Bool("lives", false, "make the lives of stars alone")
+	dark := flag.Bool("eclipses", false, "make the eclipses alone")
 	said := flag.Bool("words", false, "check the sentences alone")
 	tell := flag.String("tell", "", "show the sentences of the article of this title instead")
 	revision := flag.Int64("revision", 0, "the revision to show")
@@ -118,10 +123,17 @@ func main() {
 		err = catalogue(ctx, *from)
 	case *aging:
 		err = lives(ctx, *from)
+	case *dark:
+		err = eclipseTables(ctx, *from, client(wikipedia.Kind))
 	case *said:
 		err = words(ctx, wiki)
 	default:
-		err = pack(ctx, wiki, pictures, *from, *newer)
+		if err = pack(ctx, wiki, pictures, *from, *newer); err == nil {
+			err = eclipseTables(ctx, *from, client(wikipedia.Kind))
+		}
+		if err == nil {
+			err = words(ctx, wiki)
+		}
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -142,10 +154,7 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 	if err := lives(ctx, from); err != nil {
 		return err
 	}
-	if err := nebulae(ctx, wiki, pictures); err != nil {
-		return err
-	}
-	return words(ctx, wiki)
+	return nebulae(ctx, wiki, pictures)
 }
 
 // checked is a source's file, which must be the version named.
@@ -284,10 +293,10 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, kinds); err != nil {
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(kinds), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

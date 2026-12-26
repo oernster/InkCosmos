@@ -7,8 +7,10 @@ tablet shows the [portrait page](cmd/screenshot/testdata/inkcosmos-solar-portrai
 The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-history-light-landscape.png),
 [Exoplanets](cmd/screenshot/testdata/inkcosmos-exoplanets-landscape.png),
 [Nearby stars](cmd/screenshot/testdata/inkcosmos-nearby-landscape.png),
-[Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png) and
-[Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png).*
+[Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png),
+[Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png),
+[Far future](cmd/screenshot/testdata/inkcosmos-future-landscape.png) and
+[Eclipses](cmd/screenshot/testdata/inkcosmos-eclipse-total-landscape.png).*
 
 Explore the universe through space and time: an atlas for the reMarkable Paper
 Pro. Its figures are built in, so it needs no network.
@@ -53,6 +55,12 @@ likes to wander through the universe.
   words and its maker. Any of them fills the screen.
 - **Kinds of star:** the classes from O to M, 34 other kinds from giants to pulsars,
   the parts of a black hole and the story of a star, with a chart of 10,995 real stars.
+- **Far future:** ten things to come, from the Earth's oceans boiling away to the last black
+  holes, on a line that reaches 10¹⁰⁰ years. Each says whether it is modelled or only
+  hypothetical.
+- **Eclipses:** all 909 of the Sun and the Moon from 1901 to 2100, starting with the next.
+  Each is drawn at its greatest with how long it lasts and the parts of the world that
+  see it.
 - **Compare** puts two times, two dates or two stars side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
@@ -69,9 +77,9 @@ this page, as Wikipedia asks.
 
 ## What is to come
 
-InkCosmos is built in three phases. The first two are above. The third adds galaxies
-with their quasars and great black holes, the far future, the sky from a city you
-choose and eclipses. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
+InkCosmos is built in three phases. The first two are above with the far future and
+eclipses from the third, which will also add galaxies with their quasars and great
+black holes and the sky from a city you choose. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 
 ## Built with
 
@@ -79,11 +87,12 @@ choose and eclipses. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 |---|---|
 | Language | Go 1.26, one binary with no C code |
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
-| Cosmic history | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
+| Cosmic history, Far future | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
 | Planets | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
 | Nearby stars, Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
+| Eclipses | [NASA's tables](https://eclipse.gsfc.nasa.gov): Eclipse Predictions by Fred Espenak (NASA's GSFC) |
 | Nebulae | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |

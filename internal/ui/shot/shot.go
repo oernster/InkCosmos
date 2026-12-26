@@ -122,7 +122,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.BySize(false)
 		planet("exoplanets-small")
 
-		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p)) {
+		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p)) {
 			add(s.Name, s.Image)
 		}
 

@@ -97,10 +97,7 @@ func told(c Column, y, across int) Told {
 	return t
 }
 
-func (t *Told) turning(y, room, w int) {
-	t.Arrows = [2]image.Rectangle{rect(t.X, y, w, arrowTall), rect(t.X+room-w, y, w, arrowTall)}
-	t.Count = image.Pt(t.X+room/2, y+countDown)
-}
+func (t *Told) turning(y, room, w int) { t.Arrows, t.Count = turningIn(t.X, y, room, w) }
 
 // across places n boxes of a height in rows of so many from x, y.
 func across(n, each, x, y, room, tall, apartX, apartY int) (out []image.Rectangle) {

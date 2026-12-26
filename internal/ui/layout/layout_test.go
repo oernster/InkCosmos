@@ -8,6 +8,7 @@ import (
 	"remarkablepro-common/ui/keys"
 
 	"inkcosmos/internal/application"
+	"inkcosmos/internal/domain/cosmos"
 )
 
 var both = []Geometry{Landscape, Portrait}
@@ -90,6 +91,14 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 				apart(t, name+" a mass", m, less, more)
 			}
 		}
+		coming := []image.Rectangle{g.Icon, g.Future.Read, g.Future.Arrows[0], g.Future.Arrows[1]}
+		for i := range len(cosmos.Comings()) {
+			coming = append(coming, g.Future.Coming(i))
+		}
+		apart(t, name+" far future", page, coming...)
+		of := g.Eclipses
+		apart(t, name+" eclipses", page, join([]image.Rectangle{g.Icon, of.Arrows[0], of.Arrows[1]}, of.Choices, of.Rows)...)
+		apart(t, name+" one eclipse", page, g.Icon, g.Eclipse.Box, g.Eclipse.Read, g.Eclipse.Arrows[0], g.Eclipse.Arrows[1])
 		around := append([]image.Rectangle{g.Nearby.Map}, g.Nearby.Reaches...)
 		if g.Nearby.Listed.Y > 0 { // the button has a place of its own
 			around = append(around, g.Nearby.Read)

@@ -3618,5 +3618,79 @@
     "Alpha Librae (α Librae, abbreviated Alpha Lib, α Lib) is a quadruple star system and, despite its 'alpha' designation, it is the second-brightest star in the constellation of Libra."
    ]
   }
+ },
+ "Ahead": {
+  "oceans": {
+   "Article": "Future of Earth",
+   "Revision": 1391360765,
+   "Sentences": [
+    "In about one billion years, solar luminosity will be 10% higher, causing the atmosphere to become a \"moist greenhouse\", resulting in a runaway evaporation of the oceans."
+   ]
+  },
+  "andromeda": {
+   "Article": "Andromeda–Milky Way collision",
+   "Revision": 1391447629,
+   "Sentences": [
+    "In 2025, Till Sawala and colleagues found that, with data gathered from the Gaia spacecraft and Hubble telescope which was not available in 2012, the chance for a collision is much lower."
+   ]
+  },
+  "red-giant": {
+   "Article": "Sun",
+   "Revision": 1393024114,
+   "Sentences": [
+    "In the future, helium will continue to accumulate in the core, and in about 5 billion years this gradual build-up will eventually cause the Sun to exit the main sequence and become a red giant."
+   ]
+  },
+  "earth": {
+   "Article": "Future of Earth",
+   "Revision": 1391360765,
+   "Sentences": [
+    "Finally, the planet will possibly be engulfed by the Sun in about 7.6 billion years, after the star has entered the red giant phase and expanded beyond the planet's current orbit."
+   ]
+  },
+  "horizon": {
+   "Article": "Future of an expanding universe",
+   "Revision": 1390993144,
+   "Sentences": [
+    "Assuming that dark energy continues to make the universe expand at an accelerating rate, in about 150 billion years all galaxies outside the Local Supercluster will pass behind the cosmological horizon."
+   ]
+  },
+  "last-stars": {
+   "Article": "Future of an expanding universe",
+   "Revision": 1390993144,
+   "Sentences": [
+    "By 10¹⁴ (100 trillion) years from now, star formation will end, leaving all stellar objects in the form of degenerate remnants."
+   ]
+  },
+  "black-dwarf": {
+   "Article": "Black dwarf",
+   "Revision": 1389680193,
+   "Sentences": [
+    "The estimated time for the Sun to cool enough to become a black dwarf is at least 10¹⁵ (1 quadrillion) years, though it could take much longer than this, if weakly interacting massive particles (WIMPs) exist, as described above."
+   ]
+  },
+  "protons": {
+   "Article": "Proton decay",
+   "Revision": 1389220370,
+   "Sentences": [
+    "Proton decay is a hypothetical process in which a proton disintegrates into particles with less mass.",
+    "Despite significant experimental effort, proton decay has never been observed."
+   ]
+  },
+  "small-holes": {
+   "Article": "Future of an expanding universe",
+   "Revision": 1390993144,
+   "Sentences": [
+    "After 10⁴³ years, black holes will dominate the universe.",
+    "As the black hole's mass decreases, its temperature increases, becoming comparable to the Sun's by the time the black hole mass has decreased to 10¹⁹ kilograms."
+   ]
+  },
+  "giant-holes": {
+   "Article": "Future of an expanding universe",
+   "Revision": 1390993144,
+   "Sentences": [
+    "As the lifetime of a black hole is proportional to the cube of its mass, more massive black holes take longer to decay."
+   ]
+  }
  }
 }

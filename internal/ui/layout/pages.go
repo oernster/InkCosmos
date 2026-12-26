@@ -27,12 +27,12 @@ type Tile struct {
 
 func (g *Geometry) front() {
 	const (
-		top, foot, gap       = 250, 220, 30
+		top, foot, gap       = 250, 200, 24
 		markLeft, markTop    = 62, 32
 		mark                 = 176
 		side, artTop, nameUp = 50, 36, 40
 		wordsTall            = 114 // from the drawing to the tile's foot
-		two, narrowPx        = 2, 54
+		two, narrowPx        = 2, 50
 	)
 	g.Front = Front{Mark: rect(markLeft, markTop, mark, mark), NameY: 128, TagY: 196}
 	rows := g.frontRows(len(application.Subjects))
@@ -51,11 +51,14 @@ func (g *Geometry) front() {
 }
 
 // frontRows are how many of n tiles stand in each row: the longer rows first in
-// landscape, where there are two; last in portrait, where there are three.
+// landscape, last in portrait.
 func (g *Geometry) frontRows(n int) (out []int) {
-	const wide, tall = 2, 3
+	const wide, tall = 3, 4
 	if g.Wide() {
-		return []int{(n + 1) / wide, n / wide}
+		for i := range wide {
+			out = append(out, (n+wide-1-i)/wide)
+		}
+		return out
 	}
 	for i := range tall {
 		out = append(out, n*(i+1)/tall-n*i/tall)

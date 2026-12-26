@@ -81,7 +81,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	has := paint.Has(fonts)
-	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives, data.Book.Stars} {
+	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives, data.Book.Stars, data.Book.Ahead} {
 		for key, p := range about {
 			for _, r := range p.Text() {
 				if !has(r) {
@@ -94,6 +94,13 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		for _, r := range s.Name + s.Also {
 			if !has(r) {
 				t.Errorf("%s: the font has no %q", s.Name, r)
+			}
+		}
+	}
+	for _, e := range data.Shadows.All {
+		for _, r := range e.Seen + e.Best {
+			if !has(r) {
+				t.Errorf("%v: the font has no %q", e.Date, r)
 			}
 		}
 	}
@@ -277,6 +284,10 @@ func TestTheListsFit(t *testing.T) {
 			r.fits("date", r.p.Pad(r.Ask(second)))
 			q, _ := r.EnterDate(r.Ask(second))
 			r.fits("a date refused", r.p.Pad(q))
+			r.Show(application.Eclipses)
+			r.fits("a day of eclipses", r.p.Pad(r.Ask(second)))
+			e, _ := r.EnterDate(r.Ask(second).Typed("9"))
+			r.fits("a day refused", r.p.Pad(e))
 		}
 		r.fits("front", r.p.Front())
 		r.fits("no bookmarks", r.p.Bookmarks(nil, false, "", 0))

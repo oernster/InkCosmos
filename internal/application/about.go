@@ -5,6 +5,7 @@ import (
 
 	"remarkablepro-common/application/story"
 
+	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/stars"
 )
@@ -23,6 +24,8 @@ var (
 	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
 	metisse = Source{"METISSE's sample tracks of stars, made with MESA by Poojan Agrawal (doi 10.5281/zenodo.17513335)", "Under CC BY 4.0. The tracks here are a part of them, rounded."}
+
+	espenak = Source{"NASA's tables of eclipses, 1901 to 2100", eclipseCredit}
 
 	commons = Source{"Wikimedia Commons", "Each picture is under its own licence, given with its maker under it."}
 
@@ -50,6 +53,7 @@ func (d *Desk) Figures() story.View {
 
 // kinds say what each word for a kind of figure means (FR-002).
 var kinds = map[string]string{
+	hypothetical:  "hypothetical, foreseen by a theory that no measurement has confirmed",
 	"Modelled":    "modelled, from equations and measured figures",
 	"Calculated":  "calculated, from measured motions",
 	"Catalogue":   "a catalogue, as astronomers have published it",
@@ -67,6 +71,21 @@ func (d *Desk) figuresOf(s Subject) []string {
 			fmt.Sprintf("It makes the universe %s old. It is not used before the first hour; what happened then is told in words alone. The temperature is that of the light left over from the Big Bang.", age(d.Model.Now())),
 			"When matter and dark energy took over comes from the model. The other events have the times their articles give; one written with About is known only roughly.",
 			wikipedia.line(),
+		}
+	case Future:
+		return []string{
+			planck.line(),
+			fmt.Sprintf("The size and temperature come from the same model as the cosmic history, followed %s on. They hold only if dark energy stays as it is, which nobody knows; further ahead neither is shown.", age(cosmos.Ahead)),
+			"When each thing comes is what its article gives. Those further off than the last stars are worked out from theory and could be wrong by many times over.",
+			"What is marked Hypothetical follows from a theory that no measurement has confirmed.",
+			wikipedia.line(),
+		}
+	case Eclipses:
+		return []string{
+			espenak.line(),
+			"Times are in universal time, to the nearest minute, for when the eclipse is greatest. The further ahead an eclipse is, the less surely its time is known, since the Earth does not turn quite evenly.",
+			"The parts of the world are those NASA names, their short forms written out. They are broad: a place in one of them may miss the eclipse.",
+			"The Sun is drawn as it looks where the eclipse is greatest. In the list the ring of an annular eclipse is drawn wider than it is, so that it can be seen. The Moon and the Earth's shadow are to one scale.",
 		}
 	case Solar:
 		return []string{

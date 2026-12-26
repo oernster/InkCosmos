@@ -42,6 +42,7 @@ const (
 	Age                     // the place along a star's ages
 	Reach                   // the distance's place among those offered
 	Touch                   // the map of the nearby stars, where it is tapped
+	Eclipsed                // 0 for all eclipses, else one more than the body
 	Weigh                   // the star and whether less or more: Weighed tells
 )
 

@@ -64,12 +64,17 @@ func AskDate(second bool) Pad {
 	return p
 }
 
-// Ask is the pad of the subject showing, of dates for the Solar System and of
-// times else, saying what may be entered.
+// Ask is the pad of the subject showing, of dates for the Solar System and the
+// eclipses and of times else, saying what may be entered.
 func (d *Desk) Ask(second bool) (p Pad) {
-	if d.page.Subject == Solar {
+	switch d.page.Subject {
+	case Solar:
 		p = AskDate(second)
 		p.Held = heldDates
+		return p
+	case Eclipses:
+		p = AskDate(second)
+		p.Held = d.heldEclipses()
 		return p
 	}
 	p = AskTime(second)
@@ -162,6 +167,9 @@ func (d *Desk) EnterDate(p Pad) (Pad, bool) {
 func (d *Desk) EnterToday(p Pad) (Pad, bool) { return d.enterDate(p, d.Today()) }
 
 func (d *Desk) enterDate(p Pad, date planets.Date) (Pad, bool) {
+	if d.page.Subject == Eclipses {
+		return d.enterEclipses(p, date)
+	}
 	s := &d.page.Solar
 	switch {
 	case !date.Real():

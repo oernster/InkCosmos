@@ -60,6 +60,17 @@ You may use the file under CC BY-SA 4.0 alone, without the GPL.
 
 You may use the file under CC BY 4.0 alone, without the GPL.
 
+## Eclipses
+
+`internal/infrastructure/packed/data/eclipses.json` is made from the tables on
+[NASA's eclipse pages](https://eclipse.gsfc.nasa.gov), which may be reproduced with
+this acknowledgement:
+
+> Eclipse Predictions by Fred Espenak (NASA's GSFC)
+
+- **Changed here:** only the eclipses from 1901 to 2100 are kept; their times are turned
+  to universal time and the short forms of the parts of the world are written out.
+
 ## Exoplanets
 
 The table of planets is the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu)'s

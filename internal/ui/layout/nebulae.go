@@ -74,11 +74,7 @@ func (g *Geometry) nebulae() {
 }
 
 // turning places a nebula's arrows from y across its column.
-func (n *Nebula) turning(y int) {
-	const w = 160
-	n.Arrows = [2]image.Rectangle{rect(n.X, y, w, arrowTall), rect(n.X+n.Room-w, y, w, arrowTall)}
-	n.Count = image.Pt(n.X+n.Room/2, y+countDown)
-}
+func (n *Nebula) turning(y int) { n.Arrows, n.Count = turningIn(n.X, y, n.Room, turnWide) }
 
 func wideNebula(side Column) Nebula {
 	side.TitleY, side.WordsY = 200, 348

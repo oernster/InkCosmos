@@ -43,11 +43,10 @@ var menuButtons = [layout.MenuButtons]string{
 
 // Credits are what About says the atlas ships from others (FR-003).
 var Credits = []screens.Credit{
-	{Project: "Positions: fitted to JPL's DE440", Terms: "Free to pass on"},
-	{Project: "Planets of other stars: NASA Exoplanet Archive", Terms: "Its acknowledgement is in About these figures"},
+	{Project: "NASA JPL's DE440, NASA GSFC's eclipses, NASA Exoplanet Archive", Terms: "See About these figures"},
 	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
 	{Project: "Lives of stars: METISSE's sample MESA tracks", Terms: "CC BY 4.0"},
-	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Each one's maker and licence are under it"},
+	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Credited under each"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
 

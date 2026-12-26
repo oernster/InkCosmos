@@ -52,12 +52,16 @@ var controls = map[application.Subject][]control{
 	application.Nearby:     {back, find, bookmarked},
 	application.Kinds:      {back, bookmarked},
 	application.Lives:      {back, compared, bookmarked},
+	application.Future:     {back, bookmarked},
+	application.Eclipses:   {back, {"Date", clock, layout.NavFirst}, bookmarked},
 }
 
 var (
 	nebulaControls = []control{back, {"All nebulae", framed, layout.NavAll}, bookmarked}
 	kindsControls  = []control{back, {"All kinds", framed, layout.NavAll}, bookmarked}
 	kindControls   = []control{back, {"This group", framed, layout.NavAll}, bookmarked}
+	// eclipseControls are those of one eclipse.
+	eclipseControls = []control{back, {"All eclipses", framed, layout.NavAll}, bookmarked}
 )
 
 var square = line{{-26, -26}, {-6, -26}, {-6, -6}, {-26, -6}, {-26, -26}}

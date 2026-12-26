@@ -115,6 +115,11 @@ func (m *Model) At(years float64) Moment {
 	if years < m.now {
 		size = math.Exp(between(m.logYears, m.logSizes, math.Log(years)))
 	}
+	return m.sized(years, size)
+}
+
+// sized is the universe at an age when it has a size.
+func (m *Model) sized(years, size float64) Moment {
 	r, d, k := m.parts(size)
 	all := r + d + k
 	return Moment{

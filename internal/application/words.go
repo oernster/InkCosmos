@@ -99,6 +99,8 @@ var words = [subjects]struct{ name, kind string }{
 	Kinds:      {"Kinds of star", "Catalogue"},
 	Lives:      {"Life of a star", "Modelled"},
 	Nearby:     {"Nearby stars", "Catalogue"},
+	Future:     {"Far future", "Modelled"},
+	Eclipses:   {"Eclipses", "Calculated"},
 }
 
 func (s Subject) String() string { return words[s].name }
@@ -129,6 +131,10 @@ func (d *Desk) Credit() string {
 		return "Model: METISSE's sample MESA tracks, CC BY 4.0. Words: Wikipedia, CC BY-SA 4.0."
 	case Nearby:
 		return "Stars: HYG 4.4, CC BY-SA 4.0. Words: Wikipedia, CC BY-SA 4.0."
+	case Future:
+		return "Model: flat ΛCDM, Planck 2018 figures. Words and times: Wikipedia, CC BY-SA 4.0."
+	case Eclipses:
+		return eclipseCredit
 	}
 	return ""
 }
@@ -176,6 +182,10 @@ func (d *Desk) nameOf(m Page) string {
 		return nameLives(m.Lives)
 	case Nearby:
 		return nameNearby(m.Nearby)
+	case Future:
+		return d.coming(m.Future).Name
+	case Eclipses:
+		return d.nameEclipses(m.Eclipses)
 	}
 	if m.Exoplanets.Planet != "" {
 		return m.Exoplanets.Planet

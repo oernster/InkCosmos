@@ -45,6 +45,9 @@ type Painter interface {
 	Life(v application.StoryPage, credit, says string) paint.Drawn
 	Lives(of application.LivesPage, credit, says string) paint.Drawn
 	Nearby(of application.NearbyPage, credit, says string) paint.Drawn
+	Future(of application.FuturePage, credit, says string) paint.Drawn
+	Eclipses(of application.EclipsesPage, credit string) paint.Drawn
+	Eclipse(of application.EclipsePage, credit, says string) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
@@ -233,6 +236,13 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Lives(desk.Lives(), credit, a.fetcher.Says(desk.Article()))
 	case application.Nearby:
 		return p.Nearby(desk.Nearby(), credit, a.fetcher.Says(desk.Article()))
+	case application.Future:
+		return p.Future(desk.Future(), credit, a.fetcher.Says(desk.Article()))
+	case application.Eclipses:
+		if e, ok := desk.EclipseShown(); ok {
+			return p.Eclipse(e, credit, a.fetcher.Says(desk.Article()))
+		}
+		return p.Eclipses(desk.Eclipses(), credit)
 	}
 	return p.Front()
 }

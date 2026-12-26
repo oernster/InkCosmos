@@ -90,6 +90,22 @@ var (
 	Measured = shared.Red
 )
 
+// The ages to come and a star going out, for the front page.
+var (
+	Shining = shared.Cyan   // while stars shine
+	Embers  = shared.Orange // while only dead stars are left
+	Holes   = shared.Black  // while only black holes are
+
+	Cooling = []color.RGBA{shared.Yellow, shared.Orange, shared.Red, shared.Grey, shared.White}
+)
+
+// The Earth's shadows and the Moon in the full one.
+var (
+	PartShadow = color.RGBA{0xdd, 0xdd, 0xdd, 0xff}
+	FullShadow = shared.Grey
+	Covered    = shared.Red
+)
+
 var classes = [stars.Classes]color.RGBA{
 	stars.O: shared.Purple, stars.B: shared.Blue, stars.A: shared.Cyan, stars.F: shared.White, stars.G: shared.Yellow, stars.K: shared.Orange, stars.M: shared.Red,
 }

@@ -16,6 +16,7 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
+	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/lives"
 	"inkcosmos/internal/domain/nebulae"
@@ -60,12 +61,13 @@ type Data struct {
 	Stars     *stars.Catalogue
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
+	Shadows   *eclipses.Catalogue
 	Book      passage.Book
 }
 
 // Sources are d with the model of the cosmic history, which needs no file.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Book: d.Book}
+	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Book: d.Book}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -100,6 +102,7 @@ func Read(in fs.FS) (d Data, err error) {
 	read(NebulaeFile, func(raw []byte) (err error) { d.Atlas, err = decodeNebulae(raw); return })
 	read(StarsFile, func(raw []byte) (err error) { d.Stars, err = DecodeStars(raw); return })
 	read(TracksFile, func(raw []byte) (err error) { d.Tracks, err = DecodeTracks(raw); return })
+	read(EclipsesFile, func(raw []byte) (err error) { d.Shadows, err = DecodeEclipses(raw); return })
 	read(KindsFile, func(raw []byte) (err error) { d.Guide, err = decodeKinds(raw); return })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
 	return d, err
