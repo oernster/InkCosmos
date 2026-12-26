@@ -365,7 +365,7 @@ Acceptance: "trap" lists TRAPPIST-1's planets.
 **FR-067 Filter** (Must)
 When the reader taps Filter, InkCosmos shall offer the way of finding, the width
 (smaller than 1.5 Earths, 1.5 to 4, larger) and the distance (within 50 light
-years, within 500, any) with a button saying how many planets the answers let
+years, within 500, any) with an "Apply filter" button saying how many planets they let
 through. When the reader taps that button, InkCosmos shall apply the answers to
 the charts and lists and name them on the page; Back leaves everything as it was.
 Acceptance: the chart's total is the number that pass the filter; after an answer

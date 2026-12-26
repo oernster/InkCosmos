@@ -282,9 +282,9 @@ func (d *Desk) Choices(f exoplanets.Filter) Choices {
 	case 0:
 		c.None = NoneLikeThat
 	case 1:
-		c.Apply = "Show 1 planet"
+		c.Apply = "Apply filter: shows 1 planet"
 	default:
-		c.Apply = fmt.Sprintf("Show %s planets", Count(n))
+		c.Apply = fmt.Sprintf("Apply filter: shows %s planets", Count(n))
 	}
 	return c
 }
