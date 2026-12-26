@@ -13,7 +13,7 @@ The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-histor
 [Sky from here](cmd/screenshot/testdata/inkcosmos-sky-landscape.png) and
 [Eclipses](cmd/screenshot/testdata/inkcosmos-eclipse-total-landscape.png).*
 
-Explore the universe through space and time: an atlas for the reMarkable Paper
+Explore the universe through space and time on the reMarkable Paper
 Pro. Its figures are built in, so it needs no network.
 
 > **Commercial licences available.** InkCosmos is free and open source under
