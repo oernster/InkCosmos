@@ -57,7 +57,7 @@ likes to wander through the universe.
   and when its light left. Beside them are 173 photographs by kind or by name, the parts
   of a quasar and the greatest black holes to one scale.
 - **Kinds of star:** the classes from O to M, 34 other kinds from giants to pulsars,
-  the parts of a black hole and the story of a star, with a chart of 10,995 real stars.
+  the parts of a black hole and the story of a star, with a chart of 11,002 real stars.
 - **Far future:** ten things to come, from the Earth's oceans boiling away to the last black
   holes, on a line that reaches 10¹⁰⁰ years. Each says whether it is modelled or only
   hypothetical.

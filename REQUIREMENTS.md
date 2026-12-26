@@ -18,14 +18,13 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-Ten subjects, in three phases. **All three phases are in scope.** Each phase
-ends in a release and the next one starts after it.
+Ten subjects, built in three phases. The first release holds all three.
 
-| Phase | Release | Subjects |
-|---|---|---|
-| 1 | 1.0.0 | Cosmic history, Solar System |
-| 2 | 1.1.0 | Life of a star, Nearby stars, Nebulae, Kinds of star |
-| 3 | 1.2.0 | Galaxies with quasars and supermassive black holes, Far future, Sky from here, Eclipses |
+| Phase | Subjects |
+|---|---|
+| 1 | Cosmic history, Solar System |
+| 2 | Life of a star, Nearby stars, Nebulae, Kinds of star |
+| 3 | Galaxies with quasars and supermassive black holes, Far future, Sky from here, Eclipses |
 
 Won't this time:
 
@@ -154,16 +153,16 @@ Sources in the original plan that were turned down are in Appendix A.
 
 ## 3. Requirements
 
-Priorities use MoSCoW: Must, Should, Could, Won't. Within a phase every
-requirement is needed for that phase's release.
+Priorities use MoSCoW: Must, Should, Could, Won't. Every requirement is
+needed for the first release.
 
 ### 3.1 Functional requirements: every subject
 
 **FR-001 Front page** (Must, phase 1)
-InkCosmos shall show a front page with one tile for each subject in that
-release, each tile of the same size; a tap on a tile opens its subject as it was
+InkCosmos shall show a front page with one tile for each subject, each tile of
+the same size; a tap on a tile opens its subject as it was
 last left.
-Acceptance: 1.0.0 shows two tiles, 1.1.0 six and 1.2.0 ten.
+Acceptance: there are ten tiles.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkCosmos shall show on every subject's page the word Catalogue, Calculated,
@@ -529,7 +528,7 @@ InkCosmos shall draw every star it holds by type, hotter to the left, with brigh
 stars higher; white dwarfs, giants, supergiants, the main sequence and the Sun are
 named on it. It says how many stars that is and which. A tap on a class, a group or
 Story of a star opens it.
-Acceptance: 10,995 stars are drawn, each on the chart.
+Acceptance: 11,002 stars are drawn, each on the chart.
 
 **FR-131 A class** (Must)
 When the reader taps a class from O to M, InkCosmos shall show its words, the range
