@@ -14,7 +14,7 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-5 | No Go file over 400 lines; none in the 381 to 399 band | the same guard |
 | I-6 | The data is made only from the source files whose SHA-256 is written in `cmd/packcosmos` | the shared `pinned` tests |
 | I-7 | Every built-in position is within 100 km of its source | `cmd/packcosmos` refuses a worse fit; `packed_test.go` (`TestPositionsAgreeWithTheirSource`) |
-| I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packcosmos` refuses any other; `sources/make_test.go` (`TestCheckingTheWords`) |
+| I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packcosmos` refuses any other; the shared `infrastructure/wikipedia` (`TestCheckingTheWords`) |
 | I-9 | A figure its source does not have is "not known", never 0 | `internal/application/nearby_test.go` (`TestFindingAStar`) |
 | I-10 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReading`) |
 | I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
@@ -42,7 +42,7 @@ internal/domain/
   cities                    finding a town by letters; the one nearest to a position
   sky                       where the Sun, the Moon, the planets and the stars stand over a
                             place; when they rise and set; how much of the Moon is lit
-  passage                   sentences of an article with its revision
+  passage                   the shared passages, by the key of what each is about
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, the place, saved at every change), the pads, the lists and
                             every word a page shows

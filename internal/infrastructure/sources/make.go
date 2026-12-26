@@ -1,25 +1,15 @@
 package sources
 
 import (
-	"context"
 	"errors"
 	"fmt"
 
-	"remarkablepro-common/domain/article"
-	"remarkablepro-common/infrastructure/wikipedia"
-
-	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/infrastructure/packed"
 )
 
-// What stops the atlas being made.
-var (
-	// ErrFar is a planet kept too far from where its source has it.
-	ErrFar = errors.New("a planet is kept too far from its source")
-	// ErrArticle is a passage recorded under another article's revision.
-	ErrArticle = errors.New("the revision is another article's")
-)
+// ErrFar is a planet kept too far from where its source has it.
+var ErrFar = errors.New("a planet is kept too far from its source")
 
 const (
 	// furthest is how far a planet may be kept from where its source has it
@@ -83,46 +73,4 @@ func (e Ephemeris) References() ([]packed.Reference, error) {
 		}
 	}
 	return out, nil
-}
-
-// Articles reads an article at a revision.
-type Articles interface {
-	At(ctx context.Context, t article.Topic, revision int64) (article.Article, error)
-}
-
-// Pinned reads articles at one revision.
-type Pinned struct {
-	Articles
-	Revision int64
-}
-
-// Article is the article at the revision.
-func (p Pinned) Article(ctx context.Context, t article.Topic) (article.Article, error) {
-	return p.At(ctx, t, p.Revision)
-}
-
-// Check holds every sentence of some passages to its article's revision
-// (FR-011); it answers every fault there is.
-func Check(ctx context.Context, from Articles, of ...map[string]passage.Passage) (faults error) {
-	for _, about := range of {
-		for key, p := range about {
-			if _, err := held(ctx, from, article.Topic{Title: p.Article}, p); err != nil {
-				faults = errors.Join(faults, fmt.Errorf("%s: %w", key, err))
-			}
-		}
-	}
-	return faults
-}
-
-// held is the article of t at p's revision, which must be p's own and hold every
-// sentence of it.
-func held(ctx context.Context, from Articles, t article.Topic, p passage.Passage) (article.Article, error) {
-	a, err := from.At(ctx, t, p.Revision)
-	if err != nil {
-		return a, err
-	}
-	if a.Name != p.Article {
-		return a, fmt.Errorf("%w: %d is of %q, not %q", ErrArticle, p.Revision, a.Name, p.Article)
-	}
-	return a, wikipedia.Holds(a, p.Sentences)
 }

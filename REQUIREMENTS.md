@@ -832,7 +832,7 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-008 | `ui/app`: `TestTurning` |
 | FR-009 | `application`: `TestOpensOnTheFrontPage`; `ui/app`: `TestBookmarks` |
 | FR-010 | `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
-| FR-011 | `infrastructure/sources`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
+| FR-011 | the shared `infrastructure/wikipedia`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
 | FR-012 | `application`: `TestTheArticle`; `ui/app`: `TestReading`; the shared `reading` and `library` tests |
 | FR-013 | `ui/app`: `TestAnArticleThatCannotBeHad` |
 | FR-014 | `tests/structural`: `TestOurStarIsCalledSol`; the golden images |

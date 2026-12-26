@@ -11,6 +11,7 @@ import (
 	"remarkablepro-common/domain/article"
 	"remarkablepro-common/domain/letters"
 	"remarkablepro-common/infrastructure/freepicture"
+	"remarkablepro-common/infrastructure/wikipedia"
 
 	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/passage"
@@ -56,7 +57,7 @@ const PictureQuality = 85
 // Album makes the photographs of an album from their articles and pictures.
 type Album struct {
 	Of           packed.Album
-	Articles     Articles
+	Articles     wikipedia.Revisions
 	Whole, Small freepicture.Maker
 }
 
@@ -81,7 +82,7 @@ func (m Album) All(ctx context.Context, list []Entry) (all []packed.Pictured, fi
 func (m Album) make(ctx context.Context, e Entry) (packed.Pictured, string, error) {
 	fail := func(err error) (packed.Pictured, string, error) { return packed.Pictured{}, "", err }
 	says := passage.Passage{Article: e.Article, Revision: e.Revision, Sentences: e.Sentences}
-	a, err := held(ctx, m.Articles, article.Topic{Title: e.Article, Picture: e.File}, says)
+	a, err := wikipedia.Held(ctx, m.Articles, article.Topic{Title: e.Article, Picture: e.File}, says)
 	if err != nil {
 		return fail(err)
 	}

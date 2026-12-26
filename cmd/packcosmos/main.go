@@ -119,7 +119,7 @@ func main() {
 	err := error(nil)
 	switch {
 	case *tell != "":
-		err = wikipedia.Tell(ctx, os.Stdout, sources.Pinned{Articles: wiki, Revision: *revision}, *tell)
+		err = wikipedia.Tell(ctx, os.Stdout, wikipedia.Pinned{Revisions: wiki, Revision: *revision}, *tell)
 	case *only:
 		err = photographs(ctx, wiki, pictures)
 	case *far:
@@ -283,7 +283,7 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, d.Book.Galaxies, d.Book.Sky, kinds); err != nil {
+	if err := wikipedia.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, d.Book.Galaxies, d.Book.Sky, kinds); err != nil {
 		return err
 	}
 	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(d.Book.Galaxies)+len(d.Book.Sky)+len(kinds), "passages are as their articles have them")

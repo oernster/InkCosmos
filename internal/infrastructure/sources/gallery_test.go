@@ -15,6 +15,17 @@ import (
 	"inkcosmos/internal/infrastructure/packed"
 )
 
+// shelf holds articles by revision.
+type shelf map[int64]article.Article
+
+func (s shelf) At(_ context.Context, _ article.Topic, revision int64) (article.Article, error) {
+	a, ok := s[revision]
+	if !ok {
+		return a, errors.New("no such revision")
+	}
+	return a, nil
+}
+
 // drawn answers every address with a small picture.
 type drawn struct{}
 
