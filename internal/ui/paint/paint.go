@@ -46,7 +46,7 @@ var Credits = []screens.Credit{
 	{Project: "NASA JPL's DE440, NASA GSFC's eclipses, NASA Exoplanet Archive", Terms: "See About these figures"},
 	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
 	{Project: "Lives of stars: METISSE's sample MESA tracks", Terms: "CC BY 4.0"},
-	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Credited under each"},
+	{Project: "Pictures of nebulae and galaxies: Wikimedia Commons", Terms: "Credited under each"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
 
@@ -60,12 +60,12 @@ type Painter struct {
 	// icon and mark are the app's icon as drawn on the pages and on the front
 	// one; nil for none.
 	icon, mark image.Image
-	// whole and small are the nebulae's pictures.
+	// whole and small are the photographs.
 	whole, small *album.Album[string]
 }
 
 // New is a painter drawing in g with fonts for the app about describes,
-// showing the nebulae's pictures.
+// showing the photographs.
 func New(g layout.Geometry, fonts *canvas.Fonts, about screens.About, pictures Pictures) *Painter {
 	p := &Painter{g: g, fonts: fonts, about: about, screens: screens.NewPainter(g.Geometry, fonts), reader: screens.NewPainter(g.Reader, fonts)}
 	p.whole, p.small = pictures.albums()

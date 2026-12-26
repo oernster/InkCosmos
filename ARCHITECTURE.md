@@ -19,7 +19,7 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-10 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReading`) |
 | I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
 | I-12 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `reading_test.go` (`TestReadingFaults`), `app_test.go` (`TestAFault`) |
-| I-13 | Every screen draws exactly as its golden image; no word is cut or runs off its place | `cmd/screenshot/main_test.go`, `tests/fit/fit_test.go` |
+| I-13 | Every screen draws exactly as its golden image; no word is cut or runs off its place | `cmd/screenshot/main_test.go`, `tests/fit` |
 
 ## 2. Layers
 
@@ -27,12 +27,14 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 internal/domain/
   cosmos                    the model of a flat universe: size, temperature and shares at
                             a time; the named events and epochs; the line of time; what
-                            lies ahead
+                            lies ahead; how far off a redshift is
   planets                   dates; positions from series; the inner and outer
                             planets, Pluto with Charon and the orrery
   exoplanets                the catalogue: years, ways of finding, filters, finding by
                             letters, a star's planets
-  nebulae                   the nebulae by kind and by letters
+  gallery                   photographs, of nebulae and of galaxies, by kind and by letters
+  galaxies                  the strips of the sky that are mapped; how large the greatest
+                            black holes are
   stars                     where a star stands by its type; the classes and the other
                             kinds, a black hole's parts, the stages of a life; the
                             neighbours of the Sun and how they move
@@ -78,21 +80,25 @@ step back, the earlier points go. NASA's tables of
 eclipses are joined by their dates, their clock turned to universal time and the short
 forms of the parts of the world written out; Wikipedia is asked which eclipses have an
 article of their own. The sentences are read against the articles they
-name. Each nebula's photograph is fetched from Wikimedia Commons, refused unless
-its licence lets it be passed on, then made smaller twice: whole and for the
-gallery.
+name. Of the galaxies and quasars DESI measured, those in two thin strips of the sky
+are kept with their direction, redshift and sort. Each photograph of a nebula or a
+galaxy is fetched from Wikimedia Commons, refused unless its licence lets it be passed
+on, then made smaller twice: whole and for the gallery.
 
 | File | Holds | Size |
 |---|---|---|
 | `planets.bin` | eight planets and Pluto | 0.39 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `tracks.bin` | the lives of 85 stars | 0.41 MB |
-| `words.json` | 524 passages, 481 of them of the nearby stars | 0.11 MB |
+| `words.json` | 526 passages, 481 of them of the nearby stars | 0.11 MB |
 | `stars.bin` | 11,272 stars | 0.24 MB |
 | `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
 | `eclipses.json` | 909 eclipses | 0.23 MB |
 | `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
+| `galaxies.json`, `centres.json` | 173 photographs of galaxies, 4 of quasars and black holes, likewise | 0.1 MB |
 | `nebulae/` | two photographs of each | 60 MB |
+| `galaxies/`, `centres/` | two photographs of each | 54 MB |
+| `survey.bin` | the 75,384 galaxies and quasars on the two maps | 0.21 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
 capped before memory is set aside. Without the exoplanet table the code still
@@ -105,6 +111,8 @@ The history is worked out, not stored: the size of the universe is followed step
 by step from the expansion rate that its matter, radiation and dark energy give.
 It starts one hour after the Big Bang. Earlier events have words and no figures. The
 same model runs on for 100 billion years past today, taking dark energy to stay as it is.
+It also turns a redshift into a distance today and the time since the light left, for the
+maps of the galaxies.
 
 ### 3.3 The loop
 

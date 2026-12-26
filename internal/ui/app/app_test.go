@@ -154,26 +154,26 @@ func TestTheNebulae(t *testing.T) {
 	r.does(paint.From, 12)
 	r.sees("from 12")
 	r.does(paint.Sort, 3)
-	r.sees("nebulae 2 of kind 3, from 0")
+	r.sees("Nebulae 2 of kind 3, from 0")
 	r.does(paint.Look, 2)
-	r.sees("nebula "+testkit.Lantern, "2 of 2")
+	r.sees("photograph "+testkit.Lantern, "2 of 2")
 	r.does(paint.Move, -1)
-	r.sees("nebula "+testkit.Kettle, "1 of 2")
+	r.sees("photograph "+testkit.Kettle, "1 of 2")
 	r.does(paint.Fill, 0)
 	r.sees("filled with " + testkit.Kettle)
 	r.does(paint.Back, 0)
-	r.sees("nebula " + testkit.Kettle)
+	r.sees("photograph " + testkit.Kettle)
 	r.does(paint.Read, 0)
 	r.sees("article " + testkit.Kettle)
 	r.does(paint.Back, 0)
-	r.sees("nebula " + testkit.Kettle)
+	r.sees("photograph " + testkit.Kettle)
 	r.does(paint.Go, layout.NavAll)
-	r.sees("nebulae 2 of kind 3")
+	r.sees("Nebulae 2 of kind 3")
 	r.does(paint.Go, layout.NavFirst)
 	r.sees(`find ""`)
 	r.types(letters, "teapot")
 	r.does(paint.Look, 1)
-	r.sees("nebula Teapot", "2 of 17")
+	r.sees("photograph Teapot", "2 of 17")
 }
 
 // FR-006 and FR-007: a page kept is there after a restart; one that cannot be
@@ -234,8 +234,8 @@ func TestTurning(t *testing.T) {
 		"solar":      {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.View, 3, "Venus, by the 1, still, 25 December 2026 with 9"},
 		"exoplanets": {application.Exoplanets, func(r *rig) { r.does(paint.Move, -1) }, "exoplanets 2004", paint.BySize, 1, "exoplanets 2004, sizes true"},
 		"card":       {application.Exoplanets, func(r *rig) { r.does(paint.Look, r.planet(testkit.Long)) }, "card " + testkit.Long, paint.ToList, 0, "exoplanets 2005"},
-		"nebulae":    {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "nebulae 17 of kind 0, from 12", paint.Sort, 1, "nebulae 1 of kind 1"},
-		"nebula":     {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "nebula Teapot", paint.Move, 1, "nebula " + testkit.Lantern},
+		"nebulae":    {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "Nebulae 17 of kind 0, from 12", paint.Sort, 1, "Nebulae 1 of kind 1"},
+		"nebula":     {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "photograph Teapot", paint.Move, 1, "photograph " + testkit.Lantern},
 		"kinds": {application.Kinds, func(r *rig) {
 			r.does(paint.Class, 0)
 			r.sees("class")
@@ -246,9 +246,9 @@ func TestTurning(t *testing.T) {
 		"life":  {application.Kinds, func(r *rig) { r.does(paint.Tale, 0) }, "life at Cloud", paint.Stage, 1, "life at Protostar"},
 		"filled": {application.Nebulae, func(r *rig) {
 			r.does(paint.Look, 1)
-			r.sees("nebula")
+			r.sees("photograph")
 			r.does(paint.Fill, 0)
-		}, "filled with Teapot", paint.Back, 0, "nebula Teapot"},
+		}, "filled with Teapot", paint.Back, 0, "photograph Teapot"},
 		"find": {application.Exoplanets, func(r *rig) {
 			r.does(paint.Go, layout.NavFirst)
 			r.sees("find")

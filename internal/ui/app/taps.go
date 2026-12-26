@@ -159,7 +159,7 @@ func (a *App) navigate(control int) {
 			if second {
 				a.view = view{kind: onFilter, only: desk.Filter()}
 			}
-		case application.Nebulae, application.Nearby:
+		case application.Nebulae, application.Galaxies, application.Nearby:
 			a.view = view{kind: onFind}
 		case application.Lives:
 			desk.Compare()
@@ -167,9 +167,15 @@ func (a *App) navigate(control int) {
 	}
 }
 
-// touch tells of the star tapped on the map; of several it asks which (FR-102).
+// touch tells of the star or the place tapped on a map; of several stars it asks
+// which (FR-102, FR-121).
 func (a *App) touch(at image.Point) {
-	touched := a.d.Desk.Touched(a.painter().Geometry().Nearby.Touched(at))
+	g := a.painter().Geometry()
+	if a.d.Desk.Subject() == application.Galaxies {
+		a.d.Desk.Tap(g.Galaxies.Map.Tapped(at))
+		return
+	}
+	touched := a.d.Desk.Touched(g.Nearby.Touched(at))
 	switch len(touched) {
 	case 0:
 	case 1:

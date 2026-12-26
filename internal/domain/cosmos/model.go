@@ -40,7 +40,9 @@ type Model struct {
 	radiation, dark float64
 	// logSizes and logYears are the size beside today and the age at each step.
 	logSizes, logYears []float64
-	now                float64
+	// crossed is how far light has come by then: see travel.
+	crossed []float64
+	now     float64
 }
 
 // Moment is the universe at a time.
@@ -79,6 +81,7 @@ func New() *Model {
 		m.logYears[i] = math.Log(years)
 	}
 	m.now = m.YearsAt(1)
+	m.travel(step)
 	return m
 }
 

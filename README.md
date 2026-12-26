@@ -9,6 +9,7 @@ The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-histor
 [Nearby stars](cmd/screenshot/testdata/inkcosmos-nearby-landscape.png),
 [Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png),
 [Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png),
+[Galaxies](cmd/screenshot/testdata/inkcosmos-galaxies-near-landscape.png),
 [Far future](cmd/screenshot/testdata/inkcosmos-future-landscape.png) and
 [Eclipses](cmd/screenshot/testdata/inkcosmos-eclipse-total-landscape.png).*
 
@@ -53,6 +54,10 @@ likes to wander through the universe.
 - **Nebulae:** 172 photographs by kind or by name, from the Horsehead to the Webb
   telescope's Cosmic Cliffs and the first from the Roman telescope. Each has a few
   words and its maker. Any of them fills the screen.
+- **Galaxies:** two maps of a thin strip of the sky, out to 3 and to 18 billion light years,
+  with over 35,000 measured galaxies and quasars on each. Tap one to be told how far that is
+  and when its light left. Beside them are 173 photographs by kind or by name, the parts
+  of a quasar and the greatest black holes to one scale.
 - **Kinds of star:** the classes from O to M, 34 other kinds from giants to pulsars,
   the parts of a black hole and the story of a star, with a chart of 10,995 real stars.
 - **Far future:** ten things to come, from the Earth's oceans boiling away to the last black
@@ -77,9 +82,9 @@ this page, as Wikipedia asks.
 
 ## What is to come
 
-InkCosmos is built in three phases. The first two are above with the far future and
-eclipses from the third, which will also add galaxies with their quasars and great
-black holes and the sky from a city you choose. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
+InkCosmos is built in three phases. The first two are above with the galaxies, the far
+future and the eclipses from the third, which will also add the sky from a city you
+choose. [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 
 ## Built with
 
@@ -93,7 +98,8 @@ black holes and the sky from a city you choose. [REQUIREMENTS.md](REQUIREMENTS.m
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
 | Nearby stars, Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
 | Eclipses | [NASA's tables](https://eclipse.gsfc.nasa.gov): Eclipse Predictions by Fred Espenak (NASA's GSFC) |
-| Nebulae | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
+| Maps of the galaxies | [DESI Data Release 1](https://data.desi.lbl.gov/doc/releases/dr1/): 2,140,653 galaxies and quasars measured |
+| Nebulae, Galaxies | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 

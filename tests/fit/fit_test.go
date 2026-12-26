@@ -81,7 +81,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	has := paint.Has(fonts)
-	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives, data.Book.Stars, data.Book.Ahead} {
+	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives, data.Book.Stars, data.Book.Ahead, data.Book.Galaxies} {
 		for key, p := range about {
 			for _, r := range p.Text() {
 				if !has(r) {
@@ -104,7 +104,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 			}
 		}
 	}
-	for _, n := range data.Atlas.All {
+	for _, n := range slices.Concat(data.Nebulae.All, data.Galaxies.All, data.Centres.All) {
 		for _, r := range n.Name + n.Article + n.Text() + n.Maker + n.Licence {
 			if !has(r) {
 				t.Errorf("%s: the font has no %q", n.Name, r)
@@ -245,33 +245,6 @@ func TestTheCardsFit(t *testing.T) {
 	})
 }
 
-// FR-110 to FR-112: every nebula with whatever may be said of its article; every
-// page of the gallery.
-func TestTheNebulaeFit(t *testing.T) {
-	over(t, func(r rig) {
-		r.Show(application.Nebulae)
-		for kind := range r.Nebulae().Kinds {
-			r.Sort(kind)
-			count := len(r.Nebulae().Cells)
-			for from := 0; from < count; from += len(r.p.Geometry().Nebulae.Cells) {
-				r.From(from)
-				r.fits(fmt.Sprint("kind ", kind, " from ", from), r.p.Nebulae(r.Nebulae(), r.Credit()))
-			}
-		}
-		r.Sort(0)
-		r.Look(0)
-		first, _ := r.Nebula()
-		r.fits("filled", r.p.Filled(first))
-		for i := range r.Atlas.All {
-			r.Look(i)
-			n, _ := r.Nebula()
-			for _, say := range longest {
-				r.fits(n.Name, r.p.Nebula(n, r.Credit(), say))
-			}
-		}
-	})
-}
-
 // FR-006, FR-027, FR-045 and FR-066: the lists and the pads.
 func TestTheListsFit(t *testing.T) {
 	over(t, func(r rig) {
@@ -298,7 +271,7 @@ func TestTheListsFit(t *testing.T) {
 		rows, keeps := r.Bookmarks()
 		r.fits("bookmarks", r.p.Bookmarks(rows, keeps, application.NoteNotKept, 0))
 		for _, typed := range []string{"", "k", "ogle", "zzzzzzzzzzzzzzzzzzzzzz"} {
-			for _, s := range []application.Subject{application.Exoplanets, application.Nebulae, application.Nearby} {
+			for _, s := range []application.Subject{application.Exoplanets, application.Nebulae, application.Galaxies, application.Nearby} {
 				r.Show(s)
 				found := r.Find(typed)
 				for page := range min(3, 1+len(found.Rows)) {

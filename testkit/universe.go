@@ -14,7 +14,8 @@ import (
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
-	"inkcosmos/internal/domain/nebulae"
+	"inkcosmos/internal/domain/galaxies"
+	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/stars"
@@ -110,16 +111,71 @@ const (
 )
 
 // Clouds are the made-up nebulae: more than a page of the gallery holds.
-func Clouds() []nebulae.Nebula {
+func Clouds() []gallery.Photograph {
 	const more = 14
-	made := func(name string, kind nebulae.Kind) nebulae.Nebula {
-		return nebulae.Nebula{Key: name, Name: name, Kind: kind, In: "Orion", Passage: text(name), Maker: "Somebody", Licence: "CC BY 4.0"}
-	}
-	all := []nebulae.Nebula{made(Kettle, nebulae.Dark), made("Teapot Nebula", nebulae.Planetary), made(Lantern, nebulae.Dark)}
+	all := []gallery.Photograph{pictured(Kettle, "Dark nebula"), pictured("Teapot Nebula", "Planetary nebula"), pictured(Lantern, "Dark nebula")}
 	for i := range more {
-		all = append(all, made(fmt.Sprintf("Cloud %d", i+1), nebulae.Glowing))
+		all = append(all, pictured(fmt.Sprintf("Cloud %d", i+1), "Glowing cloud"))
 	}
 	return all
+}
+
+func pictured(name, kind string) gallery.Photograph {
+	return gallery.Photograph{Key: name, Name: name, Kind: kind, In: "Orion", Passage: text(name), Maker: "Somebody", Licence: "CC BY 4.0"}
+}
+
+// The made-up galaxies that tests look at by name: Whorl is the first of all and
+// of the spirals, Hoop the one ring; Beacon is the first quasar and Pit the first
+// great black hole.
+const (
+	Whorl  = "Whorl Galaxy"
+	Hoop   = "Hoop Galaxy"
+	Beacon = "Beacon"
+	Pit    = "Pit"
+)
+
+// Spirals are the made-up galaxies: more than a page of the gallery holds.
+func Spirals() []gallery.Photograph {
+	const more = 14
+	all := []gallery.Photograph{pictured(Whorl, "Spiral galaxy"), pictured(Hoop, "Ring galaxy")}
+	for i := range more {
+		all = append(all, pictured(fmt.Sprintf("Swirl %d", i+1), "Spiral galaxy"))
+	}
+	return all
+}
+
+// Middles are the made-up quasars and black holes.
+func Middles() []gallery.Photograph {
+	const quasar, hole = "Quasar", "Supermassive black hole"
+	return []gallery.Photograph{pictured(Beacon, quasar), pictured("Second Beacon", quasar), pictured(Pit, hole), pictured("Second Pit", hole)}
+}
+
+// Surveyed is the made-up survey: rows of galaxies across each strip, with bright
+// red ones and quasars in the further one alone.
+func Surveyed() galaxies.Survey {
+	const across, out, nearest, further = 40, 10, 0.02, 0.15
+	s := galaxies.Survey{Measured: 12345, Strips: make([][]galaxies.Dot, len(galaxies.Strips)), Thanks: "With thanks to those who measured them."}
+	for i := range s.Strips {
+		for a := range across {
+			for o := range out {
+				dot := galaxies.Dot{Turn: galaxies.Half * (2*float64(a)/across - 1), Redshift: nearest * float64(o+1)}
+				if i > 0 {
+					dot.Redshift, dot.Sort = further*float64(o+1), galaxies.Sort(o%int(galaxies.Sorts))
+				}
+				s.Strips[i] = append(s.Strips[i], dot)
+			}
+		}
+	}
+	return s
+}
+
+// atlas is a gallery of photographs that are all of its sorts.
+func atlas(sorts []gallery.Sort, all []gallery.Photograph) *gallery.Atlas {
+	a, err := gallery.New(sorts, all)
+	if err != nil {
+		panic(err)
+	}
+	return a
 }
 
 // Picture is a made-up picture for any key.
@@ -137,7 +193,10 @@ func text(of string) passage.Passage {
 // Sources are the made-up universe. Its model is the real one, which holds no
 // one's data.
 func Sources() application.Sources {
-	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds()), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows())}
+	s := application.Sources{
+		Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Nebulae: atlas(gallery.Nebulae, Clouds()), Galaxies: atlas(gallery.Galaxies, Spirals()),
+		Centres: atlas(gallery.Centres, Middles()), Survey: Surveyed(), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows()),
+	}
 	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
 	for _, e := range s.Model.Events() {
@@ -154,6 +213,10 @@ func Sources() application.Sources {
 	s.Book.Lives = map[string]passage.Passage{}
 	for _, key := range application.ToldLives {
 		s.Book.Lives[key] = text(key)
+	}
+	s.Book.Galaxies = map[string]passage.Passage{}
+	for _, key := range application.ToldGalaxies {
+		s.Book.Galaxies[key] = text(key)
 	}
 	s.Book.Stars = map[string]passage.Passage{Frost: text(Frost)}
 	return s

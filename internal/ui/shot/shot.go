@@ -53,7 +53,7 @@ func typed(p application.Pad, digits string) application.Pad {
 	return p
 }
 
-// Draw draws the screens over from with the nebulae's pictures.
+// Draw draws the screens over from with the photographs.
 func Draw(from application.Sources, about screens.About, pictures paint.Pictures) ([]Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
@@ -122,17 +122,17 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.BySize(false)
 		planet("exoplanets-small")
 
-		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p)) {
+		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p), galaxies(d, p)) {
 			add(s.Name, s.Image)
 		}
 
 		d.Show(application.Nebulae)
-		add("nebulae", p.Nebulae(d.Nebulae(), d.Credit()).Frame)
-		if i, ok := d.Atlas.Named(horse); ok {
+		add("nebulae", p.Gallery(d.Gallery(), d.Credit()).Frame)
+		if i, ok := d.Nebulae.Named(horse); ok {
 			d.Look(i)
 			d.Keep()
-			n, _ := d.Nebula()
-			add("nebula", p.Nebula(n, d.Credit(), "").Frame)
+			n, _ := d.Photograph()
+			add("nebula", p.Photograph(n, d.Credit(), "").Frame)
 			add("nebula-filled", p.Filled(n).Frame)
 		}
 		add("find-nebula", p.Find(d.Find(pattern), 0).Frame)

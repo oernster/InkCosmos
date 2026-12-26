@@ -116,8 +116,9 @@ type Geometry struct {
 	Pair       Pair
 	Exoplanets Exoplanets
 	Card       Card
-	Nebulae    Nebulae
-	Nebula     Nebula
+	Nebulae    Gallery
+	Photograph Photograph
+	Galaxies   Galaxies
 	Kinds      Kinds
 	Lives      Lives
 	Nearby     Nearby
@@ -206,12 +207,13 @@ func landscape() Geometry {
 	}
 	g.Exoplanets.List.TitleY = 200
 	g.Card = Card{Drawing: rect(40, 150, 1290, 1060), NoteY: 1264, Column: side, Back: rect(side.X, 1284, side.Room, 100), RowStep: 78}
-	g.Nebula = wideNebula(side)
+	g.Photograph = widePhotograph(side)
 	g.Kinds = wideKinds(side, g.NavRule-kindsFoot)
 	g.Lives = wideLives(side)
 	g.Nearby = wideNearby(side)
 	g.Future = wideFuture(side)
 	g.wideEclipses(side)
+	g.wideGalaxies(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -238,12 +240,13 @@ func portrait() Geometry {
 		List: at(1226, 0), HintStep: 40, RowsTop: 1286, RowH: 96, Count: 5,
 	}
 	g.Card = Card{Drawing: rect(60, 150, 1500, 700), NoteY: 896, Column: at(1000, 1072), Back: rect(side.X, 1810, side.Room, 96), RowStep: 72}
-	g.Nebula = tallNebula(side)
+	g.Photograph = tallPhotograph(side)
 	g.Kinds = tallKinds(side, g.NavRule-kindsFoot)
 	g.Lives = tallLives(side)
 	g.Nearby = tallNearby(side)
 	g.Future = tallFuture(side)
 	g.tallEclipses(side)
+	g.tallGalaxies(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }

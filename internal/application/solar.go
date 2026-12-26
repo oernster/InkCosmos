@@ -125,9 +125,14 @@ func (d *Desk) ToYear(along float64) {
 	d.page.Solar.Date = d.page.Solar.Date.In(planets.YearAlong(along))
 }
 
-// View chooses the view offered in place i (FR-042). Charon goes round in days,
-// so the date moves by the day there and by the month again elsewhere.
+// View chooses the view offered in place i (FR-042), else the page of the
+// galaxies. Charon goes round in days, so the date moves by the day there and by
+// the month again elsewhere.
 func (d *Desk) View(i int) {
+	if d.page.Subject == Galaxies {
+		d.viewGalaxies(GalaxiesView(i))
+		return
+	}
 	s, to := &d.page.Solar, planets.AllViews[i]
 	if to != s.View {
 		switch planets.Pair {

@@ -120,7 +120,8 @@ The sources, measured on a computer on 2026-12-25:
 | Exoplanets | 6,488 planets of 4,877 stars, found from 1992 to 2026. 50 have no size, 31 no mass, 358 no period and 28 no distance; 59 are marked as disputed |
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
 | Nearby stars | 3,071 within 25 pc, 323 within 10 pc; 1,328 of the 3,071 have a speed towards or away from the Sun |
-| Galaxies | DESI's list of bright nearby galaxies is 463 MB as published; its brightest part is 35 MB |
+| Maps of the galaxies | DESI measured 2,140,653 bright galaxies, red galaxies and quasars. A strip 1.5 degrees thick holds 40,106 of them within 3 billion light years; one 0.4 degrees thick holds 35,278 within 18 billion. Both take 0.21 MB |
+| Galaxies | 173 with a picture that may be passed on, with 4 of quasars and black holes; whole and small copies take 54 MB |
 | Nebulae | 172 with a picture that may be passed on; whole and small copies take 60 MB |
 | Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.1 MB |
 
@@ -764,7 +765,10 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
   named stages start.
 - **Exoplanets:** the archive's composite table, one row for each planet, with its
   errors and missing values kept as they are.
-- **Nebulae:** a photograph at most 1,280 pixels wide and a smaller one for the
+- **Maps of the galaxies:** the galaxies and quasars of DESI Data Release 1 in two strips
+  102 degrees long from the sky's equator north, each with its direction, redshift and
+  sort.
+- **Nebulae and galaxies:** a photograph at most 1,280 pixels wide and a smaller one for the
   gallery, with its words, maker and licence.
 - **Eclipses:** the 909 from 1901 to 2100, 452 of the Sun and 457 of the Moon, each with
   its time, kind, size, how long it lasts and the parts of the world that see it.
@@ -793,7 +797,7 @@ sets out:
 | NASA eclipse tables | May be reproduced with the acknowledgement they give |
 | GeoNames | CC BY 4.0 |
 | Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
-| Nebulae's photographs | Each its own, all allowing commercial use and changes; SOURCES.md lists them |
+| Photographs of nebulae and galaxies | Each its own, all allowing commercial use and changes; SOURCES.md lists them |
 
 InkCosmos is not connected with any of them and uses no emblem of theirs. Tests use
 made-up planets, stars and text.
@@ -888,12 +892,18 @@ they are built.
 | FR-103 | `domain/stars`: `TestAStarMoves`; `application`: `TestTheStarsMove`; `infrastructure/sources`: `TestAStarsMotion`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
 | FR-104 | `application`: `TestTheNearbyStars`; the golden images |
 | FR-105 | `domain/stars`: `TestTheNeighbours`; `application`: `TestFindingAStar`; `infrastructure/sources`: `TestStarNames`; `infrastructure/packed`: `TestTheNeighbourhoodBuiltIn` |
-| FR-110 | `domain/nebulae`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestTheNebulaeBuiltIn`; the golden images |
+| FR-110 | `domain/gallery`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestThePhotographsBuiltIn`; the golden images |
 | FR-111 | `application`: `TestANebula`; `ui/app`: `TestTheNebulae`; the golden images |
-| FR-112 | `infrastructure/packed`: `TestTheNebulaeBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |
+| FR-112 | `infrastructure/packed`: `TestThePhotographsBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |
 | FR-113 | `application`: `TestFindingANebula`; `ui/app`: `TestTheNebulae` |
 | FR-114 | `ui/paint`: `TestAPhotographThatCannotBeRead` |
-| FR-115 | `infrastructure/sources`: `TestMakingANebula`, `TestNebulaeThatAreNotMade` |
+| FR-115 | `infrastructure/sources`: `TestMakingANebula`, `TestPhotographsThatAreNotMade` |
+| FR-120, FR-122 | `domain/galaxies`: `TestWhereADotIs`; `application`: `TestTheMapOfTheGalaxies`; `infrastructure/sources`: `TestReadingTheSurvey`, `TestWhatIsInEachStrip`; `infrastructure/packed`: `TestTheSurveyBuiltIn`; the golden images |
+| FR-121 | `domain/cosmos`: `TestDistanceByRedshift`; `application`: `TestATapOnTheMapOfTheGalaxies`; `ui/layout`: `TestATapOnTheGalaxies`; `ui/app`: `TestTheGalaxies` |
+| FR-123 | `application`: `TestTheGalaxiesGallery`; `infrastructure/packed`: `TestThePhotographsBuiltIn`; the golden images |
+| FR-124 | `application`: `TestTheGalaxiesGallery`; `infrastructure/packed`: `TestThePhotographsBuiltIn`; `ui/app`: `TestTheGalaxies`; `tests/fit`: `TestTheGalaxiesFit`; the golden images |
+| FR-125 | `application`: `TestAQuasar`; `ui/app`: `TestTheGalaxies`; the golden images |
+| FR-126 | `domain/galaxies`: `TestHowLargeTheGiantsAre`; `application`: `TestTheGreatBlackHoles`; `ui/app`: `TestTheGalaxies`; the golden images |
 | FR-130 | `domain/stars`: `TestWhereAStarStands`; `application`: `TestTheChartOfTheKinds`; `infrastructure/packed`: `TestTheStarsBuiltIn`; the golden images |
 | FR-131 | `domain/stars`: `TestTheClasses`; `application`: `TestAClass`; the golden images |
 | FR-132, FR-133 | `application`: `TestAGroupAndItsKinds`; `ui/app`: `TestTheKindsOfStar`; `infrastructure/packed`: `TestTheGuideBuiltIn`; the golden images |

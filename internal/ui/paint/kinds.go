@@ -91,7 +91,7 @@ func (p *Painter) Group(of application.GroupPage, credit string) Drawn {
 // shown draws a cell's photograph, else its drawing, in from the edges.
 func (s *sheet) shown(at layout.Tile, cell application.KindCell, in int) {
 	if cell.Picture != "" {
-		s.photographs(s.p.small, []string{cell.Picture}, []image.Rectangle{at.Art})
+		s.photographs(s.p.small, []string{cell.Picture}, []image.Rectangle{at.Art}, true)
 		return
 	}
 	s.figure(cell.Key, at.Art.Inset(in), false)
@@ -115,7 +115,7 @@ func (p *Painter) Kind(of application.KindPage, credit, says string) Drawn {
 		words = at.Lit
 		s.sky(at.Chart, of.Dots, of.Lit)
 	case of.Picture != "":
-		s.photographs(p.whole, []string{of.Picture}, []image.Rectangle{at.Box})
+		s.photographs(p.whole, []string{of.Picture}, []image.Rectangle{at.Box}, true)
 		s.label(of.Note, at.Box.Min.X, at.NoteY, at.Box.Dx(), layout.CreditPx, canvas.Sans, canvas.Start)
 		s.Block(of.Credit, image.Pt(at.Box.Min.X, at.NoteY+noteStep), at.Box.Dx(), noteStep, creditLines, layout.LeastPx, canvas.Sans)
 	default:

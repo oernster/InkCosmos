@@ -2,6 +2,7 @@ package layout
 
 import (
 	"image"
+	"math"
 	"testing"
 
 	"remarkablepro-common/domain/surface"
@@ -9,6 +10,7 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
+	"inkcosmos/internal/domain/galaxies"
 )
 
 var both = []Geometry{Landscape, Portrait}
@@ -33,6 +35,23 @@ func boxes(board []keys.Key) (out []image.Rectangle) {
 		out = append(out, k.Box)
 	}
 	return out
+}
+
+// cells are the places of pictures, each with its parts in it.
+func cells(t *testing.T, all []PictureCell) (out []image.Rectangle) {
+	t.Helper()
+	for _, c := range all {
+		out = append(out, c.Box)
+		if !c.Picture.In(c.Box) || !c.Name.In(c.Box) {
+			t.Error("a picture's parts leave its place")
+		}
+	}
+	return out
+}
+
+func photographs(t *testing.T, g Gallery) []image.Rectangle {
+	t.Helper()
+	return join(cells(t, g.Cells), g.Kinds, g.Arrows[:])
 }
 
 func join(all ...[]image.Rectangle) (out []image.Rectangle) {
@@ -74,15 +93,14 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		}
 		apart(t, name+" exoplanets", page, append(arrows, rows...)...)
 		apart(t, name+" card", page, g.Icon, g.Card.Drawing, g.Card.Back)
-		gallery := []image.Rectangle{g.Icon, g.Nebulae.Arrows[0], g.Nebulae.Arrows[1]}
-		for _, c := range g.Nebulae.Cells {
-			gallery = append(gallery, c.Box)
-			if !c.Picture.In(c.Box) || !c.Name.In(c.Box) {
-				t.Errorf("%s: a picture's parts leave its place", name)
-			}
+		sky := g.Galaxies
+		apart(t, name+" nebulae", page, append(photographs(t, g.Nebulae), g.Icon)...)
+		apart(t, name+" galaxies", page, join(photographs(t, sky.Gallery), sky.Views, []image.Rectangle{g.Icon})...)
+		apart(t, name+" photograph", page, g.Icon, g.Photograph.Picture, g.Photograph.Arrows[0], g.Photograph.Arrows[1])
+		apart(t, name+" map of galaxies", page, join(sky.Views, sky.Map.Reaches, []image.Rectangle{g.Icon, sky.Map.Map, sky.Map.Read})...)
+		for _, c := range []Centre{sky.Quasar, sky.Holes} {
+			apart(t, name+" centre of a galaxy", page, join(sky.Views, cells(t, c.Pictures), []image.Rectangle{g.Icon, c.Box, c.Read})...)
 		}
-		apart(t, name+" nebulae", page, append(gallery, g.Nebulae.Kinds...)...)
-		apart(t, name+" nebula", page, g.Icon, g.Nebula.Picture, g.Nebula.Arrows[0], g.Nebula.Arrows[1])
 		for of, l := range map[string]Life{"one life": g.Lives.One, "two lives": g.Lives.Two} {
 			parts := append([]image.Rectangle{l.Chart, l.LifeAges(), l.Box, l.Button}, l.Masses...)
 			apart(t, name+" "+of, page, append(arrows, parts...)...)
@@ -137,6 +155,24 @@ func TestATapOnTheNearbyStars(t *testing.T) {
 	}
 }
 
+// FR-121: a tap on the map of the galaxies is told by where things are drawn.
+func TestATapOnTheGalaxies(t *testing.T) {
+	t.Parallel()
+	const turn, part, near = -0.4, 0.6, 0.002
+	for _, g := range both {
+		m := g.Galaxies.Map
+		x, y := m.At(turn, part)
+		if gotTurn, gotPart := m.Tapped(image.Pt(int(x), int(y))); math.Abs(gotTurn-turn) > near || math.Abs(gotPart-part) > near {
+			t.Errorf("%s: the tap is at %v, %v", g.Layout, gotTurn, gotPart)
+		}
+		for _, end := range []float64{-galaxies.Half, 0, galaxies.Half} {
+			if x, y := m.At(end, 1); !image.Pt(int(x), int(y)).In(m.Map) {
+				t.Errorf("%s: the map ends at %v, %v", g.Layout, x, y)
+			}
+		}
+	}
+}
+
 // Every key of a board enters or does something of its own; the middle of each
 // answers it.
 func TestEveryKeyAnswers(t *testing.T) {
@@ -163,7 +199,7 @@ func TestEveryKeyAnswers(t *testing.T) {
 func TestTheSizesOfTheWords(t *testing.T) {
 	t.Parallel()
 	const read, least = 52, 30
-	if min(ReadPx, NamePx, TitlePx) < read || min(BigPx, LabelPx, AxisPx, CreditPx, LeastPx, Landscape.CreditPx, Portrait.CreditPx, Landscape.Nebula.WordsPx, Portrait.Nebula.WordsPx) < least {
+	if min(ReadPx, NamePx, TitlePx) < read || min(BigPx, LabelPx, AxisPx, CreditPx, LeastPx, Landscape.CreditPx, Portrait.CreditPx, Landscape.Photograph.WordsPx, Portrait.Photograph.WordsPx) < least {
 		t.Error("some words are too small")
 	}
 }

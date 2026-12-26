@@ -35,9 +35,12 @@ type Painter interface {
 	Solar(of application.SolarPage, credit, says string) paint.Drawn
 	Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn
 	Card(c application.Card, credit string) paint.Drawn
-	Nebulae(of application.NebulaePage, credit string) paint.Drawn
-	Nebula(n application.NebulaPage, credit, says string) paint.Drawn
-	Filled(n application.NebulaPage) paint.Drawn
+	Gallery(of application.GalleryPage, credit string) paint.Drawn
+	Photograph(n application.PhotographPage, credit, says string) paint.Drawn
+	Filled(n application.PhotographPage) paint.Drawn
+	GalaxyMap(of application.MapPage, credit, says string) paint.Drawn
+	Quasar(of application.QuasarPage, credit, says string) paint.Drawn
+	Holes(of application.HolesPage, credit, says string) paint.Drawn
 	Kinds(of application.KindsPage, credit string) paint.Drawn
 	Class(of application.ClassPage, credit, says string) paint.Drawn
 	Group(of application.GroupPage, credit string) paint.Drawn
@@ -100,7 +103,7 @@ const (
 	onFilter
 	onPad
 	onArticle
-	onPicture // a nebula's, filling the screen
+	onPicture // a photograph, filling the screen
 	onTouched // the stars a tap was on
 )
 
@@ -221,15 +224,8 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			return p.Card(c, credit)
 		}
 		return p.Exoplanets(desk.Exoplanets(), credit)
-	case application.Nebulae:
-		n, ok := desk.Nebula()
-		switch {
-		case !ok:
-			return p.Nebulae(desk.Nebulae(), credit)
-		case v.kind == onPicture:
-			return p.Filled(n)
-		}
-		return p.Nebula(n, credit, a.fetcher.Says(desk.Article()))
+	case application.Nebulae, application.Galaxies:
+		return a.photographs(p, credit)
 	case application.Kinds:
 		return a.kinds(p, credit)
 	case application.Lives:
@@ -245,6 +241,28 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Eclipses(desk.Eclipses(), credit)
 	}
 	return p.Front()
+}
+
+// photographs is the page of the nebulae or of the galaxies that is showing.
+func (a *App) photographs(p Painter, credit string) paint.Drawn {
+	desk, says := a.d.Desk, a.fetcher.Says(a.d.Desk.Article())
+	if n, ok := desk.Photograph(); ok {
+		if a.view.kind == onPicture {
+			return p.Filled(n)
+		}
+		return p.Photograph(n, credit, says)
+	}
+	if desk.Subject() == application.Galaxies {
+		switch desk.GalaxiesView() {
+		case application.GalaxyMap:
+			return p.GalaxyMap(desk.GalaxyMap(), credit, says)
+		case application.QuasarParts:
+			return p.Quasar(desk.Quasar(), credit, says)
+		case application.GreatHoles:
+			return p.Holes(desk.Holes(), credit, says)
+		}
+	}
+	return p.Gallery(desk.Gallery(), credit)
 }
 
 // kinds is the page of the kinds of star that is showing.

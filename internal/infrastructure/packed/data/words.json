@@ -3692,5 +3692,23 @@
     "As the lifetime of a black hole is proportional to the cube of its mass, more massive black holes take longer to decay."
    ]
   }
+ },
+ "Galaxies": {
+  "quasar": {
+   "Article": "Quasar",
+   "Revision": 1393233717,
+   "Sentences": [
+    "Gas in the disc falling towards the black hole heats up and releases energy in the form of electromagnetic radiation.",
+    "The radiant energy of quasars is enormous; the most powerful quasars have luminosities thousands of times greater than that of a galaxy such as the Milky Way."
+   ]
+  },
+  "black hole": {
+   "Article": "Supermassive black hole",
+   "Revision": 1393156379,
+   "Sentences": [
+    "Black holes are a class of astronomical objects that have undergone gravitational collapse, leaving behind spheroidal regions of space that nothing, not even light, can escape.",
+    "Observational evidence indicates that almost every large galaxy has a supermassive black hole at its center."
+   ]
+  }
  }
 }

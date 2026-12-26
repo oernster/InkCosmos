@@ -170,7 +170,7 @@ func TestTheStoryOfAStar(t *testing.T) {
 		shows func(desk) string
 		want  string
 	}{
-		{"See this nebula", Nebulae, func(d desk) string { n, _ := d.Nebula(); return n.Name }, testkit.Kettle},
+		{"See this nebula", Nebulae, func(d desk) string { n, _ := d.Photograph(); return n.Name }, testkit.Kettle},
 		{"", Kinds, func(d desk) string { return d.StoryShown().Name }, "Protostar"},
 		{"See it as a kind of star", Kinds, func(d desk) string { return d.ClassShown().Name }, "G stars"},
 		{"See it as a kind of star", Kinds, func(d desk) string { return d.KindShown().Name }, "Red giant"},

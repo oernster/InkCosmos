@@ -95,7 +95,7 @@ func (s *sheet) pair(of application.SolarPage) int {
 // views draws the buttons that choose the view on a map (FR-042).
 func (s *sheet) views(m image.Rectangle, of []application.Choice) {
 	for i, v := range of {
-		s.choice(layout.MapButton(m, i), v, View, i)
+		s.pressed(layout.MapButton(m, i), v, layout.ChoicePx, View, i)
 	}
 }
 

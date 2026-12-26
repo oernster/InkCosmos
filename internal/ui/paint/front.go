@@ -67,7 +67,9 @@ func (s *sheet) art(of application.Subject, r image.Rectangle) {
 	case application.Eclipses:
 		s.covering(x, y, reach)
 	case application.Nebulae:
-		s.photographs(s.p.whole, []string{FrontPicture}, []image.Rectangle{r})
+		s.photographs(s.p.whole, []string{FrontPicture}, []image.Rectangle{r}, true)
+	case application.Galaxies:
+		s.photographs(s.p.whole, []string{GalaxiesPicture}, []image.Rectangle{r}, true)
 	}
 }
 

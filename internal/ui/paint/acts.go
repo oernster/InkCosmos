@@ -24,7 +24,7 @@ const (
 	From                    // the list's first row
 	Look                    // the thing's place in its catalogue
 	ToList                  // from a planet to its year
-	Sort                    // the kind of nebula, 0 for all
+	Sort                    // the kind of photograph, 0 for all
 	Fill                    // the screen with the picture
 	Pick                    // the answer; the question is over it in the hundreds
 	Apply                   // the filter's answers
@@ -41,7 +41,7 @@ const (
 	Follow                  // to where the stage is told further
 	Age                     // the place along a star's ages
 	Reach                   // the distance's place among those offered
-	Touch                   // the map of the nearby stars, where it is tapped
+	Touch                   // the map of the nearby stars or of the galaxies, where it is tapped
 	Eclipsed                // 0 for all eclipses, else one more than the body
 	Weigh                   // the star and whether less or more: Weighed tells
 )

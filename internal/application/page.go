@@ -16,11 +16,12 @@ const (
 	Nearby
 	Future
 	Eclipses
+	Galaxies
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Nearby, Kinds, Lives, Nebulae, Future, Eclipses}
+var Subjects = []Subject{History, Solar, Exoplanets, Nearby, Kinds, Lives, Nebulae, Galaxies, Future, Eclipses}
 
 // Page is what is showing with where every subject was left since the atlas
 // opened. A bookmark is one with its own subject's place alone.
@@ -29,12 +30,13 @@ type Page struct {
 	History    HistoryAt
 	Solar      SolarAt
 	Exoplanets ExoplanetsAt
-	Nebulae    NebulaeAt
+	Nebulae    GalleryAt
 	Kinds      KindsAt
 	Lives      LivesAt
 	Nearby     NearbyAt
 	Future     FutureAt
 	Eclipses   EclipsesAt
+	Galaxies   GalaxiesAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -60,6 +62,8 @@ func (p Page) alone() Page {
 		one.Future = p.Future
 	case Eclipses:
 		one.Eclipses = p.Eclipses
+	case Galaxies:
+		one.Galaxies = p.Galaxies.alone()
 	}
 	return one
 }
@@ -68,9 +72,10 @@ func (p Page) alone() Page {
 // the first time.
 func (d *Desk) usable(p Page) Page {
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
-	p.Nebulae, p.Kinds = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds)
+	p.Nebulae, p.Kinds = usableGallery(p.Nebulae, d.Sources.Nebulae), d.usableKinds(p.Kinds)
 	p.Lives, p.Nearby = d.usableLives(p.Lives), d.usableNearby(p.Nearby)
 	p.Future, p.Eclipses = d.usableFuture(p.Future), d.usableEclipses(p.Eclipses)
+	p.Galaxies = d.usableGalaxies(p.Galaxies)
 	return p
 }
 
@@ -97,5 +102,7 @@ func (d *Desk) Return(i int) {
 		d.page.Future = m.Future
 	case Eclipses:
 		d.page.Eclipses = m.Eclipses
+	case Galaxies:
+		d.page.Galaxies = d.usableGalaxies(m.Galaxies)
 	}
 }

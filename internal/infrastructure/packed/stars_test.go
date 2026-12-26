@@ -53,7 +53,7 @@ func TestTheGuideBuiltIn(t *testing.T) {
 	count := 0
 	keys := map[string]bool{}
 	pictured := func(name, key string) {
-		if key != "" && d.Atlas.Keyed(key) < 0 {
+		if key != "" && d.Nebulae.Keyed(key) < 0 {
 			t.Errorf("%s: no picture %s", name, key)
 		}
 	}

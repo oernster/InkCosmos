@@ -61,7 +61,7 @@ func (g *Geometry) frontRows(n int) (out []int) {
 		return out
 	}
 	for i := range tall {
-		out = append(out, n*(i+1)/tall-n*i/tall)
+		out = append(out, (n+i)/tall)
 	}
 	return out
 }

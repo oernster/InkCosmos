@@ -76,12 +76,12 @@ every control, each screen turned and then tapped, a restart, an article fetched
 kept, late or refused, a nebula filling the screen, faults in drawing and beside the loop. It counts the
 requests: none before an article is asked for.
 
-`tests/fit` draws every event, every planet, every nebula, every kind of star, every stage of all 85 lives, every nearby star with an article, everything in the far future, every year of the
+`tests/fit` draws every event, every planet, every nebula, every galaxy with its maps, the quasar and the black holes, every kind of star, every stage of all 85 lives, every nearby star with an article, everything in the far future, every year of the
 catalogue, the 40 planets with the longest words and of each kind of eclipse those with the
 most to say, in both layouts: nothing may be cut. The font
 must hold every letter.
 
-`cmd/screenshot` compares 47 screens in both layouts with their golden images,
+`cmd/screenshot` compares 53 screens in both layouts with their golden images,
 a plain stand-in in the photographs' places.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests

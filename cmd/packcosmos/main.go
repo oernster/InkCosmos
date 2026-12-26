@@ -12,10 +12,14 @@
 //	go run ./cmd/packcosmos -newer
 //
 // It checks every sentence of words.json against its article's revision and
-// makes the nebulae of nebulae\list.json with their pictures and SOURCES.md. To
-// make the nebulae alone:
+// makes the photographs that nebulae\list.json, galaxies\list.json and
+// galaxies\centres.json list with SOURCES.md. To make those alone:
 //
-//	go run ./cmd/packcosmos -nebulae
+//	go run ./cmd/packcosmos -pictures
+//
+// or the map of the galaxies:
+//
+//	go run ./cmd/packcosmos -galaxies
 //
 // or the planets' positions:
 //
@@ -43,7 +47,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"image"
 	"log"
 	"net/http"
 	"os"
@@ -56,7 +59,6 @@ import (
 	"remarkablepro-common/infrastructure/picture"
 	"remarkablepro-common/infrastructure/pinned"
 	"remarkablepro-common/infrastructure/wikipedia"
-	"remarkablepro-common/ui/canvas"
 
 	"inkcosmos"
 	"inkcosmos/internal/infrastructure/packed"
@@ -66,8 +68,7 @@ import (
 const (
 	target = "internal/infrastructure/packed/data"
 	kept   = "build/sources"
-	// list names the nebulae; credits is written with them.
-	list    = "nebulae/list.json"
+	// credits is written with the photographs.
 	credits = "SOURCES.md"
 	// patience is how long everything may take.
 	patience = 20 * time.Minute
@@ -77,7 +78,8 @@ const (
 
 // The sources: JPL's planetary ephemeris DE440 in its short form, the NASA
 // Exoplanet Archive's composite table, the HYG star database and METISSE's sample
-// tracks of stars. NASA's tables of eclipses are in eclipses.go.
+// tracks of stars. NASA's tables of eclipses are in eclipses.go and
+// DESI's of galaxies in galaxies.go.
 var (
 	ephemeris = pinned.Source{Name: "de440s.bsp", Address: "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
 		Sum: "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"}
@@ -95,7 +97,8 @@ var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience
 func main() {
 	from := flag.String("from", "", "the folder holding the sources; they are downloaded when none is named")
 	newer := flag.Bool("newer", false, "take the exoplanet table whatever its SHA-256 and tell that")
-	only := flag.Bool("nebulae", false, "make the nebulae alone")
+	only := flag.Bool("pictures", false, "make the photographs alone")
+	far := flag.Bool("galaxies", false, "make the map of the galaxies alone")
 	places := flag.Bool("positions", false, "make the planets' positions alone")
 	suns := flag.Bool("stars", false, "make the stars alone")
 	aging := flag.Bool("lives", false, "make the lives of stars alone")
@@ -116,7 +119,9 @@ func main() {
 	case *tell != "":
 		err = wikipedia.Tell(ctx, os.Stdout, sources.Pinned{Articles: wiki, Revision: *revision}, *tell)
 	case *only:
-		err = nebulae(ctx, wiki, pictures)
+		err = photographs(ctx, wiki, pictures)
+	case *far:
+		err = survey(ctx, *from)
 	case *places:
 		err = ephemerides(ctx, *from)
 	case *suns:
@@ -154,7 +159,10 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 	if err := lives(ctx, from); err != nil {
 		return err
 	}
-	return nebulae(ctx, wiki, pictures)
+	if err := survey(ctx, from); err != nil {
+		return err
+	}
+	return photographs(ctx, wiki, pictures)
 }
 
 // checked is a source's file, which must be the version named.
@@ -255,37 +263,6 @@ func exoplanets(ctx context.Context, from string, newer bool) error {
 	return write(packed.ExoplanetsFile, raw)
 }
 
-// nebulae makes the nebulae listed with their pictures and credits (FR-011,
-// FR-115).
-func nebulae(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Images) error {
-	raw, err := os.ReadFile(list)
-	if err != nil {
-		return err
-	}
-	entries, err := sources.ReadList(raw)
-	if err != nil {
-		return fmt.Errorf("%s: %w", list, err)
-	}
-	filled := func(img image.Image, room image.Point) image.Image { return canvas.Fit(img, room) }
-	made, files, err := sources.Nebulae{
-		Articles: wiki,
-		Whole:    freepicture.Maker{Images: pictures, Room: sources.WholeRoom, Within: sources.AtMost(canvas.Whole), Quality: sources.NebulaQuality},
-		Small:    freepicture.Maker{Images: pictures, Room: sources.SmallRoom, Within: filled, Quality: sources.NebulaQuality},
-	}.All(ctx, entries)
-	if err != nil {
-		return err
-	}
-	size := 0
-	for _, n := range made {
-		size += len(n.Whole) + len(n.Small)
-	}
-	fmt.Println(len(made), "nebulae,", size, "bytes of pictures")
-	if err := packed.WriteNebulae(target, made); err != nil {
-		return err
-	}
-	return os.WriteFile(credits, []byte(sources.Credits(made, files)), 0o644)
-}
-
 // words checks what is said against the articles it is from (FR-011).
 func words(ctx context.Context, wiki wikipedia.Source) error {
 	d, err := packed.Read(os.DirFS(target))
@@ -293,10 +270,10 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, kinds); err != nil {
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, d.Book.Stars, d.Book.Ahead, d.Book.Galaxies, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(kinds), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(d.Book.Stars)+len(d.Book.Ahead)+len(d.Book.Galaxies)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

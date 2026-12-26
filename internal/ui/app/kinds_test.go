@@ -80,5 +80,5 @@ func TestTheKindsOfStar(t *testing.T) {
 	r.does(paint.Tale, 0)
 	r.sees("life at Cloud")
 	r.does(paint.Follow, 0)
-	r.sees("nebula " + testkit.Kettle)
+	r.sees("photograph " + testkit.Kettle)
 }

@@ -41,14 +41,14 @@ var (
 	find       = control{"Find", glass, layout.NavFirst}
 )
 
-// controls are those of each subject from left to right; nebulaControls those
-// of one nebula, kindsControls of the pages under the chart of the kinds of star
+// controls are those of each subject from left to right; galleryControls those of
+// a gallery, kindsControls of the pages under the chart of the kinds of star
 // and kindControls of one kind.
 var controls = map[application.Subject][]control{
 	application.History:    {back, {"Time", clock, layout.NavFirst}, compared, bookmarked},
 	application.Solar:      {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
 	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
-	application.Nebulae:    {back, find, bookmarked},
+	application.Galaxies:   {back, bookmarked},
 	application.Nearby:     {back, find, bookmarked},
 	application.Kinds:      {back, bookmarked},
 	application.Lives:      {back, compared, bookmarked},
@@ -57,9 +57,9 @@ var controls = map[application.Subject][]control{
 }
 
 var (
-	nebulaControls = []control{back, {"All nebulae", framed, layout.NavAll}, bookmarked}
-	kindsControls  = []control{back, {"All kinds", framed, layout.NavAll}, bookmarked}
-	kindControls   = []control{back, {"This group", framed, layout.NavAll}, bookmarked}
+	galleryControls = []control{back, find, bookmarked}
+	kindsControls   = []control{back, {"All kinds", framed, layout.NavAll}, bookmarked}
+	kindControls    = []control{back, {"This group", framed, layout.NavAll}, bookmarked}
 	// eclipseControls are those of one eclipse.
 	eclipseControls = []control{back, {"All eclipses", framed, layout.NavAll}, bookmarked}
 )

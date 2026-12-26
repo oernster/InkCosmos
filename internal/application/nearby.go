@@ -229,7 +229,12 @@ func (d *Desk) tellStar(p *NearbyPage, at NearbyAt) {
 	p.Note = cmp.Or(d.absent(s, at), starsOverlap)
 }
 
-func lightYears(v float64) string { return of(figure(v, few), "light year") }
+func lightYears(v float64) string {
+	if v >= million {
+		return of(large(v, few), "light year")
+	}
+	return of(figure(v, few), "light year")
+}
 
 func magnitude(v float64) string {
 	const places = 2
@@ -257,8 +262,15 @@ func (d *Desk) moveNearby(n int) {
 	*at = d.usableNearby(*at)
 }
 
-// Reach shows the stars out to the distance in a place of those offered.
-func (d *Desk) Reach(i int) { d.page.Nearby.Far = i }
+// Reach shows the stars, else the galaxies, out to the distance in a place of
+// those offered.
+func (d *Desk) Reach(i int) {
+	if d.page.Subject == Galaxies {
+		d.reachGalaxies(i)
+		return
+	}
+	d.page.Nearby.Far = i
+}
 
 // Touched are the places in the catalogue of the stars on the map within near of
 // a point of it, all in parts of the map's reach, the nearest to it first

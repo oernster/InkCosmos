@@ -13,8 +13,9 @@ import (
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/galaxies"
+	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/lives"
-	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/stars"
@@ -57,13 +58,17 @@ type Store interface {
 }
 
 // Sources are what the pages show: the model, the planets' positions, the
-// catalogue, the nebulae, the stars with the guide to their kinds, the lives of
-// stars, the eclipses and the words.
+// catalogue, the photographs of nebulae, of galaxies and of what is at the centre
+// of galaxies, the survey of galaxies, the stars with the guide to their kinds,
+// the lives of stars, the eclipses and the words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
-	Atlas     *nebulae.Atlas
+	Nebulae   *gallery.Atlas
+	Galaxies  *gallery.Atlas
+	Centres   *gallery.Atlas
+	Survey    galaxies.Survey
 	Stars     *stars.Catalogue
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
@@ -88,6 +93,8 @@ type Desk struct {
 	scale  Scale
 	page   Page
 	marks  []Page
+	// sky is what each strip of galaxies has on its map, once it has been shown.
+	sky [][]MapDot
 	// running says that the Solar System's date is moving by itself.
 	running bool
 }
@@ -100,7 +107,7 @@ func Open(from Sources, ports Ports) *Desk {
 	if err != nil {
 		ports.Log.Printf("the bookmarks: %v", err)
 	}
-	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings()}
+	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings(), sky: make([][]MapDot, len(galaxies.Strips))}
 	d.charts, d.scale = d.drawCharts(), d.measureScale()
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
@@ -136,8 +143,8 @@ func (d *Desk) Move(n int) {
 		d.moveSolar(n)
 	case Exoplanets:
 		d.moveExoplanets(n)
-	case Nebulae:
-		d.moveNebulae(n)
+	case Nebulae, Galaxies:
+		d.moveGallery(n)
 	case Kinds:
 		d.moveKinds(n)
 	case Lives:
@@ -175,9 +182,12 @@ func (d *Desk) passage() passage.Passage {
 		return d.Book.Events[d.eventShown().Key]
 	case Solar:
 		return d.Book.Planets[d.page.Solar.about()]
-	case Nebulae:
-		if i, ok := d.Atlas.Named(d.page.Nebulae.Nebula); ok {
-			return d.Atlas.All[i].Passage
+	case Nebulae, Galaxies:
+		if p, ok := d.photograph(); ok {
+			return p.Passage
+		}
+		if d.page.Subject == Galaxies {
+			return d.galaxiesPassage()
 		}
 	case Kinds:
 		return d.kindsPassage()
@@ -193,13 +203,13 @@ func (d *Desk) passage() passage.Passage {
 	return passage.Passage{}
 }
 
-// Look opens the planet, the nebula, the star or the eclipse in a place of its
+// Look opens the planet, the photograph, the star or the eclipse in a place of its
 // catalogue, the kind of star in its group or what lies ahead in its place; Leave
 // goes back to the list.
 func (d *Desk) Look(i int) {
 	switch d.page.Subject {
-	case Nebulae:
-		d.lookNebula(i)
+	case Nebulae, Galaxies:
+		d.lookPhotograph(i)
 	case Kinds:
 		d.lookKind(i)
 	case Nearby:
@@ -215,8 +225,9 @@ func (d *Desk) Look(i int) {
 
 func (d *Desk) Leave() {
 	switch d.page.Subject {
-	case Nebulae:
-		d.page.Nebulae.Nebula = ""
+	case Nebulae, Galaxies:
+		at, _ := d.gallery()
+		at.Photograph = ""
 	case Kinds:
 		d.leaveKind()
 	case Eclipses:
@@ -229,8 +240,9 @@ func (d *Desk) Leave() {
 // From turns a list or the gallery to the page starting at a row.
 func (d *Desk) From(row int) {
 	switch d.page.Subject {
-	case Nebulae:
-		d.page.Nebulae.From = row
+	case Nebulae, Galaxies:
+		at, _ := d.gallery()
+		at.From = row
 	case Eclipses:
 		d.eclipsesFrom(row)
 	default:
@@ -247,13 +259,16 @@ type Search struct {
 }
 
 // Find searches the subject showing for a word starting with typed (FR-066,
-// FR-068, FR-105, FR-113).
+// FR-068, FR-105, FR-113, FR-123).
 func (d *Desk) Find(typed string) Search {
 	s, none := Search{Typed: typed}, ""
 	switch d.page.Subject {
 	case Nebulae:
 		s.Title, none = findNebula, "No nebula has a word starting with %s."
-		s.Rows = d.findNebulae(typed)
+		s.Rows = d.findPhotographs(typed)
+	case Galaxies:
+		s.Title, none = findGalaxy, "No galaxy has a word starting with %s."
+		s.Rows = d.findPhotographs(typed)
 	case Nearby:
 		s.Title, none = findStar, "No nearby star has a word starting with %s."
 		s.Rows = d.starRows(d.Stars.Find(typed))

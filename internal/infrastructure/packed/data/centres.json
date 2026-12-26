@@ -1,0 +1,59 @@
+[
+ {
+  "Key": "centres/3c-273",
+  "Name": "3C 273",
+  "Kind": "Quasar",
+  "In": "Virgo",
+  "Article": "3C 273",
+  "Revision": 1379679757,
+  "Sentences": [
+   "3C 273 is a quasar located at the center of a giant elliptical galaxy in the constellation of Virgo.",
+   "The derived distance to this object is 749 megaparsecs (2.4 billion light-years).",
+   "The mass of its central supermassive black hole is approximately 900 million times the mass of the Sun."
+  ],
+  "Maker": "Hubble ESA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "centres/einstein-cross",
+  "Name": "Einstein Cross",
+  "Kind": "Quasar",
+  "In": "Pegasus",
+  "Article": "Einstein Cross",
+  "Revision": 1390969480,
+  "Sentences": [
+   "Four images of the same distant quasar (plus one in the centre, too dim to see) appear in the middle of the foreground galaxy due to strong gravitational lensing.",
+   "The quasar's redshift indicates that it is located about 8 billion light years from Earth, while the lensing galaxy is at a distance of 400 million light years."
+  ],
+  "Maker": "NASA, ESA, and STScI",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "centres/sagittarius-a",
+  "Name": "Sagittarius A*",
+  "Kind": "Supermassive black hole",
+  "In": "Sagittarius",
+  "Article": "Sagittarius A*",
+  "Revision": 1386869430,
+  "Sentences": [
+   "In May 2022, astronomers released the first image of the accretion disk around the event horizon of Sagittarius A*, using the Event Horizon Telescope, a world-wide network of radio observatories.",
+   "The black hole itself is not seen; as light is incapable of escaping the immense gravitational force of a black hole, only nearby objects whose behavior is influenced by the black hole can be observed."
+  ],
+  "Maker": "EHT Collaboration",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "centres/m87",
+  "Name": "M87*",
+  "Kind": "Supermassive black hole",
+  "In": "Virgo",
+  "Article": "Messier 87",
+  "Revision": 1390892088,
+  "Sentences": [
+   "It has an active supermassive black hole at its core, which forms the primary component of an active galactic nucleus.",
+   "The black hole was imaged using data collected in 2017 by the Event Horizon Telescope (EHT), with a final, processed image released on 10 April 2019."
+  ],
+  "Maker": "Event Horizon Telescope",
+  "Licence": "CC BY 4.0"
+ }
+]

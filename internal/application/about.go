@@ -27,6 +27,8 @@ var (
 
 	espenak = Source{"NASA's tables of eclipses, 1901 to 2100", eclipseCredit}
 
+	desi = Source{"DESI Data Release 1, the catalogues of galaxies and quasars for studies of structure, southern part", "By the DESI Collaboration, under CC BY 4.0. The dots here are a part of them, rounded."}
+
 	commons = Source{"Wikimedia Commons", "Each picture is under its own licence, given with its maker under it."}
 
 	// wikipedia is that of the words, on the page of each subject that has them.
@@ -98,10 +100,23 @@ func (d *Desk) figuresOf(s Subject) []string {
 	case Nebulae:
 		return []string{
 			commons.line(),
-			fmt.Sprintf("The %d nebulae are those with a picture that may be passed on freely. Each picture is made smaller and otherwise as its maker left it; the gallery shows the middle of it and Fill the screen the whole.", len(d.Atlas.All)),
+			fmt.Sprintf("The %d nebulae are those with a picture that may be passed on freely. Each picture is made smaller and otherwise as its maker left it; the gallery shows the middle of it and Fill the screen the whole.", len(d.Sources.Nebulae.All)),
 			"Many are made of light the eye cannot see or of colours chosen to tell one gas from another, so the eye would not see a nebula as its picture shows it.",
 			"The pictures are not to one scale.",
 			wikipedia.line(),
+		}
+	case Galaxies:
+		return []string{
+			desi.line(),
+			fmt.Sprintf("The map holds what DESI measured in two thin strips along the sky's equator, out of %s galaxies and quasars in the southern part of its first release. It is a slice and not the whole: where a strip has none, the telescope did not look or could not see.", Count(d.Survey.Measured)),
+			"A redshift is turned into a distance and a time by the model of the cosmic history. The distance is as it would be measured today; a galaxy is seen where it was when its light left.",
+			planck.line(),
+			commons.line(),
+			fmt.Sprintf("The %d photographs of galaxies are those that may be passed on freely, made smaller and otherwise as their makers left them. Many are in light the eye cannot see or in colours chosen to tell one kind from another; they are not to one scale.", len(d.Sources.Galaxies.All)),
+			"The drawing of a quasar follows its article and is not to scale. Not every quasar has jets.",
+			"The masses of the black holes are those of their articles; each radius follows from the mass for one that does not spin, twice the constant of gravity times the mass over the speed of light squared.",
+			wikipedia.line(),
+			d.Survey.Thanks,
 		}
 	case Kinds:
 		return []string{

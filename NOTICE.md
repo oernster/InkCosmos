@@ -83,11 +83,27 @@ Planetary Systems Composite Parameters. The archive asks for its acknowledgement
 No licence to pass on copies was found, so this repository does not hold the
 table; `cmd/packcosmos` fetches it.
 
-## Nebulae
+## Maps of the galaxies
 
-`internal/infrastructure/packed/data/nebulae.json` holds sentences of Wikipedia's
-articles on the same terms as the words above. The folder `nebulae` beside it holds
-photographs from [Wikimedia Commons](https://commons.wikimedia.org), each under its
+`internal/infrastructure/packed/data/survey.bin` is made from the clustering
+catalogues of [DESI Data Release 1](https://data.desi.lbl.gov/doc/releases/dr1/), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- **By:** the DESI collaboration.
+- **Changed here:** only the galaxies and quasars in two thin strips of the sky are kept,
+  each with its direction along the strip, its redshift and its sort, written shorter.
+
+DESI asks for this acknowledgement:
+
+> This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE-AC02-05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF's National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is honored to be permitted to conduct scientific research on I'oligam Du'ag (Kitt Peak), a mountain with particular significance to the Tohono O'odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.
+
+You may use the file under CC BY 4.0 alone, without the GPL.
+
+## Nebulae and galaxies
+
+In `internal/infrastructure/packed/data`, `nebulae.json`, `galaxies.json` and
+`centres.json` hold sentences of Wikipedia's articles on the same terms as the words
+above. The folders `nebulae`, `galaxies` and `centres` beside them hold photographs from [Wikimedia Commons](https://commons.wikimedia.org), each under its
 own licence: a Creative Commons one that allows passing it on or the public domain.
 None forbids commercial use or changes.
 
@@ -98,7 +114,7 @@ None forbids commercial use or changes.
 
 You may use each under its own licence alone, without the GPL.
 
-## Cosmic history
+## Cosmic history and distances
 
 The model uses published figures, cited: Planck 2018 results VI,
 <https://arxiv.org/abs/1807.06209>.

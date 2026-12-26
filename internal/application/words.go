@@ -21,6 +21,7 @@ const (
 	compareDateTitle = "Compare with which date?"
 	findPlanet       = "Find a planet or its star"
 	findNebula       = "Find a nebula"
+	findGalaxy       = "Find a galaxy"
 	findStar         = "Find a nearby star"
 	FilterTitle      = "Show only some planets"
 	NoneLikeThat     = "No planet is like that."
@@ -101,6 +102,7 @@ var words = [subjects]struct{ name, kind string }{
 	Nearby:     {"Nearby stars", "Catalogue"},
 	Future:     {"Far future", "Modelled"},
 	Eclipses:   {"Eclipses", "Calculated"},
+	Galaxies:   {"Galaxies", galaxyKinds[GalaxyMap]},
 }
 
 func (s Subject) String() string { return words[s].name }
@@ -108,8 +110,12 @@ func (s Subject) String() string { return words[s].name }
 // Kind is what kind of figure a subject shows.
 func (s Subject) Kind() string { return words[s].kind }
 
-// creditPicture is that of a page with one picture, whose maker is under it.
-const creditPicture = "Picture: from Wikimedia Commons. Words: Wikipedia, CC BY-SA 4.0."
+// creditPicture is that of a page with one picture, whose maker is under it;
+// creditGallery that of a gallery.
+const (
+	creditPicture = "Picture: from Wikimedia Commons. Words: Wikipedia, CC BY-SA 4.0."
+	creditGallery = "Pictures: Wikimedia Commons, each credited on its own page. Words: Wikipedia, CC BY-SA 4.0."
+)
 
 // Credit is the credit along the foot of the page showing (FR-003).
 func (d *Desk) Credit() string {
@@ -121,10 +127,12 @@ func (d *Desk) Credit() string {
 	case Exoplanets:
 		return fmt.Sprintf("Data: NASA Exoplanet Archive, %s confirmed planets, %s.", Count(len(d.Catalogue.Planets)), d.Catalogue.Dated)
 	case Nebulae:
-		if d.page.Nebulae.Nebula != "" {
+		if d.page.Nebulae.Photograph != "" {
 			return creditPicture
 		}
-		return "Pictures: Wikimedia Commons, each credited on its own page. Words: Wikipedia, CC BY-SA 4.0."
+		return creditGallery
+	case Galaxies:
+		return d.galaxiesCredit()
 	case Kinds:
 		return d.kindsCredit()
 	case Lives:
@@ -175,7 +183,9 @@ func (d *Desk) nameOf(m Page) string {
 		}
 		return m.Solar.about() + ", " + dayOf(m.Solar.Date)
 	case Nebulae:
-		return nameNebulae(m.Nebulae)
+		return nameGallery(m.Nebulae, d.Sources.Nebulae, "Every nebula")
+	case Galaxies:
+		return d.nameGalaxies(m.Galaxies)
 	case Kinds:
 		return d.nameKinds(m.Kinds)
 	case Lives:

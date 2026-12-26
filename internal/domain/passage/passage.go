@@ -16,5 +16,5 @@ func (p Passage) Text() string { return strings.Join(p.Sentences, " ") }
 
 // Book is every passage by the key of what it is about.
 type Book struct {
-	Events, Planets, Lives, Stars, Ahead map[string]Passage
+	Events, Planets, Lives, Stars, Ahead, Galaxies map[string]Passage
 }

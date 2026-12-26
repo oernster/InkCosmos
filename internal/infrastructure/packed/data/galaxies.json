@@ -1,0 +1,2366 @@
+[
+ {
+  "Key": "galaxies/andromeda-galaxy",
+  "Name": "Andromeda Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Andromeda",
+  "Article": "Andromeda Galaxy",
+  "Revision": 1392157343,
+  "Sentences": [
+   "The Andromeda Galaxy is a barred spiral galaxy and is the nearest major galaxy to the Milky Way.",
+   "It was originally named the Andromeda Nebula and is cataloged as Messier 31, M31, and NGC 224."
+  ],
+  "Maker": "Lviatour",
+  "Licence": "CC BY-SA 2.5"
+ },
+ {
+  "Key": "galaxies/middle-of-the-milky-way",
+  "Name": "Middle of the Milky Way",
+  "Kind": "Spiral galaxy",
+  "In": "Sagittarius",
+  "Article": "Galactic Center",
+  "Revision": 1391751581,
+  "Sentences": [
+   "The Galactic Center is the barycenter of the Milky Way and a corresponding point on the rotational axis of the galaxy."
+  ],
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/whirlpool-galaxy",
+  "Name": "Whirlpool Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Canes Venatici",
+  "Article": "Whirlpool Galaxy",
+  "Revision": 1390073666,
+  "Sentences": [
+   "The Whirlpool Galaxy, also known as Messier 51a (M51a) or NGC 5194, is an interacting grand design spiral galaxy with a Seyfert 2 active galactic nucleus."
+  ],
+  "Maker": "NASA and European Space Agency",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/fornax-a",
+  "Name": "Fornax A",
+  "Kind": "Lenticular galaxy",
+  "In": "Fornax",
+  "Article": "NGC 1316",
+  "Revision": 1390204357,
+  "Sentences": [
+   "NGC 1316 (also known as Fornax A) is a lenticular galaxy about 60 million light-years (18.4 million parsecs) away in the constellation Fornax.",
+   "It is a radio galaxy and at 1400 MHz the fourth-brightest radio source in the sky."
+  ],
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/abell-3128",
+  "Name": "Abell 3128",
+  "Kind": "Cluster of galaxies",
+  "In": "Horologium",
+  "Article": "List of Abell clusters",
+  "Revision": 1380319653,
+  "Sentences": [
+   "The Abell catalogue is a catalogue of approximately 4,000 galaxy clusters with at least 30 members, almost complete to a redshift of z = 0.2."
+  ],
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA Goddard)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/hoag-s-object",
+  "Name": "Hoag's Object",
+  "Kind": "Ring galaxy",
+  "In": "Serpens",
+  "Article": "Hoag's Object",
+  "Revision": 1392318279,
+  "Sentences": [
+   "Hoag's Object is an unusual ring galaxy in the constellation of Serpens Caput.",
+   "It is named after Arthur Hoag, who discovered it in 1950 and identified it as either a planetary nebula or a peculiar galaxy."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA); Acknowledgment: Ray A. Lucas (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/antennae-galaxies",
+  "Name": "Antennae Galaxies",
+  "Kind": "Colliding galaxies",
+  "In": "Corvus",
+  "Article": "Antennae Galaxies",
+  "Revision": 1388403685,
+  "Sentences": [
+   "The Antennae Galaxies (also known as NGC 4038/NGC 4039 or Caldwell 60/Caldwell 61) are a pair of interacting galaxies in the constellation Corvus."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/stephan-s-quintet",
+  "Name": "Stephan's Quintet",
+  "Kind": "Colliding galaxies",
+  "In": "Pegasus",
+  "Article": "Stephan's Quintet",
+  "Revision": 1390267744,
+  "Sentences": [
+   "Stephan's Quintet is a visual grouping of five galaxies in the constellation Pegasus, four of which form a physical associated compact group designated Hickson Compact Group 92."
+  ],
+  "Maker": "NASA, ESA, and the Hubble SM4 ERO Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1300",
+  "Name": "NGC 1300",
+  "Kind": "Spiral galaxy",
+  "In": "Eridanus",
+  "Article": "NGC 1300",
+  "Revision": 1392498961,
+  "Sentences": [
+   "NGC 1300 is a barred spiral galaxy located approximately 69 million light-years away in the constellation Eridanus.",
+   "The galaxy is about 130,000 light-years across."
+  ],
+  "Maker": "NASA, ESA, and The Hubble Heritage Team STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-82",
+  "Name": "Messier 82",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "Messier 82",
+  "Revision": 1393294560,
+  "Sentences": [
+   "Messier 82 (also known as NGC 3034, Cigar Galaxy or M82) is a starburst galaxy approximately 12 million light-years away in the constellation Ursa Major.",
+   "M82 was long believed to be an irregular galaxy.",
+   "In 2005, however, two symmetric spiral arms were discovered in near-infrared (NIR) images of M82."
+  ],
+  "Maker": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/cartwheel-galaxy",
+  "Name": "Cartwheel Galaxy",
+  "Kind": "Ring galaxy",
+  "In": "Sculptor",
+  "Article": "Cartwheel Galaxy",
+  "Revision": 1379913810,
+  "Sentences": [
+   "The Cartwheel Galaxy (catalogue ESO 350-40 and PGC 2248) is a lenticular ring galaxy around 500 million light-years away in the constellation Sculptor."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/webb-s-first-deep-field",
+  "Name": "Webb's First Deep Field",
+  "Kind": "Cluster of galaxies",
+  "In": "Volans",
+  "Article": "Webb's First Deep Field",
+  "Revision": 1387442671,
+  "Sentences": [
+   "Webb's First Deep Field is the first operational image taken by the James Webb Space Telescope (JWST)."
+  ],
+  "Maker": "NASA, ESA, CSA, and STScI",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/abell-68",
+  "Name": "Abell 68",
+  "Kind": "Cluster of galaxies",
+  "In": "Pisces",
+  "Article": "Abell 68",
+  "Revision": 1390693684,
+  "Sentences": [
+   "Abell 68 is a massive and rich galaxy cluster located in the constellation of Pisces with a projected co-moving distance of approximately 1124.6 Mpc or 3.668 billion light-years away from Earth."
+  ],
+  "Maker": "NASA/ESA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/abell-370",
+  "Name": "Abell 370",
+  "Kind": "Cluster of galaxies",
+  "In": "Cetus",
+  "Article": "Abell 370",
+  "Revision": 1360399149,
+  "Sentences": [
+   "Abell 370 is a galaxy cluster located nearly 5 billion light-years away from the Earth (at redshift z = 0.375), in the constellation Cetus.",
+   "Its core is made up of several hundred galaxies."
+  ],
+  "Maker": "NASA, ESA, the Hubble SM4 ERO Team and ST-ECF",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/abell-383",
+  "Name": "Abell 383",
+  "Kind": "Cluster of galaxies",
+  "In": "Eridanus",
+  "Article": "Abell 383",
+  "Revision": 1380318467,
+  "Sentences": [
+   "Abell 383 is a galaxy cluster in the Abell catalogue."
+  ],
+  "Maker": "NASA, ESA, J. Richard (CRAL) and J.-P. Kneib (LAM). Acknowledgement: Marc Postman (STScI)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/abell-1689",
+  "Name": "Abell 1689",
+  "Kind": "Cluster of galaxies",
+  "In": "Virgo",
+  "Article": "Abell 1689",
+  "Revision": 1373141117,
+  "Sentences": [
+   "Abell 1689 is a galaxy cluster in the constellation Virgo over 2.3 billion light-years away."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Blakeslee (NRC Herzberg Astrophysics Program, Dominion Astrophysical Observatory), and H. Ford (JHU)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/abell-2218",
+  "Name": "Abell 2218",
+  "Kind": "Cluster of galaxies",
+  "In": "Draco",
+  "Article": "Abell 2218",
+  "Revision": 1379271878,
+  "Sentences": [
+   "Abell 2218 is a large cluster of galaxies over 2 billion light-years away in the constellation Draco.",
+   "Acting as a powerful lens, it magnifies and distorts all galaxies lying behind the cluster core into long arcs."
+  ],
+  "Maker": "Andrew Fruchter (STScI) et al., WFPC2, HST, NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/abell-2744",
+  "Name": "Abell 2744",
+  "Kind": "Cluster of galaxies",
+  "In": "Sculptor",
+  "Article": "Abell 2744",
+  "Revision": 1382403347,
+  "Sentences": [
+   "Abell 2744, nicknamed Pandora's Cluster, is a giant galaxy cluster resulting from the simultaneous pile-up of at least four separate, smaller galaxy clusters that took place over a span of 350 million years, and is located approximately 4 billion light years from Earth."
+  ],
+  "Maker": "NASA, ESA, J. Merten (Institute for Theoretical Astrophysics, Heidelberg/Astronomical Observatory of Bologna), and D. Coe (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/abell-3827",
+  "Name": "Abell 3827",
+  "Kind": "Cluster of galaxies",
+  "In": "Indus",
+  "Article": "ESO 146-5",
+  "Revision": 1378938093,
+  "Sentences": [
+   "ESO 146-5 (ESO 146-IG 005) is the designation given to a giant interacting elliptical galaxy in the center of the Abell 3827 cluster."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/abell-s1063",
+  "Name": "Abell S1063",
+  "Kind": "Cluster of galaxies",
+  "In": "Grus",
+  "Article": "Abell S1063",
+  "Revision": 1334357454,
+  "Sentences": [
+   "Abell S1063 is a cluster of galaxies located in the constellation Grus.",
+   "The collection of galaxies lying 4.5 billion light-years from Earth dominates the scene."
+  ],
+  "Maker": "ESA/Webb, NASA \u0026 CSA, H. Atek, M. Zamani (ESA/Webb) Acknowledgement: R. Endsley",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/am-0644-741",
+  "Name": "AM 0644-741",
+  "Kind": "Ring galaxy",
+  "In": "Volans",
+  "Article": "AM 0644−741",
+  "Revision": 1360717039,
+  "Sentences": [
+   "AM 0644–741, also known as the Lindsay-Shapley Ring, is an unbarred lenticular galaxy, and a ring galaxy, which is 300 million light-years away in the southern constellation Volans."
+  ],
+  "Maker": "NASA, ESA, and The Hubble Heritage Team (AURA/STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/arp-87",
+  "Name": "Arp 87",
+  "Kind": "Colliding galaxies",
+  "In": "Leo",
+  "Article": "Arp 87",
+  "Revision": 1381961697,
+  "Sentences": [
+   "Arp 87 (also known as NGC 3808) is a pair of interacting galaxies, NGC 3808A and NGC 3808B in the constellation Leo.",
+   "NGC 3808A, the brighter, is a peculiar spiral galaxy, while NGC 3808B is an irregular galaxy."
+  ],
+  "Maker": "NASA/HST",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/arp-142",
+  "Name": "Arp 142",
+  "Kind": "Colliding galaxies",
+  "In": "Hydra",
+  "Article": "NGC 2936",
+  "Revision": 1382441518,
+  "Sentences": [
+   "NGC 2936, also known as the Penguin Galaxy or the Porpoise Galaxy, is an interacting spiral galaxy located at a distance of 326 million light years, in the constellation Hydra."
+  ],
+  "Maker": "Image credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/arp-147",
+  "Name": "Arp 147",
+  "Kind": "Ring galaxy",
+  "In": "Cetus",
+  "Article": "Arp 147",
+  "Revision": 1360399170,
+  "Sentences": [
+   "Arp 147 (also known as IC 298) is an interacting pair of ring galaxies.",
+   "It lies 430 million to 440 million light years away in the constellation Cetus and does not appear to be part of any significant galaxy group."
+  ],
+  "Maker": "NASA, ESA, and M. Livio (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/arp-194",
+  "Name": "Arp 194",
+  "Kind": "Colliding galaxies",
+  "In": "Ursa Major",
+  "Article": "UGC 6945",
+  "Revision": 1329509649,
+  "Sentences": [
+   "UGC 6945 (also known as Arp 194) is a trio of interacting galaxies."
+  ],
+  "Maker": "Judy Schmidt from USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/arp-220",
+  "Name": "Arp 220",
+  "Kind": "Colliding galaxies",
+  "In": "Serpens",
+  "Article": "Arp 220",
+  "Revision": 1380652942,
+  "Sentences": [
+   "Arp 220 is the result of a collision between two galaxies which are now in the process of merging.",
+   "It is the 220th object in Halton Arp's Atlas of Peculiar Galaxies."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/arp-273",
+  "Name": "Arp 273",
+  "Kind": "Colliding galaxies",
+  "In": "Andromeda",
+  "Article": "Arp 273",
+  "Revision": 1339709798,
+  "Sentences": [
+   "Arp 273 is a pair of interacting galaxies, 300 million light years away in the constellation Andromeda.",
+   "It was first described in the Atlas of Peculiar Galaxies, compiled by Halton Arp in 1966."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/arp-299",
+  "Name": "Arp 299",
+  "Kind": "Colliding galaxies",
+  "In": "Ursa Major",
+  "Article": "Arp 299",
+  "Revision": 1356259853,
+  "Sentences": [
+   "Arp 299 (parts of it also known as IC 694 and NGC 3690) is a pair of colliding galaxies approximately 134 million light-years away in the constellation Ursa Major.",
+   "Both of the galaxies involved in the collision are barred irregular galaxies."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/arp-302",
+  "Name": "Arp 302",
+  "Kind": "Colliding galaxies",
+  "In": "Boötes",
+  "Article": "Arp 302",
+  "Revision": 1378213621,
+  "Sentences": [
+   "Arp 302 (also known as the Exclamation Point Galaxy or Exclamation Mark Galaxy) is a galaxy in the constellation Boötes."
+  ],
+  "Maker": "Smithsonian Institution",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/barnard-s-galaxy",
+  "Name": "Barnard's Galaxy",
+  "Kind": "Irregular galaxy",
+  "In": "Sagittarius",
+  "Article": "NGC 6822",
+  "Revision": 1372941758,
+  "Sentences": [
+   "NGC 6822 (also known as Barnard's Galaxy, IC 4895, or Caldwell 57) is a barred irregular galaxy approximately 1.6 million light-years away in the constellation Sagittarius."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/black-eye-galaxy",
+  "Name": "Black Eye Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Black Eye Galaxy",
+  "Revision": 1372953522,
+  "Sentences": [
+   "The Black Eye Galaxy (also called Sleeping Beauty Galaxy or Evil Eye Galaxy and designated Messier 64, M64, or NGC 4826) is a relatively isolated spiral galaxy 17 million light-years away in the constellation of Coma Berenices."
+  ],
+  "Maker": "Judy Schmidt from USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/centaurus-a",
+  "Name": "Centaurus A",
+  "Kind": "Elliptical galaxy",
+  "In": "Centaurus",
+  "Article": "Centaurus A",
+  "Revision": 1390883002,
+  "Sentences": [
+   "Centaurus A (also known as NGC 5128 or Caldwell 77) is a galaxy in the constellation of Centaurus.",
+   "It was discovered in 1826 by Scottish astronomer James Dunlop from his home in Parramatta, in New South Wales, Australia."
+  ],
+  "Maker": "ESO/WFI (Optical); MPIfR/ESO/APEX/A.Weiss et al. (Submillimetre); NASA/CXC/CfA/R.Kraft et al. (X-ray)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/circinus-galaxy",
+  "Name": "Circinus Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Circinus",
+  "Article": "Circinus Galaxy",
+  "Revision": 1379778809,
+  "Sentences": [
+   "The Circinus Galaxy (also known as ESO 97-G13) is a Seyfert galaxy in the constellation of Circinus.",
+   "It is located 4 degrees below the Galactic plane, and, at a distance of 4.0 Mpc (13 Mly), is one of the closest major galaxies to the Milky Way."
+  ],
+  "Maker": "Pablo Carlos Budassi",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "galaxies/coma-cluster",
+  "Name": "Coma Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Coma Berenices",
+  "Article": "Coma Cluster",
+  "Revision": 1391660968,
+  "Sentences": [
+   "The Coma Cluster (Abell 1656) is a large cluster of galaxies that contains over 1,000 identified galaxies.",
+   "Along with the Leo Cluster (Abell 1367), it is one of the two major clusters comprising the Coma Supercluster."
+  ],
+  "Maker": "Taavi Niittee/Tõrva Astronoomiaklubi/Tõrva Astronomy Club",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/el-gordo",
+  "Name": "El Gordo",
+  "Kind": "Cluster of galaxies",
+  "In": "Phoenix",
+  "Article": "El Gordo (galaxy cluster)",
+  "Revision": 1334543376,
+  "Sentences": [
+   "El Gordo (lit. The Fat One) (ACT-CL J0102-4915 or SPT-CL J0102-4915) is the largest distant galaxy cluster observed at its distance or beyond, as of 2011."
+  ],
+  "Maker": "ESO/SOAR/NASA",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/eso-137-001",
+  "Name": "ESO 137-001",
+  "Kind": "Spiral galaxy",
+  "In": "Triangulum Australe",
+  "Article": "ESO 137-001",
+  "Revision": 1385356072,
+  "Sentences": [
+   "ESO 137-001, also known as the Jellyfish Galaxy, is a barred spiral galaxy located in the constellation Triangulum Australe and in the cluster Abell 3627."
+  ],
+  "Maker": "NASA, ESA Acknowledgements: Ming Sun (UAH), and Serge Meunier",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/eyes-galaxies",
+  "Name": "Eyes Galaxies",
+  "Kind": "Colliding galaxies",
+  "In": "Virgo",
+  "Article": "Eyes Galaxies",
+  "Revision": 1381613422,
+  "Sentences": [
+   "The Eyes Galaxies (NGC 4435-NGC 4438, also known as Arp 120) are a pair of galaxies about 52 million light-years away in the constellation Virgo.",
+   "The pair are members of the string of galaxies known as Markarian's Chain."
+  ],
+  "Maker": "ESO/Gems project",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/fornax-cluster",
+  "Name": "Fornax Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Fornax",
+  "Article": "Fornax Cluster",
+  "Revision": 1387384313,
+  "Sentences": [
+   "The Fornax Cluster is a cluster of galaxies lying at a distance of 19 megaparsecs (62 million light-years)."
+  ],
+  "Maker": "ESO. Acknowledgement: Aniello Grado and Luca Limatola",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/hercules-a",
+  "Name": "Hercules A",
+  "Kind": "Elliptical galaxy",
+  "In": "Hercules",
+  "Article": "Hercules A",
+  "Revision": 1370788099,
+  "Sentences": [
+   "Hercules A, or 3C 348, is a bright astronomical radio source galaxy in the constellation Hercules."
+  ],
+  "Maker": "NASA, ESA, S. Baum and C. O'Dea (RIT), R. Perley and W. Cotton (NRAO/AUI/NSF), and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/hercules-cluster",
+  "Name": "Hercules Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Hercules",
+  "Article": "Hercules Cluster",
+  "Revision": 1379514361,
+  "Sentences": [
+   "The Hercules Cluster (Abell 2151) is a cluster of about 200 galaxies some 500 million light-years distant in the constellation Hercules.",
+   "It is rich in spiral galaxies and shows many interacting galaxies."
+  ],
+  "Maker": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/holmberg-ii",
+  "Name": "Holmberg II",
+  "Kind": "Irregular galaxy",
+  "In": "Ursa Major",
+  "Article": "Holmberg II",
+  "Revision": 1388359062,
+  "Sentences": [
+   "Holmberg II is an irregular dwarf galaxy in the constellation Ursa Major."
+  ],
+  "Maker": "NASA \u0026 ESA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/i-zwicky-18",
+  "Name": "I Zwicky 18",
+  "Kind": "Irregular galaxy",
+  "In": "Ursa Major",
+  "Article": "I Zwicky 18",
+  "Revision": 1336015651,
+  "Sentences": [
+   "I Zwicky 18 is a blue compact dwarf and Wolf–Rayet galaxy located about 18.44 megaparsecs (60.14 million light-years) away in the constellation Ursa Major.",
+   "I Zwicky 18 is classified as a dwarf irregular galaxy and also a blue compact galaxy and a starburst galaxy."
+  ],
+  "Maker": "NASA, ESA, and A. Aloisi (Space Telescope Science Institute and European Space Agency, Baltimore, Md.)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ic-10",
+  "Name": "IC 10",
+  "Kind": "Irregular galaxy",
+  "In": "Cassiopeia",
+  "Article": "IC 10",
+  "Revision": 1372940629,
+  "Sentences": [
+   "IC 10 is an irregular galaxy in the constellation Cassiopeia.",
+   "It was discovered by American astronomer Lewis Swift on 8 October 1887."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA Data obtained and processed by: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, \u0026 C. Smith (NOAO/AURA/NSF) Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani \u0026 Davide de Martin",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ic-342",
+  "Name": "IC 342",
+  "Kind": "Spiral galaxy",
+  "In": "Camelopardalis",
+  "Article": "IC 342",
+  "Revision": 1392395551,
+  "Sentences": [
+   "IC 342 (also known as Caldwell 5) is an intermediate spiral galaxy in the constellation Camelopardalis, located relatively close to the Milky Way."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA/Ken and Emilie Siarkiewicz/Adam Block",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ic-1101",
+  "Name": "IC 1101",
+  "Kind": "Lenticular galaxy",
+  "In": "Virgo",
+  "Article": "IC 1101",
+  "Revision": 1393282089,
+  "Sentences": [
+   "IC 1101 is a class S0 supergiant (cD) lenticular galaxy at the center of the Abell 2029 galaxy cluster.",
+   "It has an isophotal diameter at about 520 kiloparsecs (1.7 million light-years), making it one of the largest known galaxies."
+  ],
+  "Maker": "Kevin M. Gill",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ic-1613",
+  "Name": "IC 1613",
+  "Kind": "Irregular galaxy",
+  "In": "Cetus",
+  "Article": "IC 1613",
+  "Revision": 1382904851,
+  "Sentences": [
+   "IC 1613 (also known as Caldwell 51) is an irregular dwarf galaxy located on the outskirts of the Local group around 730 kiloparsecs from Earth in the constellation of Cetus near the star 26 Ceti."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ii-zwicky-28",
+  "Name": "II Zwicky 28",
+  "Kind": "Ring galaxy",
+  "In": "Orion",
+  "Article": "II Zwicky 28",
+  "Revision": 1374616937,
+  "Sentences": [
+   "II Zwicky 28 is an interacting ring galaxy at a distance of approximately 390 million light-years.",
+   "The sparkling pink and purple loop in Zw II 28 is not a typical ring galaxy because it does not seem to have the usual visible central companion."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Judy Schmidt",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/large-magellanic-cloud",
+  "Name": "Large Magellanic Cloud",
+  "Kind": "Irregular galaxy",
+  "In": "Dorado",
+  "Article": "Large Magellanic Cloud",
+  "Revision": 1392995087,
+  "Sentences": [
+   "The Large Magellanic Cloud (LMC) is a dwarf galaxy and satellite galaxy of the Milky Way.",
+   "Like many irregular galaxies, the LMC is rich in gas and dust, and is currently undergoing vigorous star formation activity."
+  ],
+  "Maker": "NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/macs-j0416-1-2403",
+  "Name": "MACS J0416.1-2403",
+  "Kind": "Cluster of galaxies",
+  "In": "Eridanus",
+  "Article": "MACS J0416.1−2403",
+  "Revision": 1380320076,
+  "Sentences": [
+   "MACS J0416.1−2403 or MACS0416 abbreviated, is a cluster of galaxies at a redshift of z=0.397 with a mass 160 trillion times the mass of the Sun inside 200 kpc (650 kly)."
+  ],
+  "Maker": "ESA/Hubble, NASA, HST Frontier Fields Acknowledgement: Mathilde Jauzac (Durham University, UK and Astrophysics \u0026 Cosmology Research Unit, South Africa) and Jean-Paul Kneib (École Polytechnique Fédérale de Lausanne, Switzerland)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/macs-j0717-5-3745",
+  "Name": "MACS J0717.5+3745",
+  "Kind": "Cluster of galaxies",
+  "In": "Auriga",
+  "Article": "MACS J0717.5+3745",
+  "Revision": 1307036357,
+  "Sentences": [
+   "MACS J0717.5+3745 (MACS J0717 or MACS 0717 for short) is a large galaxy cluster located 5.4 billion light years away in the constellation Auriga, appearing in the Massive Cluster Survey (MACS)."
+  ],
+  "Maker": "NASA, ESA, CXC, NRAO/AUI/NSF, STScI, and R. van Weeren (Harvard-Smithsonian Center for Astrophysics) Acknowledgment: NASA, ESA, and J. Lotz (STScI), and the HFF team",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/macs-j1149-5-2223",
+  "Name": "MACS J1149.5+2223",
+  "Kind": "Cluster of galaxies",
+  "In": "Leo",
+  "Article": "MACS J1149.5+2223",
+  "Revision": 1381370428,
+  "Sentences": [
+   "MACS J1149.5+2223 is a massive galaxy cluster located approximately 5 billion light-years from Earth in the constellation Leo."
+  ],
+  "Maker": "NASA/ESA",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/markarian-s-chain",
+  "Name": "Markarian's Chain",
+  "Kind": "Cluster of galaxies",
+  "In": "Virgo",
+  "Article": "Markarian's Chain",
+  "Revision": 1390891703,
+  "Sentences": [
+   "Markarian's Chain is a stretch of galaxies that forms part of the Virgo Cluster.",
+   "When viewed from Earth, the galaxies lie along a smoothly curved line.",
+   "Charles Messier first discovered two of the galaxies, M84 and M86, in 1781."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/mayall-s-object",
+  "Name": "Mayall's Object",
+  "Kind": "Ring galaxy",
+  "In": "Ursa Major",
+  "Article": "Mayall's Object",
+  "Revision": 1360717443,
+  "Sentences": [
+   "Mayall's Object (also classified under the Atlas of Peculiar Galaxies as Arp 148) is the result of two colliding galaxies located 500 million light years away within the constellation of Ursa Major."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-32",
+  "Name": "Messier 32",
+  "Kind": "Elliptical galaxy",
+  "In": "Andromeda",
+  "Article": "Messier 32",
+  "Revision": 1372954166,
+  "Sentences": [
+   "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda."
+  ],
+  "Maker": "Fabrizio Francione",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "galaxies/messier-49",
+  "Name": "Messier 49",
+  "Kind": "Elliptical galaxy",
+  "In": "Virgo",
+  "Article": "Messier 49",
+  "Revision": 1377881663,
+  "Sentences": [
+   "Messier 49 (also known as M49 or NGC 4472) is a giant elliptical galaxy about 56 million light-years away in the equatorial constellation of Virgo.",
+   "This galaxy was discovered by astronomer Charles Messier in 1777."
+  ],
+  "Maker": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-58",
+  "Name": "Messier 58",
+  "Kind": "Spiral galaxy",
+  "In": "Virgo",
+  "Article": "Messier 58",
+  "Revision": 1372953558,
+  "Sentences": [
+   "Messier 58 (also known as M58 and NGC 4579) is an intermediate barred spiral galaxy with a weak inner ring structure located within the constellation Virgo, approximately 68 million light-years away from Earth."
+  ],
+  "Maker": "Credit Line and Copyright Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "galaxies/messier-59",
+  "Name": "Messier 59",
+  "Kind": "Elliptical galaxy",
+  "In": "Virgo",
+  "Article": "Messier 59",
+  "Revision": 1388113742,
+  "Sentences": [
+   "Messier 59 or M59, also known as NGC 4621, is an elliptical galaxy in the equatorial constellation of Virgo."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, L. Ho et al.",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-60",
+  "Name": "Messier 60",
+  "Kind": "Elliptical galaxy",
+  "In": "Virgo",
+  "Article": "Messier 60",
+  "Revision": 1372953563,
+  "Sentences": [
+   "Messier 60 or M60, also known as NGC 4649, is an elliptical galaxy approximately 57 million light-years away in the equatorial constellation of Virgo.",
+   "Together with NGC 4647, it forms a pair known as Arp 116."
+  ],
+  "Maker": "NASA, ESA",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/messier-61",
+  "Name": "Messier 61",
+  "Kind": "Spiral galaxy",
+  "In": "Virgo",
+  "Article": "Messier 61",
+  "Revision": 1392883532,
+  "Sentences": [
+   "Messier 61 (also known as M61, NGC 4303, or the Swelling Spiral Galaxy) is an intermediate barred spiral galaxy in the Virgo Cluster of galaxies."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Det58",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-66",
+  "Name": "Messier 66",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "Messier 66",
+  "Revision": 1381953401,
+  "Sentences": [
+   "Messier 66 or M66, also known as NGC 3627, is an intermediate spiral galaxy located around 31 million light years from Earth in the equatorial half of the constellation Leo."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-74",
+  "Name": "Messier 74",
+  "Kind": "Spiral galaxy",
+  "In": "Pisces",
+  "Article": "Messier 74",
+  "Revision": 1392849707,
+  "Sentences": [
+   "Messier 74 (also known as NGC 628 and Phantom Galaxy) is a large spiral galaxy in the equatorial constellation Pisces.",
+   "It is about 32 million light-years away from Earth."
+  ],
+  "Maker": "NASA, ESA, CSA, STScI, Janice Lee (STScI), Thomas Williams (Oxford), PHANGS Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-77",
+  "Name": "Messier 77",
+  "Kind": "Spiral galaxy",
+  "In": "Cetus",
+  "Article": "Messier 77",
+  "Revision": 1390325241,
+  "Sentences": [
+   "Messier 77 (M77), also known as NGC 1068 or the Squid Galaxy, is a barred spiral galaxy in the constellation Cetus."
+  ],
+  "Maker": "NASA, ESA \u0026 A. van der Hoeven",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-81",
+  "Name": "Messier 81",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "Messier 81",
+  "Revision": 1382002003,
+  "Sentences": [
+   "Messier 81 (also known as NGC 3031 or Bode's Galaxy) is a grand design spiral galaxy about 12 million light-years away in the constellation Ursa Major.",
+   "It has a D₂₅ isophotal diameter of 29.44 kiloparsecs (96,000 light-years)."
+  ],
+  "Maker": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-83",
+  "Name": "Messier 83",
+  "Kind": "Spiral galaxy",
+  "In": "Hydra",
+  "Article": "Messier 83",
+  "Revision": 1378620110,
+  "Sentences": [
+   "Messier 83 or M83, also known as the Southern Pinwheel Galaxy and NGC 5236, is a barred spiral galaxy approximately 15 million light-years away from Earth in the constellation borders of Hydra and Centaurus."
+  ],
+  "Maker": "CTIO/NOIRLab/DOE/NSF/AURA Image processing: T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin (NSF NOIRLab) \u0026 M. Zamani (NSF NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-84",
+  "Name": "Messier 84",
+  "Kind": "Lenticular galaxy",
+  "In": "Virgo",
+  "Article": "Messier 84",
+  "Revision": 1377881790,
+  "Sentences": [
+   "Messier 84 or M84, also known as NGC 4374, is a giant elliptical or lenticular galaxy in the constellation Virgo.",
+   "Charles Messier discovered the object in 1781 in a systematic search for \"nebulous objects\" in the night sky."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-85",
+  "Name": "Messier 85",
+  "Kind": "Lenticular galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 85",
+  "Revision": 1381799677,
+  "Sentences": [
+   "Messier 85 (also known as M85 or NGC 4382 or PGC 40515 or ISD 0135852) is a lenticular galaxy, or elliptical galaxy for other authors, in the constellation Coma Berenices."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, R. O'Connell",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-86",
+  "Name": "Messier 86",
+  "Kind": "Lenticular galaxy",
+  "In": "Virgo",
+  "Article": "Messier 86",
+  "Revision": 1373230547,
+  "Sentences": [
+   "Messier 86 (also known as M86 or NGC 4406) is a bright elliptical or lenticular galaxy in the constellation of Virgo.",
+   "It was discovered by Charles Messier in 1781."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, P. Cote et al.",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-87",
+  "Name": "Messier 87",
+  "Kind": "Elliptical galaxy",
+  "In": "Virgo",
+  "Article": "Messier 87",
+  "Revision": 1390892088,
+  "Sentences": [
+   "Messier 87 (also known as Virgo A or NGC 4486, generally abbreviated to M87) is a supergiant elliptical galaxy in the constellation Virgo that contains several trillion stars."
+  ],
+  "Maker": "NASA, STScI, WikiSky",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-88",
+  "Name": "Messier 88",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 88",
+  "Revision": 1379201852,
+  "Sentences": [
+   "Messier 88 (also known as M88 or NGC 4501) is an unbarred spiral galaxy about 50 to 60 million light-years away from Earth in the constellation Coma Berenices.",
+   "It was discovered by Charles Messier in 1781."
+  ],
+  "Maker": "Ngc1535",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "galaxies/messier-89",
+  "Name": "Messier 89",
+  "Kind": "Elliptical galaxy",
+  "In": "Virgo",
+  "Article": "Messier 89",
+  "Revision": 1373230557,
+  "Sentences": [
+   "Messier 89 (M89 for short, also known as NGC 4552) is an elliptical galaxy in the constellation Virgo.",
+   "It was discovered by Charles Messier on March 18, 1781.",
+   "M89 is a member of the Virgo Cluster of galaxies."
+  ],
+  "Maker": "ESA/Hubble and NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-90",
+  "Name": "Messier 90",
+  "Kind": "Spiral galaxy",
+  "In": "Virgo",
+  "Article": "Messier 90",
+  "Revision": 1373230537,
+  "Sentences": [
+   "Messier 90 is a member of the Virgo Cluster, being one of its largest and brightest spiral galaxies, with an absolute magnitude of around −22 (brighter than the Andromeda Galaxy)."
+  ],
+  "Maker": "Judy Schmidt from USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/messier-91",
+  "Name": "Messier 91",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 91",
+  "Revision": 1385058877,
+  "Sentences": [
+   "Messier 91 (also known as NGC 4548 or M91) is a barred spiral galaxy that is found in the south of Coma Berenices.",
+   "It is in the local supercluster and is part of the Virgo Cluster of galaxies."
+  ],
+  "Maker": "NASA, ESA, and J. Lee (California Institute of Technology)",
+  "Licence": "CC BY-SA 4.0"
+ },
+ {
+  "Key": "galaxies/messier-94",
+  "Name": "Messier 94",
+  "Kind": "Spiral galaxy",
+  "In": "Canes Venatici",
+  "Article": "Messier 94",
+  "Revision": 1389991793,
+  "Sentences": [
+   "Messier 94 (also known as NGC 4736, Cat's Eye Galaxy, Crocodile Eye Galaxy, or Croc's Eye Galaxy) is a spiral galaxy in the mid-northern constellation Canes Venatici."
+  ],
+  "Maker": "R Jay Gabany (Blackbird Obs.)",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/messier-95",
+  "Name": "Messier 95",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "Messier 95",
+  "Revision": 1377866418,
+  "Sentences": [
+   "Messier 95, also known as M95 or NGC 3351, is a barred spiral galaxy about 33 million light-years away in the zodiac constellation Leo.",
+   "It was discovered by Pierre Méchain in 1781, and catalogued by compatriot Charles Messier four days later."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/messier-96",
+  "Name": "Messier 96",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "Messier 96",
+  "Revision": 1392396447,
+  "Sentences": [
+   "Messier 96 (also known as M96 or NGC 3368) is an intermediate spiral galaxy about 31 million light-years away in the constellation Leo.",
+   "It was discovered by French astronomer Pierre Méchain on March 20, 1781."
+  ],
+  "Maker": "DESI Legacy Imaging Surveys/LBNL/DOE \u0026 KPNO/CTIO/NOIRLab/NSF/AURA Image processing: M. Rodriguez (Gemini Observatory/NSF NOIRLab), J. Miller (Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab) \u0026 M. Zamani (NSF NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-98",
+  "Name": "Messier 98",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 98",
+  "Revision": 1373230578,
+  "Sentences": [
+   "Messier 98, M98 or NGC 4192 is an intermediate spiral galaxy about 44.4 million light-years away in slightly northerly Coma Berenices, about 6° to the east of the bright star Denebola (Beta Leonis)."
+  ],
+  "Maker": "ESO Acknowledgements: Flickr user jbarring",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-99",
+  "Name": "Messier 99",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 99",
+  "Revision": 1378942427,
+  "Sentences": [
+   "Messier 99 or M99, also known as NGC 4254, the Coma Pinwheel Galaxy, or St. Catherine's Wheel, is a grand design spiral galaxy in the northern constellation Coma Berenices approximately 15,000,000 parsecs (49,000,000 light-years) from the Milky Way."
+  ],
+  "Maker": "Credit Line and Copyright Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/messier-100",
+  "Name": "Messier 100",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "Messier 100",
+  "Revision": 1391713939,
+  "Sentences": [
+   "Messier 100 (also known as NGC 4321 or the Mirror Galaxy) is a grand design intermediate spiral galaxy in the constellation of Coma Berenices."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-105",
+  "Name": "Messier 105",
+  "Kind": "Elliptical galaxy",
+  "In": "Leo",
+  "Article": "Messier 105",
+  "Revision": 1373230590,
+  "Sentences": [
+   "Messier 105 or M105, also known as NGC 3379, is an elliptical galaxy 36.6 million light-years away in the equatorial constellation of Leo.",
+   "It is the biggest elliptical galaxy in the Messier catalogue that is not in the Virgo cluster."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, C. Sarazin et al.",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-106",
+  "Name": "Messier 106",
+  "Kind": "Spiral galaxy",
+  "In": "Canes Venatici",
+  "Article": "Messier 106",
+  "Revision": 1384642013,
+  "Sentences": [
+   "Messier 106 (also known as NGC 4258) is an intermediate spiral galaxy in the constellation Canes Venatici.",
+   "It was discovered by Pierre Méchain in 1781.",
+   "M106 is at a distance of about 22 to 25 million light-years away from Earth."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler (for the Hubble Heritage Team). Acknowledgment: J. GaBany",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/messier-108",
+  "Name": "Messier 108",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "Messier 108",
+  "Revision": 1377881649,
+  "Sentences": [
+   "Messier 108 (also known as NGC 3556, nicknamed the Surfboard Galaxy) is a barred spiral galaxy about 46 million light-years away from Earth in the northern constellation Ursa Major.",
+   "It was discovered by Pierre Méchain in 1781 or 1782."
+  ],
+  "Maker": "Sloan Digital Sky Survey",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-109",
+  "Name": "Messier 109",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "Messier 109",
+  "Revision": 1387880709,
+  "Sentences": [
+   "Messier 109 (also known as NGC 3992 or the Vacuum Cleaner Galaxy) is a barred spiral galaxy approximately 67.2 ± 23 million light-years away in the northern constellation Ursa Major."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA/George Hatfield and Flynn Haase",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/messier-110",
+  "Name": "Messier 110",
+  "Kind": "Elliptical galaxy",
+  "In": "Andromeda",
+  "Article": "Messier 110",
+  "Revision": 1392120560,
+  "Sentences": [
+   "Messier 110, or M110, also known as NGC 205, is a dwarf elliptical galaxy that is a satellite of the Andromeda Galaxy in the Local Group."
+  ],
+  "Maker": "European Space Agency",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/mice-galaxies",
+  "Name": "Mice Galaxies",
+  "Kind": "Colliding galaxies",
+  "In": "Coma Berenices",
+  "Article": "Mice Galaxies",
+  "Revision": 1389681282,
+  "Sentences": [
+   "NGC 4676, or the Mice Galaxies, are two spiral galaxies in the constellation Coma Berenices.",
+   "About 105.8 megaparsecs (345 million light-years) distant, they have begun the process of colliding and merging."
+  ],
+  "Maker": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M.Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-55",
+  "Name": "NGC 55",
+  "Kind": "Spiral galaxy",
+  "In": "Sculptor",
+  "Article": "NGC 55",
+  "Revision": 1376325303,
+  "Sentences": [
+   "NGC 55, also known as the String of Pearls Galaxy, is a Magellanic type barred spiral galaxy located about 6.5 million light-years away in the constellation Sculptor.",
+   "It was discovered on 7 July 1826 by Scottish astronomer James Dunlop."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-185",
+  "Name": "NGC 185",
+  "Kind": "Elliptical galaxy",
+  "In": "Cassiopeia",
+  "Article": "NGC 185",
+  "Revision": 1377898364,
+  "Sentences": [
+   "NGC 185 (also known as Caldwell 18) is a dwarf spheroidal galaxy located 2.08 million light-years from Earth, appearing in the constellation Cassiopeia.",
+   "Unlike most dwarf elliptical galaxies, NGC 185 contains young stellar clusters, and star formation proceeded at a low rate until the recent past."
+  ],
+  "Maker": "NASA Hubble Space Telescope",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-247",
+  "Name": "NGC 247",
+  "Kind": "Spiral galaxy",
+  "In": "Cetus",
+  "Article": "NGC 247",
+  "Revision": 1373435083,
+  "Sentences": [
+   "NGC 247 (also known as Caldwell 62 and commonly known as the Claw Galaxy) is an intermediate spiral galaxy in the constellation Cetus."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-300",
+  "Name": "NGC 300",
+  "Kind": "Spiral galaxy",
+  "In": "Sculptor",
+  "Article": "NGC 300",
+  "Revision": 1390892809,
+  "Sentences": [
+   "NGC 300 (also known as Caldwell 70 or the Sculptor Pinwheel Galaxy) is a spiral galaxy in the constellation Sculptor.",
+   "It was discovered on 5 August 1826 by Scottish astronomer James Dunlop."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-404",
+  "Name": "NGC 404",
+  "Kind": "Lenticular galaxy",
+  "In": "Andromeda",
+  "Article": "NGC 404",
+  "Revision": 1383623096,
+  "Sentences": [
+   "NGC 404, also known as the Lost Pearl Galaxy or Mirach's Ghost, is a field galaxy located about 10 million light years away in the constellation Andromeda.",
+   "It was discovered by William Herschel in 1784, and is visible through small telescopes."
+  ],
+  "Maker": "en:NASA, en:STScI, en:WikiSky",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-454",
+  "Name": "NGC 454",
+  "Kind": "Colliding galaxies",
+  "In": "Phoenix",
+  "Article": "NGC 454",
+  "Revision": 1326724916,
+  "Sentences": [
+   "NGC 454 is a pair of interacting galaxies located 150 million light years away in the constellation Phoenix.",
+   "John Herschel discovered it on October 5, 1834.",
+   "It was described by Dreyer as \"very faint, small, round, brighter middle.\""
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and M. Stiavelli (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-474",
+  "Name": "NGC 474",
+  "Kind": "Lenticular galaxy",
+  "In": "Pisces",
+  "Article": "NGC 474",
+  "Revision": 1376330989,
+  "Sentences": [
+   "NGC 474 is a large lenticular galaxy in the constellation Pisces."
+  ],
+  "Maker": "NASA, ESA, and D. Carter (Liverpool John Moores University); Image processing: G. Kober (NASA Goddard/Catholic University of America)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-520",
+  "Name": "NGC 520",
+  "Kind": "Colliding galaxies",
+  "In": "Pisces",
+  "Article": "NGC 520",
+  "Revision": 1383887039,
+  "Sentences": [
+   "NGC 520, also known as the Flying Ghost, is a pair of colliding spiral galaxies about 105 million light-years away in the constellation Pisces.",
+   "They were discovered by astronomer William Herschel on 13 December 1784."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and B. Whitmore (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-634",
+  "Name": "NGC 634",
+  "Kind": "Spiral galaxy",
+  "In": "Triangulum",
+  "Article": "NGC 634",
+  "Revision": 1373073761,
+  "Sentences": [
+   "NGC 634 is a spiral galaxy, lying at a distance of 217.1 megalight-years away from the Milky Way in the northern constellation of Triangulum.",
+   "This object was discovered on 26 October 1876 by French astronomer Édouard Stephan."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-660",
+  "Name": "NGC 660",
+  "Kind": "Ring galaxy",
+  "In": "Pisces",
+  "Article": "NGC 660",
+  "Revision": 1383887609,
+  "Sentences": [
+   "NGC 660 is a peculiar and unique polar-ring galaxy located approximately 45 million light-years from Earth in the constellation Pisces.",
+   "It is the only such galaxy having, as its host, a \"late-type lenticular galaxy\"."
+  ],
+  "Maker": "Gemini Observatory, AURA, NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-891",
+  "Name": "NGC 891",
+  "Kind": "Spiral galaxy",
+  "In": "Andromeda",
+  "Article": "NGC 891",
+  "Revision": 1382855742,
+  "Sentences": [
+   "NGC 891 is an edge-on unbarred spiral galaxy about 30 million light-years away in the constellation Andromeda.",
+   "Alternatively, it is known as Caldwell 23, the Silver Sliver Galaxy, or the Outer Limits Galaxy."
+  ],
+  "Maker": "Hewholooks",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-922",
+  "Name": "NGC 922",
+  "Kind": "Ring galaxy",
+  "In": "Fornax",
+  "Article": "NGC 922",
+  "Revision": 1377883241,
+  "Sentences": [
+   "NGC 922 is a peculiar galaxy in the southern constellation of Fornax.",
+   "New star clusters have been formed in the ring or bar with a mean age of 16 million years, whereas older clusters of 50 million years or more are predominantly found in the nuclear region."
+  ],
+  "Maker": "NASA, ESA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1023",
+  "Name": "NGC 1023",
+  "Kind": "Lenticular galaxy",
+  "In": "Perseus",
+  "Article": "NGC 1023",
+  "Revision": 1387816111,
+  "Sentences": [
+   "NGC 1023 is a barred lenticular galaxy in the northern constellation of Perseus.",
+   "Alternatively, it is known as the Perseus Lenticular Galaxy."
+  ],
+  "Maker": "NASA, ESA, and G. Sivakoff (University of Alberta); Image processing: G. Kober (NASA Goddard/Catholic University of America)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1055",
+  "Name": "NGC 1055",
+  "Kind": "Spiral galaxy",
+  "In": "Cetus",
+  "Article": "NGC 1055",
+  "Revision": 1376965832,
+  "Sentences": [
+   "NGC 1055 is an edge-on spiral galaxy located in the constellation Cetus.",
+   "The galaxy has a prominent nuclear bulge crossed by a wide, knotty, dark lane of dust and gas."
+  ],
+  "Maker": "ESO / Acknowledgement: Flickr user Josh Barrington",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1097",
+  "Name": "NGC 1097",
+  "Kind": "Spiral galaxy",
+  "In": "Fornax",
+  "Article": "NGC 1097",
+  "Revision": 1390171178,
+  "Sentences": [
+   "NGC 1097 (also known as Caldwell 67) is a barred spiral galaxy about 45 million light years away in the constellation Fornax.",
+   "It was discovered by William Herschel on 9 October 1790."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1232",
+  "Name": "NGC 1232",
+  "Kind": "Spiral galaxy",
+  "In": "Eridanus",
+  "Article": "NGC 1232",
+  "Revision": 1380320339,
+  "Sentences": [
+   "NGC 1232, also known as the Eye of God Galaxy is an intermediate spiral galaxy about 50 million light-years away in the constellation Eridanus.",
+   "It was discovered by German-British astronomer William Herschel on 20 October 1784."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1275",
+  "Name": "NGC 1275",
+  "Kind": "Elliptical galaxy",
+  "In": "Perseus",
+  "Article": "NGC 1275",
+  "Revision": 1385544259,
+  "Sentences": [
+   "NGC 1275 (also known as Perseus A or 3C 84) is a type 1.5 Seyfert galaxy located around 225 million light-years away from Earth in the direction of the constellation of Perseus.",
+   "NGC 1275 is a member of the large Perseus Cluster of galaxies."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1291",
+  "Name": "NGC 1291",
+  "Kind": "Ring galaxy",
+  "In": "Eridanus",
+  "Article": "NGC 1291",
+  "Revision": 1383422414,
+  "Sentences": [
+   "NGC 1291, also known as NGC 1269, the Golden Eye Galaxy, or the Snow Collar Galaxy, is a ring galaxy with an unusual inner bar and outer ring structure located about 33 million light-years away in the constellation Eridanus."
+  ],
+  "Maker": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: R. Colombari \u0026 M. Zamani (NSF NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1313",
+  "Name": "NGC 1313",
+  "Kind": "Irregular galaxy",
+  "In": "Reticulum",
+  "Article": "NGC 1313",
+  "Revision": 1390042358,
+  "Sentences": [
+   "NGC 1313 is a field galaxy and an irregular galaxy in the southern constellation of Reticulum.",
+   "Alternatively, it is known as the Topsy Turvy Galaxy.",
+   "It was discovered by the Scottish astronomer James Dunlop on 27 September 1826."
+  ],
+  "Maker": "ESO, Henri Boffin",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1365",
+  "Name": "NGC 1365",
+  "Kind": "Spiral galaxy",
+  "In": "Fornax",
+  "Article": "NGC 1365",
+  "Revision": 1393172591,
+  "Sentences": [
+   "NGC 1365, also known as the Fornax Propeller Galaxy or the Great Barred Spiral Galaxy, is a double-barred spiral galaxy about 56 million light-years away in the constellation Fornax."
+  ],
+  "Maker": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: Travis Rector (University of Alaska Anchorage/NSF’s NOIRLab), Jen Miller (Gemini Observatory/NSF’s NOIRLab), Mahdi Zamani \u0026 Davide de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1399",
+  "Name": "NGC 1399",
+  "Kind": "Elliptical galaxy",
+  "In": "Fornax",
+  "Article": "NGC 1399",
+  "Revision": 1375044459,
+  "Sentences": [
+   "NGC 1399 is a large elliptical galaxy in the southern constellation Fornax, the central galaxy in the Fornax Cluster.",
+   "The galaxy is 66 million light-years away from Earth."
+  ],
+  "Maker": "Own work",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-1427a",
+  "Name": "NGC 1427A",
+  "Kind": "Irregular galaxy",
+  "In": "Eridanus",
+  "Article": "NGC 1427A",
+  "Revision": 1390892762,
+  "Sentences": [
+   "NGC 1427A, also known as ESO 358-49, or ESO 358-G049, is an irregular galaxy in the constellation Eridanus.",
+   "Its distance modulus has been estimated using the globular cluster luminosity function to be 31.01 ± 0.21 which is about 52 Mly."
+  ],
+  "Maker": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1433",
+  "Name": "NGC 1433",
+  "Kind": "Spiral galaxy",
+  "In": "Horologium",
+  "Article": "NGC 1433",
+  "Revision": 1392996296,
+  "Sentences": [
+   "NGC 1433 (also known as PGC 13586/Bennett 21) is a barred spiral galaxy with a double ring structure located in the constellation of Horologium."
+  ],
+  "Maker": "Legacy Surveys / D. Lang (Perimeter Institute)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1512",
+  "Name": "NGC 1512",
+  "Kind": "Spiral galaxy",
+  "In": "Horologium",
+  "Article": "NGC 1512",
+  "Revision": 1384636318,
+  "Sentences": [
+   "NGC 1512 is a barred spiral galaxy approximately 38 million light-years away from Earth in the constellation Horologium.",
+   "It was discovered by Scottish astronomer James Dunlop on 29 October 1826."
+  ],
+  "Maker": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), J. Miller (Gemini Observatory/NSF’s NOIRLab), M. Zamani \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1531",
+  "Name": "NGC 1531",
+  "Kind": "Colliding galaxies",
+  "In": "Eridanus",
+  "Article": "NGC 1531",
+  "Revision": 1380320689,
+  "Sentences": [
+   "NGC 1531 is a dwarf galaxy in the constellation Eridanus that is interacting with the larger spiral galaxy NGC 1532.",
+   "It was discovered by John Herschel on 19 October 1835."
+  ],
+  "Maker": "ESO/IDA/Danish 1.5 m/R.Gendler and J.-E. Ovaldsen",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1566",
+  "Name": "NGC 1566",
+  "Kind": "Spiral galaxy",
+  "In": "Dorado",
+  "Article": "NGC 1566",
+  "Revision": 1388272910,
+  "Sentences": [
+   "NGC 1566, sometimes known as the Spanish Dancer, is an intermediate spiral galaxy located around 69 million light years away in the constellation of Dorado."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: Det58",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-1569",
+  "Name": "NGC 1569",
+  "Kind": "Irregular galaxy",
+  "In": "Camelopardalis",
+  "Article": "NGC 1569",
+  "Revision": 1386400543,
+  "Sentences": [
+   "NGC 1569 is a dwarf irregular galaxy in Camelopardalis.",
+   "The galaxy is relatively nearby, and consequently, the Hubble Space Telescope can easily resolve the stars within the galaxy."
+  ],
+  "Maker": "NASA, ESA, A. Aloisi, J. Mack and A. Grocholski, M. Sirianni, R. van der Marel, L. Angeretti, D. Romano, M. Tosi, F. Annibali, L. Greggio, E. Held, P. Shopbell, R. Dufour, D. Walter, A. Wilson",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-1672",
+  "Name": "NGC 1672",
+  "Kind": "Spiral galaxy",
+  "In": "Dorado",
+  "Article": "NGC 1672",
+  "Revision": 1380992058,
+  "Sentences": [
+   "NGC 1672 is a barred spiral galaxy located in the constellation Dorado.",
+   "It was discovered by Scottish astronomer James Dunlop on 5 November 1826."
+  ],
+  "Maker": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), J. Miller (Gemini Observatory/NSF’s NOIRLab), M. Zamani \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-1947",
+  "Name": "NGC 1947",
+  "Kind": "Lenticular galaxy",
+  "In": "Dorado",
+  "Article": "NGC 1947",
+  "Revision": 1380909581,
+  "Sentences": [
+   "NGC 1947 is a peculiar lenticular galaxy in the constellation Dorado.",
+   "The galaxy lies about 50 million light years away from Earth, which means, given its apparent dimensions, that NGC 1947 is approximately 75,000 light years across."
+  ],
+  "Maker": "European Space Agency",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-2207-and-ic-2163",
+  "Name": "NGC 2207 and IC 2163",
+  "Kind": "Colliding galaxies",
+  "In": "Canis Major",
+  "Article": "NGC 2207 and IC 2163",
+  "Revision": 1381587061,
+  "Sentences": [
+   "NGC 2207 and IC 2163 are a pair of colliding spiral galaxies about 80 million light-years away in the constellation Canis Major."
+  ],
+  "Maker": "NASA/ESA and The Hubble Heritage Team (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-2403",
+  "Name": "NGC 2403",
+  "Kind": "Spiral galaxy",
+  "In": "Camelopardalis",
+  "Article": "NGC 2403",
+  "Revision": 1377650576,
+  "Sentences": [
+   "NGC 2403 is an intermediate spiral galaxy in the constellation Camelopardalis.",
+   "Alternatively, it is known as Caldwell 7.",
+   "It is an outlying member of the M81 Group of galaxies, and is approximately 9.7 million light-years distant."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA/M. T. Patterson (New Mexico State University) Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-2623",
+  "Name": "NGC 2623",
+  "Kind": "Colliding galaxies",
+  "In": "Cancer",
+  "Article": "NGC 2623",
+  "Revision": 1390892791,
+  "Sentences": [
+   "NGC 2623 (also known as ARP 243) is an interacting galaxy located around 263 million light-years away in the constellation Cancer.",
+   "It was discovered on 19 January 1885 by French astronomer Édouard Jean-Marie Stephan."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-2685",
+  "Name": "NGC 2685",
+  "Kind": "Ring galaxy",
+  "In": "Ursa Major",
+  "Article": "NGC 2685",
+  "Revision": 1390892799,
+  "Sentences": [
+   "NGC 2685 (also known as the Helix Galaxy) is a lenticular and polar ring Seyfert Type 2 galaxy in the constellation Ursa Major."
+  ],
+  "Maker": "International Gemini Observatory/NOIRLab/NSF/AURA/L. Bassino Image processing: J. Miller (Gemini Observatory/NSF’s NOIRLab), M. Rodriguez (Gemini Observatory/NSF’s NOIRLab), \u0026 M. Zamani (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-2768",
+  "Name": "NGC 2768",
+  "Kind": "Lenticular galaxy",
+  "In": "Ursa Major",
+  "Article": "NGC 2768",
+  "Revision": 1382490769,
+  "Sentences": [
+   "NGC 2768 is a lenticular galaxy in the northern constellation of Ursa Major.",
+   "It is located at a distance of 65 million light years from Earth.",
+   "NGC 2768 is an example of a Seyfert galaxy, an object with a supermassive black hole at its centre."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgment: Judy Schmidt",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-2787",
+  "Name": "NGC 2787",
+  "Kind": "Lenticular galaxy",
+  "In": "Ursa Major",
+  "Article": "NGC 2787",
+  "Revision": 1373064050,
+  "Sentences": [
+   "NGC 2787 is a barred lenticular galaxy approximately 24 million light-years away in the northern constellation of Ursa Major.",
+   "It was discovered on December 3, 1788 by German-born astronomer William Herschel."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-2841",
+  "Name": "NGC 2841",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "NGC 2841",
+  "Revision": 1383425302,
+  "Sentences": [
+   "NGC 2841, also known as the Tiger's Eye or Tiger's Eye Galaxy, is an unbarred spiral galaxy in the northern circumpolar constellation of Ursa Major.",
+   "It was discovered on 9 March 1788 by German-born astronomer William Herschel."
+  ],
+  "Maker": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-2903",
+  "Name": "NGC 2903",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "NGC 2903",
+  "Revision": 1372950672,
+  "Sentences": [
+   "NGC 2903 is an isolated barred spiral galaxy in the equatorial constellation of Leo, positioned about 1.5° due south of Lambda Leonis.",
+   "It was discovered by German-born astronomer William Herschel, who cataloged it on November 16, 1784."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/ngc-2997",
+  "Name": "NGC 2997",
+  "Kind": "Spiral galaxy",
+  "In": "Antlia",
+  "Article": "NGC 2997",
+  "Revision": 1372952697,
+  "Sentences": [
+   "NGC 2997 is a face-on unbarred spiral galaxy about 40 million light-years away in the faint southern constellation of Antlia.",
+   "It was discovered by German-born astronomer William Herschel on 4 March 1793."
+  ],
+  "Maker": "Credit Line and Copyright Adam Block/ChileScope",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "galaxies/ngc-3256",
+  "Name": "NGC 3256",
+  "Kind": "Colliding galaxies",
+  "In": "Vela",
+  "Article": "NGC 3256",
+  "Revision": 1383584749,
+  "Sentences": [
+   "NGC 3256 is a peculiar galaxy formed from the collision of two separate galaxies in the constellation of Vela.",
+   "NGC 3256 is located about 122 million light-years away and belongs to the Hydra–Centaurus Supercluster complex."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-3370",
+  "Name": "NGC 3370",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "NGC 3370",
+  "Revision": 1372950626,
+  "Sentences": [
+   "NGC 3370 (also known as UGC 5887 or Silverado Galaxy) is a spiral galaxy about 82.2 ± 5.9 million light-years (25.2 ± 1.8 megaparsecs) away in the constellation Leo."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, A. Riess, K. Noll",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-3521",
+  "Name": "NGC 3521",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "NGC 3521",
+  "Revision": 1384659796,
+  "Sentences": [
+   "NGC 3521, also known as the Bubble Galaxy, is a flocculent intermediate spiral galaxy located in the constellation Leo."
+  ],
+  "Maker": "R. Jay GaBany",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-3628",
+  "Name": "NGC 3628",
+  "Kind": "Spiral galaxy",
+  "In": "Leo",
+  "Article": "NGC 3628",
+  "Revision": 1392262467,
+  "Sentences": [
+   "NGC 3628 is an unbarred spiral galaxy in the constellation Leo.",
+   "Alternatively, it is known as the Hamburger Galaxy, Vanishing Galaxy, King Hamlet's Ghost, Sarah's Galaxy.",
+   "It was discovered by German-British astronomer William Herschel in 1784."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/ngc-3923",
+  "Name": "NGC 3923",
+  "Kind": "Elliptical galaxy",
+  "In": "Hydra",
+  "Article": "NGC 3923",
+  "Revision": 1386281951,
+  "Sentences": [
+   "NGC 3923 is an elliptical galaxy located in the constellation Hydra.",
+   "It is located at a distance of about 90 million light years from Earth, which, given its apparent dimensions, means that NGC 3923 is about 155,000 light years across."
+  ],
+  "Maker": "Judy Schmidt",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-4214",
+  "Name": "NGC 4214",
+  "Kind": "Irregular galaxy",
+  "In": "Canes Venatici",
+  "Article": "NGC 4214",
+  "Revision": 1380223716,
+  "Sentences": [
+   "NGC 4214 is a dwarf barred irregular galaxy located around 10 million light-years away in the constellation Canes Venatici.",
+   "It was discovered on 28 April 1785 by German-British astronomer William Herschel.",
+   "NGC 4214 is a member of the M94 Group."
+  ],
+  "Maker": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration Acknowledgment: R. O’Connell (University of Virginia) and the WFC3 Scientific Oversight Committee",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-4414",
+  "Name": "NGC 4414",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "NGC 4414",
+  "Revision": 1392397200,
+  "Sentences": [
+   "NGC 4414, also known as the Dusty Spiral Galaxy, is an unbarred spiral galaxy about 62 million light-years away in the constellation Coma Berenices.",
+   "It was discovered by German-British astronomer William Herschel on 13 March 1785."
+  ],
+  "Maker": "The Hubble Heritage Team (AURA/STScI/NASA) NASA Headquarters - Greatest Images of NASA (NASA-HQ-GRIN)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-4449",
+  "Name": "NGC 4449",
+  "Kind": "Irregular galaxy",
+  "In": "Canes Venatici",
+  "Article": "NGC 4449",
+  "Revision": 1382090144,
+  "Sentences": [
+   "NGC 4449, also known as Caldwell 21, is an irregular Magellanic type galaxy in the constellation Canes Venatici.",
+   "It was discovered by German-British astronomer William Herschel on 27 April 1788."
+  ],
+  "Maker": "NASA, ESA, A. Aloisi (STScI/ESA), and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-4526",
+  "Name": "NGC 4526",
+  "Kind": "Lenticular galaxy",
+  "In": "Virgo",
+  "Article": "NGC 4526",
+  "Revision": 1384185765,
+  "Sentences": [
+   "NGC 4526 is a barred lenticular galaxy with an embedded dusty disc in the constellation of Virgo.",
+   "Alternatively, it is listed as NGC 4560 and commonly known as the Hairy Eyebrow Galaxy.",
+   "It was discovered on 13 April 1784 by William Herschel."
+  ],
+  "Maker": "NASA/ESA, The Hubble Key Project Team and The High-Z Supernova Search Team",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-4565",
+  "Name": "NGC 4565",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "NGC 4565",
+  "Revision": 1385426092,
+  "Sentences": [
+   "NGC 4565 is an edge-on spiral galaxy in the constellation of Coma Berenices.",
+   "Alternatively, it is known as the Needle Galaxy, Flying Saucer Galaxy, Berenice's Hair Clip or Caldwell 38."
+  ],
+  "Maker": "Ken Crawford",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-4567-and-ngc-4568",
+  "Name": "NGC 4567 and NGC 4568",
+  "Kind": "Colliding galaxies",
+  "In": "Virgo",
+  "Article": "NGC 4567 and NGC 4568",
+  "Revision": 1387484151,
+  "Sentences": [
+   "NGC 4567 and NGC 4568 (nicknamed the Butterfly Galaxies or Siamese Twins) are a set of unbarred spiral galaxies about 60 million light-years away in the constellation Virgo.",
+   "They were both discovered by William Herschel in 1784."
+  ],
+  "Maker": "Judy Schmidt from USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-4622",
+  "Name": "NGC 4622",
+  "Kind": "Spiral galaxy",
+  "In": "Centaurus",
+  "Article": "NGC 4622",
+  "Revision": 1387443411,
+  "Sentences": [
+   "NGC 4622, also known as the Backward Galaxy, is a face-on unbarred spiral galaxy with a very prominent ring structure located in the constellation Centaurus.",
+   "The galaxy is a member of the Centaurus Cluster."
+  ],
+  "Maker": "NASA and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-4651",
+  "Name": "NGC 4651",
+  "Kind": "Spiral galaxy",
+  "In": "Coma Berenices",
+  "Article": "NGC 4651",
+  "Revision": 1373754845,
+  "Sentences": [
+   "NGC 4651 is a spiral galaxy located in the constellation of Coma Berenices that can be seen with amateur telescopes, at a distance not well determined that ranges from 35 million light years to 72 million light years."
+  ],
+  "Maker": "R. Jay GaBany",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-4753",
+  "Name": "NGC 4753",
+  "Kind": "Lenticular galaxy",
+  "In": "Virgo",
+  "Article": "NGC 4753",
+  "Revision": 1387885157,
+  "Sentences": [
+   "NGC 4753, also known as the Dust Devil Galaxy, is a lenticular galaxy located about 60 million light-years away in the constellation of Virgo.",
+   "NGC 4753 was discovered by astronomer William Herschel on February 22, 1784."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, L. Kelsey",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-4889",
+  "Name": "NGC 4889",
+  "Kind": "Elliptical galaxy",
+  "In": "Coma Berenices",
+  "Article": "NGC 4889",
+  "Revision": 1391661839,
+  "Sentences": [
+   "NGC 4889 (also known as Caldwell 35) is an E4 supergiant elliptical galaxy.",
+   "It was discovered in 1785 by the British astronomer Frederick William Herschel I, who catalogued it as a bright, nebulous patch."
+  ],
+  "Maker": "NASA Hubble",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-5033",
+  "Name": "NGC 5033",
+  "Kind": "Spiral galaxy",
+  "In": "Canes Venatici",
+  "Article": "NGC 5033",
+  "Revision": 1390111333,
+  "Sentences": [
+   "NGC 5033 is an inclined spiral galaxy located in the constellation of Canes Venatici.",
+   "Alternatively, it is known as the Waterbug Galaxy.",
+   "It was discovered by German-born British astronomer William Herschel on 1 May 1785."
+  ],
+  "Maker": "Credit Line and Copyright Adam Block/Mount Lemmon SkyCenter/University of Arizona",
+  "Licence": "CC BY-SA 3.0 us"
+ },
+ {
+  "Key": "galaxies/ngc-5256",
+  "Name": "NGC 5256",
+  "Kind": "Colliding galaxies",
+  "In": "Ursa Major",
+  "Article": "NGC 5256",
+  "Revision": 1303881933,
+  "Sentences": [
+   "NGC 5256 is an object that contains two disc galaxies, that are colliding into each other.",
+   "It is located in the constellation Ursa Major, and was discovered by William Herschel on 12 May 1787."
+  ],
+  "Maker": "ESA/Hubble, NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-5264",
+  "Name": "NGC 5264",
+  "Kind": "Irregular galaxy",
+  "In": "Hydra",
+  "Article": "NGC 5264",
+  "Revision": 1373066964,
+  "Sentences": [
+   "NGC 5264, also known as DDO 242, is an irregular galaxy in the constellation Hydra.",
+   "It is part of the M83 subgroup of the Centaurus A/M83 Group, located some 15 million light years (4.5 megaparsecs) away."
+  ],
+  "Maker": "ESA/Hubble and NASA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-5308",
+  "Name": "NGC 5308",
+  "Kind": "Lenticular galaxy",
+  "In": "Ursa Major",
+  "Article": "NGC 5308",
+  "Revision": 1377889140,
+  "Sentences": [
+   "NGC 5308 is an edge-on lenticular galaxy in the constellation of Ursa Major.",
+   "It was discovered on 19 March 1790 by William Herschel.",
+   "It was described by John Louis Emil Dreyer as \"bright, pretty large\" when he compiled the New General Catalogue."
+  ],
+  "Maker": "Judy Schmidt from Fresh Meadows, NY, USA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-5866",
+  "Name": "NGC 5866",
+  "Kind": "Lenticular galaxy",
+  "In": "Draco",
+  "Article": "NGC 5866",
+  "Revision": 1383427202,
+  "Sentences": [
+   "NGC 5866 (also called the Little Spindle Galaxy or Fool's Gold Galaxy, or possibly 'Messier 102') is a lenticular galaxy in the constellation Draco."
+  ],
+  "Maker": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-5907",
+  "Name": "NGC 5907",
+  "Kind": "Spiral galaxy",
+  "In": "Draco",
+  "Article": "NGC 5907",
+  "Revision": 1392997031,
+  "Sentences": [
+   "NGC 5907 is an edge-on spiral galaxy in the northern constellation of Draco, near the star iota Draconis.",
+   "Alternatively, it is known as NGC 5906, Knife-Edge Galaxy, Splinter Galaxy, or Cat Scratch Galaxy."
+  ],
+  "Maker": "R. Jay GaBany",
+  "Licence": "CC BY-SA 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-6050",
+  "Name": "NGC 6050",
+  "Kind": "Colliding galaxies",
+  "In": "Hercules",
+  "Article": "Arp 272",
+  "Revision": 1343361169,
+  "Sentences": [
+   "Arp 272 is a pair of interacting galaxies consisting of the two spiral galaxies NGC 6050 (left) and IC 1179 (right).",
+   "Arp 272 lies around 450 million light years from Earth in the constellation of Hercules."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and K. Noll (STScI)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-6052",
+  "Name": "NGC 6052",
+  "Kind": "Colliding galaxies",
+  "In": "Hercules",
+  "Article": "NGC 6052",
+  "Revision": 1281458063,
+  "Sentences": [
+   "NGC 6052 is a pair of galaxies in the constellation of Hercules.",
+   "The two, attracted by each other's gravity, have collided and are interacting with each other."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, Acknowledgement: Judy Schmidt (Geckzilla)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-6217",
+  "Name": "NGC 6217",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Minor",
+  "Article": "NGC 6217",
+  "Revision": 1392855571,
+  "Sentences": [
+   "NGC 6217 is a barred spiral galaxy located some 67 million light years away, in the constellation Ursa Minor."
+  ],
+  "Maker": "NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-6240",
+  "Name": "NGC 6240",
+  "Kind": "Colliding galaxies",
+  "In": "Ophiuchus",
+  "Article": "NGC 6240",
+  "Revision": 1392580531,
+  "Sentences": [
+   "NGC 6240, also known as the Starfish Galaxy, is a nearby ultraluminous infrared galaxy (ULIRG) in the constellation Ophiuchus.",
+   "It was discovered by French astronomer Édouard Stephan on 12 July 1871."
+  ],
+  "Maker": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-6744",
+  "Name": "NGC 6744",
+  "Kind": "Spiral galaxy",
+  "In": "Pavo",
+  "Article": "NGC 6744",
+  "Revision": 1372946795,
+  "Sentences": [
+   "NGC 6744 (also known as Caldwell 101 or the Pavo Galaxy) is an intermediate spiral galaxy in the constellation Pavo (Peacock)."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-6745",
+  "Name": "NGC 6745",
+  "Kind": "Colliding galaxies",
+  "In": "Lyra",
+  "Article": "NGC 6745",
+  "Revision": 1372960547,
+  "Sentences": [
+   "NGC 6745 (also known as UGC 11391) is an irregular galaxy about 206 million light-years (63.5 mega-parsecs) away in the constellation Lyra.",
+   "It was discovered by French astronomer Édouard Stephan on 24 July 1879."
+  ],
+  "Maker": "NASA Goddard Space Flight Center NASA-GSFC",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-6861",
+  "Name": "NGC 6861",
+  "Kind": "Lenticular galaxy",
+  "In": "Telescopium",
+  "Article": "NGC 6861",
+  "Revision": 1373064820,
+  "Sentences": [
+   "NGC 6861 is a lenticular galaxy located in the constellation Telescopium.",
+   "It is the second-brightest object in the constellation."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA Acknowledgement: J. Barrington",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-6946",
+  "Name": "NGC 6946",
+  "Kind": "Spiral galaxy",
+  "In": "Cygnus",
+  "Article": "NGC 6946",
+  "Revision": 1380160692,
+  "Sentences": [
+   "NGC 6946, sometimes referred to as the Fireworks Galaxy, is a grand design, face-on intermediate spiral galaxy with a small bright nucleus, whose location in the sky straddles the boundary between the northern constellations of Cepheus and Cygnus."
+  ],
+  "Maker": "Andreigusan",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/ngc-7020",
+  "Name": "NGC 7020",
+  "Kind": "Ring galaxy",
+  "In": "Pavo",
+  "Article": "NGC 7020",
+  "Revision": 1374432042,
+  "Sentences": [
+   "NGC 7020 is a barred lenticular galaxy in the constellation Pavo.",
+   "NGC 7020 has a large outer ring surrounding a bright inner hexagonal zone containing an inner ring and possibly a bar."
+  ],
+  "Maker": "International Gemini Observatory/NOIRLab/NSF/AURA/H. Dottori, R. J. Díaz, G. Gimeno Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani (NSF’s NOIRLab) \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-7049",
+  "Name": "NGC 7049",
+  "Kind": "Lenticular galaxy",
+  "In": "Indus",
+  "Article": "NGC 7049",
+  "Revision": 1390892908,
+  "Sentences": [
+   "NGC 7049 is a lenticular galaxy that spans about 150,000 light-years and lies about 100 million light-years away from Earth in the inconspicuous southern constellation of Indus."
+  ],
+  "Maker": "NASA/ESA/Hubble Space Telescope",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/ngc-7252",
+  "Name": "NGC 7252",
+  "Kind": "Colliding galaxies",
+  "In": "Aquarius",
+  "Article": "NGC 7252",
+  "Revision": 1389529402,
+  "Sentences": [
+   "NGC 7252 is a peculiar galaxy resulting from an interaction between two galaxies that started a billion years ago.",
+   "It is located 220 million light years away in the constellation Aquarius."
+  ],
+  "Maker": "NASA \u0026 ESA, Acknowledgement: Judy Schmidt (Geckzilla)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-7331",
+  "Name": "NGC 7331",
+  "Kind": "Spiral galaxy",
+  "In": "Pegasus",
+  "Article": "NGC 7331",
+  "Revision": 1390222608,
+  "Sentences": [
+   "NGC 7331 is an unbarred spiral galaxy in the constellation of Pegasus.",
+   "Alternatively, it is known as Caldwell 30.",
+   "It was discovered by German-born British astronomer William Herschel on 6 September 1784."
+  ],
+  "Maker": "Ngc1535",
+  "Licence": "CC BY 3.0"
+ },
+ {
+  "Key": "galaxies/ngc-7479",
+  "Name": "NGC 7479",
+  "Kind": "Spiral galaxy",
+  "In": "Pegasus",
+  "Article": "NGC 7479",
+  "Revision": 1389572673,
+  "Sentences": [
+   "NGC 7479 is a barred spiral galaxy about 105 million light-years away in the constellation of Pegasus.",
+   "Alternatively, it is known as Caldwell 44 or the Superman Galaxy.",
+   "German-born British astronomer William Herschel discovered it in 1784."
+  ],
+  "Maker": "NASA Hubble",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/ngc-7714",
+  "Name": "NGC 7714",
+  "Kind": "Colliding galaxies",
+  "In": "Pisces",
+  "Article": "NGC 7714",
+  "Revision": 1376728871,
+  "Sentences": [
+   "NGC 7714 is a spiral galaxy in the constellation Pisces.",
+   "NGC 7714 and NGC 7715 are interacting galaxies."
+  ],
+  "Maker": "ESA, NASA Acknowledgement: A. Gal-Yam (Weizmann Institute of Science)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ngc-7793",
+  "Name": "NGC 7793",
+  "Kind": "Spiral galaxy",
+  "In": "Sculptor",
+  "Article": "NGC 7793",
+  "Revision": 1383423016,
+  "Sentences": [
+   "NGC 7793, also known as Bond's Galaxy, is a flocculent spiral galaxy in the southern constellation of Sculptor.",
+   "It was discovered on July 14, 1826, by Scottish astronomer James Dunlop."
+  ],
+  "Maker": "Hubble ESA",
+  "Licence": "CC BY 2.0"
+ },
+ {
+  "Key": "galaxies/perseus-cluster",
+  "Name": "Perseus Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Perseus",
+  "Article": "Perseus Cluster",
+  "Revision": 1383627989,
+  "Sentences": [
+   "The Perseus Cluster (also known as Abell 426) is a cluster of galaxies in the constellation Perseus."
+  ],
+  "Maker": "NASA/CXC/IoA/A.Fabian et al.",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/phoenix-cluster",
+  "Name": "Phoenix Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Phoenix",
+  "Article": "Phoenix Cluster",
+  "Revision": 1392027318,
+  "Sentences": [
+   "The Phoenix Cluster (SPT-CL J2344-4243) is a supermassive, Abell-class type I galaxy cluster located at its namesake, southern constellation of Phoenix."
+  ],
+  "Maker": "X-ray: NASA/CXC/MIT/M.McDonald et al; Optical: NASA/STScI",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/pinwheel-galaxy",
+  "Name": "Pinwheel Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Ursa Major",
+  "Article": "Pinwheel Galaxy",
+  "Revision": 1388543715,
+  "Sentences": [
+   "The Pinwheel Galaxy (also known as Messier 101, M101 or NGC 5457) is a face-on, counterclockwise intermediate spiral galaxy located 21 million light-years (6.4 megaparsecs) from Earth in the constellation Ursa Major."
+  ],
+  "Maker": "European Space Agency \u0026 NASA, K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), Y.-H. Chu (University of Illinois, Urbana), Davide De Martin (ESA/Hubble), Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum, George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/robert-s-quartet",
+  "Name": "Robert's Quartet",
+  "Kind": "Colliding galaxies",
+  "In": "Phoenix",
+  "Article": "Robert's Quartet",
+  "Revision": 1378246456,
+  "Sentences": [
+   "Robert's Quartet is a compact interacting galaxy group located approximately 160 million light-years (49 Mpc) away in the southern constellation Phoenix.",
+   "The four member galaxies occupy a radius of roughly 75,000 light-years."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/sculptor-galaxy",
+  "Name": "Sculptor Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Sculptor",
+  "Article": "Sculptor Galaxy",
+  "Revision": 1377883951,
+  "Sentences": [
+   "The Sculptor Galaxy (also known as the Silver Coin Galaxy, Silver Dollar Galaxy, NGC 253, or Caldwell 65) is an intermediate spiral galaxy in the constellation Sculptor."
+  ],
+  "Maker": "Chuck Ayoub",
+  "Licence": "CC0"
+ },
+ {
+  "Key": "galaxies/sextans-a",
+  "Name": "Sextans A",
+  "Kind": "Irregular galaxy",
+  "In": "Sextans",
+  "Article": "Sextans A",
+  "Revision": 1320847653,
+  "Sentences": [
+   "Sextans A (also known as UGCA 205) is a small dwarf irregular galaxy."
+  ],
+  "Maker": "KPNO/NOIRLab/NSF/AURA Data obtained and processed by: P. Massey (Lowell Obs.), G. Jacoby, K. Olsen, \u0026 C. Smith (AURA/NSF) Image processing: T.A. Rector (University of Alaska Anchorage/NSF’s NOIRLab), M. Zamani (NSF’s NOIRLab) \u0026 D. de Martin (NSF’s NOIRLab)",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/seyfert-s-sextet",
+  "Name": "Seyfert's Sextet",
+  "Kind": "Colliding galaxies",
+  "In": "Serpens",
+  "Article": "Seyfert's Sextet",
+  "Revision": 1378227121,
+  "Sentences": [
+   "Seyfert's Sextet is a compact group of galaxies located approximately 190 million light-years (58 Mpc) away in the constellation Serpens."
+  ],
+  "Maker": "NASA",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/small-magellanic-cloud",
+  "Name": "Small Magellanic Cloud",
+  "Kind": "Irregular galaxy",
+  "In": "Tucana",
+  "Article": "Small Magellanic Cloud",
+  "Revision": 1388348295,
+  "Sentences": [
+   "The Small Magellanic Cloud (SMC) is a dwarf galaxy near the Milky Way.",
+   "Classified as a dwarf irregular galaxy, the SMC has a D₂₅ isophotal diameter of about 5.78 kiloparsecs (18,900 light-years), and contains several hundred million stars."
+  ],
+  "Maker": "ESA/Hubble and Digitized Sky Survey 2",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/sombrero-galaxy",
+  "Name": "Sombrero Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Virgo",
+  "Article": "Sombrero Galaxy",
+  "Revision": 1392433218,
+  "Sentences": [
+   "The Sombrero Galaxy (also known as Messier Object 104, M104 or NGC 4594) is a peculiar galaxy of unclear classification in the constellation borders of Virgo and Corvus, being about 9.55 megaparsecs (31.1 million light-years) from the Milky Way galaxy."
+  ],
+  "Maker": "ESA/Hubble \u0026 NASA, K. Noll",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/sunflower-galaxy",
+  "Name": "Sunflower Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Canes Venatici",
+  "Article": "Messier 63",
+  "Revision": 1377881707,
+  "Sentences": [
+   "Messier 63 or M63, also known as NGC 5055 or the Sunflower Galaxy, is a spiral galaxy in the northern constellation of Canes Venatici."
+  ],
+  "Maker": "NASA/ESA - The Hubble Legacy Archive (HLA): Space Telescope Science Institute (STScI), the Space Telescope European Coordinating Facility (ST-ECF), and the Canadian Astronomy Data Centre (CADC) - zoranknez (Aladin software)",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/tadpole-galaxy",
+  "Name": "Tadpole Galaxy",
+  "Kind": "Colliding galaxies",
+  "In": "Draco",
+  "Article": "Tadpole Galaxy",
+  "Revision": 1380235237,
+  "Sentences": [
+   "The Tadpole Galaxy, also known as UGC 10214 and Arp 188, is a disrupted barred spiral galaxy located 143.6 megaparsecs (468.4 million light-years) from Earth in the northern constellation Draco."
+  ],
+  "Maker": "NASA, H. Ford (JHU), G. Illingworth (USCS/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA.",
+  "Licence": "Public domain"
+ },
+ {
+  "Key": "galaxies/triangulum-galaxy",
+  "Name": "Triangulum Galaxy",
+  "Kind": "Spiral galaxy",
+  "In": "Triangulum",
+  "Article": "Triangulum Galaxy",
+  "Revision": 1391579463,
+  "Sentences": [
+   "The Triangulum Galaxy is a spiral galaxy 2.878 million light-years (ly) from Earth in the constellation Triangulum.",
+   "It is catalogued as Messier 33 or NGC 598."
+  ],
+  "Maker": "ESO",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/ugc-2885",
+  "Name": "UGC 2885",
+  "Kind": "Spiral galaxy",
+  "In": "Perseus",
+  "Article": "UGC 2885",
+  "Revision": 1370790575,
+  "Sentences": [
+   "UGC 2885, Rubin's Galaxy, or the Godzilla galaxy is a giant barred spiral galaxy of type SA(rs)c in the constellation Perseus."
+  ],
+  "Maker": "NASA, ESA, and B. Holwerda (University of Louisville).",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/virgo-cluster",
+  "Name": "Virgo Cluster",
+  "Kind": "Cluster of galaxies",
+  "In": "Virgo",
+  "Article": "Virgo Cluster",
+  "Revision": 1385398924,
+  "Sentences": [
+   "The Virgo Cluster is a cluster of galaxies whose center is 53.8 ± 0.3 Mly (16.5 ± 0.1 Mpc) away in the constellation Virgo."
+  ],
+  "Maker": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA",
+  "Licence": "CC BY 4.0"
+ },
+ {
+  "Key": "galaxies/wolf-lundmark-melotte",
+  "Name": "Wolf-Lundmark-Melotte",
+  "Kind": "Irregular galaxy",
+  "In": "Cetus",
+  "Article": "Wolf–Lundmark–Melotte",
+  "Revision": 1373036812,
+  "Sentences": [
+   "The Wolf–Lundmark–Melotte Galaxy (WLM) is a barred irregular galaxy discovered in 1909 by Max Wolf, located on the outer edges of the Local Group."
+  ],
+  "Maker": "ESO Acknowledgement: VST/Omegacam Local Group Survey",
+  "Licence": "CC BY 4.0"
+ }
+]

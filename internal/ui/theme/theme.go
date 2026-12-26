@@ -90,6 +90,18 @@ var (
 	Measured = shared.Red
 )
 
+// The galaxies on the map with the ring round the place tapped, the parts of a
+// quasar and the orbit drawn on a black hole.
+var (
+	RedGalaxy = shared.Red
+	Quasar    = shared.Purple
+	Tapped    = shared.Blue
+	Dust      = shared.Red
+	HotDisc   = shared.Yellow
+	Cloud     = shared.Green
+	Path      = shared.Yellow
+)
+
 // The ages to come and a star going out, for the front page.
 var (
 	Shining = shared.Cyan   // while stars shine

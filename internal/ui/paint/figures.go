@@ -119,8 +119,7 @@ func (f figure) arrow(from, to [2]float64, col color.Color) {
 	neck := [2]float64{to[0] - along[0]*head, to[1] - along[1]*head}
 	f.Line(from[0], from[1], neck[0], neck[1], wide+figureEdge, theme.Black)
 	tip := line{{neck[0] - along[1]*half, neck[1] + along[0]*half}, to, {neck[0] + along[1]*half, neck[1] - along[0]*half}}
-	f.Polygon(tip, col)
-	screens.Strokes(f.Canvas, theme.Black, figureEdge, append(tip, tip[0]))
+	f.outlined(tip, figureEdge, col)
 	f.Line(from[0], from[1], neck[0], neck[1], wide, col)
 }
 

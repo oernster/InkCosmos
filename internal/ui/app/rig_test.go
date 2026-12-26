@@ -110,16 +110,16 @@ func (p drawn) Bookmarks(rows []application.Row, keeps bool, note string, page i
 	return p.said(p.Painter.Bookmarks(rows, keeps, note, page), "bookmarks %d, page %d, keeps %v: %s", len(rows), page, keeps, note)
 }
 
-func (p drawn) Nebulae(of application.NebulaePage, credit string) paint.Drawn {
+func (p drawn) Gallery(of application.GalleryPage, credit string) paint.Drawn {
 	on := slices.IndexFunc(of.Kinds, func(c application.Choice) bool { return c.On })
-	return p.said(p.Painter.Nebulae(of, credit), "nebulae %d of kind %d, from %d", len(of.Cells), on, of.From)
+	return p.said(p.Painter.Gallery(of, credit), "%v %d of kind %d, from %d", of.Subject, len(of.Cells), on, of.From)
 }
 
-func (p drawn) Nebula(n application.NebulaPage, credit, says string) paint.Drawn {
-	return p.said(p.Painter.Nebula(n, credit, says), "nebula %s, %s: %s", n.Name, n.Place, says)
+func (p drawn) Photograph(n application.PhotographPage, credit, says string) paint.Drawn {
+	return p.said(p.Painter.Photograph(n, credit, says), "photograph %s, %s: %s", n.Name, n.Place, says)
 }
 
-func (p drawn) Filled(n application.NebulaPage) paint.Drawn {
+func (p drawn) Filled(n application.PhotographPage) paint.Drawn {
 	return p.said(p.Painter.Filled(n), "filled with %s", n.Name)
 }
 
@@ -206,7 +206,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "nebulae", application.Future: "future", application.Eclipses: "eclipses"}[s])
+		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "Nebulae", application.Galaxies: "strip", application.Future: "future", application.Eclipses: "eclipses"}[s])
 	}
 	return r
 }

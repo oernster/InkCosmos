@@ -2,7 +2,6 @@ package paint
 
 import (
 	"image"
-	"image/color"
 	"math"
 
 	"remarkablepro-common/ui/canvas"
@@ -51,13 +50,9 @@ func (s *sheet) cut(box image.Rectangle) {
 	s.Panel(box, 0, edge, theme.White, theme.Black)
 	x, y := float64(box.Min.X+box.Dx()/2), float64(box.Min.Y+box.Dy()/2)
 	high, wide := float64(box.Dy()/2-in), float64(box.Dx()/2-in)
-	shape := func(col color.Color, l line) {
-		s.Polygon(l, col)
-		screens.Strokes(s.Canvas, theme.Black, edge, append(l, l[0]))
-	}
 	for _, way := range []float64{-1, 1} {
-		shape(theme.Jet, line{{x - jetIn, y + way*radius*jetFrom}, {x - jetTo, y + way*high}, {x + jetTo, y + way*high}, {x + jetIn, y + way*radius*jetFrom}})
-		shape(theme.Disc, line{{x + way*radius*steady, y - discIn}, {x + way*wide, y - discTo}, {x + way*wide, y + discTo}, {x + way*radius*steady, y + discIn}})
+		s.outlined(line{{x - jetIn, y + way*radius*jetFrom}, {x - jetTo, y + way*high}, {x + jetTo, y + way*high}, {x + jetIn, y + way*radius*jetFrom}}, edge, theme.Jet)
+		s.outlined(line{{x + way*radius*steady, y - discIn}, {x + way*wide, y - discTo}, {x + way*wide, y + discTo}, {x + way*radius*steady, y + discIn}}, edge, theme.Disc)
 	}
 	screens.Strokes(s.Canvas, theme.Steady, steadyWide, dashes(circle([2]float64{x, y}, radius*steady))...)
 	s.Disc(x, y, radius*photons+photonRim/2, theme.White)

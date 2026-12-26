@@ -18,8 +18,9 @@ import (
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/galaxies"
+	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/lives"
-	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/stars"
@@ -57,7 +58,10 @@ type Reference struct {
 type Data struct {
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
-	Atlas     *nebulae.Atlas
+	Nebulae   *gallery.Atlas
+	Galaxies  *gallery.Atlas
+	Centres   *gallery.Atlas
+	Survey    galaxies.Survey
 	Stars     *stars.Catalogue
 	Guide     stars.Guide
 	Tracks    *lives.Tracks
@@ -67,7 +71,10 @@ type Data struct {
 
 // Sources are d with the model of the cosmic history, which needs no file.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Book: d.Book}
+	return application.Sources{
+		Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Nebulae: d.Nebulae, Galaxies: d.Galaxies, Centres: d.Centres, Survey: d.Survey,
+		Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Book: d.Book,
+	}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -99,7 +106,13 @@ func Read(in fs.FS) (d Data, err error) {
 	}
 	read(PlanetsFile, func(raw []byte) (err error) { d.System, err = DecodePlanets(raw); return })
 	read(ExoplanetsFile, func(raw []byte) (err error) { d.Catalogue, err = DecodeExoplanets(raw); return })
-	read(NebulaeFile, func(raw []byte) (err error) { d.Atlas, err = decodeNebulae(raw); return })
+	for _, a := range []struct {
+		Album
+		into **gallery.Atlas
+	}{{Nebulae, &d.Nebulae}, {Galaxies, &d.Galaxies}, {Centres, &d.Centres}} {
+		read(a.File, func(raw []byte) (err error) { *a.into, err = a.decode(raw); return })
+	}
+	read(SurveyFile, func(raw []byte) (err error) { d.Survey, err = DecodeSurvey(raw); return })
 	read(StarsFile, func(raw []byte) (err error) { d.Stars, err = DecodeStars(raw); return })
 	read(TracksFile, func(raw []byte) (err error) { d.Tracks, err = DecodeTracks(raw); return })
 	read(EclipsesFile, func(raw []byte) (err error) { d.Shadows, err = DecodeEclipses(raw); return })

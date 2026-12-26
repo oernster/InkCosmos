@@ -208,9 +208,9 @@ func (d *Desk) Follow() {
 		d.Class(stars.Class(c))
 	} else if group, _, ok := d.Guide.Find(s.See); ok {
 		d.page.Kinds = KindsAt{View: OneKind, Group: d.Guide.Groups[group].Name, Kind: s.See}
-	} else if i := d.Atlas.Keyed(s.Picture); i >= 0 {
+	} else if i := d.Sources.Nebulae.Keyed(s.Picture); i >= 0 {
 		d.Show(Nebulae)
-		d.lookNebula(i)
+		d.lookPhotograph(i)
 	}
 }
 

@@ -48,13 +48,16 @@ func BenchmarkPages(b *testing.B) {
 		{"nearby far", func() { d.Reach(len(d.Nearby().Reaches) - 1) }, func(p *paint.Painter) paint.Drawn { return p.Nearby(d.Nearby(), d.Credit(), "") }},
 		{"kinds", func() { d.Show(application.Kinds) }, func(p *paint.Painter) paint.Drawn { return p.Kinds(d.Kinds(), d.Credit()) }},
 		{"life", func() { d.Show(application.Lives) }, func(p *paint.Painter) paint.Drawn { return p.Lives(d.Lives(), d.Credit(), "") }},
-		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Nebulae(d.Nebulae(), d.Credit()) }},
+		{"galaxies near", func() { d.Show(application.Galaxies) }, func(p *paint.Painter) paint.Drawn { return p.GalaxyMap(d.GalaxyMap(), d.Credit(), "") }},
+		{"galaxies far", func() { d.Reach(1) }, func(p *paint.Painter) paint.Drawn { return p.GalaxyMap(d.GalaxyMap(), d.Credit(), "") }},
+		{"black holes", func() { d.View(int(application.GreatHoles)) }, func(p *paint.Painter) paint.Drawn { return p.Holes(d.Holes(), d.Credit(), "") }},
+		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Gallery(d.Gallery(), d.Credit()) }},
 		{"nebula", func() { d.Look(0) }, func(p *paint.Painter) paint.Drawn {
-			n, _ := d.Nebula()
-			return p.Nebula(n, d.Credit(), "")
+			n, _ := d.Photograph()
+			return p.Photograph(n, d.Credit(), "")
 		}},
 		{"filled", func() {}, func(p *paint.Painter) paint.Drawn {
-			n, _ := d.Nebula()
+			n, _ := d.Photograph()
 			return p.Filled(n)
 		}},
 	}

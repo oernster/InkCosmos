@@ -109,9 +109,9 @@ go run ./cmd/screenshot -out build
 ## The data
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It
-downloads JPL's positions, the archive's table, the HYG stars, the star models and NASA's 44 pages of eclipses, checks each against
+downloads JPL's positions, the archive's table, the HYG stars, the star models, NASA's 44 pages of eclipses and three tables of DESI's (232 MB), checks each against
 the SHA-256 written in it, then checks every sentence of `words.json` and `kinds.json` against its
-article's revision and makes the nebulae:
+article's revision and makes the photographs:
 
 ```powershell
 go run ./cmd/packcosmos
@@ -133,18 +133,20 @@ The counts in the tests and the golden images of the exoplanet pages belong to t
 table they were made from, so they fail over another until they are brought up to
 date.
 
-The nebulae are those of `nebulae/list.json`: each with its article, its revision
+The photographs are those of `nebulae/list.json`, `galaxies/list.json` and
+`galaxies/centres.json` (the quasars and black holes): each with its article, its revision
 and its sentences. Where the article's own picture will not do, it names another
 file of Wikimedia Commons. To make them alone, with SOURCES.md:
 
 ```powershell
-go run ./cmd/packcosmos -nebulae
+go run ./cmd/packcosmos -pictures
 ```
 
-It names every nebula it refuses and why: a picture that may not be passed on, one
-with no maker or a sentence its article does not hold.
+It names every one it refuses and why: a picture that may not be passed on, one
+with no maker or a sentence its article does not hold. Commons makes no smaller copy of a
+JPEG over 512 MiB: name a smaller file there of the same picture.
 
-The positions, the stars, their lives, the eclipses or the check of the sentences can be
+The positions, the stars, their lives, the eclipses, the maps of the galaxies or the check of the sentences can be
 run alone:
 
 ```powershell
@@ -161,6 +163,10 @@ go run ./cmd/packcosmos -eclipses
 
 ```powershell
 go run ./cmd/packcosmos -lives
+```
+
+```powershell
+go run ./cmd/packcosmos -galaxies
 ```
 
 ```powershell

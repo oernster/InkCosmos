@@ -79,8 +79,8 @@ func (d *Desk) KindShown() KindPage {
 
 // pictureCredit credits a nebula's picture shown elsewhere.
 func (d *Desk) pictureCredit(key string) string {
-	if i := d.Atlas.Keyed(key); i >= 0 {
-		return credited(d.Atlas.All[i])
+	if i := d.Sources.Nebulae.Keyed(key); i >= 0 {
+		return credited(d.Sources.Nebulae.All[i])
 	}
 	return ""
 }
@@ -111,7 +111,7 @@ func (d *Desk) StoryShown() StoryPage {
 	}
 	if s.See != "" {
 		p.Leads = seeKind
-	} else if d.Atlas.Keyed(s.Picture) >= 0 {
+	} else if d.Sources.Nebulae.Keyed(s.Picture) >= 0 {
 		p.Leads = seeNebula
 	}
 	return p
