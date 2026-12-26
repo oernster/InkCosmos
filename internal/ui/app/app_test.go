@@ -177,13 +177,15 @@ func TestBookmarks(t *testing.T) {
 	again := newRig(t)
 	again.store = r.store
 	again.start()
-	again.sees("solar "+day, "Mars") // FR-009
+	again.sees("front") // FR-009
+	again.does(paint.Open, again.tile(application.Solar))
+	again.sees("solar "+day, "Earth")
 	again.does(paint.Move, 1)
 	again.sees("solar 25 Jan")
 	again.does(paint.Go, layout.NavBookmarks)
 	again.sees("bookmarks 1")
 	again.does(paint.Bookmark, 0)
-	again.sees("solar " + day)
+	again.sees("solar "+day, "Mars")
 	again.does(paint.Go, layout.NavBookmarks)
 	again.sees("bookmarks 1")
 	again.store.Err = commonkit.ErrDown
@@ -270,8 +272,9 @@ func TestAFault(t *testing.T) {
 	t.Parallel()
 	r := newRig(t)
 	r.boom = true
-	r.store.State.Page.Subject = application.Exoplanets
 	r.start()
+	r.sees("front")
+	r.does(paint.Open, r.tile(application.Exoplanets))
 	r.sees("exoplanets")
 	r.does(paint.Go, layout.NavSecond)
 	r.sees("message " + InternalFault + ": paint bug")

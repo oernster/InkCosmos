@@ -114,7 +114,7 @@ type App struct {
 	fetcher  *reader.Fetcher
 }
 
-// New builds the run loop, opening on the page last shown (FR-009).
+// New builds the run loop, opening on the front page (FR-009).
 func New(d Deps) *App {
 	read := func(ctx context.Context, w reader.Want) (image.Image, error) {
 		return d.Stock.Pictures.Picture(ctx, w.Link)

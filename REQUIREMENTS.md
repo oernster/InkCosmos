@@ -194,9 +194,12 @@ and 3, keeping the time, the object, the view and an article's page.
 Acceptance: a test per screen turning a fake screen and then tapping a control of
 the new layout.
 
-**FR-009 Where the reader left off** (Must, phase 1)
-When InkCosmos starts, it shall show the page last shown, else the front page.
-Acceptance: close on Mars in 1969, open on Mars in 1969.
+**FR-009 Start on the front page** (Must, phase 1)
+When InkCosmos starts, it shall show the front page and each subject as it first
+shows. Until it is closed, a subject opened again shall show the place where it
+was left.
+Acceptance: close on Mars in 1969, open on the front page; the Solar System then
+shows Earth today.
 
 **FR-010 Corner menu** (Must, phase 1)
 InkCosmos shall offer in the shared corner menu: About these figures, About,
@@ -628,7 +631,7 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
 - **Cities:** places of over 5,000 people. Left out: those the source marks as a
   section of a city, abandoned, destroyed or historical; a numbered part of a
   larger city within 20 km that bears its name.
-- **State kept on the tablet:** the last page of each subject, bookmarks, articles
+- **State kept on the tablet:** the bookmarks, articles
   and the place. Kept articles stay until the reader deletes them, as
   DEVELOPMENT.md shows; there is no storage limit.
 
@@ -701,10 +704,10 @@ they are built.
 | FR-002, FR-003 | the golden images |
 | FR-004 | `application`: `TestAboutTheseFigures` |
 | FR-005 | `application`: `TestAPlanetsCard` |
-| FR-006 | `application`: `TestBookmarks`; `ui/app`: `TestBookmarks` |
+| FR-006 | `application`: `TestBookmarks`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved` |
 | FR-008 | `ui/app`: `TestTurning` |
-| FR-009 | `application`: `TestOpensWhereTheReaderLeftOff`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
+| FR-009 | `application`: `TestOpensOnTheFrontPage`; `ui/app`: `TestBookmarks` |
 | FR-010 | `ui/app`: `TestTheMenu` |
 | FR-011 | `infrastructure/sources`: `TestCheckingTheWords`; `infrastructure/packed`: `TestTheWordsBuiltIn`; `cmd/packcosmos` over the articles themselves |
 | FR-012 | `application`: `TestTheArticle`; `ui/app`: `TestReading`; the shared `reading` and `library` tests |

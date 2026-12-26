@@ -102,7 +102,7 @@ Asking for another gives the first up.
 
 | File | Holds |
 |---|---|
-| `~/.config/inkcosmos/state.json` | the page last shown, each subject as it was left, the bookmarks |
+| `~/.config/inkcosmos/state.json` | the bookmarks |
 | `~/.cache/inkcosmos/articles/` | one file an article, with an index |
 | `~/.cache/inkcosmos/pictures/` | each picture as fetched |
 

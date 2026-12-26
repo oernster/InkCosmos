@@ -83,8 +83,8 @@ func TestFindingANebula(t *testing.T) {
 	same(t, "one name alone", d.Find("kettle").Rows[0].Under, "Dark nebula in Orion")
 }
 
-// FR-006 and FR-009: the gallery, a kind and a nebula are kept and shown again;
-// what is not there is not.
+// FR-006: the gallery, a kind and a nebula are kept and shown again; what is not
+// there is not.
 func TestKeepingNebulae(t *testing.T) {
 	t.Parallel()
 	d := on(Nebulae)
@@ -94,16 +94,18 @@ func TestKeepingNebulae(t *testing.T) {
 	d.Look(2)
 	d.Keep()
 	again := opened(d.kept.State)
-	n, _ := again.Nebula()
-	same(t, "the nebula left", n.Name, testkit.Lantern)
 	rows, _ := again.Bookmarks()
 	for i, want := range []string{testkit.Lantern, "Only Dark nebula", "Every nebula"} {
 		same(t, "the bookmark", rows[i].Name, want)
 	}
+	again.Return(0)
+	n, _ := again.Nebula()
+	same(t, "the nebula kept", n.Name, testkit.Lantern)
 	again.Return(1)
 	same(t, "the kind", again.Nebulae().Kinds[dark].On, true)
 
-	odd := opened(State{Page: Page{Subject: Nebulae, Nebulae: NebulaeAt{Kind: 9, From: 99, Nebula: "Nowhere"}}})
+	odd := opened(State{Bookmarks: []Page{{Subject: Nebulae, Nebulae: NebulaeAt{Kind: 9, From: 99, Nebula: "Nowhere"}}}})
+	odd.Return(0)
 	p := odd.Nebulae()
 	if _, ok := odd.Nebula(); ok || !p.Kinds[0].On || p.From != 0 {
 		t.Errorf("a place that is not there shows %+v from %d", p.Kinds, p.From)

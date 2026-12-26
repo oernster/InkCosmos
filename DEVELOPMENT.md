@@ -94,7 +94,7 @@ which hands it over through the `QTFB_KEY` variable. On the tablet it keeps:
 |---|---|
 | Articles and pictures | `/home/root/.cache/inkcosmos/` |
 | The log | `/home/root/.cache/inkcosmos/inkcosmos.log` |
-| The last pages and the bookmarks | `/home/root/.config/inkcosmos/state.json` |
+| The bookmarks | `/home/root/.config/inkcosmos/state.json` |
 
 ```powershell
 ssh root@<tablet address> "tail -n 40 /home/root/.cache/inkcosmos/inkcosmos.log"

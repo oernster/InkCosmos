@@ -43,9 +43,9 @@ func same[T comparable](t *testing.T, what string, got, want T) {
 	}
 }
 
-// FR-009: the first time shows the front page; after that the page last shown,
-// each subject as it was left.
-func TestOpensWhereTheReaderLeftOff(t *testing.T) {
+// FR-009: every start shows the front page and each subject as it first shows;
+// until it is closed a subject is shown again as it was left.
+func TestOpensOnTheFrontPage(t *testing.T) {
 	t.Parallel()
 	d := opened(State{})
 	same(t, "the first page", d.Subject(), Front)
@@ -58,15 +58,17 @@ func TestOpensWhereTheReaderLeftOff(t *testing.T) {
 	if _, ok := d.EnterDate(p); !ok {
 		t.Fatal("the date is refused")
 	}
-	again := opened(d.kept.State)
-	page := again.Solar()
-	same(t, "the subject", again.Subject(), Solar)
+	d.Show(History)
+	d.Move(-1)
+	d.Show(Solar)
+	page := d.Solar()
 	same(t, "the date", page.Maps[0].Date, "20 July 1969")
 	same(t, "the planet", page.Title, "Mars")
-	again.Show(History)
-	again.Show(Front)
-	again.Show(Solar)
-	same(t, "the date still", again.Solar().Maps[0].Date, "20 July 1969")
+	again := opened(d.kept.State)
+	same(t, "the page after a restart", again.Subject(), Front)
+	same(t, "the date after it", again.Solar().Maps[0].Date, "25 December 2026")
+	same(t, "the planet after it", again.Solar().Title, "Earth")
+	same(t, "the time after it", again.History().Heading.Big, "Today")
 }
 
 // A state that cannot be read or holds what cannot be shown, starts afresh.
@@ -74,35 +76,35 @@ func TestAStateThatCannotBeUsed(t *testing.T) {
 	t.Parallel()
 	kept, log := &testkit.Kept{Err: errFull}, &commonkit.Log{}
 	d := Open(testkit.Sources(), Ports{Store: kept, Log: log, Now: testkit.Now})
-	if d.Subject() != Front || !log.Says("the last page: "+errFull.Error()) {
+	if d.Subject() != Front || !log.Says("the bookmarks: "+errFull.Error()) {
 		t.Errorf("an unreadable state shows %v", d.Subject())
 	}
-	d.Show(History)
-	if !log.Says("keeping the page: " + errFull.Error()) {
-		t.Error("a page that is not kept is not in the log")
-	}
 	held := planets.Date{Year: 2000, Month: 2, Day: 3}
-	odd := Page{
-		Subject: 99, History: HistoryAt{Time: 5e12},
-		Solar:      SolarAt{Date: held, Also: planets.Date{Year: 1500, Month: 1, Day: 1}, View: 9, Planet: -1, Step: 9},
-		Exoplanets: ExoplanetsAt{Year: 2004, From: -5, Planet: "Nowhere b"},
+	bad := opened(State{Bookmarks: []Page{
+		{Subject: 99}, {Subject: Front}, {Subject: Exoplanets},
+		{Subject: History, History: HistoryAt{Time: 5e12}},
+		{Subject: Solar, Solar: SolarAt{Date: held, Also: planets.Date{Year: 1500, Month: 1, Day: 1}, View: 9, Planet: -1, Step: 9}},
+		{Subject: Exoplanets, Exoplanets: ExoplanetsAt{Year: 2004, From: -5, Planet: "Nowhere b"}},
+		{Subject: History, History: HistoryAt{Time: 1e6, Also: 5e12}},
+	}})
+	rows, _ := bad.Bookmarks()
+	if len(rows) != 5 || rows[0].Name != "Found by 2005" {
+		t.Fatalf("the bookmarks are %v", rows)
 	}
-	bad := opened(State{Page: odd, Bookmarks: []Page{{Subject: 99}, {Subject: Front}, {Subject: Exoplanets}}})
-	same(t, "the subject", bad.Subject(), Front)
+	bad.Return(1)
 	same(t, "the time", bad.History().Heading.Big, "Today")
+	bad.Return(2)
 	s := bad.Solar()
 	same(t, "the date", s.Maps[0].Date, "3 February 2000")
 	if len(s.Maps) != 1 || s.Title != "Earth" || s.Closer || s.Step != planets.Month {
 		t.Errorf("the Solar System is %d maps of %s", len(s.Maps), s.Title)
 	}
+	bad.Return(3)
 	if _, ok := bad.Looking(); ok || bad.Exoplanets().From != 0 {
 		t.Error("a planet that is not in the catalogue is looked at")
 	}
-	if rows, _ := bad.Bookmarks(); len(rows) != 1 || rows[0].Name != "Found by 2005" {
-		t.Errorf("the bookmarks are %v", rows)
-	}
-	two := opened(State{Page: Page{History: HistoryAt{Time: 1e6, Also: 5e12}}})
-	same(t, "the times", len(two.History().Marks), 1)
+	bad.Return(4)
+	same(t, "the times", len(bad.History().Marks), 1)
 }
 
 // FR-006: bookmarks are listed the latest first, are there after a restart,
@@ -149,7 +151,7 @@ func TestBookmarks(t *testing.T) {
 		testkit.Near, "Found by 2005, some only", "Found by 2005", "25 Jan 2027 with 25 Dec 2026", "Earth, 25 December 2026",
 		between + " with 2 million years", between, "Dark energy takes over",
 	}
-	if !keeps || !slices.Equal(names, want) {
+	if keeps || !slices.Equal(names, want) {
 		t.Errorf("the bookmarks are %q", names)
 	}
 	again.Return(0)

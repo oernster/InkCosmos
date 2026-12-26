@@ -134,7 +134,6 @@ func (d *Desk) Along(along, reach float64) {
 		to = m.TimeAlong(along)
 	}
 	d.page.History.Time = to
-	d.went()
 }
 
 // eventShown is the event at the time shown, else the last before it: the

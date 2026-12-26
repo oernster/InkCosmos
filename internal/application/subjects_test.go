@@ -107,8 +107,7 @@ func TestTheHistorysArrows(t *testing.T) {
 	if n := d.History().Note; !strings.HasPrefix(n, "That is far under a trillionth of a second.") {
 		t.Errorf("the note is %q", n)
 	}
-	back := opened(d.kept.State)
-	same(t, "the first event is kept", back.History().Title, "Inflation")
+	same(t, "the first event", d.History().Title, "Inflation")
 }
 
 // FR-022: a tap on the charts shows its time, that of an event within reach.

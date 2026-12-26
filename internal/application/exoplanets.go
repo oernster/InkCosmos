@@ -126,24 +126,18 @@ func (d *Desk) usableExoplanets(e ExoplanetsAt) ExoplanetsAt {
 }
 
 // moveExoplanets goes a year on, whatever is known of any one planet.
-func (d *Desk) moveExoplanets(n int) { d.year(d.page.Exoplanets.Year + n) }
+func (d *Desk) moveExoplanets(n int) { d.Year(d.page.Exoplanets.Year + n) }
 
-func (d *Desk) year(y int) {
+// Year goes to a year the catalogue holds.
+func (d *Desk) Year(y int) {
 	if d.Catalogue.Holds(y) {
 		d.page.Exoplanets.Year, d.page.Exoplanets.From, d.page.Exoplanets.Planet = y, 0, ""
 	}
 }
 
-// Year goes to a year of the catalogue.
-func (d *Desk) Year(y int) {
-	d.year(y)
-	d.went()
-}
-
 // BySize shows the chart of width and orbit, else that of each year.
 func (d *Desk) BySize(on bool) {
 	d.page.Exoplanets.BySize = on
-	d.went()
 }
 
 // Exoplanets is the exoplanets' page (FR-060 to FR-063).
@@ -307,7 +301,6 @@ func Answer(f exoplanets.Filter, group, answer int) exoplanets.Filter {
 func (d *Desk) Only(f exoplanets.Filter) {
 	e := &d.page.Exoplanets
 	e.Filter, e.From, e.Planet = f, 0, ""
-	d.went()
 }
 
 // chosen names what a filter lets through.

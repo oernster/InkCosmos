@@ -130,7 +130,6 @@ func (d *Desk) EnterTime(p Pad, unit int) (Pad, bool) {
 	default:
 		h.Also = years
 	}
-	d.went()
 	return p, true
 }
 
@@ -161,6 +160,5 @@ func (d *Desk) enterDate(p Pad, date planets.Date) (Pad, bool) {
 	default:
 		s.Also = date
 	}
-	d.went()
 	return p, true
 }

@@ -78,14 +78,12 @@ func (d *Desk) moveSolar(n int) {
 // Stride chooses how far the arrows move the date (FR-044).
 func (d *Desk) Stride(s planets.Step) {
 	d.page.Solar.Step = s
-	d.went()
 }
 
 // ToYear goes to the year at a place along the line of years, on the same day
 // and month.
 func (d *Desk) ToYear(along float64) {
 	d.page.Solar.Date = d.page.Solar.Date.In(planets.YearAlong(along))
-	d.went()
 }
 
 // Zoom changes how far out the drawing reaches: n is -1 for nearer and 1 for
@@ -94,18 +92,15 @@ func (d *Desk) Zoom(n int) {
 	if to := d.page.Solar.View + planets.View(n); to >= 0 && to < planets.Views {
 		d.page.Solar.View = to
 	}
-	d.went()
 }
 
 func (d *Desk) Whole() {
 	d.page.Solar.View = planets.Views - 1
-	d.went()
 }
 
 // Choose looks at a planet (FR-043).
 func (d *Desk) Choose(b planets.Body) {
 	d.page.Solar.Planet = b
-	d.went()
 }
 
 // Solar is the Solar System's page.

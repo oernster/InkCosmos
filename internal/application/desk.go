@@ -60,8 +60,8 @@ type ExoplanetsAt struct {
 	Planet string
 }
 
-// Page is what is showing with where every subject was last left. A bookmark is
-// one with its own subject's place alone.
+// Page is what is showing with where every subject was left since the atlas
+// opened. A bookmark is one with its own subject's place alone.
 type Page struct {
 	Subject    Subject
 	History    HistoryAt
@@ -88,10 +88,7 @@ func (p Page) alone() Page {
 }
 
 // State is what the atlas remembers when it is closed.
-type State struct {
-	Page      Page
-	Bookmarks []Page
-}
+type State struct{ Bookmarks []Page }
 
 // Store keeps the state.
 type Store interface {
@@ -128,16 +125,17 @@ type Desk struct {
 	marks  []Page
 }
 
-// Open is the desk as it was left (FR-009). A state that cannot be read is
-// logged and starts afresh.
+// Open is the desk on the front page with every subject as it first shows
+// (FR-009) and the bookmarks. A state that cannot be read is logged and leaves
+// none of them.
 func Open(from Sources, ports Ports) *Desk {
 	st, err := ports.Store.Read()
 	if err != nil {
-		ports.Log.Printf("the last page: %v", err)
+		ports.Log.Printf("the bookmarks: %v", err)
 	}
 	d := &Desk{Sources: from, ports: ports, events: from.Model.Events()}
 	d.charts, d.scale = d.drawCharts(), d.measureScale()
-	d.page = d.usable(st.Page)
+	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
 		if m.Subject > Front && m.Subject < subjects {
 			d.marks = append(d.marks, d.usable(m).alone())
@@ -149,35 +147,25 @@ func Open(from Sources, ports Ports) *Desk {
 // usable is p with whatever does not hold replaced by where its subject opens
 // the first time.
 func (d *Desk) usable(p Page) Page {
-	if p.Subject < Front || p.Subject >= subjects {
-		p.Subject = Front
-	}
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
 	p.Nebulae = d.usableNebulae(p.Nebulae)
 	return p
 }
 
-// save keeps the desk as it is, logging a failure.
+// save keeps the bookmarks, logging a failure.
 func (d *Desk) save() error {
-	err := d.ports.Store.Write(State{Page: d.page, Bookmarks: d.marks})
+	err := d.ports.Store.Write(State{Bookmarks: d.marks})
 	if err != nil {
-		d.ports.Log.Printf("keeping the page: %v", err)
+		d.ports.Log.Printf("keeping the bookmarks: %v", err)
 	}
 	return err
 }
 
-// went keeps the page reached. Losing where the reader was is told in the log
-// alone: nothing they made is lost.
-func (d *Desk) went() { _ = d.save() }
-
 // Subject is the subject showing.
 func (d *Desk) Subject() Subject { return d.page.Subject }
 
-// Show goes to a subject as it was last left (FR-001).
-func (d *Desk) Show(s Subject) {
-	d.page.Subject = s
-	d.went()
-}
+// Show goes to a subject as it was last left since the atlas opened (FR-001).
+func (d *Desk) Show(s Subject) { d.page.Subject = s }
 
 // Move answers the arrows by the time or the nebula shown: n is -1 for earlier
 // and 1 for later. It stays where there is nothing further.
@@ -192,7 +180,6 @@ func (d *Desk) Move(n int) {
 	case Nebulae:
 		d.moveNebulae(n)
 	}
-	d.went()
 }
 
 // Comparing reports whether two times are showing.
@@ -205,7 +192,6 @@ func (d *Desk) Comparing() bool {
 func (d *Desk) Alone() {
 	d.page.History.Also = 0
 	d.page.Solar.Also = planets.Date{}
-	d.went()
 }
 
 // Article is the title of the article about what is showing; empty when there
@@ -234,7 +220,6 @@ func (d *Desk) Look(i int) {
 	} else {
 		d.lookPlanet(i)
 	}
-	d.went()
 }
 
 func (d *Desk) Leave() {
@@ -243,7 +228,6 @@ func (d *Desk) Leave() {
 	} else {
 		d.page.Exoplanets.Planet = ""
 	}
-	d.went()
 }
 
 // From turns a list or the gallery to the page starting at a row.
@@ -253,7 +237,6 @@ func (d *Desk) From(row int) {
 	} else {
 		d.page.Exoplanets.From = max(0, row)
 	}
-	d.went()
 }
 
 // Search is what a search shows: a row for each thing found; None is said in
@@ -316,5 +299,4 @@ func (d *Desk) Return(i int) {
 	case Nebulae:
 		d.page.Nebulae = m.Nebulae
 	}
-	d.went()
 }

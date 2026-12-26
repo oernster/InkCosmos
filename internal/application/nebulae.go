@@ -76,7 +76,6 @@ func (d *Desk) ofKind(kind int) []int {
 // Sort shows the nebulae of one kind alone, 0 for all of them.
 func (d *Desk) Sort(kind int) {
 	d.page.Nebulae = d.usableNebulae(NebulaeAt{Kind: kind})
-	d.went()
 }
 
 // Nebulae is the gallery.
