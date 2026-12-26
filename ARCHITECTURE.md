@@ -34,6 +34,7 @@ internal/domain/
   nebulae                   the nebulae by kind and by letters
   stars                     where a star stands by its type; the classes and the other
                             kinds, a black hole's parts, the stages of a life
+  lives                     the tracks of the stars: a star at an age, its named stages
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, saved at every change), the pads, the lists and
@@ -67,7 +68,9 @@ tests/speed                 the pages timed, run on the tablet
 series of 13 terms for each planet and Pluto from 1900 to 2100, each tried at 40,000 dates
 against the source. The archive's table becomes one record a planet, its errors,
 limits and missing values kept. HYG's stars that the eye can see or that are
-near are kept with their types. The sentences are read against the articles they
+near are kept with their types. METISSE's 85 star models are cut to
+the figures shown, from where each star settles to burning hydrogen; where a track's ages
+step back, the earlier points go. The sentences are read against the articles they
 name. Each nebula's photograph is fetched from Wikimedia Commons, refused unless
 its licence lets it be passed on, then made smaller twice: whole and for the
 gallery.
@@ -76,7 +79,8 @@ gallery.
 |---|---|---|
 | `planets.bin` | eight planets and Pluto | 0.39 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
-| `words.json` | 21 passages | 6 kB |
+| `tracks.bin` | the lives of 85 stars | 0.41 MB |
+| `words.json` | 33 passages | 10 kB |
 | `stars.bin` | 11,272 stars | 0.15 MB |
 | `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
 | `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
@@ -144,6 +148,7 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Kind of figure | a word on every page | one note in About | a model and a measurement look alike on a chart |
 | The orbits | to scale, with larger marks | everything to scale | a planet to scale is too small to see |
 | Kinds of star | drawn by the app where no free photograph shows the kind itself | a picture that only suggests it | most kinds are a point of light in any telescope |
+| Lives of stars | only the 85 masses the source worked out | masses between them | a life worked out between two could show a stage neither has |
 | The chart of the stars | each by the type it is listed under | by a temperature worked out from its colour | the type is what the catalogue says |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

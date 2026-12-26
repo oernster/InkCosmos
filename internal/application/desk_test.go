@@ -198,7 +198,7 @@ func TestAboutTheseFigures(t *testing.T) {
 	}
 	all := said(Front)
 	for source, want := range map[string][]Subject{
-		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "HYG": {Kinds}, "Wikipedia": {History, Solar, Kinds, Nebulae},
+		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "HYG": {Kinds}, "METISSE": {Lives}, "Wikipedia": {History, Solar, Kinds, Lives, Nebulae},
 	} {
 		if !strings.Contains(all, source) {
 			t.Errorf("the front page's figures leave out %s", source)
@@ -220,7 +220,7 @@ func TestAboutTheseFigures(t *testing.T) {
 // FR-001 and FR-002: every subject has a name and a word for its kind.
 func TestEverySubjectIsNamed(t *testing.T) {
 	t.Parallel()
-	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Kinds: "Catalogue", Nebulae: "Photographs"}
+	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs"}
 	for _, s := range Subjects {
 		if s.String() == "" || s.Kind() != kinds[s] {
 			t.Errorf("subject %d is %q, %q", s, s, s.Kind())

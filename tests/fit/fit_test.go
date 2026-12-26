@@ -81,7 +81,7 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	has := paint.Has(fonts)
-	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages()} {
+	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages(), data.Book.Lives} {
 		for key, p := range about {
 			for _, r := range p.Text() {
 				if !has(r) {

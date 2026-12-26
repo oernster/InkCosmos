@@ -21,6 +21,8 @@ var (
 
 	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
+	metisse = Source{"METISSE's sample tracks of stars, made with MESA by Poojan Agrawal (doi 10.5281/zenodo.17513335)", "Under CC BY 4.0. The tracks here are a part of them, rounded."}
+
 	commons = Source{"Wikimedia Commons", "Each picture is under its own licence, given with its maker under it."}
 
 	// wikipedia is that of the words, on the page of each subject that has them.
@@ -88,6 +90,16 @@ func (d *Desk) figuresOf(s Subject) []string {
 			"A white dwarf stands by the heat its type tells. The types come from many observers and some are rough.",
 			"The surface, mass, width, brightness and share of each class are those of the article Stellar classification. The kinds are lit up by the size written in a star's type: IV for a subgiant, III for a giant and I for a supergiant.",
 			"Drawings are not to scale unless they say so. The rings about the black hole are, for one that does not spin.",
+			wikipedia.line(),
+		}
+	case Lives:
+		return []string{
+			metisse.line(),
+			fmt.Sprintf("Each of the %d masses has a track of its own, for a star made of much the same as the Sun. No track is worked out between two masses; between two points of one track the figures are.", len(d.Tracks.All)),
+			fmt.Sprintf("A track starts as the star settles to burning hydrogen, %s after it began to form for a star like the Sun. It stops where the model does, which is before a star like the Sun becomes a white dwarf and before a heavy one meets its end. Those of half a Sun and less are followed until they cool as white dwarfs.", old(d.Tracks.All[d.Tracks.Nearest(1)].Begins())),
+			"The ages of some tracks step back where two parts of them were joined, in most by less than ten thousand years. The points before such a step that are older than what follows are left out: a hundred each for the stars of 0.3 to 0.6 Suns, all from after the core's hydrogen is used up.",
+			"The Sun of today is drawn from its measured heat, light and width; the model's Sun at the same age is within 1% of each.",
+			"Stars are drawn round and in the plain colour of their class. A real star loses its mass unevenly; two in a pair may change each other's lives, which these tracks leave out.",
 			wikipedia.line(),
 		}
 	}

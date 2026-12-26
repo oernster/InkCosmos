@@ -45,6 +45,7 @@ func BenchmarkPages(b *testing.B) {
 		}},
 		{"sizes", func() { d.BySize(true) }, func(p *paint.Painter) paint.Drawn { return p.Exoplanets(d.Exoplanets(), d.Credit()) }},
 		{"kinds", func() { d.Show(application.Kinds) }, func(p *paint.Painter) paint.Drawn { return p.Kinds(d.Kinds(), d.Credit()) }},
+		{"life", func() { d.Show(application.Lives) }, func(p *paint.Painter) paint.Drawn { return p.Lives(d.Lives(), d.Credit(), "") }},
 		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Nebulae(d.Nebulae(), d.Credit()) }},
 		{"nebula", func() { d.Look(0) }, func(p *paint.Painter) paint.Drawn {
 			n, _ := d.Nebula()

@@ -58,6 +58,8 @@ func (s *sheet) art(of application.Subject, r image.Rectangle) {
 		s.Disc(x+reach*planetX, y+reach*planetY, reach*planet, theme.Black)
 	case application.Kinds:
 		s.classes(r)
+	case application.Lives:
+		s.swelling(r)
 	case application.Nebulae:
 		s.photographs(s.p.whole, []string{FrontPicture}, []image.Rectangle{r})
 	}

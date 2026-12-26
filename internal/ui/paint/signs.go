@@ -50,6 +50,7 @@ var controls = map[application.Subject][]control{
 	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
 	application.Nebulae:    {back, find, bookmarked},
 	application.Kinds:      {back, bookmarked},
+	application.Lives:      {back, compared, bookmarked},
 }
 
 var (

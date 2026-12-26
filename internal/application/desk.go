@@ -12,6 +12,7 @@ import (
 
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
+	"inkcosmos/internal/domain/lives"
 	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
@@ -33,11 +34,12 @@ const (
 	Exoplanets
 	Nebulae
 	Kinds
+	Lives
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Kinds, Nebulae}
+var Subjects = []Subject{History, Solar, Exoplanets, Kinds, Lives, Nebulae}
 
 // HistoryAt is where the cosmic history stands: Also is the second time
 // compared, 0 for none.
@@ -71,6 +73,7 @@ type Page struct {
 	Exoplanets ExoplanetsAt
 	Nebulae    NebulaeAt
 	Kinds      KindsAt
+	Lives      LivesAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -88,6 +91,8 @@ func (p Page) alone() Page {
 		one.Nebulae = p.Nebulae
 	case Kinds:
 		one.Kinds = p.Kinds
+	case Lives:
+		one.Lives = p.Lives
 	}
 	return one
 }
@@ -103,7 +108,8 @@ type Store interface {
 }
 
 // Sources are what the pages show: the model, the planets' positions, the
-// catalogue, the nebulae, the stars with the guide to their kinds and the words.
+// catalogue, the nebulae, the stars with the guide to their kinds, the lives of
+// stars and the words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
@@ -111,6 +117,7 @@ type Sources struct {
 	Atlas     *nebulae.Atlas
 	Stars     *stars.Catalogue
 	Guide     stars.Guide
+	Tracks    *lives.Tracks
 	Book      passage.Book
 }
 
@@ -157,7 +164,7 @@ func Open(from Sources, ports Ports) *Desk {
 // the first time.
 func (d *Desk) usable(p Page) Page {
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
-	p.Nebulae, p.Kinds = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds)
+	p.Nebulae, p.Kinds, p.Lives = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds), d.usableLives(p.Lives)
 	return p
 }
 
@@ -190,19 +197,23 @@ func (d *Desk) Move(n int) {
 		d.moveNebulae(n)
 	case Kinds:
 		d.moveKinds(n)
+	case Lives:
+		d.moveLives(n)
 	}
 }
 
-// Comparing reports whether two times are showing.
+// Comparing reports whether two times or two stars are showing.
 func (d *Desk) Comparing() bool {
 	return d.page.Subject == History && d.page.History.Also != 0 ||
-		d.page.Subject == Solar && d.page.Solar.Also != planets.Date{}
+		d.page.Subject == Solar && d.page.Solar.Also != planets.Date{} ||
+		d.page.Subject == Lives && d.page.Lives.Also != 0
 }
 
-// Alone goes back from two times to the first given.
+// Alone goes back from two times or stars to the first given.
 func (d *Desk) Alone() {
 	d.page.History.Also = 0
 	d.page.Solar.Also = planets.Date{}
+	d.aloneLives()
 }
 
 // Article is the title of the article about what is showing; empty when there
@@ -221,6 +232,8 @@ func (d *Desk) passage() passage.Passage {
 		}
 	case Kinds:
 		return d.kindsPassage()
+	case Lives:
+		return d.livesPassage()
 	}
 	return passage.Passage{}
 }
@@ -319,5 +332,7 @@ func (d *Desk) Return(i int) {
 		d.page.Nebulae = m.Nebulae
 	case Kinds:
 		d.page.Kinds = m.Kinds
+	case Lives:
+		d.page.Lives = m.Lives
 	}
 }

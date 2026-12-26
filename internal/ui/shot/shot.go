@@ -121,7 +121,7 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.BySize(false)
 		planet("exoplanets-small")
 
-		for _, s := range kinds(d, p) {
+		for _, s := range append(kinds(d, p), lives(d, p)...) {
 			add(s.Name, s.Image)
 		}
 

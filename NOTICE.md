@@ -44,6 +44,20 @@ Charon's circle round Pluto is InkCosmos's own fit to
 
 You may use the file under CC BY-SA 4.0 alone, without the GPL.
 
+## Lives of stars
+
+`internal/infrastructure/packed/data/tracks.bin` is made from the
+[sample MESA tracks for METISSE](https://doi.org/10.5281/zenodo.17513335), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- **By:** Poojan Agrawal.
+- **Changed here:** of each of the 85 tracks only the age, mass, brightness, surface
+  temperature and width are kept, from where the star settles to burning hydrogen,
+  with fewer points and shorter numbers. Where a track's ages step back, the earlier
+  points are left out.
+
+You may use the file under CC BY 4.0 alone, without the GPL.
+
 ## Exoplanets
 
 The table of planets is the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu)'s

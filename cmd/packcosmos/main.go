@@ -72,7 +72,8 @@ const (
 )
 
 // The sources: JPL's planetary ephemeris DE440 in its short form, the NASA
-// Exoplanet Archive's composite table and the HYG star database.
+// Exoplanet Archive's composite table, the HYG star database and METISSE's sample
+// tracks of stars.
 var (
 	ephemeris = pinned.Source{Name: "de440s.bsp", Address: "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
 		Sum: "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"}
@@ -80,6 +81,8 @@ var (
 		Sum: "4453f29d235dc502b96ca17fa05b40102684306a9ecf36c5fbaa0a8e85402ac8"}
 	hyg = pinned.Source{Name: "hyg_v44.csv.gz", Address: "https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz",
 		Sum: "00b349893b9a53106dd488d8371e8d2fa586043e500bb3cdb8bff3931682197d"}
+	metisse = pinned.Source{Name: "sample_tracks_solarZ.zip", Address: "https://zenodo.org/records/17513335/files/sample_tracks_solarZ.zip?download=1",
+		Sum: "64f9b79c51481fe3d3f922569a9377af96ad5d83e46afb5e87d1c8b1db80853e"}
 )
 
 // rules are the pace each source is asked at.
@@ -91,6 +94,7 @@ func main() {
 	only := flag.Bool("nebulae", false, "make the nebulae alone")
 	places := flag.Bool("positions", false, "make the planets' positions alone")
 	suns := flag.Bool("stars", false, "make the stars alone")
+	aging := flag.Bool("lives", false, "make the lives of stars alone")
 	said := flag.Bool("words", false, "check the sentences alone")
 	tell := flag.String("tell", "", "show the sentences of the article of this title instead")
 	revision := flag.Int64("revision", 0, "the revision to show")
@@ -112,6 +116,8 @@ func main() {
 		err = ephemerides(ctx, *from)
 	case *suns:
 		err = catalogue(ctx, *from)
+	case *aging:
+		err = lives(ctx, *from)
 	case *said:
 		err = words(ctx, wiki)
 	default:
@@ -131,6 +137,9 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 		return err
 	}
 	if err := catalogue(ctx, from); err != nil {
+		return err
+	}
+	if err := lives(ctx, from); err != nil {
 		return err
 	}
 	if err := nebulae(ctx, wiki, pictures); err != nil {
@@ -164,6 +173,24 @@ func catalogue(ctx context.Context, from string) error {
 		return err
 	}
 	return write(packed.StarsFile, raw)
+}
+
+// lives makes the lives of stars.
+func lives(ctx context.Context, from string) error {
+	body, err := checked(ctx, metisse, from)
+	if err != nil {
+		return err
+	}
+	all, err := sources.ReadTracks(body)
+	if err != nil {
+		return err
+	}
+	fmt.Println(len(all), "lives of stars")
+	raw, err := packed.EncodeTracks(all)
+	if err != nil {
+		return err
+	}
+	return write(packed.TracksFile, raw)
 }
 
 func ephemerides(ctx context.Context, from string) error {
@@ -257,10 +284,10 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 		return err
 	}
 	kinds := d.Guide.Passages()
-	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, kinds); err != nil {
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, d.Book.Lives, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(kinds), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(d.Book.Lives)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

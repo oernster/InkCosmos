@@ -174,5 +174,80 @@
     "Its gravitational influence is such that the barycenter of the Plutonian system lies outside Pluto, and the two bodies are tidally locked to each other."
    ]
   }
+ },
+ "Lives": {
+  "main": {
+   "Article": "Main sequence",
+   "Revision": 1387312628,
+   "Sentences": [
+    "Stars spend the majority of their lives on the main sequence, during which core hydrogen burning is dominant."
+   ]
+  },
+  "sun": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "A mid-sized yellow dwarf star, like the Sun, will remain on the main sequence for about 10 billion years.",
+    "The Sun is thought to be in the middle of its main sequence lifespan."
+   ]
+  },
+  "faint": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "Although the universe is not old enough for any of the smallest red dwarfs to have reached the end of their existence, stellar models suggest they will slowly become brighter and hotter before running out of hydrogen fuel and becoming low-mass white dwarfs."
+   ]
+  },
+  "spent": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "When a star exhausts the hydrogen in its core, it leaves the main sequence and begins to fuse hydrogen in a shell outside the core."
+   ]
+  },
+  "red-giant": {
+   "Article": "Red-giant branch",
+   "Revision": 1381998044,
+   "Sentences": [
+    "The red-giant branch (RGB), sometimes called the first giant branch, is the portion of the giant branch before helium ignition occurs in the course of stellar evolution."
+   ]
+  },
+  "helium": {
+   "Article": "Horizontal branch",
+   "Revision": 1346945826,
+   "Sentences": [
+    "The onset of core helium fusion at the tip of the red-giant branch causes substantial changes in stellar structure, resulting in an overall reduction in luminosity, some contraction of the stellar envelope, and the surface reaching higher temperatures."
+   ]
+  },
+  "shells": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "After a star has consumed the helium at the core, hydrogen and helium fusion continues in shells around a hot core of carbon and oxygen."
+   ]
+  },
+  "asymptotic": {
+   "Article": "Asymptotic giant branch",
+   "Revision": 1392968593,
+   "Sentences": [
+    "The asymptotic giant branch (AGB) is a region of the Hertzsprung–Russell diagram populated by evolved cool luminous stars.",
+    "This is a period of stellar evolution undertaken by all low- to intermediate-mass stars (about 0.5 to 8 solar masses) late in their lives."
+   ]
+  },
+  "massive": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "Stars with at least half the mass of the Sun can also begin to generate energy through the fusion of helium at their core, whereas more-massive stars can fuse heavier elements along a series of concentric shells."
+   ]
+  },
+  "carbon": {
+   "Article": "Stellar evolution",
+   "Revision": 1392839816,
+   "Sentences": [
+    "In sufficiently massive stars, the core reaches temperatures and densities high enough to fuse carbon and heavier elements via the alpha process.",
+    "At the end of helium fusion, the core of a star consists primarily of carbon and oxygen."
+   ]
+  }
  }
 }

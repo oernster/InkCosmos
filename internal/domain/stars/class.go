@@ -60,6 +60,17 @@ var figures = [Classes]Figures{
 // Figures are the class's own.
 func (c Class) Figures() Figures { return figures[c] }
 
+// ClassOf is the class of any surface by its kelvin: hotter than the first is the
+// first and cooler than the last the last.
+func ClassOf(kelvin float64) Class {
+	for _, c := range AllClasses() {
+		if kelvin >= figures[c].Surface.Least {
+			return c
+		}
+	}
+	return M
+}
+
 // AllClasses are the seven, the hottest first.
 func AllClasses() []Class { return []Class{O, B, A, F, G, K, M} }
 

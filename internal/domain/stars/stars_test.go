@@ -44,6 +44,15 @@ func TestTheClasses(t *testing.T) {
 
 // FR-130: a star stands on the chart by the type it is listed under, however an
 // older list writes it.
+func TestTheClassOfASurface(t *testing.T) {
+	t.Parallel()
+	for kelvin, want := range map[float64]Class{250000: O, 33000: O, 32999: B, 5772: G, 3900: K, 3899: M, 1900: M} {
+		if got := ClassOf(kelvin); got != want {
+			t.Errorf("%v K is %v", kelvin, got)
+		}
+	}
+}
+
 func TestWhereAStarStands(t *testing.T) {
 	t.Parallel()
 	for of, want := range map[string]struct {

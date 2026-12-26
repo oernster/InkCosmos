@@ -718,6 +718,9 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
 - **Stars:** 11,272 of HYG 4.4: those bright enough to see by eye (magnitude 6.5) and
   those within 80 light years, each with its name, type, distance and the light it gives
   that the eye can see.
+- **Lives of stars:** METISSE's 85 sample tracks, from 0.1 to 300 Suns, each with its
+  ages, mass, brightness, surface temperature and width and the points where its
+  named stages start.
 - **Exoplanets:** the archive's composite table, one row for each planet, with its
   errors and missing values kept as they are.
 - **Nebulae:** a photograph at most 1,280 pixels wide and a smaller one for the
@@ -830,6 +833,12 @@ they are built.
 | FR-066 | `domain/exoplanets`: `TestFind`; `application`: `TestFind`; `ui/app`: `TestTheExoplanets` |
 | FR-067 | `domain/exoplanets`: `TestFilters`; `application`: `TestTheFilter`; `ui/app`: `TestTheExoplanets` |
 | FR-068 | `application`: `TestAYearOfExoplanets`, `TestFind`, `TestTheFilter` |
+| FR-080 | `domain/lives`: `TestAStarAtAnAge`; `application`: `TestALifeOpensOnTheSunToday`; `infrastructure/packed`: `TestTheTracksBuiltIn`; `infrastructure/sources`: `TestReadingATrack`, `TestATrackWhoseAgesStepBack`; the golden images |
+| FR-081 | `application`: `TestALifeOpensOnTheSunToday`, `TestOtherLives`; the golden images |
+| FR-082 | `domain/lives`: `TestTheTracks`; `application`: `TestChangingTheMass`; `ui/app`: `TestTheLifeOfAStar` |
+| FR-083 | `domain/lives`: `TestStages`; `application`: `TestTheStagesOfTheSun`, `TestAnAgeOnTheLine`; `infrastructure/packed`: `TestWhatTheStagesAreCalled`; `ui/app`: `TestTheLifeOfAStar` |
+| FR-084 | `application`: `TestTheStagesOfTheSun`, `TestOtherLives` |
+| FR-085 | `application`: `TestTwoLives`; `ui/app`: `TestTheLifeOfAStar`; the golden images |
 | FR-110 | `domain/nebulae`; `application`: `TestTheGallery`; `infrastructure/packed`: `TestTheNebulaeBuiltIn`; the golden images |
 | FR-111 | `application`: `TestANebula`; `ui/app`: `TestTheNebulae`; the golden images |
 | FR-112 | `infrastructure/packed`: `TestTheNebulaeBuiltIn`; `tests/fit`: `TestTheNebulaeFit` |
@@ -844,7 +853,7 @@ they are built.
 | FR-136 | `application`: `TestTheBlackHole`; `ui/app`: `TestTheKindsOfStar`; the golden images |
 | FR-137 | `application`: `TestTheStoryOfAStar`; `ui/app`: `TestTheKindsOfStar`; the golden images |
 | FR-138 | `application`: `TestTheKindsAreCredited`; `tests/fit`: `TestTheKindsFit` |
-| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 0.8 to load the data |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 0.9 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |

@@ -23,53 +23,6 @@ import (
 	"inkcosmos/internal/ui/theme"
 )
 
-// Act is what a tap asks for. The comment beside one that needs it says what a
-// Spot's At is.
-type Act int
-
-const (
-	Go       Act = iota + 1 // the control along the foot
-	Menu                    // the corner menu
-	Back                    // to what was showing before
-	Turn                    // the page to turn to
-	Open                    // the subject's place among those with a tile
-	Move                    // -1 for earlier, 1 for later
-	Read                    // the article
-	Alone                   // one time again
-	Chart                   // the place along the history's charts
-	Year                    // the place along the line of years
-	Body                    // the planet
-	View                    // the view's place among those offered
-	Stride                  // the step of the arrows
-	Run                     // the date by itself or stop it
-	Found                   // the place along the chart of years
-	BySize                  // 1 for the chart of width and orbit
-	From                    // the list's first row
-	Look                    // the thing's place in its catalogue
-	ToList                  // from a planet to its year
-	Sort                    // the kind of nebula, 0 for all
-	Fill                    // the screen with the picture
-	Pick                    // the answer; the question is over it in the hundreds
-	Apply                   // the filter's answers
-	Key                     // the key's place on the keyboard or pad showing
-	Field                   // the date's field
-	Keep                    // the page
-	Bookmark                // the bookmark
-	Remove                  // the bookmark
-	Class                   // the class of star
-	Group                   // the group's place
-	Tale                    // a star's life
-	Part                    // the black hole's part
-	Stage                   // the stage of a star's life
-	Follow                  // to where the stage is told further
-)
-
-// answers is how far apart the questions' answers are numbered.
-const answers = 100
-
-// Picked is the question and the answer a Pick is of.
-func Picked(at int) (question, answer int) { return at / answers, at % answers }
-
 // Spot is a place on a frame that answers a tap.
 type Spot = spots.Spot[Act]
 
@@ -93,6 +46,7 @@ var Credits = []screens.Credit{
 	{Project: "Positions: fitted to JPL's DE440", Terms: "Free to pass on"},
 	{Project: "Planets of other stars: NASA Exoplanet Archive", Terms: "Its acknowledgement is in About these figures"},
 	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
+	{Project: "Lives of stars: METISSE's sample MESA tracks", Terms: "CC BY 4.0"},
 	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Each one's maker and licence are under it"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
@@ -300,11 +254,16 @@ func (s *sheet) edged(words string, x, y, px int, st canvas.Style, a canvas.Anch
 // warn says something in the colour of notes, in most lines of room; it answers
 // the next baseline.
 func (s *sheet) warn(words string, at image.Point, room, most int) int {
-	const px, st = layout.LabelPx, canvas.SansBold
+	return s.warned(words, at, room, layout.LabelStep, most, layout.LabelPx)
+}
+
+// warned is warn in letters px tall.
+func (s *sheet) warned(words string, at image.Point, room, step, most, px int) int {
+	const st = canvas.SansBold
 	s.Fit(words, room, most, px, st)
 	for _, l := range s.Wrapped(words, room, most, px, st) {
 		s.SolidText(l, at.X, at.Y, px, st, theme.Note, canvas.Start)
-		at.Y += layout.LabelStep
+		at.Y += step
 	}
 	return at.Y
 }

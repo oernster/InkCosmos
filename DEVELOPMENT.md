@@ -109,7 +109,7 @@ go run ./cmd/screenshot -out build
 ## The data
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It
-downloads JPL's positions, the archive's table and the HYG stars, checks each against
+downloads JPL's positions, the archive's table, the HYG stars and the star models, checks each against
 the SHA-256 written in it, then checks every sentence of `words.json` and `kinds.json` against its
 article's revision and makes the nebulae:
 
@@ -144,7 +144,7 @@ go run ./cmd/packcosmos -nebulae
 It names every nebula it refuses and why: a picture that may not be passed on, one
 with no maker or a sentence its article does not hold.
 
-The positions, the stars or the check of the sentences can be run alone:
+The positions, the stars, their lives or the check of the sentences can be run alone:
 
 ```powershell
 go run ./cmd/packcosmos -positions
@@ -152,6 +152,10 @@ go run ./cmd/packcosmos -positions
 
 ```powershell
 go run ./cmd/packcosmos -stars
+```
+
+```powershell
+go run ./cmd/packcosmos -lives
 ```
 
 ```powershell

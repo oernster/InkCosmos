@@ -109,6 +109,10 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Stage(s.At)
 	case paint.Follow:
 		desk.Follow()
+	case paint.Age:
+		desk.Age(along, layout.Snap/float64(s.Box.Dx()))
+	case paint.Weigh:
+		desk.Mass(paint.Weighed(s.At))
 	case paint.Pick:
 		question, answer := paint.Picked(s.At)
 		v.only = application.Answer(v.only, question, answer)
@@ -153,6 +157,8 @@ func (a *App) navigate(control int) {
 			}
 		case application.Nebulae:
 			a.view = view{kind: onFind}
+		case application.Lives:
+			desk.Compare()
 		}
 	}
 }

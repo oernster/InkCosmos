@@ -43,6 +43,7 @@ type Painter interface {
 	Group(of application.GroupPage, credit string) paint.Drawn
 	Kind(of application.KindPage, credit, says string) paint.Drawn
 	Life(v application.StoryPage, credit, says string) paint.Drawn
+	Lives(of application.LivesPage, credit, says string) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
@@ -222,6 +223,8 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Nebula(n, credit, a.fetcher.Says(desk.Article()))
 	case application.Kinds:
 		return a.kinds(p, credit)
+	case application.Lives:
+		return p.Lives(desk.Lives(), credit, a.fetcher.Says(desk.Article()))
 	}
 	return p.Front()
 }

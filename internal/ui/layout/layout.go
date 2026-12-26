@@ -118,6 +118,7 @@ type Geometry struct {
 	Nebulae    Nebulae
 	Nebula     Nebula
 	Kinds      Kinds
+	Lives      Lives
 	Lists      Lists
 	// Filter are the answers' buttons, a set for each question; each has its
 	// question over it. Apply is beside Back.
@@ -202,6 +203,7 @@ func landscape() Geometry {
 	g.Card = Card{Drawing: rect(40, 150, 1290, 1060), NoteY: 1264, Column: side, Back: rect(side.X, 1284, side.Room, 100), RowStep: 78}
 	g.Nebula = wideNebula(side)
 	g.Kinds = wideKinds(side, g.NavRule-kindsFoot)
+	g.Lives = wideLives(side)
 	g.pads(300, 116, 200, 380)
 	return g
 }
@@ -230,6 +232,7 @@ func portrait() Geometry {
 	g.Card = Card{Drawing: rect(60, 150, 1500, 700), NoteY: 896, Column: at(1000, 1072), Back: rect(side.X, 1810, side.Room, 96), RowStep: 72}
 	g.Nebula = tallNebula(side)
 	g.Kinds = tallKinds(side, g.NavRule-kindsFoot)
+	g.Lives = tallLives(side)
 	g.pads(280, 150, 240, 620)
 	return g
 }
