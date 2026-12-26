@@ -86,7 +86,10 @@ Out of scope (decided, not deferred):
   page (`-FRONT2`, then `-FRONT3` with Kinds of star), `-STAR`, `-STARS2`, `-NEAR15`,
   `-NEAR80`, `-NEBULAE` and `-NEBULA`; the Solar System's views (`-INNER`, `-OUTER`,
   `-PLUTO`, `-ORRERY`); Kinds of star (`-KINDS`, `-KINDM`, `-GROUP`, `-KINDW`,
-  `-KINDD`, `-KINDP`, `-HOLE`, `-HOLE2`, `-STORY`)
+  `-KINDD`, `-KINDP`, `-HOLE`, `-HOLE2`, `-STORY`). Phase 3's are Galaxies
+  (`-SLICE`, `-SLICE2`, `-GALAXIES`, `-GALAXY`, `-QUASARS`, `-GIANTS`), Far future
+  (`-FUTURE`, `-FUTURE2`), Sky from here (`-SKY`, `-RISING`), Eclipses (`-ECLIPSES`,
+  `-ECLSUN`, `-ECLMOON`) and the front page with all eleven (`-FRONT4`)
 - Wikimedia Commons: <https://commons.wikimedia.org>
 
 ## 2. Overall description
@@ -611,6 +614,34 @@ InkCosmos shall say on the page that each distance is seen at a different time a
 that empty edges are parts of the sky not measured.
 Acceptance: inspection of the golden images.
 
+**FR-123 Photographs of galaxies** (Must)
+InkCosmos shall show a gallery of photographs of galaxies, all of them or those of
+one kind: spiral, elliptical, lenticular, irregular, ring, colliding or clusters.
+Among them are the Roman telescope's of the middle of the Milky Way, the Large
+Magellanic Cloud, Fornax A and Abell 3128.
+Acceptance: Ring lists Hoag's Object and the Cartwheel; those four of Roman's are
+in the gallery.
+
+**FR-124 One galaxy** (Must)
+When the reader taps a photograph, InkCosmos shall show it with its name, kind,
+words, maker and licence, Fill the screen, Read about it and arrows to those before
+and after.
+Acceptance: the Whirlpool's page names its photograph's maker; none is shown whose
+licence does not let it be passed on.
+
+**FR-125 A quasar** (Must)
+InkCosmos shall draw the parts of a quasar by name, marked Modelled, with
+photographs of 3C 273 and the Einstein Cross and what is known of each.
+Acceptance: the disc, the clouds of gas, the ring of dust and the jets are named;
+the page says that only some quasars have jets.
+
+**FR-126 Supermassive black holes** (Must)
+InkCosmos shall draw TON 618, M87* and Sagittarius A* to one scale beside the orbit
+of Neptune, each with its mass and radius, with the Event Horizon Telescope's
+pictures of the two that have one.
+Acceptance: a mass of 6.5 billion Suns gives a radius of 128 times the Earth's
+distance from the Sun.
+
 ### 3.10 Phase 3: Far future
 
 **FR-140 The line ahead** (Must)
@@ -675,13 +706,16 @@ Acceptance: the first opening shows it; no place is assumed.
 **FR-180 Eclipses listed** (Must)
 InkCosmos shall list the eclipses of the Sun and the Moon from 1901 to 2100 from
 NASA's tables, starting with the next one, each with its date, kind and greatest
-time, with arrows to those before and after.
-Acceptance: 2 August 2027 is a total eclipse of the Sun.
+time in universal time, with arrows to those before and after. The reader can list
+those of the Sun or of the Moon alone or start the list at a date.
+Acceptance: 2 August 2027 is a total eclipse of the Sun; a date outside the years
+held is refused, saying which are held.
 
 **FR-181 One eclipse** (Must)
 When the reader taps an eclipse, InkCosmos shall draw it at its greatest time
 (the Sun and Moon; for an eclipse of the Moon, the Earth's shadow) with how long it lasts and the parts
-of the world NASA names for it.
+of the world NASA names for it. On an eclipse of the Sun it warns never to look at the Sun
+without proper eclipse glasses.
 Acceptance: golden images of a total, a partial and an annular eclipse.
 
 **FR-182 Seen from the place** (Must)
@@ -732,6 +766,8 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
   errors and missing values kept as they are.
 - **Nebulae:** a photograph at most 1,280 pixels wide and a smaller one for the
   gallery, with its words, maker and licence.
+- **Eclipses:** the 909 from 1901 to 2100, 452 of the Sun and 457 of the Moon, each with
+  its time, kind, size, how long it lasts and the parts of the world that see it.
 - **Cities:** places of over 5,000 people. Left out: those the source marks as a
   section of a city, abandoned, destroyed or historical; a numbered part of a
   larger city within 20 km that bears its name.
@@ -754,7 +790,7 @@ sets out:
 | METISSE star models | CC BY 4.0 |
 | HYG | CC BY-SA 4.0 |
 | DESI | CC BY 4.0 |
-| NASA eclipse tables | Not under copyright unless noted; credit asked for |
+| NASA eclipse tables | May be reproduced with the acknowledgement they give |
 | GeoNames | CC BY 4.0 |
 | Wikipedia | CC BY-SA 4.0; pictures carry their own licences |
 | Nebulae's photographs | Each its own, all allowing commercial use and changes; SOURCES.md lists them |
@@ -793,7 +829,6 @@ source's end.
 | ID | Question | Answered by | Needed for |
 |---|---|---|---|
 | OQ-1 | May the app carry a copy of the exoplanet table? The archive will be asked | The user, by the archive's reply | Release 1.0.0 |
-| OQ-3 | Mock-ups of phase 3's pages, the city lookup aside | The user's approval | The start of phase 3 |
 
 ## Appendix C: Traceability
 
@@ -867,6 +902,10 @@ they are built.
 | FR-136 | `application`: `TestTheBlackHole`; `ui/app`: `TestTheKindsOfStar`; the golden images |
 | FR-137 | `application`: `TestTheStoryOfAStar`; `ui/app`: `TestTheKindsOfStar`; the golden images |
 | FR-138 | `application`: `TestTheKindsAreCredited`; `tests/fit`: `TestTheKindsFit` |
+| FR-140 | `domain/cosmos`: `TestWhatLiesAhead`; `application`: `TestTheFarFuture`, `TestTheBandsAhead`; `infrastructure/packed`: `TestTheWordsOfTheFarFuture`; `ui/app`: `TestTheFarFuture`; `tests/fit`: `TestTheFarFutureFits`; the golden images |
+| FR-141 | `domain/cosmos`: `TestTheUniverseAhead`; `application`: `TestTheFarFuture`; the golden images |
+| FR-180 | `domain/eclipses`: `TestTheEclipsesInOrder`, `TestTheNextEclipse`; `application`: `TestTheListOfEclipses`, `TestTurningThroughTheEclipses`, `TestADateOfEclipses`; `infrastructure/sources`: `TestReadingEclipses`; `infrastructure/packed`: `TestTheEclipsesBuiltIn`; `ui/app`: `TestTheEclipses` |
+| FR-181 | `domain/eclipses`: `TestTheShadows`; `application`: `TestOneEclipse`; `infrastructure/sources`: `TestEclipsesWithAnArticle`; `tests/fit`: `TestTheEclipsesFit`; the golden images |
 | NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 0.9 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
