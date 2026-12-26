@@ -27,11 +27,13 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 internal/domain/
   cosmos                    the model of a flat universe: size, temperature and shares at
                             a time; the named events and epochs; the line of time
-  planets                   dates; positions from series; the views out to Mars, Saturn
-                            and Neptune
+  planets                   dates; positions from series; the inner and outer
+                            planets, Pluto with Charon and the orrery
   exoplanets                the catalogue: years, ways of finding, filters, finding by
                             letters, a star's planets
   nebulae                   the nebulae by kind and by letters
+  stars                     where a star stands by its type; the classes and the other
+                            kinds, a black hole's parts, the stages of a life
   passage                   sentences of an article with its revision
 internal/application        what the app does: Desk (the page of each subject, the
                             bookmarks, saved at every change), the pads, the lists and
@@ -62,18 +64,21 @@ tests/speed                 the pages timed, run on the tablet
 ### 3.1 From the sources to the tablet
 
 `cmd/packcosmos` checks each source file's SHA-256. JPL's positions become short
-series of 13 terms for each planet from 1900 to 2100, each tried at 40,000 dates
+series of 13 terms for each planet and Pluto from 1900 to 2100, each tried at 40,000 dates
 against the source. The archive's table becomes one record a planet, its errors,
-limits and missing values kept. The sentences are read against the articles they
+limits and missing values kept. HYG's stars that the eye can see or that are
+near are kept with their types. The sentences are read against the articles they
 name. Each nebula's photograph is fetched from Wikimedia Commons, refused unless
 its licence lets it be passed on, then made smaller twice: whole and for the
 gallery.
 
 | File | Holds | Size |
 |---|---|---|
-| `planets.bin` | eight planets | 0.38 MB |
+| `planets.bin` | eight planets and Pluto | 0.39 MB |
 | `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `words.json` | 21 passages | 6 kB |
+| `stars.bin` | 11,272 stars | 0.15 MB |
+| `kinds.json` | the kinds of star, a black hole's parts and the stages of a life with their words | 26 kB |
 | `nebulae.json` | 172 photographs of nebulae with their words and credits | 0.1 MB |
 | `nebulae/` | two photographs of each | 60 MB |
 
@@ -97,6 +102,9 @@ what answers cannot differ.
 
 An article is fetched beside the loop, the tablet held awake until it ends.
 Asking for another gives the first up.
+
+While the Solar System runs, the loop draws a page, waits, then moves the date a step.
+A tap that is no choice of view, planet or step stops it.
 
 ### 3.4 What is kept
 
@@ -135,6 +143,8 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Photographs | built in, made smaller | fetched when looked at | they are there with no network |
 | Kind of figure | a word on every page | one note in About | a model and a measurement look alike on a chart |
 | The orbits | to scale, with larger marks | everything to scale | a planet to scale is too small to see |
+| Kinds of star | drawn by the app where no free photograph shows the kind itself | a picture that only suggests it | most kinds are a point of light in any telescope |
+| The chart of the stars | each by the type it is listed under | by a temperature worked out from its colour | the type is what the catalogue says |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

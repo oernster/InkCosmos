@@ -15,6 +15,7 @@ import (
 	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 )
 
 // Logger is where failures go.
@@ -31,11 +32,12 @@ const (
 	Solar
 	Exoplanets
 	Nebulae
+	Kinds
 	subjects
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Nebulae}
+var Subjects = []Subject{History, Solar, Exoplanets, Kinds, Nebulae}
 
 // HistoryAt is where the cosmic history stands: Also is the second time
 // compared, 0 for none.
@@ -68,6 +70,7 @@ type Page struct {
 	Solar      SolarAt
 	Exoplanets ExoplanetsAt
 	Nebulae    NebulaeAt
+	Kinds      KindsAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -83,6 +86,8 @@ func (p Page) alone() Page {
 		one.Exoplanets.From = 0
 	case Nebulae:
 		one.Nebulae = p.Nebulae
+	case Kinds:
+		one.Kinds = p.Kinds
 	}
 	return one
 }
@@ -98,12 +103,14 @@ type Store interface {
 }
 
 // Sources are what the pages show: the model, the planets' positions, the
-// catalogue, the nebulae and the words.
+// catalogue, the nebulae, the stars with the guide to their kinds and the words.
 type Sources struct {
 	Model     *cosmos.Model
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
 	Atlas     *nebulae.Atlas
+	Stars     *stars.Catalogue
+	Guide     stars.Guide
 	Book      passage.Book
 }
 
@@ -123,6 +130,8 @@ type Desk struct {
 	scale  Scale
 	page   Page
 	marks  []Page
+	// running says that the Solar System's date is moving by itself.
+	running bool
 }
 
 // Open is the desk on the front page with every subject as it first shows
@@ -148,7 +157,7 @@ func Open(from Sources, ports Ports) *Desk {
 // the first time.
 func (d *Desk) usable(p Page) Page {
 	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
-	p.Nebulae = d.usableNebulae(p.Nebulae)
+	p.Nebulae, p.Kinds = d.usableNebulae(p.Nebulae), d.usableKinds(p.Kinds)
 	return p
 }
 
@@ -167,7 +176,7 @@ func (d *Desk) Subject() Subject { return d.page.Subject }
 // Show goes to a subject as it was last left since the atlas opened (FR-001).
 func (d *Desk) Show(s Subject) { d.page.Subject = s }
 
-// Move answers the arrows by the time or the nebula shown: n is -1 for earlier
+// Move answers the arrows by the time or the thing shown: n is -1 for earlier
 // and 1 for later. It stays where there is nothing further.
 func (d *Desk) Move(n int) {
 	switch d.page.Subject {
@@ -179,6 +188,8 @@ func (d *Desk) Move(n int) {
 		d.moveExoplanets(n)
 	case Nebulae:
 		d.moveNebulae(n)
+	case Kinds:
+		d.moveKinds(n)
 	}
 }
 
@@ -203,29 +214,37 @@ func (d *Desk) passage() passage.Passage {
 	case History:
 		return d.Book.Events[d.eventShown().Key]
 	case Solar:
-		return d.Book.Planets[d.page.Solar.Planet.String()]
+		return d.Book.Planets[d.page.Solar.about()]
 	case Nebulae:
 		if i, ok := d.Atlas.Named(d.page.Nebulae.Nebula); ok {
 			return d.Atlas.All[i].Passage
 		}
+	case Kinds:
+		return d.kindsPassage()
 	}
 	return passage.Passage{}
 }
 
-// Look opens the planet or the nebula in a place of its catalogue; Leave goes
-// back to the list.
+// Look opens the planet or the nebula in a place of its catalogue or the kind of
+// star in its group; Leave goes back to the list.
 func (d *Desk) Look(i int) {
-	if d.page.Subject == Nebulae {
+	switch d.page.Subject {
+	case Nebulae:
 		d.lookNebula(i)
-	} else {
+	case Kinds:
+		d.lookKind(i)
+	default:
 		d.lookPlanet(i)
 	}
 }
 
 func (d *Desk) Leave() {
-	if d.page.Subject == Nebulae {
+	switch d.page.Subject {
+	case Nebulae:
 		d.page.Nebulae.Nebula = ""
-	} else {
+	case Kinds:
+		d.leaveKind()
+	default:
 		d.page.Exoplanets.Planet = ""
 	}
 }
@@ -298,5 +317,7 @@ func (d *Desk) Return(i int) {
 		d.page.Exoplanets = m.Exoplanets
 	case Nebulae:
 		d.page.Nebulae = m.Nebulae
+	case Kinds:
+		d.page.Kinds = m.Kinds
 	}
 }

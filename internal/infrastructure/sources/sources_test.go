@@ -162,14 +162,14 @@ func TestATableThatWillNotDo(t *testing.T) {
 	t.Parallel()
 	const row = "Ash b,Ash,2001,Transit,0,12.5,0.1,-0.2,0,0.1,1.2,,,0,,3,0.5,-0.4,1,Msini,4,,\n"
 	for name, file := range map[string]string{
-		"no such column":  strings.Replace(columns, "pl_rade,", "width,", 1) + row,
-		"no planet":       columns,
-		"wrong number of": columns + "Ash b,Ash\n",
-		"pl_bmassprov":    columns + strings.Replace(row, "Msini", "Guess", 1),
-		"pl_bmasselim":    columns + strings.Replace(row, ",1,Msini", ",7,Msini", 1),
-		"below 0":         columns + strings.Replace(row, "12.5", "-12.5", 1),
-		"far":             columns + strings.Replace(row, "12.5", "far", 1),
-		"missing":         columns + strings.Replace(row, "2001", "", 1),
+		"no such column":       strings.Replace(columns, "pl_rade,", "width,", 1) + row,
+		"nothing in the table": columns,
+		"wrong number of":      columns + "Ash b,Ash\n",
+		"pl_bmassprov":         columns + strings.Replace(row, "Msini", "Guess", 1),
+		"pl_bmasselim":         columns + strings.Replace(row, ",1,Msini", ",7,Msini", 1),
+		"below 0":              columns + strings.Replace(row, "12.5", "-12.5", 1),
+		"far":                  columns + strings.Replace(row, "12.5", "far", 1),
+		"missing":              columns + strings.Replace(row, "2001", "", 1),
 	} {
 		if _, err := ReadTable([]byte(file)); !errors.Is(err, ErrSource) || !strings.Contains(err.Error(), name) {
 			t.Errorf("%s: %v", name, err)

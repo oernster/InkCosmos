@@ -44,6 +44,7 @@ const (
 	afterBigBang   = " after the Big Bang"
 	chartsStart    = "The charts start 1 hour after the Big Bang."
 	notShown       = "not shown"
+	drawnLarger    = "Planets drawn larger"
 	disputed       = "disputed"
 	midnight       = "midnight, universal time"
 
@@ -51,13 +52,25 @@ const (
 	redshiftName    = "Redshift"
 	sizeName        = "Size beside today"
 
-	// ToScale is said on every map of the planets (FR-041).
-	ToScale = "Orbits to scale; the Sun and planets drawn larger"
+	// WhatTurns says what Pluto and Charon go round and Turn how long that takes
+	// (FR-050).
+	WhatTurns = "the point they circle"
+	// BeltName is the asteroid belt's on the map (FR-049).
+	BeltName = "Asteroid belt"
 	// WhatYears says what the catalogue's years are (FR-061).
 	WhatYears = "The year is when each was found, as listed today."
 	// TapCharts tells what a tap on the history's charts does.
 	TapCharts = "Tap either chart to go to that time."
 )
+
+// Scales says in two lines what each view keeps to scale (FR-041).
+var Scales = [planets.Views][2]string{
+	planets.Inner: {"Orbits to scale", drawnLarger}, planets.Outer: {"Orbits to scale", drawnLarger},
+	planets.Orrery: {"Rings evenly spaced", drawnLarger}, planets.Pair: {"Sizes and distance", "to one scale"},
+}
+
+// Turn is how long Pluto and Charon take to go round once.
+var Turn = fmt.Sprintf("once in %.1f days", planets.CharonTurns)
 
 var heldDates = fmt.Sprintf("The atlas runs from %d to %d.", planets.FirstYear, planets.LastYear)
 
@@ -82,12 +95,16 @@ var words = [subjects]struct{ name, kind string }{
 	Solar:      {"Solar System", "Calculated"},
 	Exoplanets: {"Exoplanets", "Catalogue"},
 	Nebulae:    {"Nebulae", "Photographs"},
+	Kinds:      {"Kinds of star", "Catalogue"},
 }
 
 func (s Subject) String() string { return words[s].name }
 
 // Kind is what kind of figure a subject shows.
 func (s Subject) Kind() string { return words[s].kind }
+
+// creditPicture is that of a page with one picture, whose maker is under it.
+const creditPicture = "Picture: from Wikimedia Commons. Words: Wikipedia, CC BY-SA 4.0."
 
 // Credit is the credit along the foot of the page showing (FR-003).
 func (d *Desk) Credit() string {
@@ -100,9 +117,11 @@ func (d *Desk) Credit() string {
 		return fmt.Sprintf("Data: NASA Exoplanet Archive, %s confirmed planets, %s.", Count(len(d.Catalogue.Planets)), d.Catalogue.Dated)
 	case Nebulae:
 		if d.page.Nebulae.Nebula != "" {
-			return "Picture: from Wikimedia Commons. Words: Wikipedia, CC BY-SA 4.0."
+			return creditPicture
 		}
 		return "Pictures: Wikimedia Commons, each credited on its own page. Words: Wikipedia, CC BY-SA 4.0."
+	case Kinds:
+		return d.kindsCredit()
 	}
 	return ""
 }
@@ -141,9 +160,11 @@ func (d *Desk) nameOf(m Page) string {
 		if m.Solar.Also.Held() {
 			return pair(shortDay(m.Solar.Date), shortDay(m.Solar.Also))
 		}
-		return m.Solar.Planet.String() + ", " + dayOf(m.Solar.Date)
+		return m.Solar.about() + ", " + dayOf(m.Solar.Date)
 	case Nebulae:
 		return nameNebulae(m.Nebulae)
+	case Kinds:
+		return d.nameKinds(m.Kinds)
 	}
 	if m.Exoplanets.Planet != "" {
 		return m.Exoplanets.Planet

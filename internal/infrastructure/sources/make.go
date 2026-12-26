@@ -88,16 +88,17 @@ func (p Pinned) Article(ctx context.Context, t article.Topic) (article.Article, 
 	return p.At(ctx, t, p.Revision)
 }
 
-// Check holds every sentence of the book to its article's revision (FR-011).
-func Check(ctx context.Context, from Articles, book passage.Book) error {
-	for _, about := range []map[string]passage.Passage{book.Events, book.Planets} {
+// Check holds every sentence of some passages to its article's revision
+// (FR-011); it answers every fault there is.
+func Check(ctx context.Context, from Articles, of ...map[string]passage.Passage) (faults error) {
+	for _, about := range of {
 		for key, p := range about {
 			if _, err := held(ctx, from, article.Topic{Title: p.Article}, p); err != nil {
-				return fmt.Errorf("%s: %w", key, err)
+				faults = errors.Join(faults, fmt.Errorf("%s: %w", key, err))
 			}
 		}
 	}
-	return nil
+	return faults
 }
 
 // held is the article of t at p's revision, which must be p's own and hold every

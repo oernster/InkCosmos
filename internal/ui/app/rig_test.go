@@ -94,7 +94,8 @@ func (p drawn) Solar(of application.SolarPage, credit, says string) paint.Drawn 
 	for _, m := range of.Maps {
 		dates = append(dates, fmt.Sprintf("%s with %d", m.Date, len(m.Planets)))
 	}
-	return p.said(p.Painter.Solar(of, credit, says), "solar %s, %s, by the %d, %s: %s", of.Heading.Big, of.Title, of.Step, strings.Join(dates, " and "), says)
+	moves := map[bool]string{true: "running", false: "still"}[of.Running]
+	return p.said(p.Painter.Solar(of, credit, says), "solar %s, %s, by the %d, %s, %s: %s", of.Heading.Big, of.Title, of.Step, moves, strings.Join(dates, " and "), says)
 }
 
 func (p drawn) Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn {
@@ -205,7 +206,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nebulae: "nebulae"}[s])
+		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Kinds: "kinds", application.Nebulae: "nebulae"}[s])
 	}
 	return r
 }

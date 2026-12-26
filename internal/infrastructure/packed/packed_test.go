@@ -12,6 +12,7 @@ import (
 
 	"remarkablepro-common/infrastructure/packing"
 
+	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
@@ -70,6 +71,30 @@ func TestMarsOnADay(t *testing.T) {
 	}
 }
 
+// FR-042: the views to scale hold every orbit whole, the asteroid belt as well.
+func TestOrbitsStayOnTheirMaps(t *testing.T) {
+	t.Parallel()
+	system := loaded(t).System
+	for _, v := range []planets.View{planets.Inner, planets.Outer} {
+		held := func(what string, at planets.Vec) {
+			if p := v.Placed(at); math.Abs(p[0]) > 1 || math.Abs(p[1]) > 1 {
+				t.Errorf("view %d: %s is drawn at %.3f", v, what, p)
+			}
+		}
+		for _, year := range []int{planets.FirstYear, 1950, 2000, 2050, planets.LastYear} {
+			for _, b := range v.Bodies() {
+				for _, at := range system.Orbit(b, planets.Date{Year: year, Month: 1, Day: 1}) {
+					held(b.String(), at)
+				}
+			}
+		}
+		for _, edge := range []float64{-planets.BeltTo, planets.BeltTo} {
+			held("the belt", planets.Vec{X: edge, Y: 0})
+			held("the belt", planets.Vec{X: 0, Y: edge})
+		}
+	}
+}
+
 // FR-060, FR-063, FR-065, FR-066 and FR-068 over the table built in.
 func TestTheCatalogueBuiltIn(t *testing.T) {
 	t.Parallel()
@@ -118,6 +143,7 @@ func TestTheWordsBuiltIn(t *testing.T) {
 	for b := range planets.Bodies {
 		keys = append(keys, b.String())
 	}
+	keys = append(keys, application.PairName)
 	if len(d.Book.Events)+len(d.Book.Planets) != len(keys) {
 		t.Errorf("%d passages for %d things", len(d.Book.Events)+len(d.Book.Planets), len(keys))
 	}

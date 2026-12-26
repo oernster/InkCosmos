@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"image"
+	"slices"
 
 	"remarkablepro-common/ui/keys"
 	"remarkablepro-common/ui/screens"
@@ -10,6 +11,7 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
 )
@@ -37,9 +39,15 @@ func (a *App) tap(ctx context.Context, at image.Point) (gone bool) {
 	return gone
 }
 
+// whileRunning are what a tap may ask for without stopping the date (FR-051).
+var whileRunning = []paint.Act{paint.Run, paint.View, paint.Body, paint.Stride}
+
 // answer does what a tap asks.
 func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 	desk, v := a.d.Desk, &a.view
+	if !slices.Contains(whileRunning, s.Act) {
+		desk.Halt()
+	}
 	if s.Act == paint.Read {
 		a.read(ctx)
 		return
@@ -67,10 +75,10 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.ToYear(along)
 	case paint.Body:
 		desk.Choose(planets.Body(s.At))
-	case paint.Zoom:
-		desk.Zoom(s.At)
-	case paint.Whole:
-		desk.Whole()
+	case paint.View:
+		desk.View(s.At)
+	case paint.Run:
+		desk.Run()
 	case paint.Stride:
 		desk.Stride(planets.Step(s.At))
 	case paint.Found:
@@ -89,6 +97,18 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		a.view = view{}
 	case paint.ToList:
 		desk.Leave()
+	case paint.Class:
+		desk.Class(stars.Class(s.At))
+	case paint.Group:
+		desk.Group(s.At)
+	case paint.Tale:
+		desk.Story()
+	case paint.Part:
+		desk.Part(s.At)
+	case paint.Stage:
+		desk.Stage(s.At)
+	case paint.Follow:
+		desk.Follow()
 	case paint.Pick:
 		question, answer := paint.Picked(s.At)
 		v.only = application.Answer(v.only, question, answer)

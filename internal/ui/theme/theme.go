@@ -10,6 +10,7 @@ import (
 
 	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 )
 
 // The page's ground and its ink, what marks the time shown, notes, a button
@@ -48,8 +49,53 @@ var (
 
 var bodies = [planets.Bodies]color.RGBA{
 	planets.Mercury: shared.Idle, planets.Venus: shared.Yellow, planets.Earth: shared.Blue, planets.Mars: shared.Red,
-	planets.Jupiter: shared.Orange, planets.Saturn: shared.Yellow, planets.Uranus: shared.Cyan, planets.Neptune: shared.Purple,
+	planets.Jupiter: shared.Orange, planets.Saturn: shared.Yellow, planets.Uranus: shared.Cyan, planets.Neptune: shared.Purple, planets.Pluto: shared.Idle,
 }
+
+// Pair are Pluto's colour and Charon's beside each other, Belt the asteroids' and
+// Arm that of the orrery's arms.
+var (
+	Pair = [2]color.RGBA{shared.Orange, shared.Idle}
+	Belt = shared.Grey
+	Arm  = shared.Idle
+)
+
+// The stars' chart is on black, since white and yellow cannot be seen on paper:
+// Grid is its lines' and Unlit that of the stars a page is not of.
+var (
+	Night = shared.Black
+	Grid  = shared.Grey
+	Unlit = shared.Grey
+)
+
+// What the kinds of star are drawn with besides the classes' colours.
+var (
+	Hot     = shared.Blue   // a hot star
+	Warm    = shared.Orange // a disc of falling gas
+	Cool    = shared.Red    // a cool star
+	Compact = shared.Cyan   // a neutron star
+	Shell   = shared.Yellow // gas alight
+	Soot    = shared.Grey
+	Field   = shared.Purple // magnetic
+	Beam    = shared.Yellow
+)
+
+// The parts of a black hole.
+var (
+	Jet      = shared.Cyan
+	Disc     = shared.Orange
+	Steady   = shared.Red
+	Photons  = shared.Yellow
+	Leaking  = shared.Green // Hawking radiation
+	Measured = shared.Red
+)
+
+var classes = [stars.Classes]color.RGBA{
+	stars.O: shared.Purple, stars.B: shared.Blue, stars.A: shared.Cyan, stars.F: shared.White, stars.G: shared.Yellow, stars.K: shared.Orange, stars.M: shared.Red,
+}
+
+// Class is a class's colour.
+func Class(c stars.Class) color.RGBA { return classes[c] }
 
 // Body is a planet's colour.
 func Body(b planets.Body) color.RGBA { return bodies[b] }

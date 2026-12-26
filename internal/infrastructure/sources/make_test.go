@@ -80,12 +80,16 @@ func TestCheckingTheWords(t *testing.T) {
 		"another article": {passage.Passage{Article: "Birch", Revision: 7}, ErrArticle},
 		"changed":         {passage.Passage{Article: "Ash", Revision: 7, Sentences: []string{"It is new."}}, wikipedia.ErrSentence},
 	} {
-		if err := Check(t.Context(), from, passage.Book{Planets: map[string]passage.Passage{"Ash": c.says}}); !errors.Is(err, c.want) {
+		if err := Check(t.Context(), from, map[string]passage.Passage{"Ash": c.says}); !errors.Is(err, c.want) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	if err := Check(t.Context(), from, passage.Book{Events: map[string]passage.Passage{"x": {Revision: 8}}}); err == nil {
+	if err := Check(t.Context(), from, nil, map[string]passage.Passage{"x": {Revision: 8}}); err == nil {
 		t.Error("a revision that is not there is taken")
+	}
+	both := Check(t.Context(), from, map[string]passage.Passage{"Birch": {Article: "Birch", Revision: 7}, "Ash": {Article: "Ash", Revision: 7, Sentences: []string{"It is new."}}})
+	if !errors.Is(both, ErrArticle) || !errors.Is(both, wikipedia.ErrSentence) {
+		t.Errorf("of two faults only these are told: %v", both)
 	}
 	if a, err := (Pinned{from, 7}).Article(t.Context(), article.Topic{}); err != nil || a.Name != "Ash" {
 		t.Errorf("the revision is %q: %v", a.Name, err)

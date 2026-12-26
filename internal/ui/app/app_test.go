@@ -63,12 +63,14 @@ func TestTheSolarSystem(t *testing.T) {
 	r.sees("by the 2")
 	r.does(paint.Move, -1)
 	r.sees("solar 25 Jan 2026")
-	r.does(paint.Zoom, 1)
-	r.sees("with 6")
-	r.does(paint.Whole, 0)
-	r.sees("with 8")
-	r.does(paint.Body, int(planets.Neptune))
-	r.sees("Neptune")
+	r.does(paint.View, 1)
+	r.sees("with 5", "Neptune")
+	r.does(paint.Body, int(planets.Pluto))
+	r.sees("Pluto")
+	r.does(paint.View, 2)
+	r.sees("with 2", application.PairName, "by the 0")
+	r.does(paint.View, 3)
+	r.sees("with 9", "Pluto", "by the 1")
 	r.along(paint.Year, 0)
 	r.sees("1900")
 	r.does(paint.Go, layout.NavFirst)
@@ -85,6 +87,25 @@ func TestTheSolarSystem(t *testing.T) {
 	r.types(dates, "20071969")
 	r.key(dates, "", layout.Enter)
 	r.sees("20 July 1969", " and ")
+}
+
+// FR-051: the date moves by itself, through what is chosen meanwhile, until it is
+// stopped or something else is asked for.
+func TestRunning(t *testing.T) {
+	t.Parallel()
+	r := opened(t, application.Solar)
+	r.does(paint.Run, 0)
+	r.sees("solar "+day, "running")
+	r.sees("solar 25 Jan 2027", "running")
+	r.does(paint.Stride, int(planets.Year))
+	r.sees("by the 2", "running")
+	r.sees("2028", "running")
+	r.does(paint.Run, 0)
+	r.sees("still")
+	r.does(paint.Run, 0)
+	r.sees("running")
+	r.does(paint.Move, -1)
+	r.sees("still")
 }
 
 // FR-060 to FR-068: the years, the sizes, a card, a search and the filter.
@@ -210,11 +231,19 @@ func TestTurning(t *testing.T) {
 	}{
 		"front":      {application.Front, func(*rig) {}, "front", paint.Open, 0, "history"},
 		"history":    {application.History, func(r *rig) { r.does(paint.Move, -1) }, "Dark energy", paint.Move, 1, "history Today"},
-		"solar":      {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.Zoom, 1, "Venus, by the 1, 25 December 2026 with 6"},
+		"solar":      {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.View, 3, "Venus, by the 1, still, 25 December 2026 with 9"},
 		"exoplanets": {application.Exoplanets, func(r *rig) { r.does(paint.Move, -1) }, "exoplanets 2004", paint.BySize, 1, "exoplanets 2004, sizes true"},
 		"card":       {application.Exoplanets, func(r *rig) { r.does(paint.Look, r.planet(testkit.Long)) }, "card " + testkit.Long, paint.ToList, 0, "exoplanets 2005"},
 		"nebulae":    {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "nebulae 17 of kind 0, from 12", paint.Sort, 1, "nebulae 1 of kind 1"},
 		"nebula":     {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "nebula Teapot", paint.Move, 1, "nebula " + testkit.Lantern},
+		"kinds": {application.Kinds, func(r *rig) {
+			r.does(paint.Class, 0)
+			r.sees("class")
+			r.does(paint.Go, layout.NavAll)
+		}, "kinds", paint.Class, 0, "class O stars"},
+		"class": {application.Kinds, func(r *rig) { r.does(paint.Class, 0) }, "class O", paint.Move, 1, "class B"},
+		"group": {application.Kinds, func(r *rig) { r.does(paint.Group, 0) }, "group Large", paint.Look, 0, "kind Red giant"},
+		"life":  {application.Kinds, func(r *rig) { r.does(paint.Tale, 0) }, "life at Cloud", paint.Stage, 1, "life at Protostar"},
 		"filled": {application.Nebulae, func(r *rig) {
 			r.does(paint.Look, 1)
 			r.sees("nebula")

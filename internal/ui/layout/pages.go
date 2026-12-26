@@ -21,6 +21,8 @@ type Front struct {
 type Tile struct {
 	Box, Art image.Rectangle
 	Name     image.Point
+	// NamePx is the most its name may be.
+	NamePx int
 }
 
 func (g *Geometry) front() {
@@ -30,20 +32,35 @@ func (g *Geometry) front() {
 		mark                 = 176
 		side, artTop, nameUp = 50, 36, 40
 		wordsTall            = 114 // from the drawing to the tile's foot
+		two, narrowPx        = 2, 54
 	)
 	g.Front = Front{Mark: rect(markLeft, markTop, mark, mark), NameY: 128, TagY: 196}
-	n, across := len(application.Subjects), 2
+	rows := g.frontRows(len(application.Subjects))
+	h := (g.Height - top - foot - gap*(len(rows)-1)) / len(rows)
+	for row, n := range rows {
+		px := NamePx
+		if n > two {
+			px = narrowPx
+		}
+		for _, r := range across(n, n, Margin, top+row*(h+gap), g.Room(), h, gap, 0) {
+			g.Front.Tiles = append(g.Front.Tiles, Tile{
+				Box: r, Art: image.Rect(r.Min.X+side, r.Min.Y+artTop, r.Max.X-side, r.Max.Y-wordsTall), Name: image.Pt(r.Min.X+r.Dx()/2, r.Max.Y-nameUp), NamePx: px,
+			})
+		}
+	}
+}
+
+// frontRows are how many of n tiles stand in each row: the longer rows first in
+// landscape, where there are two; last in portrait, where there are three.
+func (g *Geometry) frontRows(n int) (out []int) {
+	const wide, tall = 2, 3
 	if g.Wide() {
-		across = 3
+		return []int{(n + 1) / wide, n / wide}
 	}
-	rows := (n + across - 1) / across
-	w, h := (g.Room()-gap*(across-1))/across, (g.Height-top-foot-gap*(rows-1))/rows
-	for i := range n {
-		r := rect(Margin+i%across*(w+gap), top+i/across*(h+gap), w, h)
-		g.Front.Tiles = append(g.Front.Tiles, Tile{
-			Box: r, Art: image.Rect(r.Min.X+side, r.Min.Y+artTop, r.Max.X-side, r.Max.Y-wordsTall), Name: image.Pt(r.Min.X+w/2, r.Max.Y-nameUp),
-		})
+	for i := range tall {
+		out = append(out, n*(i+1)/tall-n*i/tall)
 	}
+	return out
 }
 
 // History is the cosmic history's page: the chart of size, the epochs and the
@@ -74,16 +91,17 @@ func (y Years) Box() image.Rectangle {
 	return rect(y.Left, y.Y-YearsUp, y.Right-y.Left, YearsTall)
 }
 
-// Solar is the Solar System's page on one date. The Sun is Left of the middle
-// of the map to leave room for the buttons on it.
+// Solar is the Solar System's page on one date.
 type Solar struct {
 	Column
 	Map   image.Rectangle
-	Left  int
 	Years Years
-	// Read and Steps go under the figures, in one row when the steps have no
-	// name over them.
-	Read            image.Rectangle
+	// Lines is how many of its words' may be of the usual size; more than that
+	// are set smaller.
+	Lines int
+	// Read, Run and Steps go under the figures, in one row when the steps have
+	// no name over them.
+	Read, Run       image.Rectangle
 	Steps           [3]image.Rectangle
 	StepsNamed      bool
 	RowStep, RowGap int
@@ -96,19 +114,26 @@ func (s *Solar) years(y int) {
 
 // MapButton is the place of the button numbered i on a map.
 func MapButton(m image.Rectangle, i int) image.Rectangle {
-	const side, step, top, edge = 116, 126, 24, 140
-	return rect(m.Max.X-edge, m.Min.Y+top+i*step, side, side)
+	const w, h, step, top, edge = 234, 92, 108, 20, 254
+	return rect(m.Max.X-edge, m.Min.Y+top+i*step, w, h)
 }
 
-// Pair is the Solar System on two dates: the Sun is Middle from each map's
-// left edge and the date and the distances go in Lines.
+// MapRoom is where the drawing goes on a map: left of its buttons, a square as
+// large as there is room for.
+func MapRoom(m image.Rectangle) image.Rectangle {
+	const buttons, edge = 330, 35
+	side := min(m.Dx()-buttons, m.Dy()-edge-edge)
+	return rect(m.Min.X+edge, m.Min.Y+(m.Dy()-side)/2, side, side)
+}
+
+// Pair is the Solar System on two dates: the date and the distances of each go
+// in Lines.
 type Pair struct {
-	Maps   [2]image.Rectangle
-	Middle int
-	Lines  [2]Column
-	Years  Years
-	One    image.Rectangle
-	Steps  [3]image.Rectangle
+	Maps  [2]image.Rectangle
+	Lines [2]Column
+	Years Years
+	One   image.Rectangle
+	Steps [3]image.Rectangle
 }
 
 // Exoplanets is the catalogue's page: a chart with the buttons that choose it

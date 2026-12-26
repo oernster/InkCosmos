@@ -96,7 +96,7 @@ func TestAStateThatCannotBeUsed(t *testing.T) {
 	bad.Return(2)
 	s := bad.Solar()
 	same(t, "the date", s.Maps[0].Date, "3 February 2000")
-	if len(s.Maps) != 1 || s.Title != "Earth" || s.Closer || s.Step != planets.Month {
+	if len(s.Maps) != 1 || s.Title != "Earth" || !s.Views[0].On || s.Step != planets.Month {
 		t.Errorf("the Solar System is %d maps of %s", len(s.Maps), s.Title)
 	}
 	bad.Return(3)
@@ -198,7 +198,7 @@ func TestAboutTheseFigures(t *testing.T) {
 	}
 	all := said(Front)
 	for source, want := range map[string][]Subject{
-		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "Wikipedia": {History, Solar, Nebulae},
+		"Planck 2018": {History}, "DE440": {Solar}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae}, "HYG": {Kinds}, "Wikipedia": {History, Solar, Kinds, Nebulae},
 	} {
 		if !strings.Contains(all, source) {
 			t.Errorf("the front page's figures leave out %s", source)
@@ -220,7 +220,7 @@ func TestAboutTheseFigures(t *testing.T) {
 // FR-001 and FR-002: every subject has a name and a word for its kind.
 func TestEverySubjectIsNamed(t *testing.T) {
 	t.Parallel()
-	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Nebulae: "Photographs"}
+	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Kinds: "Catalogue", Nebulae: "Photographs"}
 	for _, s := range Subjects {
 		if s.String() == "" || s.Kind() != kinds[s] {
 			t.Errorf("subject %d is %q, %q", s, s, s.Kind())

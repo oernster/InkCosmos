@@ -6,6 +6,7 @@ import (
 	"remarkablepro-common/application/story"
 
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 )
 
 // Source is a work the atlas is built from: what it calls itself on the page of
@@ -17,6 +18,8 @@ var (
 	planck = Source{"Planck 2018 results VI, table 2 (arXiv:1807.06209)", "Published figures, cited."}
 	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are the atlas's own, fitted to it."}
 	table  = Source{"NASA Exoplanet Archive, Planetary Systems Composite Parameters", "The archive asks for its acknowledgement, given below."}
+
+	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
 	commons = Source{"Wikimedia Commons", "Each picture is under its own licence, given with its maker under it."}
 
@@ -66,8 +69,8 @@ func (d *Desk) figuresOf(s Subject) []string {
 		return []string{
 			de440.line(),
 			fmt.Sprintf("Positions run from %d to %d and are within 100 km of their source. Nothing is worked out beyond those years.", planets.FirstYear, planets.LastYear),
-			"Each day is shown at midnight, universal time. The drawing is seen from above the Sun's north; how far a planet is above or below the Earth's orbit is not drawn but is in its distances. Jupiter and the planets beyond it are the middle of each with its moons.",
-			"Light takes the time given over the distance on that day. Pluto and the moons are left out.",
+			"Each day is shown at midnight, universal time. The drawing is seen from above the Sun's north; how far a planet is above or below the Earth's orbit is not drawn but is in its distances. Jupiter and all beyond it are the middle of each with its moons. The dots of the asteroid belt show where it lies; none is an asteroid of its own.",
+			"Light takes the time given over the distance on that day. Pluto takes longer to go round than the years held, so its orbit is drawn as the ellipse it is on that day. Charon goes round Pluto on a circle fitted to JPL's satellite ephemeris PLU060. Other moons are left out.",
 			wikipedia.line(),
 		}
 	case Nebulae:
@@ -76,6 +79,15 @@ func (d *Desk) figuresOf(s Subject) []string {
 			fmt.Sprintf("The %d nebulae are those with a picture that may be passed on freely. Each picture is made smaller and otherwise as its maker left it; the gallery shows the middle of it and Fill the screen the whole.", len(d.Atlas.All)),
 			"Many are made of light the eye cannot see or of colours chosen to tell one gas from another, so the eye would not see a nebula as its picture shows it.",
 			"The pictures are not to one scale.",
+			wikipedia.line(),
+		}
+	case Kinds:
+		return []string{
+			hyg.line(),
+			fmt.Sprintf("The chart shows %s stars of it: those bright enough to see by eye and those within %d light years. Each stands by the type it is listed under and by the light it gives that the eye can see, so it is a chart of the stars we notice and of our neighbours, not of all there are.", Count(len(d.Stars.Dots)), stars.Near),
+			"A white dwarf stands by the heat its type tells. The types come from many observers and some are rough.",
+			"The surface, mass, width, brightness and share of each class are those of the article Stellar classification. The kinds are lit up by the size written in a star's type: IV for a subgiant, III for a giant and I for a supergiant.",
+			"Drawings are not to scale unless they say so. The rings about the black hole are, for one that does not spin.",
 			wikipedia.line(),
 		}
 	}

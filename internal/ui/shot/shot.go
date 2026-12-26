@@ -37,7 +37,7 @@ const (
 	firstLight  = 380000 // years after the Big Bang
 	foundIn     = 2017
 	sought      = "trap"
-	stars       = "180"      // million years after the Big Bang
+	firstStars  = "180"      // million years after the Big Bang
 	comet       = "09021986" // Halley's last time nearest the Sun
 	sevenWorlds = "TRAPPIST-1 e"
 	horse       = "Horsehead Nebula"
@@ -76,9 +76,9 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.Keep()
 		history("history-light")
 		pad := application.AskTime(true)
-		add("time", p.Pad(typed(pad, stars)).Frame)
+		add("time", p.Pad(typed(pad, firstStars)).Frame)
 		const millions = 2
-		if _, ok := d.EnterTime(typed(pad, stars), millions); ok {
+		if _, ok := d.EnterTime(typed(pad, firstStars), millions); ok {
 			history("history-two")
 		}
 
@@ -86,14 +86,13 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		solar := func(name string) { add(name, p.Solar(d.Solar(), d.Credit(), "").Frame) }
 		solar("solar")
 		d.Keep()
-		d.Zoom(1)
-		d.Choose(planets.Saturn)
-		solar("solar-saturn")
-		d.Whole()
-		d.Choose(planets.Neptune)
-		solar("solar-whole")
-		d.Zoom(-1)
-		d.Zoom(-1)
+		for i, v := range planets.AllViews {
+			if i > 0 {
+				d.View(i)
+				solar("solar-" + map[planets.View]string{planets.Outer: "outer", planets.Pair: "pluto", planets.Orrery: "orrery"}[v])
+			}
+		}
+		d.View(0)
 		d.Choose(planets.Mars)
 		ask := application.AskDate(true)
 		add("date", p.Pad(typed(ask, comet)).Frame)
@@ -121,6 +120,10 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		d.Only(only)
 		d.BySize(false)
 		planet("exoplanets-small")
+
+		for _, s := range kinds(d, p) {
+			add(s.Name, s.Image)
+		}
 
 		d.Show(application.Nebulae)
 		add("nebulae", p.Nebulae(d.Nebulae(), d.Credit()).Frame)

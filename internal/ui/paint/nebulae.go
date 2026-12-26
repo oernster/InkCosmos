@@ -66,13 +66,30 @@ func (s *sheet) photographs(from *album.Album[string], keys []string, boxes []im
 // choice draws one of several buttons that stand close together, in smaller
 // letters than Button's; the chosen one is black.
 func (s *sheet) choice(r image.Rectangle, of application.Choice, act Act, at int) {
-	const inside = 6
-	s.Fit(of.Name, r.Dx()-inside-inside, 1, layout.ChoicePx, canvas.SansBold)
+	s.pressed(r, of, layout.ChoicePx, act, at)
+}
+
+const choiceInside = 6
+
+// choices draws buttons that belong together in letters of one size, px at most.
+func (s *sheet) choices(at []image.Rectangle, of []application.Choice, px int, act Act) {
+	for _, c := range of {
+		for px > layout.LeastPx && s.StyledWidth(c.Name, px, canvas.SansBold) > at[0].Dx()-choiceInside-choiceInside {
+			px--
+		}
+	}
+	for i, c := range of {
+		s.pressed(at[i], c, px, act, i)
+	}
+}
+
+func (s *sheet) pressed(r image.Rectangle, of application.Choice, px int, act Act, at int) {
+	s.Fit(of.Name, r.Dx()-choiceInside-choiceInside, 1, px, canvas.SansBold)
 	draw := screens.Button
 	if of.On {
 		draw = screens.ButtonOn
 	}
-	draw(s.Canvas, r, of.Name, layout.ChoicePx)
+	draw(s.Canvas, r, of.Name, px)
 	s.Spot(r, act, at)
 }
 
@@ -125,9 +142,7 @@ func (p *Painter) Nebula(n application.NebulaPage, credit, says string) Drawn {
 	if top := at.Arrows[0].Min.Y; low > top {
 		s.Cut = append(s.Cut, fmt.Sprintf("the arrows of %s by %d px", n.Name, low-top))
 	}
-	s.Arrow(at.Arrows[0], -1, n.Earlier, Move, -1)
-	s.Arrow(at.Arrows[1], 1, n.Later, Move, 1)
-	s.StyledText(n.Place, at.Count.X, at.Count.Y, layout.ReadPx, canvas.Sans, theme.Black, canvas.Middle)
+	s.stepped(at.Arrows, at.Count, n.Turning)
 	return s.footed(nebulaControls, n.Name, credit, at.Arrows[0].Max.Y)
 }
 

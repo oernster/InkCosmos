@@ -2,7 +2,7 @@ package planets
 
 import "math"
 
-// Body is a planet, in order from the Sun.
+// Body is a planet, in order from the Sun; the last is the dwarf planet Pluto.
 type Body int
 
 const (
@@ -14,20 +14,18 @@ const (
 	Saturn
 	Uranus
 	Neptune
+	Pluto
 	Bodies
 )
 
-// names are the planets'; circling is how many days each takes to go round the
+// names are the bodies'; circling is how many days each takes to go round the
 // Sun, near enough to draw one turn of its orbit.
 var (
-	names    = [Bodies]string{"Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"}
-	circling = [Bodies]float64{87.97, 224.7, 365.26, 686.98, 4332.6, 10759.2, 30688.5, 60182}
+	names    = [Bodies]string{"Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"}
+	circling = [Bodies]float64{87.97, 224.7, 365.26, 686.98, 4332.6, 10759.2, 30688.5, 60182, 90560}
 )
 
 func (b Body) String() string { return names[b] }
-
-// Real reports whether b is one of the planets.
-func (b Body) Real() bool { return b >= 0 && b < Bodies }
 
 const (
 	// AU is the mean distance of the Earth from the Sun and Light the speed of
@@ -142,9 +140,13 @@ func (s *System) At(b Body, d Date) Vec { return s.at(b, d.Days()) }
 // Points is how many points an orbit is drawn through.
 const Points = 180
 
-// Orbit is one turn of b round the Sun about d, within the years held. The
-// planet's place on d is on it.
+// Orbit is one turn of b round the Sun about d, within the years held; of a body
+// that takes longer than those, the ellipse it is on that day. Its place on d is
+// on it.
 func (s *System) Orbit(b Body, d Date) []Vec {
+	if circling[b] > lastDay() {
+		return s.ellipse(b, d.Days())
+	}
 	from := min(max(0, d.Days()-circling[b]/2), lastDay()-circling[b])
 	out := make([]Vec, Points)
 	for i := range out {
@@ -171,23 +173,3 @@ func (s *System) Known(b Body, d Date) Known {
 	}
 	return k
 }
-
-// View is how far out the drawing reaches (FR-042).
-type View int
-
-const (
-	ToMars View = iota
-	ToSaturn
-	ToNeptune
-	Views
-)
-
-// reaches are the furthest any planet of a view gets from the Sun, with a
-// little over, in AU.
-var reaches = [Views]float64{1.70, 10.4, 31}
-
-// Reach is how far out v is drawn, in kilometres.
-func (v View) Reach() float64 { return reaches[v] * AU }
-
-// Furthest is the outermost planet of v.
-func (v View) Furthest() Body { return [Views]Body{Mars, Saturn, Neptune}[v] }

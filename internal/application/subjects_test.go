@@ -179,30 +179,89 @@ func TestTheSolarSystem(t *testing.T) {
 	t.Parallel()
 	d := on(Solar)
 	p := d.Solar()
-	if p.Heading.Big != "25 Dec 2026" || len(p.Maps[0].Planets) != 4 || p.Closer || !p.Further {
+	if p.Heading.Big != "25 Dec 2026" || len(p.Maps[0].Planets) != 4 || !p.Views[0].On || p.Views[1].On {
 		t.Errorf("opens on %s with %d planets", p.Heading.Big, len(p.Maps[0].Planets))
 	}
 	same(t, "the Earth", values(p.Facts), "To the Sun: 150 million km; Sunlight takes: 8.3 minutes")
 	same(t, "its line", p.Maps[0].Line, "Earth: 150 million km to the Sun")
-	d.Choose(planets.Neptune)
-	d.Zoom(1)
-	same(t, "to Saturn", len(d.Solar().Maps[0].Planets), 6)
-	d.Zoom(1)
-	d.Zoom(1)
+	d.View(outer)
 	p = d.Solar()
-	n := p.Maps[0].Planets[planets.Neptune]
-	if !n.Chosen || p.Further || !p.Closer || len(p.Maps[0].Planets) != 8 {
-		t.Error("Neptune is not in the furthest view")
+	m := p.Maps[0]
+	n := m.Planets[planets.Neptune-planets.Jupiter]
+	if !n.Chosen || p.Title != "Neptune" || !p.Views[outer].On || len(m.Planets) != 5 {
+		t.Errorf("the outer view looks at %s", p.Title)
 	}
-	if r := math.Hypot(n.At[0], n.At[1]); math.Abs(r-30.0/31) > 1e-3 {
-		t.Errorf("Neptune is drawn %v of the way out", r)
+	if r := math.Hypot(n.At[0]-m.Sun[0], n.At[1]-m.Sun[1]) * m.View.Reach() / planets.AU; math.Abs(r-30) > 1e-3 {
+		t.Errorf("Neptune is drawn %v au from the Sun", r)
 	}
 	if got := values(p.Facts); !strings.HasPrefix(got, "To the Sun: 4.49 billion km; To Earth: 4.") || !strings.HasSuffix(got, " hours") {
 		t.Errorf("Neptune is %s", got)
 	}
-	d.Zoom(-1)
-	d.Whole()
-	same(t, "all", d.Solar().Further, false)
+}
+
+// The views' places among those offered.
+const (
+	outer  = 1
+	pluto  = 2
+	orrery = 3
+)
+
+// FR-048 and FR-050: the orrery has every planet on its ring; Pluto and Charon
+// stand either side of what they circle, with the date moving by the day.
+func TestTheOrreryAndPluto(t *testing.T) {
+	t.Parallel()
+	d := on(Solar)
+	d.Choose(planets.Mars)
+	d.View(orrery)
+	p := d.Solar()
+	same(t, "the planet looked at", p.Title, "Mars")
+	for _, on := range p.Maps[0].Planets {
+		if r := math.Hypot(on.At[0], on.At[1]); math.Abs(r-planets.Ring(on.Body)) > 1e-9 || on.Ring != planets.Ring(on.Body) {
+			t.Errorf("%s is %v out", on.Name, r)
+		}
+	}
+	d.View(pluto)
+	d.View(pluto)
+	p = d.Solar()
+	if p.Title != PairName || p.Step != planets.Day || d.Article() != PairName+" (made up)" {
+		t.Errorf("%s by the %d", p.Title, p.Step)
+	}
+	same(t, "the widths", values(p.Facts), "Pluto's width: 2,377 km; Charon's width: 1,212 km")
+	a, c := p.Maps[0].Planets[0], p.Maps[0].Planets[1]
+	if off := math.Hypot(a.At[0]*planets.CharonOut+c.At[0]*planets.PlutoOut, a.At[1]*planets.CharonOut+c.At[1]*planets.PlutoOut); off > 1e-6 || c.Name != "Charon" {
+		t.Errorf("Pluto is at %v, %s at %v", a.At, c.Name, c.At)
+	}
+	d.Keep()
+	rows, _ := d.Bookmarks()
+	same(t, "the bookmark", rows[0].Name, "Pluto and Charon, 25 December 2026")
+	d.View(0)
+	p = d.Solar()
+	if p.Title != "Earth" || p.Step != planets.Month {
+		t.Errorf("back at %s by the %d", p.Title, p.Step)
+	}
+}
+
+// FR-051: the date moves by itself until it is stopped or the years held end.
+func TestRunningTheDate(t *testing.T) {
+	t.Parallel()
+	d := on(Solar)
+	d.Run()
+	d.Tick()
+	if p := d.Solar(); !p.Running || !d.Running() || p.Heading.Big != "25 Jan 2027" {
+		t.Errorf("%s, running %v", p.Heading.Big, p.Running)
+	}
+	d.Run()
+	same(t, "stopped", d.Running(), false)
+	d.Run()
+	d.Halt()
+	same(t, "halted", d.Running(), false)
+	enterDate(t, d, false, "30122100")
+	d.Stride(planets.Day)
+	d.Run()
+	d.Tick()
+	if p := d.Solar(); p.Running || p.Heading.Big != "31 Dec 2100" {
+		t.Errorf("at the end: %s, running %v", p.Heading.Big, p.Running)
+	}
 }
 
 // FR-044 and FR-046: the arrows keep to the calendar and the years held; the

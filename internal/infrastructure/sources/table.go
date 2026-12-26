@@ -94,22 +94,35 @@ func (r *row) measure(name string, limited bool) exoplanets.Measure {
 	return m
 }
 
-// ReadTable reads the archive's table.
-func ReadTable(file []byte) ([]exoplanets.Planet, error) {
+// rows are the lines of a table under its first, which names the columns.
+func rows(file []byte) ([]*row, error) {
 	lines, err := csv.NewReader(bytes.NewReader(file)).ReadAll()
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrSource, err)
 	}
 	if len(lines) < 2 {
-		return nil, fmt.Errorf("%w: no planet", ErrSource)
+		return nil, fmt.Errorf("%w: nothing in the table", ErrSource)
 	}
 	at := map[string]int{}
 	for i, name := range lines[0] {
 		at[name] = i
 	}
-	out := make([]exoplanets.Planet, 0, len(lines)-1)
+	var out []*row
 	for _, l := range lines[1:] {
-		p, err := planet(&row{at: at, fields: l})
+		out = append(out, &row{at: at, fields: l})
+	}
+	return out, nil
+}
+
+// ReadTable reads the archive's table.
+func ReadTable(file []byte) ([]exoplanets.Planet, error) {
+	lines, err := rows(file)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]exoplanets.Planet, 0, len(lines))
+	for _, r := range lines {
+		p, err := planet(r)
 		if err != nil {
 			return nil, err
 		}

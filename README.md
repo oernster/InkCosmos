@@ -1,11 +1,12 @@
 # InkCosmos
 
-![The Solar System on 20 July 1969 in landscape: the orbits out to Mars to scale, the Earth ringed with its words and distance beside it](cmd/screenshot/testdata/inkcosmos-solar-landscape.png)
+![The Solar System on 20 July 1969 in landscape: the orbits out to Mars with the asteroid belt to scale, the Earth ringed with its words and distance beside it](cmd/screenshot/testdata/inkcosmos-solar-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/inkcosmos-solar-portrait.png).
-The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-history-light-landscape.png)
-and [Exoplanets](cmd/screenshot/testdata/inkcosmos-exoplanets-landscape.png).*
+The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-history-light-landscape.png),
+[Exoplanets](cmd/screenshot/testdata/inkcosmos-exoplanets-landscape.png) and
+[Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png).*
 
 Explore the universe through space and time: an atlas for the reMarkable Paper
 Pro. Its figures are built in, so it needs no network.
@@ -34,13 +35,17 @@ likes to wander through the universe.
   hour after the Big Bang to today, with its named events. Tap a chart, step
   between events or enter a time.
 - **Solar System:** where the planets are on any date from 1900 to 2100, with
-  their distances and how long their light takes.
+  their distances and how long their light takes. Four views: the inner planets with
+  the asteroid belt, the outer ones, Pluto with Charon and an orrery. Run moves the
+  date by itself.
 - **Exoplanets:** the planets found in each year and how, their sizes and orbits,
   a page for each planet. Find one by name or filter by size, distance and way of
   finding.
 - **Nebulae:** 172 photographs by kind or by name, from the Horsehead to the Webb
   telescope's Cosmic Cliffs and the first from the Roman telescope. Each has a few
   words and its maker. Any of them fills the screen.
+- **Kinds of star:** the classes from O to M, 34 other kinds from giants to pulsars,
+  the parts of a black hole and the story of a star, with a chart of 10,995 real stars.
 - **Compare** puts two times or two dates side by side.
 - **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
   the first time; after that it is kept on the tablet.
@@ -58,10 +63,10 @@ this page, as Wikipedia asks.
 ## What is to come
 
 InkCosmos is built in three phases. The first is above, with
-the nebulae of the second.
+the nebulae and the kinds of star of the second.
 
 - **Second:** the life of a star; the nearby stars.
-- **Third:** galaxies, the far future, the sky from a city you choose, eclipses.
+- **Third:** galaxies with their quasars and great black holes, the far future, the sky from a city you choose, eclipses.
 
 [REQUIREMENTS.md](REQUIREMENTS.md) sets out all three.
 
@@ -74,6 +79,7 @@ the nebulae of the second.
 | Cosmic history | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
 | Planets | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
 | Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
+| Kinds of star | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4 |
 | Nebulae | photographs from Wikimedia Commons, each under its own free licence: [SOURCES.md](SOURCES.md) |
 | Words and articles | Wikipedia's own sentences; its MediaWiki API and Wikimedia Commons |
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |

@@ -122,17 +122,109 @@ func TestPositionsAreTurnedToTheEarthsOrbit(t *testing.T) {
 	}
 }
 
-// FR-042: each view reaches further than the last and ends at its planet.
+// FR-042: each view draws its own planets and looks at one of them.
 func TestViews(t *testing.T) {
 	t.Parallel()
-	last := 0.0
-	for v := range Views {
-		if v.Reach() <= last || !v.Furthest().Real() {
-			t.Errorf("view %d reaches %v", v, v.Reach())
+	for v, want := range map[View]struct {
+		bodies     int
+		from, kept Body
+		gone, own  Body
+	}{
+		Inner: {4, Mercury, Mars, Neptune, Earth}, Outer: {5, Jupiter, Saturn, Mars, Neptune},
+		Orrery: {9, Mercury, Pluto, Body(-1), Earth}, Pair: {1, Pluto, Pluto, Mars, Pluto},
+	} {
+		if b := v.Bodies(); len(b) != want.bodies || b[0] != want.from {
+			t.Errorf("view %d draws %v", v, b)
 		}
-		last = v.Reach()
+		if v.Looking(want.kept) != want.kept || v.Looking(want.gone) != want.own {
+			t.Errorf("view %d looks at %v, then %v", v, v.Looking(want.kept), v.Looking(want.gone))
+		}
 	}
-	if Body(-1).Real() || Bodies.Real() || Mars.String() != "Mars" {
+	if len(AllViews) != int(Views) {
+		t.Errorf("%d views are offered", len(AllViews))
+	}
+	if Mars.String() != "Mars" {
 		t.Error("a planet is misnamed")
+	}
+}
+
+// FR-048 and FR-049: the rings are evenly spaced with the belt between Mars's and
+// Jupiter's; a planet keeps its angle.
+func TestTheOrrery(t *testing.T) {
+	t.Parallel()
+	const near = 1e-12
+	step, belt := Ring(Venus)-Ring(Mercury), BeltRing()
+	if math.Abs(Ring(Jupiter)-Ring(Mars)-2*step) > near || math.Abs(Ring(Pluto)-1) > near || math.Abs((belt[0]+belt[1])/2-Ring(Mars)-step) > near {
+		t.Error("the rings are not evenly spaced")
+	}
+	if at := Turned(Vec{X: 3 * AU, Y: 4 * AU, Z: AU}, 0.5); math.Abs(at[0]-0.3) > near || math.Abs(at[1]-0.4) > near {
+		t.Errorf("a planet is turned to %v", at)
+	}
+	for _, v := range []View{Inner, Outer} {
+		sun, edge := v.Placed(Vec{}), v.Placed(Vec{X: BeltTo})
+		if b := v.Belt(); math.Abs(edge[0]-sun[0]-b[1]) > near || b[0] >= b[1] {
+			t.Errorf("view %d has the belt from %v to %v", v, b[0], b[1])
+		}
+	}
+}
+
+// FR-040: a body that takes longer to go round than the years held is drawn on
+// the ellipse it is on that day, here one 40 au wide and a quarter off a circle.
+func TestALongOrbitIsAnEllipse(t *testing.T) {
+	t.Parallel()
+	const far, lean, days = 40 * AU, 0.25, 73100
+	turn := 2 * math.Pi * math.Sqrt(far*far*far/pull) / secondsPerDay
+	place := func(day float64) (Vec, error) {
+		mean, e := 2*math.Pi*day/turn, 0.0
+		for range 50 {
+			e = mean + lean*math.Sin(e)
+		}
+		return Vec{X: far * (math.Cos(e) - lean), Y: far * math.Sqrt(1-lean*lean) * math.Sin(e)}, nil
+	}
+	fitted, err := Fit(days, Series{Days: 320, Step: 20, Terms: 13}, place)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var all [Bodies]Series
+	all[Pluto] = fitted
+	s := NewSystem(all)
+	for _, d := range []Date{{1900, 1, 1}, {1990, 5, 6}, {2100, 12, 31}} {
+		round, least, most := s.Orbit(Pluto, d), math.Inf(1), 0.0
+		if off := round[0].To(s.At(Pluto, d)); len(round) != Points || off > 1 {
+			t.Errorf("%v: the orbit starts %.0f km from Pluto", d, off)
+		}
+		for _, at := range round {
+			r := at.To(Vec{})
+			least, most = min(least, r), max(most, r)
+		}
+		if math.Abs(least/AU-30) > 0.05 || math.Abs(most/AU-50) > 0.05 {
+			t.Errorf("%v: it runs from %.2f to %.2f au", d, least/AU, most/AU)
+		}
+	}
+}
+
+// FR-050: Charon is where JPL's satellite ephemeris PLU060 has it (Horizons,
+// Charon about Pluto beside the plane of the Earth's orbit, kilometres).
+func TestCharonIsWhereItsSourceHasIt(t *testing.T) {
+	t.Parallel()
+	const furthest = 20.0
+	for _, c := range []struct {
+		day float64 // from noon on 1 January 2000 in the source's clock
+		at  Vec
+	}{
+		{2415021.5 - 2451545, Vec{10792.698, 1579.718, -16278.149}},
+		{2451725.5 - 2451545, Vec{-12249.114, -4130.499, 14729.209}},
+		{2488429.5 - 2451545, Vec{13343.341, 6545.137, -12768.520}},
+	} {
+		// The dates are midnights in that clock, which runs ahead of the one a
+		// date is in: Charon goes round by so much less.
+		d := DateOf(time.Date(2000, 1, 1, 12, 0, 0, 0, time.UTC).Add(time.Duration(c.day * 24 * float64(time.Hour))))
+		angle := CharonAt(d) - 2*math.Pi*ahead/secondsPerDay/CharonTurns
+		pole := Vec{-0.6780451933761691, 0.6236738395607095, -0.38895457008123185}
+		node := Vec{-pole.Y, pole.X, 0}
+		node = node.times(1 / node.long())
+		if off := node.turned(pole, angle).times(Apart).To(c.at); off > furthest {
+			t.Errorf("%v: %.0f km out", d, off)
+		}
 	}
 }

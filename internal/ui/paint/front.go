@@ -25,7 +25,7 @@ func (p *Painter) Front() Drawn {
 		t := at.Tiles[i]
 		s.Panel(t.Box, 0, edge, theme.White, theme.Black)
 		s.art(of, t.Art)
-		s.label(of.String(), t.Name.X, t.Name.Y, t.Box.Dx()-inside-inside, layout.NamePx, canvas.SansBold, canvas.Middle)
+		s.label(of.String(), t.Name.X, t.Name.Y, t.Box.Dx()-inside-inside, t.NamePx, canvas.SansBold, canvas.Middle)
 		s.Spot(t.Box, Open, i)
 	}
 	s.Fill(image.Rect(0, s.g.NavRule, s.g.Width, s.g.NavRule+ruleWidth), theme.Black)
@@ -56,6 +56,8 @@ func (s *sheet) art(of application.Subject, r image.Rectangle) {
 		const world, planetX, planetY, planet, edge = 0.85, 0.28, 0.2, 0.2, 4
 		s.dot(x, y, reach*world, edge, theme.World)
 		s.Disc(x+reach*planetX, y+reach*planetY, reach*planet, theme.Black)
+	case application.Kinds:
+		s.classes(r)
 	case application.Nebulae:
 		s.photographs(s.p.whole, []string{FrontPicture}, []image.Rectangle{r})
 	}

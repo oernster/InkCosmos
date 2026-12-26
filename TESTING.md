@@ -43,14 +43,15 @@ passed.
 |---|---|---|
 | `internal/domain` | 100% | reachable with no network, no device and no clock |
 | `internal/application` | 100% | the same, through a hand-written store |
-| `internal/infrastructure` | none | measured at 98% and 99%; the lines left are failures that files built into the binary do not give |
-| `internal/ui` | none | the run loop measures 96%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
+| `internal/infrastructure` | none | measured at 97% and 99%; the lines left are failures that files built into the binary do not give |
+| `internal/ui` | none | the run loop measures 97%; the drawing is proved by the golden images and `tests/fit`, which other packages hold |
 
 ## What each suite proves
 
 `internal/domain`: the model gives its source's age and shares; events and epochs
 are in order; dates, leap years and the years held; series summed and fitted;
-the catalogue counted, filtered and searched; every planet of a year in order.
+the catalogue counted, filtered and searched; every planet of a year in order; a star
+placed by its type; Charon held against its source.
 
 `internal/application`: every way each page changes, its words and what it saves;
 times and dates refused with the reason; a missing figure, a limit and a range
@@ -75,11 +76,11 @@ every control, each screen turned and then tapped, a restart, an article fetched
 kept, late or refused, a nebula filling the screen, faults in drawing and beside the loop. It counts the
 requests: none before an article is asked for.
 
-`tests/fit` draws every event, every planet, every nebula, every year of the
+`tests/fit` draws every event, every planet, every nebula, every kind of star, every year of the
 catalogue and the 40 planets with the longest words in both layouts: nothing may be cut. The font
 must hold every letter.
 
-`cmd/screenshot` compares 21 screens in both layouts with their golden images,
+`cmd/screenshot` compares 30 screens in both layouts with their golden images,
 a plain stand-in in the photographs' places.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests

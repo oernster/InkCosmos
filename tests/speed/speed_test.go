@@ -39,11 +39,12 @@ func BenchmarkPages(b *testing.B) {
 		{"history", func() { d.Show(application.History) }, func(p *paint.Painter) paint.Drawn {
 			return p.History(d.History(), d.Charts(), d.Credit(), "")
 		}},
-		{"solar", func() { d.Show(application.Solar); d.Whole() }, func(p *paint.Painter) paint.Drawn { return p.Solar(d.Solar(), d.Credit(), "") }},
+		{"solar", func() { d.Show(application.Solar); d.View(0) }, func(p *paint.Painter) paint.Drawn { return p.Solar(d.Solar(), d.Credit(), "") }},
 		{"years", func() { d.Show(application.Exoplanets) }, func(p *paint.Painter) paint.Drawn {
 			return p.Exoplanets(d.Exoplanets(), d.Credit())
 		}},
 		{"sizes", func() { d.BySize(true) }, func(p *paint.Painter) paint.Drawn { return p.Exoplanets(d.Exoplanets(), d.Credit()) }},
+		{"kinds", func() { d.Show(application.Kinds) }, func(p *paint.Painter) paint.Drawn { return p.Kinds(d.Kinds(), d.Credit()) }},
 		{"nebulae", func() { d.Show(application.Nebulae) }, func(p *paint.Painter) paint.Drawn { return p.Nebulae(d.Nebulae(), d.Credit()) }},
 		{"nebula", func() { d.Look(0) }, func(p *paint.Painter) paint.Drawn {
 			n, _ := d.Nebula()

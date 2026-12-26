@@ -7,11 +7,11 @@ None of their authors endorses InkCosmos.
 
 ## Words
 
-`internal/infrastructure/packed/data/words.json` holds whole sentences of
-Wikipedia's articles, unchanged, under
+`words.json` and `kinds.json`, in `internal/infrastructure/packed/data`, hold whole
+sentences of Wikipedia's articles, unchanged, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-- **By:** Wikipedia's contributors. The file names each article with the number of
+- **By:** Wikipedia's contributors. The files name each article with the number of
   the revision its sentences are from; the article's history names who wrote it.
 - **Changed here:** nothing within a sentence; the sentences around it are left out.
 
@@ -27,6 +27,22 @@ is not JPL's file and must not be passed on as one.
 - **Described in:** Park, Folkner, Williams and Boggs, "The JPL Planetary and Lunar
   Ephemerides DE440 and DE441", The Astronomical Journal, 2021,
   <https://doi.org/10.3847/1538-3881/abd414>.
+
+Charon's circle round Pluto is InkCosmos's own fit to
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/).
+
+## Stars
+
+`internal/infrastructure/packed/data/stars.bin` is a part of the
+[HYG star database](https://codeberg.org/astronexus/hyg), version 4.4, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- **By:** astronexus.
+- **Changed here:** only the stars bright enough to see by eye and those within 80
+  light years are kept, each with its name, type, distance and brightness; distances
+  are in light years; a companion with no name of its own is named after its main star.
+
+You may use the file under CC BY-SA 4.0 alone, without the GPL.
 
 ## Exoplanets
 

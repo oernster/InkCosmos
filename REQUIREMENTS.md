@@ -18,20 +18,22 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-Ten subjects, in three phases. **All three phases are in scope.** Each phase
+Eleven subjects, in three phases. **All three phases are in scope.** Each phase
 ends in a release and the next one starts after it.
 
 | Phase | Release | Subjects |
 |---|---|---|
 | 1 | 1.0.0 | Cosmic history, Solar System, Exoplanets |
-| 2 | 1.1.0 | Life of a star, Nearby stars, Nebulae |
-| 3 | 1.2.0 | Galaxies, Far future, Sky from here, Eclipses |
+| 2 | 1.1.0 | Life of a star, Nearby stars, Nebulae, Kinds of star |
+| 3 | 1.2.0 | Galaxies with quasars and supermassive black holes, Far future, Sky from here, Eclipses |
 
 Won't this time:
 
-- Moons of other planets, comets, asteroids and spacecraft.
+- Moons of other planets, Pluto's Charon aside; comets, spacecraft and any single
+  asteroid.
 - Constellation figures, until a source for them is checked as the others were.
-- Photographs of anything but nebulae or a map of the cosmic microwave background.
+- Photographs of anything but nebulae, stars and galaxies; a map of the cosmic
+  microwave background.
 - The path of an eclipse drawn on a map.
 - Star models of other compositions or of rotating stars.
 - Downloads of newer data: newer data comes with a new version of the app.
@@ -52,7 +54,7 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Subject | One of the ten parts of the atlas |
+| Subject | One of the eleven parts of the atlas |
 | Kind | What stands behind a figure: Catalogue (observed and listed), Calculated (from known motion), Modelled (from a physical model), Hypothetical (from a theory not confirmed) or Photographs |
 | Model | The flat ΛCDM model of the universe with the Planck 2018 figures |
 | Epoch | A named stretch of cosmic history, with its start and end |
@@ -81,8 +83,10 @@ Out of scope (decided, not deferred):
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): the front
   page as first drawn, `-HISTORY`, `-SOLAR`, `-EXOPLANETS`; the front page with
   all three phases (`-ALL`) and the city lookup (`-PLACE`). Phase 2's are the front
-  page (`-FRONT2`), `-STAR`, `-STARS2`, `-NEAR15`, `-NEAR80`, `-NEBULAE` and
-  `-NEBULA`
+  page (`-FRONT2`, then `-FRONT3` with Kinds of star), `-STAR`, `-STARS2`, `-NEAR15`,
+  `-NEAR80`, `-NEBULAE` and `-NEBULA`; the Solar System's views (`-INNER`, `-OUTER`,
+  `-PLUTO`, `-ORRERY`); Kinds of star (`-KINDS`, `-KINDM`, `-GROUP`, `-KINDW`,
+  `-KINDD`, `-KINDP`, `-HOLE`, `-HOLE2`, `-STORY`)
 - Wikimedia Commons: <https://commons.wikimedia.org>
 
 ## 2. Overall description
@@ -108,6 +112,7 @@ The sources, measured on a computer on 2026-12-25:
 |---|---|
 | The model | 13.79 billion years to today; 2,932 K at 380,000 years |
 | Planets | The Sun, eight planets, Pluto and the Moon from 1900 to 2100 take 0.86 MB. Against DE440 the worst error is under 100 km, 3 km for the Moon |
+| Charon | A circle round Pluto fitted to Horizons, turning once in 6.3872 days, is never more than 0.022 degrees out from 1900 to 2100 |
 | DE440 as read here | Eight planets and the Moon agree with Horizons to 0.01 km on four dates |
 | Exoplanets | 6,488 planets of 4,877 stars, found from 1992 to 2026. 50 have no size, 31 no mass, 358 no period and 28 no distance; 59 are marked as disputed |
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
@@ -152,7 +157,7 @@ requirement is needed for that phase's release.
 InkCosmos shall show a front page with one tile for each subject in that
 release, each tile of the same size; a tap on a tile opens its subject as it was
 last left.
-Acceptance: 1.0.0 shows three tiles, 1.1.0 six and 1.2.0 ten.
+Acceptance: 1.0.0 shows three tiles, 1.1.0 seven and 1.2.0 eleven.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkCosmos shall show on every subject's page the word Catalogue, Calculated,
@@ -208,7 +213,7 @@ Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
 InkCosmos shall describe each epoch, each planet of the Solar System, each
-nebula and each kind of event with whole sentences of its Wikipedia article, unchanged, taken
+nebula, each kind of star and each kind of event with whole sentences of its Wikipedia article, unchanged, taken
 from a revision whose number is recorded.
 Acceptance: a test compares every built-in sentence with its recorded revision.
 
@@ -285,7 +290,7 @@ Acceptance: golden images in both layouts.
 **FR-040 Planets on a date** (Must)
 InkCosmos shall draw the Sun, the planets and their orbits as seen from above
 the Sun's north, at midnight universal time on the date shown, with the orbits
-to scale.
+to scale in the views Inner and Outer.
 Acceptance: on 25 December 2026 Mars is 246 million km from the Sun and 145
 million km from the Earth.
 
@@ -294,11 +299,11 @@ InkCosmos shall say on the page that the Sun and the planets are drawn larger
 than they are beside their orbits.
 Acceptance: inspection of the golden images.
 
-**FR-042 Nearer and further** (Must)
-When the reader taps + or −, InkCosmos shall change the view between the orbits
-out to Mars, to Saturn and to Neptune; All shows the last of these. The button
-that can go no further is grey.
-Acceptance: Mercury's and Mars's marks do not touch in the nearest view.
+**FR-042 Four views** (Must)
+When the reader taps Inner, Outer, Pluto or Orrery, InkCosmos shall show the orbits
+out to Mars with the asteroid belt, those from Jupiter out to Pluto, Pluto with
+Charon (FR-050) or every planet in the orrery (FR-048).
+Acceptance: no two marks touch in Inner.
 
 **FR-043 A planet's figures** (Must)
 When the reader taps a planet, InkCosmos shall ring it and show its words, its
@@ -327,6 +332,32 @@ When the reader taps Compare and gives a second date, InkCosmos shall show both
 dates' planets in the same view: side by side in landscape, one above the other
 in portrait.
 Acceptance: golden images in both layouts.
+
+**FR-048 The orrery** (Must)
+When the reader taps Orrery, InkCosmos shall draw the eight planets, Pluto and the
+asteroid belt on evenly spaced rings, each in its true direction from the Sun on the
+date shown; it says that the rings are evenly spaced.
+Acceptance: the rings are the same distance apart; a planet keeps the direction of its
+position.
+
+**FR-049 The asteroid belt** (Must)
+InkCosmos shall show where the main asteroid belt lies, 2.06 to 3.27 au from the Sun,
+with dots that are no asteroids of their own; About these figures says so.
+Acceptance: Mars's orbit is inside the belt and Jupiter's outside it.
+
+**FR-050 Pluto and Charon** (Must)
+When the reader taps Pluto among the views, InkCosmos shall draw Pluto and Charon at
+one scale going round the point between them, seen from above the plane of their
+orbit, with both widths.
+Acceptance: Charon is within 20 km of JPL's own position on three dates from 1900 to
+2100.
+
+**FR-051 Run and Stop** (Must)
+When the reader taps Run, InkCosmos shall move the date on by the step chosen, again
+and again, until they tap Stop, do anything but choose a view, a planet or a step or
+the years held end. Decision: each step is a whole page drawn once, so this is no
+animation.
+Acceptance: on 31 December 2100 it stops by itself.
 
 ### 3.4 Phase 1: Exoplanets
 
@@ -495,7 +526,67 @@ licence that does not allow passing it on and changing it, naming each one refus
 It shall list every one it takes in SOURCES.md.
 Acceptance: a test with a licence that forbids commercial use.
 
-### 3.8 Phase 3: Galaxies
+### 3.8 Phase 2: Kinds of star
+
+**FR-130 The chart of the stars** (Must)
+InkCosmos shall draw every star it holds by type, hotter to the left, with brighter
+stars higher; white dwarfs, giants, supergiants, the main sequence and the Sun are
+named on it. It says how many stars that is and which. A tap on a class, a group or
+Story of a star opens it.
+Acceptance: 10,995 stars are drawn, each on the chart.
+
+**FR-131 A class** (Must)
+When the reader taps a class from O to M, InkCosmos shall show its words, the range
+of its surface, mass, width and brightness, the seven classes' widths to one scale
+and how many of a hundred main-sequence stars are of each. The arrows go to the
+hotter and the cooler class.
+Acceptance: G gives 5,300 to 6,000 K and 7.6%.
+
+**FR-132 A group** (Must)
+When the reader taps a group, InkCosmos shall show its kinds, each with its name
+under a drawing or a photograph.
+Acceptance: the seven groups hold 34 kinds; Ends of stars holds six.
+
+**FR-133 A kind** (Must)
+When the reader taps a kind, InkCosmos shall show its words with a photograph, a
+drawing or the chart with its own stars lit up; the arrows go to the kinds beside it
+in its group.
+Acceptance: Wolf-Rayet star shows a photograph with its maker and licence; Pulsar a
+drawing.
+
+**FR-134 A kind on the chart** (Must)
+Where a star's listed type names its kind, InkCosmos shall light up those stars on
+the chart and give the one that seems brightest, its distance and how many are
+listed. For white dwarfs it gives the nearest and draws one beside the Earth.
+Acceptance: White dwarf gives Sirius B at 8.6 light years.
+
+**FR-135 Drawings not to scale** (Must)
+InkCosmos shall say on the page of every drawing that it is not to scale, the black
+hole's distances and the classes' widths aside.
+Acceptance: inspection of the golden images.
+
+**FR-136 The parts of a black hole** (Must)
+InkCosmos shall draw and name the singularity, event horizon, photon sphere, nearest
+steady orbit, disc and jets of a black hole that does not spin, with the horizon, the
+sphere and the orbit to one scale at 1, 1.5 and 3 radii. Its Schwarzschild radius is a
+measured line; Hawking radiation is marked as predicted and too faint to see. The page says that only
+mass, spin and electric charge can be known from outside. When the reader taps a
+part's button, it shows that part's words; the same button again goes back.
+Acceptance: the radius given for ten Suns is 30 km.
+
+**FR-137 The story of a star** (Must)
+When the reader taps Story of a star, InkCosmos shall show the stages of a star's
+life in three rows: what every star does, then a star of up to about 8 Suns, then a
+heavier one. A tap on a stage shows its words and a button to its kind or its nebula,
+where there is one.
+Acceptance: Main sequence leads to the class G.
+
+**FR-138 The kinds' credits** (Must)
+InkCosmos shall name Wikipedia on each of these pages and HYG where its stars show.
+Under a photograph it shall name who made it and its licence.
+Acceptance: a test over each sort of page.
+
+### 3.9 Phase 3: Galaxies
 
 **FR-120 A slice of the universe** (Must)
 InkCosmos shall draw a thin slice of the galaxies DESI measured, by direction and
@@ -513,7 +604,7 @@ InkCosmos shall say on the page that each distance is seen at a different time a
 that empty edges are parts of the sky not measured.
 Acceptance: inspection of the golden images.
 
-### 3.9 Phase 3: Far future
+### 3.10 Phase 3: Far future
 
 **FR-140 The line ahead** (Must)
 InkCosmos shall draw a logarithmic line from today with named events to come, each
@@ -527,7 +618,7 @@ the model's size and temperature, saying that it assumes dark energy stays as it
 is; after that it shows neither.
 Acceptance: a time past the limit shows the event's words alone.
 
-### 3.10 Phase 3: Sky from here
+### 3.11 Phase 3: Sky from here
 
 **FR-160 Choosing a city** (Must)
 When the reader enters letters on the place screen, InkCosmos shall list the cities
@@ -572,7 +663,7 @@ While no place is set, InkCosmos shall show the place screen when Sky from here 
 opened, saying what the place is for.
 Acceptance: the first opening shows it; no place is assumed.
 
-### 3.11 Phase 3: Eclipses
+### 3.12 Phase 3: Eclipses
 
 **FR-180 Eclipses listed** (Must)
 InkCosmos shall list the eclipses of the Sun and the Moon from 1901 to 2100 from
@@ -591,7 +682,7 @@ While a place is set, InkCosmos shall say whether the eclipsed body is above the
 horizon there at the greatest time and that this does not say how much is covered.
 Acceptance: an eclipse of the Moon at local noon says it is below the horizon.
 
-### 3.12 Non-functional requirements
+### 3.13 Non-functional requirements
 
 | ID | Requirement | Measured by |
 |---|---|---|
@@ -614,16 +705,19 @@ Not claimed: that it is fit for navigation, for pointing a telescope or for
 looking at the Sun safely. Universal time after today is not known to the second,
 since the Earth's turning cannot be foretold; the atlas is not that exact.
 
-### 3.13 External interfaces
+### 3.14 External interfaces
 
 - Wikipedia's MediaWiki API and page HTML; Wikimedia Commons by picture name.
 - AppLoad's qtfb protocol through the shared module.
 
-### 3.14 Data requirements
+### 3.15 Data requirements
 
-- **Planets:** positions from DE440 kept as short series of curves, for 1900 to
-  2100. Jupiter and the planets beyond it are the middle of each planet with its
-  moons.
+- **Planets:** positions of the eight planets and Pluto from DE440 kept as short
+  series of curves, for 1900 to 2100. Jupiter and all beyond it are the middle of each
+  with its moons. Charon's circle comes from JPL Horizons.
+- **Stars:** 11,272 of HYG 4.4: those bright enough to see by eye (magnitude 6.5) and
+  those within 80 light years, each with its name, type, distance and the light it gives
+  that the eye can see.
 - **Exoplanets:** the archive's composite table, one row for each planet, with its
   errors and missing values kept as they are.
 - **Nebulae:** a photograph at most 1,280 pixels wide and a smaller one for the
@@ -700,7 +794,7 @@ they are built.
 
 | Requirement | Test |
 |---|---|
-| FR-001 | `application`: `TestEverySubjectIsNamed`, `TestOpensWhereTheReaderLeftOff`; the golden images |
+| FR-001 | `application`: `TestEverySubjectIsNamed`, `TestOpensOnTheFrontPage`; the golden images |
 | FR-002, FR-003 | the golden images |
 | FR-004 | `application`: `TestAboutTheseFigures` |
 | FR-005 | `application`: `TestAPlanetsCard` |
@@ -721,11 +815,15 @@ they are built.
 | FR-029 | `application`: `TestTwoTimes`; the golden images |
 | FR-040 | `domain/planets`: `TestPositionsAreTurnedToTheEarthsOrbit`; `infrastructure/packed`: `TestMarsOnADay`; the golden images |
 | FR-041 | the golden images |
-| FR-042 | `domain/planets`: `TestViews`; `ui/paint`: `TestTheNearestMarksNeverTouch`; `ui/app`: `TestTheSolarSystem` |
+| FR-042 | `domain/planets`: `TestViews`; `ui/paint`: `TestMarksNeverTouch`; `ui/app`: `TestTheSolarSystem` |
 | FR-043 | `application`: `TestTheSolarSystem`; `infrastructure/packed`: `TestMarsOnADay` |
 | FR-044 | `domain/planets`: `TestDates`; `application`: `TestMovingThroughDates` |
 | FR-045, FR-046 | `application`: `TestTheDatePad`, `TestMovingThroughDates`; `ui/app`: `TestTheSolarSystem` |
-| FR-047 | `application`: `TestTheDatePad`; the golden images |
+| FR-047 | `application`: `TestTheDatePad`; `ui/layout`: `TestTheDatesOfTwoMapsAreClear`; the golden images |
+| FR-048 | `domain/planets`: `TestTheOrrery`; `application`: `TestTheOrreryAndPluto`; the golden images |
+| FR-049 | `domain/planets`: `TestTheOrrery`; `application`: `TestAboutTheseFigures`; the golden images |
+| FR-050 | `domain/planets`: `TestCharonIsWhereItsSourceHasIt`; `application`: `TestTheOrreryAndPluto`; the golden images |
+| FR-051 | `application`: `TestRunningTheDate`; `ui/app`: `TestRunning` |
 | FR-060, FR-061, FR-063 | `application`: `TestAYearOfExoplanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn`; the golden images |
 | FR-062 | `application`: `TestWidthAndOrbit`; the golden images |
 | FR-064, FR-065 | `application`: `TestAPlanetsCard`; `domain/exoplanets`: `TestAStarsPlanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn` |
@@ -738,7 +836,15 @@ they are built.
 | FR-113 | `application`: `TestFindingANebula`; `ui/app`: `TestTheNebulae` |
 | FR-114 | `ui/paint`: `TestAPhotographThatCannotBeRead` |
 | FR-115 | `infrastructure/sources`: `TestMakingANebula`, `TestNebulaeThatAreNotMade` |
-| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.06 to 1.1 seconds a page, 0.27 to load the data |
+| FR-130 | `domain/stars`: `TestWhereAStarStands`; `application`: `TestTheChartOfTheKinds`; `infrastructure/packed`: `TestTheStarsBuiltIn`; the golden images |
+| FR-131 | `domain/stars`: `TestTheClasses`; `application`: `TestAClass`; the golden images |
+| FR-132, FR-133 | `application`: `TestAGroupAndItsKinds`; `ui/app`: `TestTheKindsOfStar`; `infrastructure/packed`: `TestTheGuideBuiltIn`; the golden images |
+| FR-134 | `domain/stars`: `TestTheFamilies`, `TestWhereAWhiteDwarfStands`; `application`: `TestAKindLitUp`; the golden images |
+| FR-135 | the golden images |
+| FR-136 | `application`: `TestTheBlackHole`; `ui/app`: `TestTheKindsOfStar`; the golden images |
+| FR-137 | `application`: `TestTheStoryOfAStar`; `ui/app`: `TestTheKindsOfStar`; the golden images |
+| FR-138 | `application`: `TestTheKindsAreCredited`; `tests/fit`: `TestTheKindsFit` |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 0.8 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |

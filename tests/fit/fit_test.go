@@ -81,12 +81,19 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	has := paint.Has(fonts)
-	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets} {
+	for _, about := range []map[string]passage.Passage{data.Book.Events, data.Book.Planets, data.Guide.Passages()} {
 		for key, p := range about {
 			for _, r := range p.Text() {
 				if !has(r) {
 					t.Errorf("%s: the font has no %q", key, r)
 				}
+			}
+		}
+	}
+	for _, s := range data.Stars.All {
+		for _, r := range s.Name {
+			if !has(r) {
+				t.Errorf("%s: the font has no %q", s.Name, r)
 			}
 		}
 	}
@@ -156,14 +163,9 @@ func TestTheSolarSystemFits(t *testing.T) {
 		r.Show(application.Solar)
 		for _, year := range []float64{0, 0.31, 0.62, 1} {
 			r.ToYear(year)
-			for view := range planets.Views {
-				for range planets.Views {
-					r.Zoom(-1)
-				}
-				for range view {
-					r.Zoom(1)
-				}
-				for b := range planets.Bodies {
+			for i, view := range planets.AllViews {
+				r.View(i)
+				for _, b := range view.Bodies() {
 					r.Choose(b)
 					say := says[int(b)%len(says)]
 					r.fits(fmt.Sprint(b, " in view ", view), r.p.Solar(r.Solar(), r.Credit(), say))
@@ -256,7 +258,7 @@ func TestTheNebulaeFit(t *testing.T) {
 		for i := range r.Atlas.All {
 			r.Look(i)
 			n, _ := r.Nebula()
-			for _, say := range []string{"", reader.SaysRefused} { // nothing and the longest
+			for _, say := range longest {
 				r.fits(n.Name, r.p.Nebula(n, r.Credit(), say))
 			}
 		}

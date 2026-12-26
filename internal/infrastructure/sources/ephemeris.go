@@ -154,6 +154,7 @@ const (
 var lengths = [planets.Bodies]float64{
 	planets.Mercury: 32, planets.Venus: 80, planets.Earth: 32, planets.Mars: 160,
 	planets.Jupiter: 320, planets.Saturn: 320, planets.Uranus: 320, planets.Neptune: 320,
+	planets.Pluto: 320,
 }
 
 // Days is how many days the positions are kept for: every year held, with

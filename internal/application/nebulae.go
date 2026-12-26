@@ -37,10 +37,10 @@ type Cell struct {
 }
 
 // NebulaPage is one nebula (FR-111, FR-112): What says its kind and where it
-// lies, Credit who made the picture and Place which of the kind chosen it is.
+// lies, Credit who made the picture and Turning which of the kind chosen it is.
 type NebulaPage struct {
-	Key, Name, What, Words, Credit, Place string
-	Earlier, Later                        bool
+	Key, Name, What, Words, Credit string
+	Turning
 }
 
 // allNebulae names the gallery with nothing left out and shortKinds the kinds
@@ -123,10 +123,13 @@ func (d *Desk) Nebula() (NebulaPage, bool) {
 	}
 	n, of := d.Atlas.All[i], len(d.ofKind(at.Kind))
 	return NebulaPage{
-		Key: n.Key, Name: n.Name, What: whatIs(n), Words: n.Text(), Credit: fmt.Sprintf("Picture: %s, %s.", n.Maker, n.Licence),
-		Place: fmt.Sprintf("%d of %d", at.From+1, of), Earlier: at.From > 0, Later: at.From < of-1,
+		Key: n.Key, Name: n.Name, What: whatIs(n), Words: n.Text(), Credit: credited(n),
+		Turning: turning(at.From, of),
 	}, true
 }
+
+// credited is the credit under a nebula's picture.
+func credited(n nebulae.Nebula) string { return fmt.Sprintf("Picture: %s, %s.", n.Maker, n.Licence) }
 
 // whatIs says a nebula's kind and where it lies.
 func whatIs(n nebulae.Nebula) string { return n.Kind.String() + " in " + n.In }

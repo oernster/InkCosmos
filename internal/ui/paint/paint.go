@@ -39,9 +39,9 @@ const (
 	Chart                   // the place along the history's charts
 	Year                    // the place along the line of years
 	Body                    // the planet
-	Zoom                    // -1 for nearer, 1 for further
-	Whole                   // the whole Solar System
+	View                    // the view's place among those offered
 	Stride                  // the step of the arrows
+	Run                     // the date by itself or stop it
 	Found                   // the place along the chart of years
 	BySize                  // 1 for the chart of width and orbit
 	From                    // the list's first row
@@ -56,6 +56,12 @@ const (
 	Keep                    // the page
 	Bookmark                // the bookmark
 	Remove                  // the bookmark
+	Class                   // the class of star
+	Group                   // the group's place
+	Tale                    // a star's life
+	Part                    // the black hole's part
+	Stage                   // the stage of a star's life
+	Follow                  // to where the stage is told further
 )
 
 // answers is how far apart the questions' answers are numbered.
@@ -86,6 +92,7 @@ var menuButtons = [layout.MenuButtons]string{
 var Credits = []screens.Credit{
 	{Project: "Positions: fitted to JPL's DE440", Terms: "Free to pass on"},
 	{Project: "Planets of other stars: NASA Exoplanet Archive", Terms: "Its acknowledgement is in About these figures"},
+	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
 	{Project: "Pictures of nebulae: Wikimedia Commons", Terms: "Each one's maker and licence are under it"},
 	{Project: "Words: Wikipedia", Terms: "CC BY-SA 4.0"},
 }
@@ -217,15 +224,27 @@ func (s *sheet) footed(of []control, name, credit string, y int) Drawn {
 
 // head draws the head of a subject's page: the icon, its name over the app's
 // and the word for its kind of figure (FR-002).
-func (s *sheet) head(of application.Subject) {
+func (s *sheet) head(of application.Subject) { s.titled(of.String(), of.Kind()) }
+
+// under is head for a page called name under a subject's own, which says whose
+// where there is room.
+func (s *sheet) under(name string, of application.Subject) {
+	if !s.g.Wide() {
+		s.titled(name, "")
+		return
+	}
+	s.titled(name, of.String())
+}
+
+func (s *sheet) titled(name, kind string) {
 	mid := s.g.Width / 2
 	s.picture(s.p.icon, s.g.Icon)
-	s.StyledText(of.String(), mid, layout.TitleY, layout.TitlePx, canvas.SerifBold, theme.Black, canvas.Middle)
+	s.StyledText(name, mid, layout.TitleY, layout.TitlePx, canvas.SerifBold, theme.Black, canvas.Middle)
 	s.StyledText(s.p.about.Title, mid, layout.AppNameY, layout.CreditPx, canvas.SerifItalic, theme.Black, canvas.Middle)
 	if s.g.Wide() {
-		s.StyledText(of.Kind(), layout.KindLeft, layout.KindY, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
+		s.StyledText(kind, layout.KindLeft, layout.KindY, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
 	} else {
-		s.StyledText(of.Kind(), s.g.Width-layout.KindRight, layout.KindY, layout.LabelPx, canvas.Sans, theme.Black, canvas.End)
+		s.StyledText(kind, s.g.Width-layout.KindRight, layout.KindY, layout.LabelPx, canvas.Sans, theme.Black, canvas.End)
 	}
 	s.Fill(image.Rect(0, layout.HeadRule, s.g.Width, layout.HeadRule+ruleWidth), theme.Black)
 }
@@ -293,8 +312,13 @@ func (s *sheet) warn(words string, at image.Point, room, most int) int {
 // words draws a title and what is said beneath it in a column; it answers the
 // baseline of the last line.
 func (s *sheet) words(c layout.Column, title, said string) int {
-	s.shrunk(title, image.Pt(c.X, c.TitleY), c.Room, canvas.SansBold, canvas.Start, layout.NamePx, layout.LabelPx)
+	s.title(c, title)
 	return s.said(said, c.X, c.WordsY, c.Room) - layout.Step
+}
+
+// title draws a column's title.
+func (s *sheet) title(c layout.Column, title string) {
+	s.shrunk(title, image.Pt(c.X, c.TitleY), c.Room, canvas.SansBold, canvas.Start, layout.NamePx, layout.LabelPx)
 }
 
 // said draws sentences down to the foot of the page at most; it answers the
@@ -304,15 +328,22 @@ func (s *sheet) said(words string, x, y, room int) int {
 }
 
 // facts draws figures from the baseline y, a rule under each; it answers the
-// next baseline. A figure too long to stand beside its name goes under it.
+// next baseline. A figure is made smaller to
+// stand beside its name, else goes under it.
 func (s *sheet) facts(all []application.Fact, x, y, room, step int) int {
+	return s.figures(all, x, y, room, step, layout.ReadPx)
+}
+
+// figures is facts in letters px tall.
+func (s *sheet) figures(all []application.Fact, x, y, room, step, px int) int {
 	const apart, ruleDown, under = 20, 22, 44
 	for _, f := range all {
-		s.StyledText(f.Name, x, y, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
-		if s.StyledWidth(f.Name, layout.ReadPx, canvas.Sans)+apart+s.StyledWidth(f.Value, layout.ReadPx, canvas.SansBold) > room {
-			y += layout.Step
+		s.StyledText(f.Name, x, y, px, canvas.Sans, theme.Black, canvas.Start)
+		beside := room - s.StyledWidth(f.Name, px, canvas.Sans) - apart
+		if s.StyledWidth(f.Value, min(px, layout.LabelPx), canvas.SansBold) > beside {
+			y, beside = y+layout.Step, room
 		}
-		s.shrunk(f.Value, image.Pt(x+room, y), room, canvas.SansBold, canvas.End, layout.ReadPx, layout.LabelPx)
+		s.shrunk(f.Value, image.Pt(x+room, y), beside, canvas.SansBold, canvas.End, px, layout.LabelPx)
 		if f.Under != "" {
 			y = s.Block(f.Under, image.Pt(x, y+under), room, layout.LeastStep, 2, layout.LeastPx, canvas.Sans) - layout.LeastStep
 		}

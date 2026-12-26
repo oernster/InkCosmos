@@ -1,6 +1,8 @@
 package application
 
 import (
+	"math"
+
 	"inkcosmos/internal/domain/planets"
 )
 
@@ -9,33 +11,55 @@ type SolarPage struct {
 	Heading Heading
 	// Maps are the drawing of each date, the first given first (FR-047).
 	Maps []Map
-	// Closer and Further say whether the view can change that way (FR-042).
-	Closer, Further bool
+	// Views are the ways of drawing it, in the order they are offered (FR-042).
+	Views []Choice
 	// Title and Words are the chosen planet's; with two dates they are left out.
 	Title, Words string
 	Facts        []Fact
 	Step         planets.Step
+	// Running says that the date is moving by itself (FR-051).
+	Running bool
 	// Years are the places of the dates along the line of years, 0 to 1.
 	Years []float64
 }
 
-// Map is the planets on a date as seen from above the Sun's north (FR-040), in
-// parts of how far out it reaches: X to the right and Y up, each from -1 to 1.
+// Map is a view on a date as seen from above the Sun's north (FR-040), Pluto and
+// Charon as seen from the side they go round anticlockwise. Places are parts of
+// how far it reaches, X to the right and Y up, each from -1 to 1; so are sizes.
 type Map struct {
-	Date    string
+	Date string
+	View planets.View
+	// Sun is its place and Belt how far from it the asteroid belt starts and
+	// ends (FR-049); the view of Pluto and Charon has neither.
+	Sun     [2]float64
+	Belt    [2]float64
 	Planets []Placed
 	// Line tells the chosen planet's distances where a page has no room for
 	// more.
 	Line string
 }
 
-// Placed is a planet on a map.
+// Placed is a planet on a map or Charon beside Pluto. It goes round either
+// along Orbit or on a circle about the middle, Ring from it.
 type Placed struct {
 	Body   planets.Body
+	Name   string
 	Chosen bool
 	At     [2]float64
 	Orbit  [][2]float64
+	Ring   float64
+	// Half is half its true width where the drawing keeps to that.
+	Half float64
 }
+
+// The words of the views' buttons.
+var viewNames = [planets.Views]string{planets.Inner: "Inner", planets.Outer: "Outer", planets.Pair: "Pluto", planets.Orrery: "Orrery"}
+
+const (
+	// PairName is the page of Pluto with its moon and the key of its words.
+	PairName   = "Pluto and Charon"
+	charonName = "Charon"
+)
 
 // millennium is a day the positions hold whatever the tablet's clock says.
 var millennium = planets.Date{Year: 2000, Month: 1, Day: 1}
@@ -56,12 +80,10 @@ func (d *Desk) usableSolar(s SolarAt) SolarAt {
 	if !s.Also.Held() {
 		s.Also = planets.Date{}
 	}
-	if !s.Planet.Real() {
-		s.Planet = planets.Earth
-	}
 	if s.View < 0 || s.View >= planets.Views {
-		s.View = planets.ToMars
+		s.View = planets.Inner
 	}
+	s.Planet = s.View.Looking(s.Planet)
 	if s.Step < 0 || s.Step >= planets.Steps {
 		s.Step = planets.Month
 	}
@@ -75,6 +97,21 @@ func (d *Desk) moveSolar(n int) {
 	}
 }
 
+// Run starts the date moving by itself or stops it (FR-051), Halt stops it
+// whatever it was doing and Tick is one step of it, the last where the years
+// held end.
+func (d *Desk) Run() { d.running = !d.running }
+
+func (d *Desk) Halt() { d.running = false }
+
+func (d *Desk) Running() bool { return d.running }
+
+func (d *Desk) Tick() {
+	d.moveSolar(1)
+	s := d.page.Solar
+	d.running = s.Date.Moved(s.Step, 1).Held()
+}
+
 // Stride chooses how far the arrows move the date (FR-044).
 func (d *Desk) Stride(s planets.Step) {
 	d.page.Solar.Step = s
@@ -86,21 +123,33 @@ func (d *Desk) ToYear(along float64) {
 	d.page.Solar.Date = d.page.Solar.Date.In(planets.YearAlong(along))
 }
 
-// Zoom changes how far out the drawing reaches: n is -1 for nearer and 1 for
-// further. Whole shows all of it.
-func (d *Desk) Zoom(n int) {
-	if to := d.page.Solar.View + planets.View(n); to >= 0 && to < planets.Views {
-		d.page.Solar.View = to
+// View chooses the view offered in place i (FR-042). Charon goes round in days,
+// so the date moves by the day there and by the month again elsewhere.
+func (d *Desk) View(i int) {
+	s, to := &d.page.Solar, planets.AllViews[i]
+	if to != s.View {
+		switch planets.Pair {
+		case to:
+			s.Step = planets.Day
+		case s.View:
+			s.Step = planets.Month
+		}
 	}
-}
-
-func (d *Desk) Whole() {
-	d.page.Solar.View = planets.Views - 1
+	s.View, s.Planet = to, to.Looking(s.Planet)
 }
 
 // Choose looks at a planet (FR-043).
 func (d *Desk) Choose(b planets.Body) {
 	d.page.Solar.Planet = b
+}
+
+// about is what the page is about: the planet looked at, else Pluto with its
+// moon.
+func (s SolarAt) about() string {
+	if s.View == planets.Pair {
+		return PairName
+	}
+	return s.Planet.String()
 }
 
 // Solar is the Solar System's page.
@@ -111,36 +160,58 @@ func (d *Desk) Solar() SolarPage {
 			Big: shortDay(s.Date), Small: midnight,
 			Earlier: s.Date.Moved(s.Step, -1).Held(), Later: s.Date.Moved(s.Step, 1).Held(),
 		},
-		Maps: []Map{d.mapOf(s.Date)}, Closer: s.View > 0, Further: s.View < planets.Views-1,
-		Step: s.Step, Years: []float64{s.Date.Along()},
+		Maps: []Map{d.mapOf(s.Date)}, Step: s.Step, Running: d.running, Years: []float64{s.Date.Along()},
+	}
+	for _, v := range planets.AllViews {
+		p.Views = append(p.Views, Choice{viewNames[v], v == s.View})
 	}
 	if s.Also.Held() {
 		p.Maps = append(p.Maps, d.mapOf(s.Also))
 		p.Years = append(p.Years, s.Also.Along())
 		return p
 	}
-	p.Title, p.Words = s.Planet.String(), d.passage().Text()
-	k := d.System.Known(s.Planet, s.Date)
-	p.Facts = []Fact{{Name: "To the Sun", Value: kilometres(k.Sun)}}
-	if s.Planet == planets.Earth {
-		p.Facts = append(p.Facts, Fact{Name: "Sunlight takes", Value: taking(k.Light)})
-	} else {
-		p.Facts = append(p.Facts, Fact{Name: "To Earth", Value: kilometres(k.Earth)}, Fact{Name: "Light takes", Value: taking(k.Light)})
-	}
+	p.Title, p.Words, p.Facts = s.about(), d.passage().Text(), d.solarFacts(s)
 	return p
+}
+
+// solarFacts are the distances of the planet looked at, else the widths of Pluto
+// and Charon (FR-043, FR-050).
+func (d *Desk) solarFacts(s SolarAt) []Fact {
+	if s.View == planets.Pair {
+		wide := func(name string, half float64) Fact {
+			return Fact{Name: name + "'s width", Value: kilometres(half + half)}
+		}
+		return []Fact{wide(planets.Pluto.String(), planets.PlutoHalf), wide(charonName, planets.CharonHalf)}
+	}
+	k := d.System.Known(s.Planet, s.Date)
+	toSun := Fact{Name: "To the Sun", Value: kilometres(k.Sun)}
+	if s.Planet == planets.Earth {
+		return []Fact{toSun, {Name: "Sunlight takes", Value: taking(k.Light)}}
+	}
+	return []Fact{toSun, {Name: "To Earth", Value: kilometres(k.Earth)}, {Name: "Light takes", Value: taking(k.Light)}}
 }
 
 func (d *Desk) mapOf(date planets.Date) Map {
 	s := d.page.Solar
-	reach := s.View.Reach()
-	on := func(v planets.Vec) [2]float64 { return [2]float64{v.X / reach, v.Y / reach} }
-	m := Map{Date: dayOf(date)}
-	for b := range s.View.Furthest() + 1 {
-		p := Placed{Body: b, Chosen: b == s.Planet, At: on(d.System.At(b, date))}
-		for _, v := range d.System.Orbit(b, date) {
-			p.Orbit = append(p.Orbit, on(v))
+	m := Map{Date: dayOf(date), View: s.View}
+	switch s.View {
+	case planets.Pair:
+		m.Planets = pairOn(date)
+	case planets.Orrery:
+		for _, b := range s.View.Bodies() {
+			ring := planets.Ring(b)
+			m.Planets = append(m.Planets, Placed{Body: b, Name: b.String(), Chosen: b == s.Planet, At: planets.Turned(d.System.At(b, date), ring), Ring: ring})
 		}
-		m.Planets = append(m.Planets, p)
+		m.Belt = planets.BeltRing()
+	default:
+		for _, b := range s.View.Bodies() {
+			p := Placed{Body: b, Name: b.String(), Chosen: b == s.Planet, At: s.View.Placed(d.System.At(b, date))}
+			for _, v := range d.System.Orbit(b, date) {
+				p.Orbit = append(p.Orbit, s.View.Placed(v))
+			}
+			m.Planets = append(m.Planets, p)
+		}
+		m.Sun, m.Belt = s.View.Placed(planets.Vec{}), s.View.Belt()
 	}
 	k := d.System.Known(s.Planet, date)
 	m.Line = s.Planet.String() + ": " + kilometres(k.Sun) + " to the Sun"
@@ -148,4 +219,15 @@ func (d *Desk) mapOf(date planets.Date) Map {
 		m.Line += ", " + kilometres(k.Earth) + " to the Earth"
 	}
 	return m
+}
+
+// pairOn is Pluto and Charon on a date, either side of the point they circle
+// (FR-050).
+func pairOn(date planets.Date) []Placed {
+	const near = planets.PlutoOut / planets.CharonOut
+	sin, cos := math.Sincos(planets.CharonAt(date))
+	return []Placed{
+		{Body: planets.Pluto, Name: planets.Pluto.String(), At: [2]float64{-near * cos, -near * sin}, Ring: near, Half: planets.PlutoHalf / planets.CharonOut},
+		{Body: planets.Pluto, Name: charonName, At: [2]float64{cos, sin}, Ring: 1, Half: planets.CharonHalf / planets.CharonOut},
+	}
 }

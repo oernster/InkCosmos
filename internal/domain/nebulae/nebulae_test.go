@@ -12,8 +12,8 @@ import (
 
 func made() *Atlas {
 	return New([]Nebula{
-		{Name: "Kettle Nebula", Kind: Dark, Passage: passage.Passage{Article: "XYZ 12"}},
-		{Name: "Café Nebula", Kind: Planetary},
+		{Key: "kettle", Name: "Kettle Nebula", Kind: Dark, Passage: passage.Passage{Article: "XYZ 12"}},
+		{Key: "cafe", Name: "Café Nebula", Kind: Planetary},
 		{Name: "Lantern Nebula", Kind: Dark},
 	})
 }
@@ -36,6 +36,9 @@ func TestTheAtlas(t *testing.T) {
 	}
 	if i, ok := a.Named("Lantern Nebula"); i != 2 || !ok {
 		t.Errorf("the lantern is %d, %v", i, ok)
+	}
+	if a.Keyed("cafe") != 1 || a.Keyed("nowhere") != -1 {
+		t.Error("a key is of another nebula")
 	}
 	if _, ok := a.Named("Nowhere"); ok {
 		t.Error("a nebula that is not there is named")

@@ -20,6 +20,7 @@ import (
 	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 )
 
 // The files, in the folder data beside this one. The folder is built in rather
@@ -55,12 +56,14 @@ type Data struct {
 	System    *planets.System
 	Catalogue *exoplanets.Catalogue
 	Atlas     *nebulae.Atlas
+	Stars     *stars.Catalogue
+	Guide     stars.Guide
 	Book      passage.Book
 }
 
 // Sources are d with the model of the cosmic history, which needs no file.
 func (d Data) Sources() application.Sources {
-	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Book: d.Book}
+	return application.Sources{Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Atlas: d.Atlas, Stars: d.Stars, Guide: d.Guide, Book: d.Book}
 }
 
 // Load reads what is built in. A failure is a build defect, since the files are
@@ -93,13 +96,15 @@ func Read(in fs.FS) (d Data, err error) {
 	read(PlanetsFile, func(raw []byte) (err error) { d.System, err = DecodePlanets(raw); return })
 	read(ExoplanetsFile, func(raw []byte) (err error) { d.Catalogue, err = DecodeExoplanets(raw); return })
 	read(NebulaeFile, func(raw []byte) (err error) { d.Atlas, err = decodeNebulae(raw); return })
+	read(StarsFile, func(raw []byte) (err error) { d.Stars, err = DecodeStars(raw); return })
+	read(KindsFile, func(raw []byte) (err error) { d.Guide, err = decodeKinds(raw); return })
 	read(WordsFile, func(raw []byte) error { return json.Unmarshal(raw, &d.Book) })
 	return d, err
 }
 
 // The first line of each packed file, which names its format.
 const (
-	planetsMagic    = "InkCosmos planets 1\n"
+	planetsMagic    = "InkCosmos planets 2\n"
 	exoplanetsMagic = "InkCosmos exoplanets 1\n"
 )
 

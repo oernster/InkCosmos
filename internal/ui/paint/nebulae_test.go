@@ -25,7 +25,7 @@ func TestAPhotographThatCannotBeRead(t *testing.T) {
 		log := &commonkit.Log{}
 		gone := Pictures{Read: func(string, bool) (image.Image, error) { return nil, errors.New("torn") }, Log: log}
 		p := New(g, fonts, screens.About{}, gone)
-		one := application.NebulaPage{Key: "kettle", Name: "Kettle Nebula", Credit: "Picture: Somebody, CC0.", Place: "1 of 1"}
+		one := application.NebulaPage{Key: "kettle", Name: "Kettle Nebula", Credit: "Picture: Somebody, CC0.", Turning: application.Turning{Place: "1 of 1"}}
 		for name, d := range map[string]Drawn{
 			"the gallery": p.Nebulae(application.NebulaePage{Cells: []application.Cell{{Key: "kettle", Name: "Kettle Nebula"}}}, ""),
 			"one nebula":  p.Nebula(one, "", ""),

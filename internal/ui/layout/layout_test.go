@@ -83,7 +83,7 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" nebulae", page, append(gallery, g.Nebulae.Kinds...)...)
 		apart(t, name+" nebula", page, g.Icon, g.Nebula.Picture, g.Nebula.Arrows[0], g.Nebula.Arrows[1])
 		for _, m := range []image.Rectangle{g.Solar.Map, g.Pair.Maps[0], g.Pair.Maps[1]} {
-			apart(t, name+" map", m, MapButton(m, 0), MapButton(m, 1), MapButton(m, 2))
+			apart(t, name+" map", m, MapRoom(m), MapButton(m, 0), MapButton(m, 1), MapButton(m, 2), MapButton(m, 3))
 		}
 
 		apart(t, name+" bookmarks", body, join([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)

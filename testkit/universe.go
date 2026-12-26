@@ -16,6 +16,7 @@ import (
 	"inkcosmos/internal/domain/nebulae"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
+	"inkcosmos/internal/domain/stars"
 )
 
 // Now is the tablet's clock in the tests.
@@ -24,7 +25,7 @@ func Now() time.Time { return time.Date(2026, time.December, 25, 9, 0, 0, 0, tim
 // circles are how far each made-up planet is from the Sun in AU and how many
 // days it takes to go round: near enough the real ones to be drawn as they are.
 var circles = [planets.Bodies]struct{ far, days float64 }{
-	{0.4, 88}, {0.7, 225}, {1, 365}, {1.5, 687}, {5, 4333}, {9.5, 10759}, {19, 30688}, {30, 60182},
+	{0.4, 88}, {0.7, 225}, {1, 365}, {1.5, 687}, {5, 4333}, {9.5, 10759}, {19, 30688}, {30, 60182}, {39.5, 90560},
 }
 
 // system is the made-up planets, each going round in a circle level with the
@@ -135,7 +136,7 @@ func text(of string) passage.Passage {
 // Sources are the made-up universe. Its model is the real one, which holds no
 // one's data.
 func Sources() application.Sources {
-	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds())}
+	s := application.Sources{Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Atlas: nebulae.New(Clouds()), Stars: stars.New(Suns()), Guide: Guide()}
 	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
 	for _, e := range s.Model.Events() {
@@ -144,6 +145,7 @@ func Sources() application.Sources {
 	for b := range planets.Bodies {
 		s.Book.Planets[b.String()] = text(b.String())
 	}
+	s.Book.Planets[application.PairName] = text(application.PairName)
 	return s
 }
 

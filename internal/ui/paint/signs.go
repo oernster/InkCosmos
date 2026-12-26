@@ -42,15 +42,21 @@ var (
 )
 
 // controls are those of each subject from left to right; nebulaControls those
-// of one nebula.
+// of one nebula, kindsControls of the pages under the chart of the kinds of star
+// and kindControls of one kind.
 var controls = map[application.Subject][]control{
 	application.History:    {back, {"Time", clock, layout.NavFirst}, compared, bookmarked},
 	application.Solar:      {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
 	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
 	application.Nebulae:    {back, find, bookmarked},
+	application.Kinds:      {back, bookmarked},
 }
 
-var nebulaControls = []control{back, {"All nebulae", framed, layout.NavAll}, bookmarked}
+var (
+	nebulaControls = []control{back, {"All nebulae", framed, layout.NavAll}, bookmarked}
+	kindsControls  = []control{back, {"All kinds", framed, layout.NavAll}, bookmarked}
+	kindControls   = []control{back, {"This group", framed, layout.NavAll}, bookmarked}
+)
 
 var square = line{{-26, -26}, {-6, -26}, {-6, -6}, {-26, -6}, {-26, -26}}
 

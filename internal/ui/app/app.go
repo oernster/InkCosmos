@@ -38,6 +38,11 @@ type Painter interface {
 	Nebulae(of application.NebulaePage, credit string) paint.Drawn
 	Nebula(n application.NebulaPage, credit, says string) paint.Drawn
 	Filled(n application.NebulaPage) paint.Drawn
+	Kinds(of application.KindsPage, credit string) paint.Drawn
+	Class(of application.ClassPage, credit, says string) paint.Drawn
+	Group(of application.GroupPage, credit string) paint.Drawn
+	Kind(of application.KindPage, credit, says string) paint.Drawn
+	Life(v application.StoryPage, credit, says string) paint.Drawn
 
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
@@ -112,7 +117,14 @@ type App struct {
 	pictures *reader.Loader
 	article  reader.Article
 	fetcher  *reader.Fetcher
+	// tick is when the Solar System's date next moves by itself; nil while it
+	// does not.
+	tick <-chan time.Time
 }
+
+// pace is how long a date stays before the next: the panel takes about half a
+// second to draw one in colour.
+const pace = 600 * time.Millisecond
 
 // New builds the run loop, opening on the front page (FR-009).
 func New(d Deps) *App {
@@ -139,6 +151,8 @@ func (a *App) Run(ctx context.Context) {
 			a.guard(func() { a.tookArticle(ctx, f) })
 		case b := <-a.pictures.Loaded():
 			a.guard(func() { a.tookPictures(ctx, b) })
+		case <-a.tick:
+			a.ticked(ctx)
 		case p := <-a.d.Screen.Taps():
 			if a.tap(ctx, p) {
 				return
@@ -148,7 +162,21 @@ func (a *App) Run(ctx context.Context) {
 }
 
 // draw shows what is showing in the layout the screen is in.
-func (a *App) draw(ctx context.Context) { a.guard(func() { a.show(a.frame(ctx)) }) }
+func (a *App) draw(ctx context.Context) {
+	a.tick = nil
+	a.guard(func() {
+		a.show(a.frame(ctx))
+		if a.d.Desk.Running() {
+			a.tick = a.d.After(pace)
+		}
+	})
+}
+
+// ticked moves the date one step on (FR-051).
+func (a *App) ticked(ctx context.Context) {
+	a.d.Desk.Tick()
+	a.draw(ctx)
+}
 
 func (a *App) show(d paint.Drawn) {
 	a.spots = d.Spots
@@ -192,8 +220,26 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 			return p.Filled(n)
 		}
 		return p.Nebula(n, credit, a.fetcher.Says(desk.Article()))
+	case application.Kinds:
+		return a.kinds(p, credit)
 	}
 	return p.Front()
+}
+
+// kinds is the page of the kinds of star that is showing.
+func (a *App) kinds(p Painter, credit string) paint.Drawn {
+	desk, says := a.d.Desk, a.fetcher.Says(a.d.Desk.Article())
+	switch desk.KindsView() {
+	case application.OneClass:
+		return p.Class(desk.ClassShown(), credit, says)
+	case application.OneGroup:
+		return p.Group(desk.GroupShown(), credit)
+	case application.OneKind:
+		return p.Kind(desk.KindShown(), credit, says)
+	case application.Story:
+		return p.Life(desk.StoryShown(), credit, says)
+	}
+	return p.Kinds(desk.Kinds(), credit)
 }
 
 // painter is the painter for the layout the screen is in now.

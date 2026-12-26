@@ -17,6 +17,18 @@
 //
 //	go run ./cmd/packcosmos -nebulae
 //
+// or the planets' positions:
+//
+//	go run ./cmd/packcosmos -positions
+//
+// or the stars:
+//
+//	go run ./cmd/packcosmos -stars
+//
+// or to check the sentences of words.json and kinds.json alone:
+//
+//	go run ./cmd/packcosmos -words
+//
 // To pick sentences, see an article's:
 //
 //	go run ./cmd/packcosmos -tell "Mars" -revision 1392803379
@@ -59,13 +71,15 @@ const (
 	dated = "25 December 2026"
 )
 
-// The sources: JPL's planetary ephemeris DE440 in its short form and the NASA
-// Exoplanet Archive's composite table.
+// The sources: JPL's planetary ephemeris DE440 in its short form, the NASA
+// Exoplanet Archive's composite table and the HYG star database.
 var (
 	ephemeris = pinned.Source{Name: "de440s.bsp", Address: "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
 		Sum: "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"}
 	table = pinned.Source{Name: "exoplanets.csv", Address: sources.TableAddress,
 		Sum: "4453f29d235dc502b96ca17fa05b40102684306a9ecf36c5fbaa0a8e85402ac8"}
+	hyg = pinned.Source{Name: "hyg_v44.csv.gz", Address: "https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz",
+		Sum: "00b349893b9a53106dd488d8371e8d2fa586043e500bb3cdb8bff3931682197d"}
 )
 
 // rules are the pace each source is asked at.
@@ -75,6 +89,9 @@ func main() {
 	from := flag.String("from", "", "the folder holding the sources; they are downloaded when none is named")
 	newer := flag.Bool("newer", false, "take the exoplanet table whatever its SHA-256 and tell that")
 	only := flag.Bool("nebulae", false, "make the nebulae alone")
+	places := flag.Bool("positions", false, "make the planets' positions alone")
+	suns := flag.Bool("stars", false, "make the stars alone")
+	said := flag.Bool("words", false, "check the sentences alone")
 	tell := flag.String("tell", "", "show the sentences of the article of this title instead")
 	revision := flag.Int64("revision", 0, "the revision to show")
 	flag.Parse()
@@ -91,6 +108,12 @@ func main() {
 		err = wikipedia.Tell(ctx, os.Stdout, sources.Pinned{Articles: wiki, Revision: *revision}, *tell)
 	case *only:
 		err = nebulae(ctx, wiki, pictures)
+	case *places:
+		err = ephemerides(ctx, *from)
+	case *suns:
+		err = catalogue(ctx, *from)
+	case *said:
+		err = words(ctx, wiki)
 	default:
 		err = pack(ctx, wiki, pictures, *from, *newer)
 	}
@@ -107,18 +130,45 @@ func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Image
 	if err := exoplanets(ctx, from, newer); err != nil {
 		return err
 	}
+	if err := catalogue(ctx, from); err != nil {
+		return err
+	}
 	if err := nebulae(ctx, wiki, pictures); err != nil {
 		return err
 	}
 	return words(ctx, wiki)
 }
 
-func ephemerides(ctx context.Context, from string) error {
-	body, err := ephemeris.Read(ctx, from)
+// checked is a source's file, which must be the version named.
+func checked(ctx context.Context, of pinned.Source, from string) ([]byte, error) {
+	body, err := of.Read(ctx, from)
+	if err != nil {
+		return nil, err
+	}
+	return body, pinned.Check(of.Name, of.Sum, body)
+}
+
+// catalogue makes the stars.
+func catalogue(ctx context.Context, from string) error {
+	body, err := checked(ctx, hyg, from)
 	if err != nil {
 		return err
 	}
-	if err := pinned.Check(ephemeris.Name, ephemeris.Sum, body); err != nil {
+	all, err := sources.ReadStars(body)
+	if err != nil {
+		return err
+	}
+	fmt.Println(len(all), "stars")
+	raw, err := packed.EncodeStars(all)
+	if err != nil {
+		return err
+	}
+	return write(packed.StarsFile, raw)
+}
+
+func ephemerides(ctx context.Context, from string) error {
+	body, err := checked(ctx, ephemeris, from)
+	if err != nil {
 		return err
 	}
 	e, err := sources.ReadEphemeris(body)
@@ -206,10 +256,11 @@ func words(ctx context.Context, wiki wikipedia.Source) error {
 	if err != nil {
 		return err
 	}
-	if err := sources.Check(ctx, wiki, d.Book); err != nil {
+	kinds := d.Guide.Passages()
+	if err := sources.Check(ctx, wiki, d.Book.Events, d.Book.Planets, kinds); err != nil {
 		return err
 	}
-	fmt.Println(len(d.Book.Events)+len(d.Book.Planets), "passages are as their articles have them")
+	fmt.Println(len(d.Book.Events)+len(d.Book.Planets)+len(kinds), "passages are as their articles have them")
 	return nil
 }
 

@@ -1,0 +1,640 @@
+{
+ "Main": [
+  {
+   "Key": "o",
+   "Name": "O: blue stars",
+   "Article": "O-type main-sequence star",
+   "Revision": 1392840504,
+   "Sentences": [
+    "The spectral luminosity class is V, although class O main sequence stars often have spectral peculiarities due to their extreme luminosity.",
+    "They are between 40,000 and 1,000,000 times as luminous as the Sun."
+   ]
+  },
+  {
+   "Key": "b",
+   "Name": "B: blue-white stars",
+   "Article": "B-type main-sequence star",
+   "Revision": 1392840775,
+   "Sentences": [
+    "B-type stars are luminous and blue-white.",
+    "Their spectra have strong neutral helium absorption lines, which are most prominent at the B2 subclass, and moderately strong hydrogen lines.",
+    "Examples include Regulus, Algol A and Acrux."
+   ]
+  },
+  {
+   "Key": "a",
+   "Name": "A: white stars",
+   "Article": "A-type main-sequence star",
+   "Revision": 1392840702,
+   "Sentences": [
+    "These stars have spectra defined by strong hydrogen Balmer absorption lines.",
+    "Bright and nearby examples are Altair (A7), Sirius A (A1) and Vega (A0)."
+   ]
+  },
+  {
+   "Key": "f",
+   "Name": "F: white stars",
+   "Article": "F-type main-sequence star",
+   "Revision": 1392840602,
+   "Sentences": [
+    "F-type stars appear white from space due to having a higher temperature than the Sun.",
+    "Notable examples of F-type stars include Procyon A, Gamma Virginis A and B, and Tabby's Star."
+   ]
+  },
+  {
+   "Key": "g",
+   "Name": "G: stars like the Sun",
+   "Article": "G-type main-sequence star",
+   "Revision": 1389582726,
+   "Sentences": [
+    "The Sun is an example of a G-type main-sequence star (more specifically a G2V star).",
+    "Like other main-sequence stars, a G-type main-sequence star converts the element hydrogen to helium in its core by means of nuclear fusion."
+   ]
+  },
+  {
+   "Key": "k",
+   "Name": "K: orange dwarfs",
+   "Article": "K-type main-sequence star",
+   "Revision": 1374191320,
+   "Sentences": [
+    "A K-type main-sequence star is a main-sequence (core hydrogen-burning) star of spectral type K.",
+    "These stars are intermediate in size between red dwarfs and yellow dwarfs, hence the term orange dwarfs often applied to this type."
+   ]
+  },
+  {
+   "Key": "m",
+   "Name": "M: red dwarfs",
+   "Article": "Red dwarf",
+   "Revision": 1391293070,
+   "Sentences": [
+    "A red dwarf is the least massive, smallest, least luminous, and coolest kind of star on the main sequence.",
+    "Proxima Centauri, the star nearest to the Sun, is a red dwarf, as are fifty of the sixty nearest stars."
+   ]
+  }
+ ],
+ "Groups": [
+  {
+   "Name": "Giants",
+   "Kinds": [
+    {
+     "Key": "subgiant",
+     "Name": "Subgiant",
+     "Lit": "Subgiants",
+     "Article": "Subgiant",
+     "Revision": 1390162649,
+     "Sentences": [
+      "A subgiant is a star that is brighter than a normal main-sequence star of the same spectral class, but not as bright as giant stars.",
+      "The term subgiant is applied both to a particular spectral luminosity class and to a stage in the evolution of a star."
+     ]
+    },
+    {
+     "Key": "red-giant",
+     "Name": "Red giant",
+     "Lit": "Red giants",
+     "Article": "Red giant",
+     "Revision": 1389679232,
+     "Sentences": [
+      "A red giant is a star that has exhausted the supply of hydrogen in its core and has begun thermonuclear fusion of hydrogen in a shell surrounding the core.",
+      "A red giant will usually produce a planetary nebula and become a white dwarf at the end of its life."
+     ]
+    },
+    {
+     "Key": "blue-giant",
+     "Name": "Blue giant",
+     "Lit": "Blue giants",
+     "Article": "Blue giant",
+     "Revision": 1370773907,
+     "Sentences": [
+      "In astronomy, a blue giant is a hot star with a luminosity class of III (giant) or II (bright giant).",
+      "They are much rarer than red giants, because they only develop from more massive and less common stars, and because they have short lives in the blue giant stage."
+     ]
+    },
+    {
+     "Key": "asymptotic-giant",
+     "Name": "Asymptotic giant",
+     "Article": "Asymptotic giant branch",
+     "Revision": 1392968593,
+     "Sentences": [
+      "The asymptotic giant branch (AGB) is a region of the Hertzsprung–Russell diagram populated by evolved cool luminous stars.",
+      "This is a period of stellar evolution undertaken by all low- to intermediate-mass stars (about 0.5 to 8 solar masses) late in their lives."
+     ]
+    },
+    {
+     "Key": "carbon-star",
+     "Name": "Carbon star",
+     "Article": "Carbon star",
+     "Revision": 1381775635,
+     "Sentences": [
+      "A carbon star (C-type star) is typically an asymptotic giant branch star, a luminous red giant, whose atmosphere contains more carbon than oxygen.",
+      "In most stars (such as the Sun), the atmosphere is richer in oxygen than carbon."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Supergiants",
+   "Kinds": [
+    {
+     "Key": "red-supergiant",
+     "Name": "Red supergiant",
+     "Lit": "Red supergiants",
+     "Article": "Red supergiant",
+     "Revision": 1384637687,
+     "Sentences": [
+      "They are the largest stars in the universe in terms of volume, although they are not the most massive or luminous.",
+      "Betelgeuse and Antares A are the brightest and best known red supergiants (RSGs), indeed the only first magnitude red supergiant stars."
+     ]
+    },
+    {
+     "Key": "yellow-supergiant",
+     "Name": "Yellow supergiant",
+     "Lit": "Yellow supergiants",
+     "Article": "Yellow supergiant",
+     "Revision": 1386720323,
+     "Sentences": [
+      "They are stars that have evolved away from the main sequence, expanding and becoming more luminous.",
+      "Yellow supergiants are hotter and smaller than red supergiants; naked eye examples include Polaris, Alpha Leporis, Alpha Persei, Delta Canis Majoris and Iota¹ Scorpii."
+     ]
+    },
+    {
+     "Key": "blue-supergiant",
+     "Name": "Blue supergiant",
+     "Lit": "Blue supergiants",
+     "Article": "Blue supergiant",
+     "Revision": 1387453215,
+     "Sentences": [
+      "A blue supergiant (BSG) is a hot, luminous star, often referred to as an OB supergiant.",
+      "They are larger than the Sun but smaller than a red supergiant, with surface temperatures of 10,000–50,000 K and luminosities from about 10,000 to a million times that of the Sun."
+     ]
+    },
+    {
+     "Key": "hypergiant",
+     "Name": "Hypergiant",
+     "Article": "Hypergiant",
+     "Revision": 1391290312,
+     "Sentences": [
+      "A hypergiant (luminosity class 0, Ia-0 or Ia⁺) is a very rare type of star that has an extremely high luminosity, mass, size and mass loss because of its extreme stellar winds."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Rare stars",
+   "Kinds": [
+    {
+     "Key": "wolf-rayet",
+     "Name": "Wolf–Rayet star",
+     "Picture": "m1-67",
+     "Caption": "WR 124, photographed by the James Webb telescope.",
+     "Article": "Wolf–Rayet star",
+     "Revision": 1390108309,
+     "Sentences": [
+      "Wolf–Rayet stars, often abbreviated as WR stars, are a rare heterogeneous set of stars with unusual spectra showing prominent broad emission lines of ionised helium and highly ionised nitrogen or carbon.",
+      "The surface temperatures of known Wolf–Rayet stars range from 20,000 K to around 210,000 K, hotter than almost all other kinds of stars."
+     ]
+    },
+    {
+     "Key": "luminous-blue-variable",
+     "Name": "Luminous blue variable",
+     "Picture": "homunculus-nebula",
+     "Caption": "The cloud Eta Carinae threw out, with the star inside it.",
+     "Article": "Luminous blue variable",
+     "Revision": 1386023060,
+     "Sentences": [
+      "Luminous blue variables (LBVs) are rare, massive, evolved stars that show unpredictable and sometimes dramatic variations in their spectra and brightness.",
+      "They are also known as S Doradus variables after S Doradus, one of the brightest stars of the Large Magellanic Cloud."
+     ]
+    },
+    {
+     "Key": "be-star",
+     "Name": "Be star",
+     "Lit": "Be stars",
+     "Article": "Be star",
+     "Revision": 1346946349,
+     "Sentences": [
+      "Be stars are a heterogeneous set of stars with B spectral types and emission lines.",
+      "A narrower definition, sometimes referred to as classical Be stars, is a non-supergiant B star whose spectrum has, or had at some time, one or more Balmer emission lines."
+     ]
+    },
+    {
+     "Key": "blue-straggler",
+     "Name": "Blue straggler",
+     "Article": "Blue straggler",
+     "Revision": 1378943143,
+     "Sentences": [
+      "A blue straggler is a type of star that is more luminous and bluer than expected.",
+      "Typically identified in a stellar cluster, they have a higher effective temperature than the main sequence turnoff point for the cluster, where ordinary stars begin to evolve towards the red giant branch."
+     ]
+    },
+    {
+     "Key": "subdwarf",
+     "Name": "Subdwarf",
+     "Article": "Subdwarf",
+     "Revision": 1381800138,
+     "Sentences": [
+      "A subdwarf, sometimes denoted by \"sd\", is a star with luminosity class VI under the Yerkes spectral classification system.",
+      "On a Hertzsprung–Russell diagram subdwarfs appear to lie below the main sequence."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Changing stars",
+   "Kinds": [
+    {
+     "Key": "cepheid",
+     "Name": "Cepheid variable",
+     "Article": "Cepheid variable",
+     "Revision": 1390915316,
+     "Sentences": [
+      "It changes in brightness, with a well-defined stable period (typically 1–100 days) and amplitude.",
+      "Cepheids are important cosmic benchmarks for scaling galactic and extragalactic distances; a strong direct relationship exists between a Cepheid variable's luminosity and its pulsation period."
+     ]
+    },
+    {
+     "Key": "rr-lyrae",
+     "Name": "RR Lyrae variable",
+     "Article": "RR Lyrae variable",
+     "Revision": 1381979470,
+     "Sentences": [
+      "RR Lyrae variables are periodic variable stars, commonly found in globular clusters and other old stellar populations in galaxies.",
+      "They are pulsating horizontal branch stars of spectral class A or F, with a mass of around half the Sun's."
+     ]
+    },
+    {
+     "Key": "mira",
+     "Name": "Mira variable",
+     "Article": "Mira variable",
+     "Revision": 1381995402,
+     "Sentences": [
+      "They are red giants in the very late stages of stellar evolution, on the asymptotic giant branch (AGB), that will expel their outer envelopes as planetary nebulae and become white dwarfs within a few million years.",
+      "They are pulsating due to the entire star expanding and contracting."
+     ]
+    },
+    {
+     "Key": "flare-star",
+     "Name": "Flare star",
+     "Article": "Flare star",
+     "Revision": 1390126827,
+     "Sentences": [
+      "A flare star is a variable star that can undergo unpredictable dramatic increases in brightness for a few minutes.",
+      "Most flare stars are dim red dwarfs, although recent research indicates that less massive brown dwarfs might also be capable of flaring."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Stars in pairs",
+   "Kinds": [
+    {
+     "Key": "binary",
+     "Name": "Binary star",
+     "Article": "Binary star",
+     "Revision": 1391516812,
+     "Sentences": [
+      "A binary star or binary star system is a system of two stars that are gravitationally bound to and in orbit around each other.",
+      "Binary stars are among the most important objects in astrophysics because they allow direct measurement of stellar masses and test theories of stellar evolution."
+     ]
+    },
+    {
+     "Key": "nova",
+     "Name": "Nova",
+     "Article": "Nova",
+     "Revision": 1390916077,
+     "Sentences": [
+      "A nova is a transient astronomical event that causes the sudden appearance of a bright, apparently \"new\" star (hence the name \"nova\", Latin for \"new\"; the shortened form of \"stella nova\", Latin for \"new star\") that slowly fades over weeks or months.",
+      "All observed novae involve white dwarfs in close binary systems, but causes of the dramatic appearance of a nova vary, depending on the circumstances of the two progenitor stars."
+     ]
+    },
+    {
+     "Key": "cataclysmic",
+     "Name": "Cataclysmic variable",
+     "Article": "Cataclysmic variable star",
+     "Revision": 1370774193,
+     "Sentences": [
+      "Cataclysmic variable stars are binary stars that consist of two components; a white-dwarf primary, and a mass-transferring secondary.",
+      "The infalling matter, which is usually rich in hydrogen, forms in most cases an accretion disk around the white dwarf."
+     ]
+    },
+    {
+     "Key": "symbiotic",
+     "Name": "Symbiotic binary",
+     "Article": "Symbiotic binary",
+     "Revision": 1390345171,
+     "Sentences": [
+      "A symbiotic binary is a type of binary star system, often simply called a symbiotic star.",
+      "They usually contain a white dwarf with a companion red giant.",
+      "The cool giant star loses material via Roche lobe overflow or through its stellar wind, which flows onto the hot compact star, usually via an accretion disk."
+     ]
+    },
+    {
+     "Key": "x-ray-binary",
+     "Name": "X-ray binary",
+     "Article": "X-ray binary",
+     "Revision": 1392998567,
+     "Sentences": [
+      "X-ray binaries are a class of binary stars that are luminous in X-rays.",
+      "The X-rays are produced by matter falling from one component, called the donor (usually a relatively common main sequence star), to the other component, called the accretor, which is a compact star, i.e., a white dwarf, neutron star, black hole, or hypothetically exotic star."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Young and failed",
+   "Kinds": [
+    {
+     "Key": "protostar",
+     "Name": "Protostar",
+     "Article": "Protostar",
+     "Revision": 1385695011,
+     "Sentences": [
+      "A protostar is a very young star that is still gathering mass from its parent molecular cloud.",
+      "It is the earliest phase in the process of stellar evolution.",
+      "For a low-mass star (i.e. that of the Sun or lower), it lasts about 500,000 years."
+     ]
+    },
+    {
+     "Key": "t-tauri",
+     "Name": "T Tauri star",
+     "Picture": "hind-s-variable-nebula",
+     "Caption": "T Tauri with the cloud it lights, Hind's Variable Nebula.",
+     "Article": "T Tauri star",
+     "Revision": 1371660449,
+     "Sentences": [
+      "T Tauri stars (TTS) are a class of variable stars that are less than about ten million years old.",
+      "This class is named after the prototype, T Tauri, a young star in the Taurus star-forming region."
+     ]
+    },
+    {
+     "Key": "herbig",
+     "Name": "Herbig Ae/Be star",
+     "Picture": "hubble-s-variable-nebula",
+     "Caption": "R Monocerotis with the cloud it lights, Hubble's Variable Nebula.",
+     "Article": "Herbig Ae/Be star",
+     "Revision": 1365071084,
+     "Sentences": [
+      "A Herbig Ae/Be star (HAeBe) is a pre-main-sequence star – a young (<10 Myr) star of spectral types A or B.",
+      "These stars are still embedded in gas-dust envelopes and are sometimes accompanied by circumstellar disks."
+     ]
+    },
+    {
+     "Key": "brown-dwarf",
+     "Name": "Brown dwarf",
+     "Article": "Brown dwarf",
+     "Revision": 1391574122,
+     "Sentences": [
+      "Brown dwarfs are substellar objects that have more mass than the biggest gas giant planets, but less than the least massive main-sequence stars.",
+      "As brown dwarfs do not undergo stable hydrogen fusion, they cool down over time, progressively passing through later spectral types as they age."
+     ]
+    },
+    {
+     "Key": "sub-brown-dwarf",
+     "Name": "Sub-brown dwarf",
+     "Article": "Sub-brown dwarf",
+     "Revision": 1391510358,
+     "Sentences": [
+      "Sub-brown dwarf and planetary-mass brown dwarf are terms used to describe planetary-mass objects that formed via gravitational collapse of a gas cloud."
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Ends of stars",
+   "Kinds": [
+    {
+     "Key": "white-dwarf",
+     "Name": "White dwarf",
+     "Lit": "White dwarfs",
+     "Article": "White dwarf",
+     "Revision": 1393324056,
+     "Sentences": [
+      "A white dwarf is a very dense type of star: in an Earth-sized volume, it packs a mass that is comparable to the Sun.",
+      "A white dwarf radiates light from residual heat and eventual crystallization, not from nuclear fusion."
+     ]
+    },
+    {
+     "Key": "neutron-star",
+     "Name": "Neutron star",
+     "Article": "Neutron star",
+     "Revision": 1391884260,
+     "Sentences": [
+      "A neutron star is the gravitationally collapsed core of a massive supergiant star.",
+      "Neutron stars are the second-smallest and second-densest known class of stellar objects, surpassed only by black holes in both respects."
+     ]
+    },
+    {
+     "Key": "pulsar",
+     "Name": "Pulsar",
+     "Article": "Pulsar",
+     "Revision": 1392957389,
+     "Sentences": [
+      "A pulsar (pulsating star, on the model of quasar) is a highly magnetized rotating neutron star that emits beams of electromagnetic radiation out of its magnetic poles.",
+      "This radiation can be observed only when a beam of emission is pointing toward Earth (similar to the way a lighthouse can be seen only when the light is pointed in the direction of an observer), and is responsible for the pulsed appearance of emission."
+     ]
+    },
+    {
+     "Key": "magnetar",
+     "Name": "Magnetar",
+     "Article": "Magnetar",
+     "Revision": 1393188977,
+     "Sentences": [
+      "The magnetic-field decay (or dissipation) powers the emission of high-energy electromagnetic radiation, particularly X-rays and gamma rays.",
+      "Out of approximately 3,000 neutron stars, there are 31 confirmed magnetars of which five are both magnetars and pulsars, as of January 2021."
+     ]
+    },
+    {
+     "Key": "black-hole",
+     "Name": "Black hole",
+     "Article": "Stellar black hole",
+     "Revision": 1393006467,
+     "Sentences": [
+      "A stellar black hole (or stellar-mass black hole) is a black hole formed by the gravitational collapse of a star.",
+      "They have masses ranging from about five to several tens of solar masses."
+     ]
+    },
+    {
+     "Key": "black-dwarf",
+     "Name": "Black dwarf",
+     "Article": "Black dwarf",
+     "Revision": 1389680193,
+     "Sentences": [
+      "A black dwarf is a theoretical stellar remnant, specifically a white dwarf that has cooled sufficiently to no longer emit significant heat or light.",
+      "Because the time required for a white dwarf to reach this state is calculated to significantly exceed the current age of the universe (13.79 billion years), no black dwarfs are expected to exist in the universe at the present time."
+     ]
+    }
+   ]
+  }
+ ],
+ "Hole": [
+  {
+   "Name": "What is known",
+   "Article": "No-hair theorem",
+   "Revision": 1388841094,
+   "Sentences": [
+    "The no-hair theorem, also known as the black hole uniqueness theorem, states that all stationary black hole solutions of the Einstein–Maxwell equations of gravitation and electromagnetism in general relativity can be completely characterized by only three independent externally observable classical parameters: mass, angular momentum, and electric charge."
+   ]
+  },
+  {
+   "Name": "Event horizon",
+   "Article": "Event horizon",
+   "Revision": 1381437563,
+   "Sentences": [
+    "In astrophysics, an event horizon is a boundary in spacetime beyond which no signal can ever reach a given observer.",
+    "In 1784, John Michell proposed that gravity can be strong enough in the vicinity of massive compact objects that even light cannot escape."
+   ]
+  },
+  {
+   "Name": "Photon sphere",
+   "Article": "Photon sphere",
+   "Revision": 1392791486,
+   "Sentences": [
+    "A photon sphere, or photon ring or photon circle, arises in a neighbourhood of the event horizon of a black hole where gravity is so strong that emitted photons will not just bend around the black hole but also return to the point where they were emitted from and consequently display boomerang-like properties."
+   ]
+  },
+  {
+   "Name": "Nearest orbit",
+   "Article": "Innermost stable circular orbit",
+   "Revision": 1388580554,
+   "Sentences": [
+    "The innermost stable circular orbit (often called the ISCO) in general relativity is the smallest marginally stable circular orbit in which a test particle can stably orbit a massive object.",
+    "The ISCO plays an important role in black hole accretion disks since it marks the inner edge of the disk."
+   ]
+  },
+  {
+   "Name": "Disc",
+   "Article": "Accretion disk",
+   "Revision": 1392968792,
+   "Sentences": [
+    "An accretion disk is a structure formed when gas, dust, and debris fall towards an astronomical body like a black hole or other stellar remnant.",
+    "Gravitational and frictional forces compress and raise the temperature of the material, causing the emission of electromagnetic radiation."
+   ]
+  },
+  {
+   "Name": "Jets",
+   "Article": "Astrophysical jet",
+   "Revision": 1392717422,
+   "Sentences": [
+    "An astrophysical jet is an astronomical phenomenon where ionised matter is expelled at high velocity from an astronomical object, in a pair of narrow streams in opposite directions, aligned with the object's axis of rotation.",
+    "Astrophysical jets are associated with many types of high-energy astronomical sources, such as black holes, neutron stars and pulsars."
+   ]
+  },
+  {
+   "Name": "Singularity",
+   "Article": "Gravitational singularity",
+   "Revision": 1392916723,
+   "Sentences": [
+    "In theoretical physics, a gravitational singularity, spacetime singularity, or simply singularity, is a theoretical condition in which gravity is predicted to be so intense that spacetime itself would break down catastrophically.",
+    "General relativity predicts that any object collapsing beyond its Schwarzschild radius would form a black hole, inside which a singularity will form."
+   ]
+  },
+  {
+   "Name": "Hawking radiation",
+   "Article": "Hawking radiation",
+   "Revision": 1391268480,
+   "Sentences": [
+    "Hawking radiation is radiation released outside a black hole's event horizon due to quantum effects according to a model developed by Stephen Hawking in 1974.",
+    "Hawking radiation is predicted to be extremely faint and is many orders of magnitude below the current best telescopes' detecting ability."
+   ]
+  }
+ ],
+ "Story": [
+  {
+   "Key": "cloud",
+   "Name": "Cloud",
+   "Picture": "orion-nebula",
+   "Article": "Molecular cloud",
+   "Revision": 1390420010,
+   "Sentences": [
+    "Within molecular clouds are regions with higher density, where much dust and many gas cores reside, called clumps.",
+    "These clumps are the beginning of star formation if gravitational forces are sufficient to cause the dust and gas to collapse."
+   ]
+  },
+  {
+   "Key": "protostar",
+   "Name": "Protostar",
+   "See": "protostar",
+   "Article": "Protostar",
+   "Revision": 1385695011,
+   "Sentences": [
+    "A protostar is a very young star that is still gathering mass from its parent molecular cloud.",
+    "It is the earliest phase in the process of stellar evolution."
+   ]
+  },
+  {
+   "Key": "main",
+   "Name": "Main sequence",
+   "See": "g",
+   "Article": "Main sequence",
+   "Revision": 1387312628,
+   "Sentences": [
+    "Stars spend the majority of their lives on the main sequence, during which core hydrogen burning is dominant.",
+    "These main-sequence stars, or sometimes interchangeably dwarf stars, are the most numerous true stars in the universe and include the Sun."
+   ]
+  },
+  {
+   "Key": "red-giant",
+   "Name": "Red giant",
+   "See": "red-giant",
+   "Article": "Red giant",
+   "Revision": 1389679232,
+   "Sentences": [
+    "A red giant is a star that has exhausted the supply of hydrogen in its core and has begun thermonuclear fusion of hydrogen in a shell surrounding the core.",
+    "A red giant will usually produce a planetary nebula and become a white dwarf at the end of its life."
+   ]
+  },
+  {
+   "Key": "planetary",
+   "Name": "Planetary nebula",
+   "Picture": "ring-nebula",
+   "Article": "Planetary nebula",
+   "Revision": 1391075436,
+   "Sentences": [
+    "All planetary nebulae form at the end of the life of a star of intermediate mass, about 1-8 solar masses.",
+    "It is expected that the Sun will form a planetary nebula at the end of its life cycle."
+   ]
+  },
+  {
+   "Key": "white-dwarf",
+   "Name": "White dwarf",
+   "See": "white-dwarf",
+   "Article": "White dwarf",
+   "Revision": 1393324056,
+   "Sentences": [
+    "A white dwarf is a very dense type of star: in an Earth-sized volume, it packs a mass that is comparable to the Sun.",
+    "Stars like the Sun, whose mass is not high enough to collapse into a neutron star or black hole, are expected to become white dwarf stars later in their evolution."
+   ]
+  },
+  {
+   "Key": "red-supergiant",
+   "Name": "Red supergiant",
+   "See": "red-supergiant",
+   "Article": "Red supergiant",
+   "Revision": 1384637687,
+   "Sentences": [
+    "They are the largest stars in the universe in terms of volume, although they are not the most massive or luminous.",
+    "Betelgeuse and Antares A are the brightest and best known red supergiants (RSGs), indeed the only first magnitude red supergiant stars."
+   ]
+  },
+  {
+   "Key": "supernova",
+   "Name": "Supernova",
+   "Picture": "crab-nebula",
+   "Article": "Supernova",
+   "Revision": 1391982303,
+   "Sentences": [
+    "A supernova (pl.: supernovae) is a powerful and luminous explosion of a star.",
+    "A supernova occurs during the last evolutionary stages of a massive star, or when a white dwarf undergoes runaway nuclear fusion."
+   ]
+  },
+  {
+   "Key": "end",
+   "Name": "Neutron star or black hole",
+   "See": "neutron-star",
+   "Article": "Supernova",
+   "Revision": 1391982303,
+   "Sentences": [
+    "The original object, called the progenitor, can collapse to form a neutron star or a black hole, or it can completely disperse into a diffuse nebula with no stellar remnant."
+   ]
+  }
+ ]
+}

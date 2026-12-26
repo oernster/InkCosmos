@@ -82,6 +82,11 @@ func (a *Atlas) Of(k Kind) []int {
 	return out
 }
 
+// Keyed is the place of the one whose pictures have a key; -1 for none.
+func (a *Atlas) Keyed(key string) int {
+	return slices.IndexFunc(a.All, func(n Nebula) bool { return n.Key == key })
+}
+
 // Everything are all of them.
 func (a *Atlas) Everything() []int {
 	out := make([]int, len(a.All))

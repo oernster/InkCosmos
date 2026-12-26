@@ -2,7 +2,6 @@ package paint
 
 import (
 	"image/color"
-	"math"
 	"testing"
 
 	common "remarkablepro-common/ui/theme"
@@ -12,29 +11,41 @@ import (
 	"inkcosmos/internal/ui/theme"
 )
 
-// FR-042: in the nearest view no planet's mark touches another's, even when the
-// two are as close as their orbits ever come.
-func TestTheNearestMarksNeverTouch(t *testing.T) {
+// FR-041: no planet's mark touches another's, even when the two are as close as
+// they are ever drawn; Neptune and Pluto cross but never meet.
+func TestMarksNeverTouch(t *testing.T) {
 	t.Parallel()
 	// The orbits' furthest and nearest points from the Sun, in au (NASA's
 	// planetary fact sheets).
-	orbits := []struct {
-		body            planets.Body
-		nearest, widest float64
-	}{{planets.Mercury, 0.307, 0.467}, {planets.Venus, 0.718, 0.728}, {planets.Earth, 0.983, 1.017}, {planets.Mars, 1.381, 1.666}}
-	sun, of := sizes(planets.Mars)
-	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
-		// The smaller of two dates' maps, with room round the widest orbit.
-		const clear = 60
-		box := g.Pair.Maps[0]
-		scale := float64(min(box.Dy(), g.Solar.Map.Dy())-clear) / 2 / 1.7
-		last, reach := sun, 0.0
-		for _, o := range orbits {
-			if gap := (o.nearest-reach)*scale - last - of[o.body]; gap <= 0 {
-				t.Errorf("%s: the mark of %s can touch the one inside it by %.0f px", g.Layout, o.body, math.Abs(gap))
+	reach := [planets.Bodies]struct{ nearest, furthest float64 }{
+		{0.307, 0.467}, {0.718, 0.728}, {0.983, 1.017}, {1.381, 1.666}, {4.950, 5.457}, {9.014, 10.124}, {18.267, 20.063}, {29.887, 30.474},
+	}
+	full := float64(layout.MapRoom(layout.Landscape.Solar.Map).Dx()) / 2
+	for _, v := range []planets.View{planets.Inner, planets.Outer, planets.Orrery} {
+		in := marksIn[v]
+		last, out := in.sun, 0.0
+		for _, b := range v.Bodies() {
+			near, far := planets.Ring(b), planets.Ring(b)
+			if v != planets.Orrery {
+				if b == planets.Pluto {
+					break
+				}
+				near, far = reach[b].nearest*planets.AU/v.Reach(), reach[b].furthest*planets.AU/v.Reach()
 			}
-			last, reach = of[o.body], o.widest
+			if gap := (near-out)*full - last - in.of[b]; gap <= 0 {
+				t.Errorf("view %d: the mark of %s can touch the one inside it by %.1f px", v, b, -gap)
+			}
+			last, out = in.of[b], far
 		}
+	}
+}
+
+// A line cut into dashes keeps to the line and leaves gaps.
+func TestDashes(t *testing.T) {
+	t.Parallel()
+	got := dashes(line{{0, 0}, {10, 0}, {100, 0}})
+	if len(got) != 3 || got[0][0] != [2]float64{0, 0} || len(got[0]) != 3 || got[0][2] != [2]float64{16, 0} || got[1][0] != [2]float64{30, 0} {
+		t.Errorf("the dashes are %v", got)
 	}
 }
 
