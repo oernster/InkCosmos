@@ -21,7 +21,6 @@ const (
 	clock
 	two
 	glass
-	funnel
 	ribbon
 	framed
 )
@@ -45,16 +44,15 @@ var (
 // a gallery, kindsControls of the pages under the chart of the kinds of star
 // and kindControls of one kind.
 var controls = map[application.Subject][]control{
-	application.History:    {back, {"Time", clock, layout.NavFirst}, compared, bookmarked},
-	application.Solar:      {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
-	application.Exoplanets: {back, find, {"Filter", funnel, layout.NavSecond}, bookmarked},
-	application.Galaxies:   {back, bookmarked},
-	application.Nearby:     {back, find, bookmarked},
-	application.Kinds:      {back, bookmarked},
-	application.Lives:      {back, compared, bookmarked},
-	application.Future:     {back, bookmarked},
-	application.Sky:        {back, {"Date", clock, layout.NavFirst}, bookmarked},
-	application.Eclipses:   {back, {"Date", clock, layout.NavFirst}, bookmarked},
+	application.History:  {back, {"Time", clock, layout.NavFirst}, compared, bookmarked},
+	application.Solar:    {back, {"Date", clock, layout.NavFirst}, compared, bookmarked},
+	application.Galaxies: {back, bookmarked},
+	application.Nearby:   {back, find, bookmarked},
+	application.Kinds:    {back, bookmarked},
+	application.Lives:    {back, compared, bookmarked},
+	application.Future:   {back, bookmarked},
+	application.Sky:      {back, {"Date", clock, layout.NavFirst}, bookmarked},
+	application.Eclipses: {back, {"Date", clock, layout.NavFirst}, bookmarked},
 }
 
 var (
@@ -89,8 +87,6 @@ func (k sign) draw(c canvas.Canvas) {
 		strokes(box, shifted(box, across, 0))
 	case glass:
 		screens.GlassSign(c, signStroke)
-	case funnel:
-		strokes(line{{-28, -26}, {28, -26}, {6, 2}, {6, 28}, {-6, 28}, {-6, 2}, {-28, -26}})
 	case framed:
 		const half, dot = 25, 10
 		strokes(line{{-half, -half}, {half, -half}, {half, half}, {-half, half}, {-half, -half}})

@@ -14,10 +14,8 @@ import (
 
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/sky"
-	"inkcosmos/testkit"
 )
 
 // loaded is what is built in.
@@ -96,42 +94,6 @@ func TestOrbitsStayOnTheirMaps(t *testing.T) {
 	}
 }
 
-// FR-060, FR-063, FR-065, FR-066 and FR-068 over the table built in.
-func TestTheCatalogueBuiltIn(t *testing.T) {
-	t.Parallel()
-	c := loaded(t).Catalogue
-	any := exoplanets.Filter{}
-	found := c.Found(2016, any)
-	if len(found) != 1503 || len(c.Known(2016, any)) != 3441 || c.Planets[found[0]].Name != "Proxima Cen b" {
-		t.Errorf("2016 has %d planets of %d, from %s", len(found), len(c.Known(2016, any)), c.Planets[found[0]].Name)
-	}
-	if n := len(c.Found(1993, any)); n != 0 {
-		t.Errorf("1993 has %d", n)
-	}
-	disputed := 0
-	for _, p := range c.Planets {
-		if p.Disputed {
-			disputed++
-		}
-	}
-	if disputed != 59 || c.Dated == "" {
-		t.Errorf("%d disputed, dated %q", disputed, c.Dated)
-	}
-	i, ok := c.Named("TRAPPIST-1 b")
-	if !ok || len(c.System(i)) != 7 {
-		t.Error("TRAPPIST-1 has not its seven planets")
-	}
-	trap := 0
-	for _, i := range c.Find("trap") {
-		if c.Planets[i].Star == "TRAPPIST-1" {
-			trap++
-		}
-	}
-	if trap != 7 {
-		t.Errorf("trap finds %d of TRAPPIST-1's planets", trap)
-	}
-}
-
 // FR-011: everything said is there, from a recorded revision.
 // packcosmos compares the sentences with their articles.
 func TestTheWordsBuiltIn(t *testing.T) {
@@ -165,17 +127,6 @@ func TestTheWordsBuiltIn(t *testing.T) {
 // What is written is read back whole; a part of it never is.
 func TestPackingAndDamage(t *testing.T) {
 	t.Parallel()
-	raw, err := EncodeExoplanets("a day", testkit.Planets())
-	if err != nil {
-		t.Fatal(err)
-	}
-	c, err := DecodeExoplanets(raw)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if want := exoplanets.New(testkit.Planets()); !reflect.DeepEqual(c.Planets, want.Planets) || c.Dated != "a day" {
-		t.Errorf("read back as %+v", c.Planets)
-	}
 	var series curves
 	for b := range series {
 		series[b] = planets.Series{Days: 40000, Step: 20, Terms: 1, Curve: []int32{1, 2, int32(b), 4, 5, 6}}
@@ -188,11 +139,6 @@ func TestPackingAndDamage(t *testing.T) {
 	if back, err := decodeSeries(curves); err != nil || !reflect.DeepEqual(back, series) {
 		t.Errorf("read back as %v: %v", back, err)
 	}
-	for cut := range raw {
-		if _, err := DecodeExoplanets(raw[:cut]); err == nil {
-			t.Fatalf("%d bytes of %d are taken", cut, len(raw))
-		}
-	}
 	for cut := range curves {
 		if _, err := DecodePlanets(curves[:cut]); err == nil {
 			t.Fatalf("%d bytes of %d are taken", cut, len(curves))
@@ -203,50 +149,20 @@ func TestPackingAndDamage(t *testing.T) {
 // A file in the right form that says what cannot be is refused.
 func TestFilesThatMakeNoSense(t *testing.T) {
 	t.Parallel()
-	pack := func(magic string, fill func(w *packing.Writer)) []byte {
-		var w packing.Writer
-		fill(&w)
-		raw, err := w.Packed(magic)
-		if err != nil {
-			t.Fatal(err)
-		}
-		return raw
+	var w packing.Writer
+	for range 4 {
+		w.Count(0)
 	}
-	for name, raw := range map[string][]byte{
-		"no planets": pack(exoplanetsMagic, func(w *packing.Writer) { w.Text("a day"); w.Count(0) }),
-		"a figure in words": pack(exoplanetsMagic, func(w *packing.Writer) {
-			w.Text("a day")
-			w.Count(1)
-			w.Text("Ash b")
-			w.Text("Ash")
-			for range 2 {
-				w.Count(1)
-			}
-			w.Text("Transit")
-			for range 3 {
-				w.Count(0)
-			}
-			w.Text("far")
-			for range 4 {
-				w.Count(0)
-			}
-		}),
-	} {
-		if _, err := DecodeExoplanets(raw); err == nil {
-			t.Errorf("%s: taken", name)
-		}
+	raw, err := w.Packed(planetsMagic)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if _, err := DecodePlanets(pack(planetsMagic, func(w *packing.Writer) {
-		for range 4 {
-			w.Count(0)
-		}
-	})); err == nil {
+	if _, err := DecodePlanets(raw); err == nil {
 		t.Error("a planet with no curve is taken")
 	}
 }
 
-// C-8: without the table, which the repository does not hold, what is missing
-// is named with the command that makes it.
+// What is missing is named with the command that makes it.
 func TestAMissingFileNamesItsCommand(t *testing.T) {
 	t.Parallel()
 	raw, err := files.ReadFile(folder + "/" + PlanetsFile)
@@ -254,7 +170,7 @@ func TestAMissingFileNamesItsCommand(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, err = Read(fstest.MapFS{PlanetsFile: {Data: raw}})
-	if !errors.Is(err, ErrMissing) || !strings.Contains(err.Error(), ExoplanetsFile) || !strings.Contains(err.Error(), "packcosmos") {
+	if !errors.Is(err, ErrMissing) || !strings.Contains(err.Error(), Nebulae.File) || !strings.Contains(err.Error(), "packcosmos") {
 		t.Errorf("missing: %v", err)
 	}
 	if _, err := Read(fstest.MapFS{PlanetsFile: {Data: []byte("nonsense")}}); err == nil || errors.Is(err, ErrMissing) {

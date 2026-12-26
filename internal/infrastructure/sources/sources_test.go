@@ -4,10 +4,8 @@ import (
 	"encoding/binary"
 	"errors"
 	"math"
-	"strings"
 	"testing"
 
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
 )
 
@@ -125,57 +123,5 @@ func TestAnEphemerisThatWillNotDo(t *testing.T) {
 	}
 	if _, err := e.Place(planets.Mars, Days*2); !errors.Is(err, ErrSource) {
 		t.Errorf("after its end: %v", err)
-	}
-}
-
-const columns = "pl_name,hostname,disc_year,discoverymethod,pl_controv_flag,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbperlim,pl_orbsmax," +
-	"pl_rade,pl_radeerr1,pl_radeerr2,pl_radelim,pl_rade_reflink,pl_bmasse,pl_bmasseerr1,pl_bmasseerr2,pl_bmasselim,pl_bmassprov,sy_dist,sy_disterr1,sy_disterr2\n"
-
-// The table's figures come with their ranges, limits and what they rest on; an
-// empty one is not known.
-func TestTheTableIsRead(t *testing.T) {
-	t.Parallel()
-	got, err := ReadTable([]byte(columns +
-		"Ash b,Ash,2001,Transit,0,12.5,0.1,-0.2,0,0.1,1.2,,,0,<a refstr=CALCULATED_VALUE>,3,0.5,-0.4,1,Msini,4,,\n" +
-		"Birch b,Birch,2002,Pulsar Timing,1,,,,,,2,,,-1,<a>,5,,,0,M-R relationship,,,\n"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	want := []exoplanets.Planet{
-		{
-			Name: "Ash b", Star: "Ash", Year: 2001, Method: "Transit", Orbit: 0.1,
-			Period: exoplanets.Measure{Known: true, Value: 12.5, Up: 0.1, Down: 0.2}, Width: exoplanets.Measure{Known: true, Value: 1.2},
-			Mass:     exoplanets.Measure{Known: true, Value: 3, Up: 0.5, Down: 0.4, Bound: exoplanets.AtMost},
-			Distance: exoplanets.Measure{Known: true, Value: 4}, WidthFrom: exoplanets.Estimated, MassFrom: exoplanets.Least,
-		},
-		{
-			Name: "Birch b", Star: "Birch", Year: 2002, Way: exoplanets.Other, Method: "Pulsar Timing", Disputed: true,
-			Width: exoplanets.Measure{Known: true, Value: 2, Bound: exoplanets.AtLeast}, Mass: exoplanets.Measure{Known: true, Value: 5}, MassFrom: exoplanets.Estimated,
-		},
-	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Errorf("read as %+v", got[i])
-		}
-	}
-}
-
-// A table that has changed its shape or its words is refused by the column.
-func TestATableThatWillNotDo(t *testing.T) {
-	t.Parallel()
-	const row = "Ash b,Ash,2001,Transit,0,12.5,0.1,-0.2,0,0.1,1.2,,,0,,3,0.5,-0.4,1,Msini,4,,\n"
-	for name, file := range map[string]string{
-		"no such column":       strings.Replace(columns, "pl_rade,", "width,", 1) + row,
-		"nothing in the table": columns,
-		"wrong number of":      columns + "Ash b,Ash\n",
-		"pl_bmassprov":         columns + strings.Replace(row, "Msini", "Guess", 1),
-		"pl_bmasselim":         columns + strings.Replace(row, ",1,Msini", ",7,Msini", 1),
-		"below 0":              columns + strings.Replace(row, "12.5", "-12.5", 1),
-		"far":                  columns + strings.Replace(row, "12.5", "far", 1),
-		"missing":              columns + strings.Replace(row, "2001", "", 1),
-	} {
-		if _, err := ReadTable([]byte(file)); !errors.Is(err, ErrSource) || !strings.Contains(err.Error(), name) {
-			t.Errorf("%s: %v", name, err)
-		}
 	}
 }

@@ -9,7 +9,7 @@ const (
 	Front Subject = iota
 	History
 	Solar
-	Exoplanets
+	_ // the number of a subject that is no longer in the atlas
 	Nebulae
 	Kinds
 	Lives
@@ -22,23 +22,22 @@ const (
 )
 
 // Subjects are those with a tile on the front page (FR-001).
-var Subjects = []Subject{History, Solar, Exoplanets, Nearby, Kinds, Lives, Nebulae, Galaxies, Future, Sky, Eclipses}
+var Subjects = []Subject{History, Solar, Nearby, Kinds, Lives, Nebulae, Galaxies, Future, Sky, Eclipses}
 
 // Page is what is showing with where every subject was left since the atlas
 // opened. A bookmark is one with its own subject's place alone.
 type Page struct {
-	Subject    Subject
-	History    HistoryAt
-	Solar      SolarAt
-	Exoplanets ExoplanetsAt
-	Nebulae    GalleryAt
-	Kinds      KindsAt
-	Lives      LivesAt
-	Nearby     NearbyAt
-	Future     FutureAt
-	Eclipses   EclipsesAt
-	Galaxies   GalaxiesAt
-	Sky        SkyAt
+	Subject  Subject
+	History  HistoryAt
+	Solar    SolarAt
+	Nebulae  GalleryAt
+	Kinds    KindsAt
+	Lives    LivesAt
+	Nearby   NearbyAt
+	Future   FutureAt
+	Eclipses EclipsesAt
+	Galaxies GalaxiesAt
+	Sky      SkyAt
 }
 
 // alone is p with nothing of the subjects not showing.
@@ -49,9 +48,6 @@ func (p Page) alone() Page {
 		one.History = p.History
 	case Solar:
 		one.Solar = p.Solar
-	case Exoplanets:
-		one.Exoplanets = p.Exoplanets
-		one.Exoplanets.From = 0
 	case Nebulae:
 		one.Nebulae = p.Nebulae
 	case Kinds:
@@ -75,7 +71,7 @@ func (p Page) alone() Page {
 // usable is p with whatever does not hold replaced by where its subject opens
 // the first time.
 func (d *Desk) usable(p Page) Page {
-	p.History, p.Solar, p.Exoplanets = d.usableHistory(p.History), d.usableSolar(p.Solar), d.usableExoplanets(p.Exoplanets)
+	p.History, p.Solar = d.usableHistory(p.History), d.usableSolar(p.Solar)
 	p.Nebulae, p.Kinds = usableGallery(p.Nebulae, d.Sources.Nebulae), d.usableKinds(p.Kinds)
 	p.Lives, p.Nearby = d.usableLives(p.Lives), d.usableNearby(p.Nearby)
 	p.Future, p.Eclipses = d.usableFuture(p.Future), d.usableEclipses(p.Eclipses)
@@ -92,8 +88,6 @@ func (d *Desk) Return(i int) {
 		d.page.History = m.History
 	case Solar:
 		d.page.Solar = m.Solar
-	case Exoplanets:
-		d.page.Exoplanets = m.Exoplanets
 	case Nebulae:
 		d.page.Nebulae = m.Nebulae
 	case Kinds:

@@ -19,12 +19,9 @@ const (
 	compareTimeTitle = "Compare with which time?"
 	dateTitle        = "Go to a date"
 	compareDateTitle = "Compare with which date?"
-	findPlanet       = "Find a planet or its star"
 	findNebula       = "Find a nebula"
 	findGalaxy       = "Find a galaxy"
 	findStar         = "Find a nearby star"
-	FilterTitle      = "Show only some planets"
-	NoneLikeThat     = "No planet is like that."
 	BookmarksTitle   = "Bookmarks"
 
 	KeepLabel   = "Keep this page"
@@ -49,7 +46,6 @@ const (
 	chartsStart    = "The charts start 1 hour after the Big Bang."
 	notShown       = "not shown"
 	drawnLarger    = "Planets drawn larger"
-	disputed       = "disputed"
 	midnight       = "midnight, universal time"
 
 	temperatureName = "Temperature"
@@ -61,8 +57,6 @@ const (
 	WhatTurns = "the point they circle"
 	// BeltName is the asteroid belt's on the map (FR-049).
 	BeltName = "Asteroid belt"
-	// WhatYears says what the catalogue's years are (FR-061).
-	WhatYears = "The year is when each was found, as listed today."
 	// TapCharts tells what a tap on the history's charts does.
 	TapCharts = "Tap either chart to go to that time."
 )
@@ -95,17 +89,16 @@ func heading(when string) Heading {
 // words are a subject's name and the word for what kind of figure it shows
 // (FR-002).
 var words = [subjects]struct{ name, kind string }{
-	History:    {"Cosmic history", "Modelled"},
-	Solar:      {"Solar System", "Calculated"},
-	Exoplanets: {"Exoplanets", "Catalogue"},
-	Nebulae:    {"Nebulae", "Photographs"},
-	Kinds:      {"Kinds of star", "Catalogue"},
-	Lives:      {"Life of a star", "Modelled"},
-	Nearby:     {"Nearby stars", "Catalogue"},
-	Future:     {"Far future", "Modelled"},
-	Eclipses:   {"Eclipses", "Calculated"},
-	Galaxies:   {"Galaxies", galaxyKinds[GalaxyMap]},
-	Sky:        {"Sky from here", "Calculated"},
+	History:  {"Cosmic history", "Modelled"},
+	Solar:    {"Solar System", "Calculated"},
+	Nebulae:  {"Nebulae", "Photographs"},
+	Kinds:    {"Kinds of star", "Catalogue"},
+	Lives:    {"Life of a star", "Modelled"},
+	Nearby:   {"Nearby stars", "Catalogue"},
+	Future:   {"Far future", "Modelled"},
+	Eclipses: {"Eclipses", "Calculated"},
+	Galaxies: {"Galaxies", galaxyKinds[GalaxyMap]},
+	Sky:      {"Sky from here", "Calculated"},
 }
 
 func (s Subject) String() string { return words[s].name }
@@ -127,8 +120,6 @@ func (d *Desk) Credit() string {
 		return "Model: flat ΛCDM, Planck 2018 figures. Words: Wikipedia, CC BY-SA 4.0."
 	case Solar:
 		return "Positions: from NASA JPL's DE440, 1900 to 2100. Words: Wikipedia, CC BY-SA 4.0."
-	case Exoplanets:
-		return fmt.Sprintf("Data: NASA Exoplanet Archive, %s confirmed planets, %s.", Count(len(d.Catalogue.Planets)), d.Catalogue.Dated)
 	case Nebulae:
 		if d.page.Nebulae.Photograph != "" {
 			return creditPicture
@@ -201,15 +192,6 @@ func (d *Desk) nameOf(m Page) string {
 		return d.coming(m.Future).Name
 	case Eclipses:
 		return d.nameEclipses(m.Eclipses)
-	case Sky:
-		return d.nameSky(m.Sky)
 	}
-	if m.Exoplanets.Planet != "" {
-		return m.Exoplanets.Planet
-	}
-	name := fmt.Sprintf("Found by %d", m.Exoplanets.Year)
-	if c := chosen(m.Exoplanets.Filter); c != "" {
-		name += ", some only"
-	}
-	return name
+	return d.nameSky(m.Sky)
 }

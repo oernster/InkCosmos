@@ -92,18 +92,6 @@ this acknowledgement:
 
 You may use the file under CC BY 4.0 alone, without the GPL.
 
-## Exoplanets
-
-The table of planets is the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu)'s
-Planetary Systems Composite Parameters. The archive asks for its acknowledgement:
-
-> This research has made use of the NASA Exoplanet Archive, which is operated by
-> the California Institute of Technology, under contract with the National
-> Aeronautics and Space Administration under the Exoplanet Exploration Program.
-
-No licence to pass on copies was found, so this repository does not hold the
-table; `cmd/packcosmos` fetches it.
-
 ## Maps of the galaxies
 
 `internal/infrastructure/packed/data/survey.bin` is made from the clustering

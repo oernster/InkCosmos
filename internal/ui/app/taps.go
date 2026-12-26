@@ -95,11 +95,6 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Run()
 	case paint.Stride:
 		desk.Stride(s.At)
-	case paint.Found:
-		c := desk.Catalogue
-		desk.Year(c.First + int(along*float64(c.Last-c.First+1)))
-	case paint.BySize:
-		desk.BySize(s.At == 1)
 	case paint.From:
 		desk.From(s.At)
 	case paint.Sort:
@@ -109,8 +104,6 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 	case paint.Look:
 		desk.Look(s.At)
 		a.view = view{}
-	case paint.ToList:
-		desk.Leave()
 	case paint.Class:
 		desk.Class(stars.Class(s.At))
 	case paint.Group:
@@ -135,12 +128,6 @@ func (a *App) answer(ctx context.Context, s paint.Spot, at image.Point) {
 		desk.Of(s.At)
 	case paint.Weigh:
 		desk.Mass(paint.Weighed(s.At))
-	case paint.Pick:
-		question, answer := paint.Picked(s.At)
-		v.only = application.Answer(v.only, question, answer)
-	case paint.Apply:
-		desk.Only(v.only)
-		a.view = view{}
 	case paint.Key:
 		a.key(s.At)
 	case paint.Field:
@@ -179,11 +166,6 @@ func (a *App) navigate(control int) {
 		switch desk.Subject() {
 		case application.History, application.Solar, application.Eclipses, application.Sky:
 			a.view = view{kind: onPad, pad: desk.Ask(second)}
-		case application.Exoplanets:
-			a.view = view{kind: onFind}
-			if second {
-				a.view = view{kind: onFilter, only: desk.Filter()}
-			}
 		case application.Nebulae, application.Galaxies, application.Nearby:
 			a.view = view{kind: onFind}
 		case application.Lives:

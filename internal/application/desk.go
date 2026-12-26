@@ -13,7 +13,6 @@ import (
 	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/galaxies"
 	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/lives"
@@ -39,16 +38,6 @@ type SolarAt struct {
 	Step       planets.Step
 }
 
-// ExoplanetsAt is where the exoplanets stand: From is the first planet of the
-// list's page and Planet the one looked at, empty for none.
-type ExoplanetsAt struct {
-	Year   int
-	BySize bool
-	From   int
-	Filter exoplanets.Filter
-	Planet string
-}
-
 // State is what the atlas remembers when it is closed.
 type State struct {
 	Bookmarks []Page
@@ -63,25 +52,24 @@ type Store interface {
 }
 
 // Sources are what the pages show: the model, the planets' positions, the
-// catalogue, the photographs of nebulae, of galaxies and of what is at the centre
+// photographs of nebulae, of galaxies and of what is at the centre
 // of galaxies, the survey of galaxies, the stars with the guide to their kinds,
 // the lives of stars, the eclipses, the cities, the stars drawn on the sky and the
 // words.
 type Sources struct {
-	Model     *cosmos.Model
-	System    *planets.System
-	Catalogue *exoplanets.Catalogue
-	Nebulae   *gallery.Atlas
-	Galaxies  *gallery.Atlas
-	Centres   *gallery.Atlas
-	Survey    galaxies.Survey
-	Stars     *stars.Catalogue
-	Guide     stars.Guide
-	Tracks    *lives.Tracks
-	Shadows   *eclipses.Catalogue
-	Cities    *cities.Atlas
-	Night     []sky.Star
-	Book      passage.Book
+	Model    *cosmos.Model
+	System   *planets.System
+	Nebulae  *gallery.Atlas
+	Galaxies *gallery.Atlas
+	Centres  *gallery.Atlas
+	Survey   galaxies.Survey
+	Stars    *stars.Catalogue
+	Guide    stars.Guide
+	Tracks   *lives.Tracks
+	Shadows  *eclipses.Catalogue
+	Cities   *cities.Atlas
+	Night    []sky.Star
+	Book     passage.Book
 }
 
 // Ports are the desk's ways out. Zone is a time zone by its name.
@@ -99,7 +87,6 @@ type Desk struct {
 	events []cosmos.Event
 	ahead  []cosmos.Coming
 	charts Charts
-	scale  Scale
 	page   Page
 	marks  []Page
 	// place is where the reader is and zone the clock there; nil while there is no
@@ -122,13 +109,13 @@ func Open(from Sources, ports Ports) *Desk {
 		ports.Log.Printf("the bookmarks and the place: %v", err)
 	}
 	d := &Desk{Sources: from, ports: ports, events: from.Model.Events(), ahead: cosmos.Comings(), strips: make([][]MapDot, len(galaxies.Strips)), place: st.Place}
-	d.charts, d.scale = d.drawCharts(), d.measureScale()
+	d.charts = d.drawCharts()
 	if d.zone = d.zoneOf(st.Place); d.zone == nil {
 		d.place = Place{}
 	}
 	d.page = d.usable(Page{})
 	for _, m := range st.Bookmarks {
-		if m.Subject > Front && m.Subject < subjects {
+		if slices.Contains(Subjects, m.Subject) {
 			d.marks = append(d.marks, d.usable(m).alone())
 		}
 	}
@@ -158,8 +145,6 @@ func (d *Desk) Move(n int) {
 		d.moveHistory(n)
 	case Solar:
 		d.moveSolar(n)
-	case Exoplanets:
-		d.moveExoplanets(n)
 	case Nebulae, Galaxies:
 		d.moveGallery(n)
 	case Kinds:
@@ -224,7 +209,7 @@ func (d *Desk) passage() passage.Passage {
 	return passage.Passage{}
 }
 
-// Look opens the planet, the photograph, the star or the eclipse in a place of its
+// Look opens the photograph, the star or the eclipse in a place of its
 // catalogue, the kind of star in its group or what lies ahead in its place; Leave
 // goes back to the list.
 func (d *Desk) Look(i int) {
@@ -239,8 +224,6 @@ func (d *Desk) Look(i int) {
 		d.page.Future.Event = d.ahead[i].Key
 	case Eclipses:
 		d.page.Eclipses.Day = d.Shadows.All[i].Day()
-	default:
-		d.lookPlanet(i)
 	}
 }
 
@@ -253,8 +236,6 @@ func (d *Desk) Leave() {
 		d.leaveKind()
 	case Eclipses:
 		d.leaveEclipse()
-	default:
-		d.page.Exoplanets.Planet = ""
 	}
 }
 
@@ -266,9 +247,15 @@ func (d *Desk) From(row int) {
 		at.From = row
 	case Eclipses:
 		d.eclipsesFrom(row)
-	default:
-		d.page.Exoplanets.From = max(0, row)
 	}
+}
+
+// Row is a line of a list. At is what it stands for; Removable rows carry a
+// cross.
+type Row struct {
+	At          int
+	Name, Under string
+	Removable   bool
 }
 
 // Search is what a search shows: a row for each thing found; None is said in
@@ -279,8 +266,8 @@ type Search struct {
 	None         string
 }
 
-// Find searches the subject showing for a word starting with typed (FR-066,
-// FR-068, FR-105, FR-113, FR-123).
+// Find searches the subject showing for a word starting with typed (FR-105,
+// FR-113, FR-123).
 func (d *Desk) Find(typed string) Search {
 	s, none := Search{Typed: typed}, ""
 	switch d.page.Subject {
@@ -290,12 +277,9 @@ func (d *Desk) Find(typed string) Search {
 	case Galaxies:
 		s.Title, none = findGalaxy, "No galaxy has a word starting with %s."
 		s.Rows = d.findPhotographs(typed)
-	case Nearby:
+	default: // the nearby stars
 		s.Title, none = findStar, "No nearby star has a word starting with %s."
 		s.Rows = d.starRows(d.Stars.Find(typed))
-	default:
-		s.Title, none = findPlanet, "No planet or star has a word starting with %s."
-		s.Rows = d.findPlanets(typed)
 	}
 	if len(s.Rows) == 0 && typed != "" {
 		s.None = fmt.Sprintf(none, typed)

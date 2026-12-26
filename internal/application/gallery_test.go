@@ -77,6 +77,7 @@ func TestFindingANebula(t *testing.T) {
 	if len(s.Rows) != 1 || s.Rows[0].Name != testkit.Lantern || s.Rows[0].Under != "Dark nebula in Orion, "+testkit.Lantern+" (made up)" || s.None != "" {
 		t.Errorf("lan finds %+v", s)
 	}
+	same(t, "a letter more", Entered("la", "n", false), "lan")
 	same(t, "the title", s.Title, "Find a nebula")
 	same(t, "nothing found", d.Find("zz").None, "No nebula has a word starting with zz.")
 	d.Sources.Nebulae.All[0].Article = testkit.Kettle

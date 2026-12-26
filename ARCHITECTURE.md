@@ -15,7 +15,7 @@ are the `LAYOUT` and `PORTRAIT` mock-ups at the root, one for each layout.
 | I-6 | The data is made only from the source files whose SHA-256 is written in `cmd/packcosmos` | the shared `pinned` tests |
 | I-7 | Every built-in position is within 100 km of its source | `cmd/packcosmos` refuses a worse fit; `packed_test.go` (`TestPositionsAgreeWithTheirSource`) |
 | I-8 | Every built-in sentence is in its article's recorded revision word for word | `cmd/packcosmos` refuses any other; `sources/make_test.go` (`TestCheckingTheWords`) |
-| I-9 | A figure its source does not have is "not known", never 0 | `internal/application/exoplanets_test.go` (`TestAPlanetsCard`) |
+| I-9 | A figure its source does not have is "not known", never 0 | `internal/application/nearby_test.go` (`TestFindingAStar`) |
 | I-10 | Nothing is fetched until the reader asks for an article | `internal/ui/app/reading_test.go` (`TestReading`) |
 | I-11 | An article that comes once the reader has moved on never takes the screen | `reading_test.go` (`TestAnArticleThatComesLate`) |
 | I-12 | A panic while drawing or beside the loop is a line in the log and a screen that says so; the app goes on | `reading_test.go` (`TestReadingFaults`), `app_test.go` (`TestAFault`) |
@@ -30,8 +30,6 @@ internal/domain/
                             lies ahead; how far off a redshift is
   planets                   dates; positions from series; the inner and outer
                             planets, Pluto with Charon and the orrery
-  exoplanets                the catalogue: years, ways of finding, filters, finding by
-                            letters, a star's planets
   gallery                   photographs, of nebulae and of galaxies, by kind and by letters
   galaxies                  the strips of the sky that are mapped; how large the greatest
                             black holes are
@@ -76,8 +74,7 @@ tests/speed                 the pages timed, run on the tablet
 
 `cmd/packcosmos` checks each source file's SHA-256. JPL's positions become short
 series of 13 terms for each planet, Pluto and the Moon from 1900 to 2100, each tried at 40,000 dates
-against the source. The archive's table becomes one record a planet, its errors,
-limits and missing values kept. HYG's stars that the eye can see or that are
+against the source. HYG's stars that the eye can see or that are
 near are kept with their types, the near ones with where they are and how they move; those
 brighter than magnitude 4 are kept once more with their directions, for the sky.
 `stars/neighbours.json` stands beside HYG: the near stars it lacks, the familiar names and the
@@ -96,7 +93,6 @@ on, then made smaller twice: whole and for the gallery.
 | File | Holds | Size |
 |---|---|---|
 | `planets.bin` | eight planets, Pluto and the Moon | 0.53 MB |
-| `exoplanets.bin` | 6,488 planets; not in this repository (REQUIREMENTS.md C-8) | 0.24 MB |
 | `tracks.bin` | the lives of 85 stars | 0.41 MB |
 | `words.json` | 577 passages, 530 of them of the nearby stars | 0.13 MB |
 | `stars.bin` | 11,297 stars | 0.25 MB |
@@ -111,8 +107,7 @@ on, then made smaller twice: whole and for the gallery.
 | `survey.bin` | the 75,384 galaxies and quasars on the two maps | 0.21 MB |
 
 `packed.Load` reads them at the start and trusts nothing in them: every count is
-capped before memory is set aside. Without the exoplanet table the code still
-compiles; the tests over the real data fail, naming the command that makes it. Photographs are
+capped before memory is set aside. Photographs are
 read only when a page shows them; a few are held ready.
 
 ### 3.2 The model
@@ -178,7 +173,6 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 | Past the source's end | nothing shown | working the motions out further | a guess would look as exact as the rest |
 | History | a model worked out as asked | a stored table | any time can be shown, not only the stored ones |
 | Words | Wikipedia's sentences, unchanged | text written for the app | each can be checked against its article |
-| Exoplanets | the archive's composite table, dated | the live table | every figure on screen can be traced to one version |
 | Photographs | built in, made smaller | fetched when looked at | they are there with no network |
 | Kind of figure | a word on every page | one note in About | a model and a measurement look alike on a chart |
 | The orbits | to scale, with larger marks | everything to scale | a planet to scale is too small to see |

@@ -19,15 +19,10 @@ const (
 	View                    // the view's place among those offered
 	Stride                  // the step of the arrows
 	Run                     // the date by itself or stop it
-	Found                   // the place along the chart of years
-	BySize                  // 1 for the chart of width and orbit
 	From                    // the list's first row
 	Look                    // the thing's place in its catalogue
-	ToList                  // from a planet to its year
 	Sort                    // the kind of photograph, 0 for all
 	Fill                    // the screen with the picture
-	Pick                    // the answer; the question is over it in the hundreds
-	Apply                   // the filter's answers
 	Key                     // the key's place on the keyboard or pad showing
 	Field                   // the date's field
 	Keep                    // the page
@@ -51,9 +46,3 @@ const (
 	Position                // the pad for a latitude and a longitude
 	Forget                  // the place
 )
-
-// answers is how far apart the questions' answers are numbered.
-const answers = 100
-
-// Picked is the question and the answer a Pick is of.
-func Picked(at int) (question, answer int) { return at / answers, at % answers }

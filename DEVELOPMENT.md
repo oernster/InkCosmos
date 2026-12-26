@@ -109,7 +109,7 @@ go run ./cmd/screenshot -out build
 ## The data
 
 `internal/infrastructure/packed/data` is made by a command, never by hand. It
-downloads JPL's positions, the archive's table, the HYG stars, the star models, NASA's 44 pages of eclipses, GeoNames' towns and three tables of DESI's (232 MB), checks each against
+downloads JPL's positions, the HYG stars, the star models, NASA's 44 pages of eclipses, GeoNames' towns and three tables of DESI's (232 MB), checks each against
 the SHA-256 written in it, then checks every sentence of `words.json` and `kinds.json` against its
 article's revision and makes the photographs:
 
@@ -128,20 +128,14 @@ go run ./cmd/packcosmos -stars
 `-from <folder>` reads files already downloaded; else they are kept in
 `build\sources`.
 
-**The exoplanet table is not in this repository**, since its archive has not said
-that copies may be passed on. The archive serves only the table of today, so its
-SHA-256 soon differs from the one written here. To take today's:
+GeoNames serves only the towns of today, so their SHA-256 soon differs from the one
+written here. To take today's:
 
 ```powershell
-go run ./cmd/packcosmos -newer
+go run ./cmd/packcosmos -cities -newer
 ```
 
-It prints the new SHA-256. Write that and the day into `cmd/packcosmos/main.go`.
-GeoNames changes its towns every day; the same command takes today's and tells their SHA-256,
-which goes into `cmd/packcosmos/cities.go`.
-The counts in the tests and the golden images of the exoplanet pages belong to the
-table they were made from, so they fail over another until they are brought up to
-date.
+It prints the new SHA-256, which goes into `cmd/packcosmos/cities.go`.
 
 The photographs are those of `nebulae/list.json`, `galaxies/list.json` and
 `galaxies/centres.json` (the quasars and black holes): each with its article, its revision
@@ -214,7 +208,6 @@ ssh root@<tablet address> "rm -r /home/root/.config/inkcosmos /home/root/.cache/
 | "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the rest of the atlas is not affected |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close InkCosmos, deploy again |
-| `exoplanets.bin: missing` | the table is not in this repository | see [The data](#the-data) |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |
 
 ## Versioning

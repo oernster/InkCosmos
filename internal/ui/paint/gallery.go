@@ -16,6 +16,7 @@ import (
 const (
 	fillLabel = "Fill the screen"
 	tapToGo   = "Tap the picture to go back."
+	ofRows    = "%d to %d of %d"
 	noPicture = "This picture cannot be shown."
 	// FrontPicture is the nebula on the front page's tile.
 	FrontPicture = "ring-nebula"

@@ -20,7 +20,6 @@ type Source struct{ Name, Terms string }
 var (
 	planck = Source{"Planck 2018 results VI, table 2 (arXiv:1807.06209)", "Published figures, cited."}
 	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are the atlas's own, fitted to it."}
-	table  = Source{"NASA Exoplanet Archive, Planetary Systems Composite Parameters", "The archive asks for its acknowledgement, given below."}
 
 	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
@@ -160,32 +159,23 @@ func (d *Desk) figuresOf(s Subject) []string {
 			"Stars are drawn round and in the plain colour of their class. A real star loses its mass unevenly; two in a pair may change each other's lives, which these tracks leave out.",
 			wikipedia.line(),
 		}
-	case Nearby:
-		still := 0
-		for _, i := range d.Stars.Neighbours {
-			if !d.Stars.All[i].Known {
-				still++
-			}
-		}
-		return []string{
-			aboutSol,
-			hyg.line(),
-			fmt.Sprintf("The map holds the %s stars of it within %d light years, seen from north of the plane of our Galaxy. How far a star is above or below that plane is not drawn but is in its distance.", Count(len(d.Stars.Neighbours)), stars.Near),
-			"Within 20 light years it is given those of Wikipedia's List of nearest stars that it lacks, most of them brown dwarfs. Where it gives no brightness for one of them, the page says that it is not known.",
-			"Nine stars it lists as near are left out: the satellite Gaia finds them hundreds to thousands of light years away or not at all.",
-			"The list is not complete. Faint stars are missing, more of them the further out the map goes, so it shows fewer faint stars far away than there are.",
-			fmt.Sprintf("The arrows move each star in a straight line at the speed listed. For %s of them no speed towards us or away is listed, nor for a main star they go with; they are shown today alone. Two stars going round each other are not turned about.", Count(still)),
-			fmt.Sprintf("Stars now more than %d light years away that will come nearer are not in it.", stars.Near),
-			"The magnitude tells how bright a star looks from here: the less it is, the brighter the star. Somebody with good eyes sees stars down to about 6.5 on a dark night.",
-			wikipedia.line(),
+	}
+	still := 0
+	for _, i := range d.Stars.Neighbours {
+		if !d.Stars.All[i].Known {
+			still++
 		}
 	}
 	return []string{
-		table.line(),
-		fmt.Sprintf("The table holds one row for each of %s confirmed planets as it was on %s. A row gathers the best figures of several studies, so they need not agree with one another.", Count(len(d.Catalogue.Planets)), d.Catalogue.Dated),
-		"The year is when each planet was found, as listed today. Planets since withdrawn are not in it, so an early year shows fewer than were announced then.",
-		"Most planets are found by watching a star dim or sway, which shows large planets close to their stars first. What is listed is not what is typical.",
-		"Some widths are estimated from a mass and some masses from a width; the planet's page says so. A figure given only as a limit is written with under or over and is not drawn.",
-		"This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.",
+		aboutSol,
+		hyg.line(),
+		fmt.Sprintf("The map holds the %s stars of it within %d light years, seen from north of the plane of our Galaxy. How far a star is above or below that plane is not drawn but is in its distance.", Count(len(d.Stars.Neighbours)), stars.Near),
+		"Within 20 light years it is given those of Wikipedia's List of nearest stars that it lacks, most of them brown dwarfs. Where it gives no brightness for one of them, the page says that it is not known.",
+		"Nine stars it lists as near are left out: the satellite Gaia finds them hundreds to thousands of light years away or not at all.",
+		"The list is not complete. Faint stars are missing, more of them the further out the map goes, so it shows fewer faint stars far away than there are.",
+		fmt.Sprintf("The arrows move each star in a straight line at the speed listed. For %s of them no speed towards us or away is listed, nor for a main star they go with; they are shown today alone. Two stars going round each other are not turned about.", Count(still)),
+		fmt.Sprintf("Stars now more than %d light years away that will come nearer are not in it.", stars.Near),
+		"The magnitude tells how bright a star looks from here: the less it is, the brighter the star. Somebody with good eyes sees stars down to about 6.5 on a dark night.",
+		wikipedia.line(),
 	}
 }

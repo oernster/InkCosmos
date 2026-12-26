@@ -41,10 +41,6 @@ func BenchmarkPages(b *testing.B) {
 			return p.History(d.History(), d.Charts(), d.Credit(), "")
 		}},
 		{"solar", func() { d.Show(application.Solar); d.View(0) }, func(p *paint.Painter) paint.Drawn { return p.Solar(d.Solar(), d.Credit(), "") }},
-		{"years", func() { d.Show(application.Exoplanets) }, func(p *paint.Painter) paint.Drawn {
-			return p.Exoplanets(d.Exoplanets(), d.Credit())
-		}},
-		{"sizes", func() { d.BySize(true) }, func(p *paint.Painter) paint.Drawn { return p.Exoplanets(d.Exoplanets(), d.Credit()) }},
 		{"nearby", func() { d.Show(application.Nearby) }, func(p *paint.Painter) paint.Drawn { return p.Nearby(d.Nearby(), d.Credit(), "") }},
 		{"nearby larger", func() { // one of the most crowded
 			d.Reach(1)

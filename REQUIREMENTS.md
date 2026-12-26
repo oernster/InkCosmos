@@ -18,12 +18,12 @@ Whoever reads it on the tablet and whoever builds and maintains it.
 
 ### 1.3 Scope
 
-Eleven subjects, in three phases. **All three phases are in scope.** Each phase
+Ten subjects, in three phases. **All three phases are in scope.** Each phase
 ends in a release and the next one starts after it.
 
 | Phase | Release | Subjects |
 |---|---|---|
-| 1 | 1.0.0 | Cosmic history, Solar System, Exoplanets |
+| 1 | 1.0.0 | Cosmic history, Solar System |
 | 2 | 1.1.0 | Life of a star, Nearby stars, Nebulae, Kinds of star |
 | 3 | 1.2.0 | Galaxies with quasars and supermassive black holes, Far future, Sky from here, Eclipses |
 
@@ -54,7 +54,7 @@ Out of scope (decided, not deferred):
 |---|---|
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
-| Subject | One of the eleven parts of the atlas |
+| Subject | One of the ten parts of the atlas |
 | Kind | What stands behind a figure: Catalogue (observed and listed), Calculated (from known motion), Modelled (from a physical model), Hypothetical (from a theory not confirmed) or Photographs |
 | Model | The flat ΛCDM model of the universe with the Planck 2018 figures |
 | Epoch | A named stretch of cosmic history, with its start and end |
@@ -72,7 +72,6 @@ Out of scope (decided, not deferred):
 - Planck 2018 results VI: <https://arxiv.org/abs/1807.06209>
 - JPL DE440: <https://ssd.jpl.nasa.gov/doc/de440_de441.html>; JPL Horizons:
   <https://ssd-api.jpl.nasa.gov/doc/horizons.html>
-- NASA Exoplanet Archive: <https://exoplanetarchive.ipac.caltech.edu>
 - Sample MESA tracks for METISSE: <https://doi.org/10.5281/zenodo.17513335>
 - HYG star database, version 4.4: <https://codeberg.org/astronexus/hyg>
 - Wikipedia's List of nearest stars, revision 1389954839:
@@ -84,7 +83,7 @@ Out of scope (decided, not deferred):
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
   (colours)
 - The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): the front
-  page as first drawn, `-HISTORY`, `-SOLAR`, `-EXOPLANETS`; the front page with
+  page as first drawn, `-HISTORY`, `-SOLAR`; the front page with
   all three phases (`-ALL`) and the city lookup (`-PLACE`). Phase 2's are the front
   page (`-FRONT2`, then `-FRONT3` with Kinds of star), `-STAR`, `-STARS2`, `-NEAR15`,
   `-NEAR80`, `-NEBULAE` and `-NEBULA`; the Solar System's views (`-INNER`, `-OUTER`,
@@ -92,7 +91,8 @@ Out of scope (decided, not deferred):
   `-KINDD`, `-KINDP`, `-HOLE`, `-HOLE2`, `-STORY`). Phase 3's are Galaxies
   (`-SLICE`, `-SLICE2`, `-GALAXIES`, `-GALAXY`, `-QUASARS`, `-GIANTS`), Far future
   (`-FUTURE`, `-FUTURE2`), Sky from here (`-SKY`, `-RISING`), Eclipses (`-ECLIPSES`,
-  `-ECLSUN`, `-ECLMOON`) and the front page with all eleven (`-FRONT4`)
+  `-ECLSUN`, `-ECLMOON`) and the front page (`-FRONT4`).
+  The front pages and the first page of all were drawn with Exoplanets (3.4)
 - Wikimedia Commons: <https://commons.wikimedia.org>
 
 ## 2. Overall description
@@ -120,7 +120,6 @@ The sources, measured on a computer on 2026-12-25:
 | Planets | The Sun, eight planets, Pluto and the Moon from 1900 to 2100 take 0.86 MB. Against DE440 the worst error is under 100 km, 3 km for the Moon |
 | Charon | A circle round Pluto fitted to Horizons, turning once in 6.3872 days, is never more than 0.022 degrees out from 1900 to 2100 |
 | DE440 as read here | Eight planets and the Moon agree with Horizons to 0.01 km on four dates |
-| Exoplanets | 6,488 planets of 4,877 stars, found from 1992 to 2026. 50 have no size, 31 no mass, 358 no period and 28 no distance; 59 are marked as disputed |
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
 | Nearby stars | 3,071 within 25 pc, 323 within 10 pc; 1,328 of the 3,071 have a speed towards or away from the Sun |
 | Maps of the galaxies | DESI measured 2,140,653 bright galaxies, red galaxies and quasars. A strip 1.5 degrees thick holds 40,106 of them within 3 billion light years; one 0.4 degrees thick holds 35,278 within 18 billion. Both take 0.21 MB |
@@ -164,7 +163,7 @@ requirement is needed for that phase's release.
 InkCosmos shall show a front page with one tile for each subject in that
 release, each tile of the same size; a tap on a tile opens its subject as it was
 last left.
-Acceptance: 1.0.0 shows three tiles, 1.1.0 seven and 1.2.0 eleven.
+Acceptance: 1.0.0 shows two tiles, 1.1.0 six and 1.2.0 ten.
 
 **FR-002 Kind of figure** (Must, phase 1)
 InkCosmos shall show on every subject's page the word Catalogue, Calculated,
@@ -186,7 +185,7 @@ and Wikipedia on the page of each subject that has its words.
 **FR-005 Missing value** (Must, phase 1)
 If a source has no value for a figure, then InkCosmos shall write "not known" in
 its place.
-Acceptance: a planet with no mass shows "not known", never 0.
+Acceptance: a star whose magnitude is not listed shows "not known", never 0.
 
 **FR-006 Bookmarks** (Must, phase 1)
 InkCosmos shall list the bookmarks, the latest first, each with its subject and
@@ -382,57 +381,8 @@ Acceptance: the line of years starts at 1 Jan 1900 and ends at 31 Dec 2100.
 
 ### 3.4 Phase 1: Exoplanets
 
-**FR-060 Found each year** (Must)
-InkCosmos shall draw how many planets were found in each year, divided by the way
-they were found, with a marker on the year shown and the number known by its
-end.
-Acceptance: 2016 has 1,503 with 3,441 known by its end.
-
-**FR-061 What a year means** (Must)
-InkCosmos shall say on the page that the years are those of discovery as the
-catalogue lists them today.
-Acceptance: inspection of the golden images.
-
-**FR-062 Size and orbit** (Must)
-When the reader taps Size and orbit, InkCosmos shall draw every planet found up to
-the year shown by its width and its period on logarithmic axes (the Earth
-and Jupiter marked and named) and say how many are left out for want of a figure.
-Acceptance: the count drawn plus the count left out is the number known.
-
-**FR-063 The year's planets** (Must)
-InkCosmos shall list the planets found in the year shown, the nearest first and
-those with no distance last, a page at a time.
-Acceptance: 2016 starts with Proxima Cen b.
-
-**FR-064 One planet** (Must)
-When the reader taps a planet, InkCosmos shall show its star, width, mass, year's
-length, distance, the year and way it was found and the range of error the
-catalogue gives, with a drawing of its orbit beside those of the planets of the
-same star.
-Acceptance: TRAPPIST-1 b shows its star's other planets.
-
-**FR-065 Disputed planet** (Must)
-If the catalogue marks a planet as disputed, then InkCosmos shall say so on its
-page and in every list.
-Acceptance: 59 planets of the catalogue measured in 2.3 carry the word.
-
-**FR-066 Find** (Must)
-When the reader enters letters or figures, InkCosmos shall list the planets and
-stars with a word starting with them.
-Acceptance: "trap" lists TRAPPIST-1's planets.
-
-**FR-067 Filter** (Must)
-When the reader taps Filter, InkCosmos shall offer the way of finding, the width
-(smaller than 1.5 Earths, 1.5 to 4, larger) and the distance (within 50 light
-years, within 500, any) with an "Apply filter" button saying how many planets they let
-through. When the reader taps that button, InkCosmos shall apply the answers to
-the charts and lists and name them on the page; Back leaves everything as it was.
-Acceptance: the chart's total is the number that pass the filter; after an answer
-and Back, nothing is filtered.
-
-**FR-068 Nothing found** (Must; the failure path of FR-063, FR-066 and FR-067)
-If nothing matches, then InkCosmos shall say so and keep the letters or choices.
-Acceptance: 1993 says that no planet of that year is listed.
+Decision: left out. No licence to pass on copies of NASA's table of planets was
+found (C-8). FR-060 to FR-068 belonged to it; their numbers are not used again.
 
 ### 3.5 Phase 2: Life of a star
 
@@ -799,8 +749,6 @@ since the Earth's turning cannot be foretold; the atlas is not that exact.
 - **Lives of stars:** METISSE's 85 sample tracks, from 0.1 to 300 Suns, each with its
   ages, mass, brightness, surface temperature and width and the points where its
   named stages start.
-- **Exoplanets:** the archive's composite table, one row for each planet, with its
-  errors and missing values kept as they are.
 - **Maps of the galaxies:** the galaxies and quasars of DESI Data Release 1 in two strips
   102 degrees long from the sky's equator north, each with its direction, redshift and
   sort.
@@ -826,7 +774,6 @@ sets out:
 |---|---|
 | Planck 2018 figures | Published numbers, cited |
 | JPL DE440 | Files may be passed on; a changed one must not carry JPL's name as its maker |
-| NASA Exoplanet Archive | Asks for its acknowledgement; no licence found (OQ-1) |
 | METISSE star models | CC BY 4.0 |
 | HYG | CC BY-SA 4.0 |
 | DESI | CC BY 4.0 |
@@ -858,6 +805,7 @@ source's end.
 | MIST for star models | METISSE's sample tracks | MIST states no licence |
 | MPA's grids as the other choice | METISSE's sample tracks | Those grids start at 3 to 5 Suns, so they hold no Sun |
 | SDSS for galaxies | DESI | No terms were found for the SDSS catalogue |
+| Exoplanets | None | No licence to pass on copies of the NASA Exoplanet Archive's table was found |
 | Data packs, downloaded apart | Built into the app | The largest is 58 MB; the tablet has the space |
 | Requests to JPL from the app | None | Positions are built in |
 | Original articles | Wikipedia's own sentences and articles | No text written by AI |
@@ -866,9 +814,7 @@ source's end.
 
 ## Appendix B: Open questions
 
-| ID | Question | Answered by | Needed for |
-|---|---|---|---|
-| OQ-1 | May the app carry a copy of the exoplanet table? The archive will be asked | The user, by the archive's reply | Release 1.0.0 |
+None.
 
 ## Appendix C: Traceability
 
@@ -881,7 +827,7 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-001 | `application`: `TestEverySubjectIsNamed`, `TestOpensOnTheFrontPage`; the golden images |
 | FR-002, FR-003 | the golden images |
 | FR-004 | `application`: `TestAboutTheseFigures` |
-| FR-005 | `application`: `TestAPlanetsCard` |
+| FR-005 | `application`: `TestFindingAStar`, `TestTheStarsMove` |
 | FR-006 | `application`: `TestBookmarks`, `TestAStateThatCannotBeUsed`; `ui/app`: `TestBookmarks` |
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved` |
 | FR-008 | `ui/app`: `TestTurning` |
@@ -910,12 +856,6 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-050 | `domain/planets`: `TestCharonIsWhereItsSourceHasIt`; `application`: `TestTheOrreryAndPluto`; the golden images |
 | FR-051 | `application`: `TestRunningTheDate`; `ui/app`: `TestRunning` |
 | FR-052 | `application`: `TestWhatTheAtlasHoldsIsSaid`; the golden images |
-| FR-060, FR-061, FR-063 | `application`: `TestAYearOfExoplanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn`; the golden images |
-| FR-062 | `application`: `TestWidthAndOrbit`; the golden images |
-| FR-064, FR-065 | `application`: `TestAPlanetsCard`; `domain/exoplanets`: `TestAStarsPlanets`; `infrastructure/packed`: `TestTheCatalogueBuiltIn` |
-| FR-066 | `domain/exoplanets`: `TestFind`; `application`: `TestFind`; `ui/app`: `TestTheExoplanets` |
-| FR-067 | `domain/exoplanets`: `TestFilters`; `application`: `TestTheFilter`; `ui/app`: `TestTheExoplanets` |
-| FR-068 | `application`: `TestAYearOfExoplanets`, `TestFind`, `TestTheFilter` |
 | FR-080 | `domain/lives`: `TestAStarAtAnAge`; `application`: `TestALifeOpensOnTheSunToday`; `infrastructure/packed`: `TestTheTracksBuiltIn`; `infrastructure/sources`: `TestReadingATrack`, `TestATrackWhoseAgesStepBack`; the golden images |
 | FR-081 | `application`: `TestALifeOpensOnTheSunToday`, `TestOtherLives`; the golden images |
 | FR-082 | `domain/lives`: `TestTheTracks`; `application`: `TestChangingTheMass`; `ui/app`: `TestTheLifeOfAStar` |

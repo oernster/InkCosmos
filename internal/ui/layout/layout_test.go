@@ -86,13 +86,6 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 		apart(t, name+" history", page, append(arrows, g.History.Size, g.History.Epochs, g.History.Made)...)
 		apart(t, name+" solar", page, append(arrows, g.Solar.Map, g.Solar.Years.Box())...)
 		apart(t, name+" two dates", page, append(append(arrows, g.Pair.Maps[:]...), append(g.Pair.Steps[:], g.Pair.One, g.Pair.Years.Box())...)...)
-		e := g.Exoplanets
-		rows := []image.Rectangle{e.Chart, e.Toggles[0], e.Toggles[1], e.Arrow(0, 0), e.Arrow(1, 0)}
-		for i := range e.Count {
-			rows = append(rows, e.Row(i, 0))
-		}
-		apart(t, name+" exoplanets", page, append(arrows, rows...)...)
-		apart(t, name+" card", page, g.Icon, g.Card.Drawing, g.Card.Back)
 		sky := g.Galaxies
 		apart(t, name+" nebulae", page, append(photographs(t, g.Nebulae), g.Icon)...)
 		apart(t, name+" galaxies", page, join(photographs(t, sky.Gallery), sky.Views, []image.Rectangle{g.Icon})...)
@@ -128,7 +121,6 @@ func TestThePartsOfEachScreenStayApart(t *testing.T) {
 
 		apart(t, name+" bookmarks", body, join([]image.Rectangle{g.Lists.Action}, g.Lists.Rows, bar)...)
 		apart(t, name+" find", body, join([]image.Rectangle{g.Lists.Typed}, g.Lists.Found, boxes(g.Lists.Keys), bar)...)
-		apart(t, name+" filter", body, join(append(g.Filter, []image.Rectangle{g.Reader.StoryBack, g.Apply})...)...)
 		apart(t, name+" time", body, join(g.Time.Fields, boxes(g.Time.Keys), bar)...)
 		apart(t, name+" date", body, join(g.Date.Fields, boxes(g.Date.Keys), bar)...)
 		apart(t, name+" moment", body, join(g.Moment.Fields, boxes(g.Moment.Keys), bar)...)

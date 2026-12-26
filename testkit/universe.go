@@ -1,5 +1,5 @@
 // Package testkit holds what the atlas's tests share: a made-up Solar System,
-// made-up planets of made-up stars and made-up words. Only test files may
+// made-up stars and made-up words. Only test files may
 // import it; the structural guard refuses it anywhere else.
 package testkit
 
@@ -14,7 +14,6 @@ import (
 	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/galaxies"
 	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/passage"
@@ -63,57 +62,6 @@ var system = sync.OnceValue(func() *planets.System {
 	})
 	return planets.NewSystem(series, moon)
 })
-
-// The planets of the made-up catalogue that tests look at by name.
-const (
-	Near     = "Ash b"
-	Limited  = "Birch b"
-	Disputed = "Cedar c"
-	Bare     = "Dogwood b"
-	Long     = "ELM-2004-BLG-10203 Lb B"
-)
-
-func exactly(v float64) exoplanets.Measure { return exoplanets.Measure{Known: true, Value: v} }
-
-func within(v, up, down float64) exoplanets.Measure {
-	return exoplanets.Measure{Known: true, Value: v, Up: up, Down: down}
-}
-
-// Planets are the made-up planets of other stars, found from 2001 to 2005 with
-// none in 2003.
-func Planets() []exoplanets.Planet {
-	return []exoplanets.Planet{
-		{
-			Name: Near, Star: "Ash", Year: 2001, Way: exoplanets.Transit, Method: "Transit", Orbit: 0.02,
-			Width: within(1.2, 0.1, 0.2), Mass: exactly(1.5), Period: within(0.5, 0.01, 0.01), Distance: exactly(4),
-			MassFrom: exoplanets.Least,
-		},
-		{
-			Name: "Ash c", Star: "Ash", Year: 2001, Way: exoplanets.RadialVelocity, Method: "Radial Velocity", Orbit: 0.1,
-			Width: exactly(3), Mass: within(8, 1, 1), Period: exactly(12), Distance: exactly(4),
-			WidthFrom: exoplanets.Estimated, MassFrom: exoplanets.Least,
-		},
-		{Name: "Ash d", Star: "Ash", Year: 2004, Way: exoplanets.Transit, Method: "Transit", Period: exactly(40), Distance: exactly(4)},
-		{
-			Name: Limited, Star: "Birch", Year: 2002, Way: exoplanets.Imaging, Method: "Imaging", Orbit: 40,
-			Width: exoplanets.Measure{Known: true, Value: 13, Bound: exoplanets.AtMost}, Mass: exoplanets.Measure{Known: true, Value: 900, Bound: exoplanets.AtLeast},
-			Period: exactly(120000), Distance: exactly(60),
-		},
-		{
-			Name: "Cedar b", Star: "Cedar", Year: 2002, Way: exoplanets.Microlensing, Method: "Microlensing", Orbit: 2,
-			Width: exactly(11), Mass: exactly(300), Period: exactly(1500), Distance: exactly(2000), WidthFrom: exoplanets.Estimated,
-		},
-		{
-			Name: Disputed, Star: "Cedar", Year: 2004, Way: exoplanets.RadialVelocity, Method: "Radial Velocity", Disputed: true, Orbit: 0.5,
-			Width: exactly(2), Mass: exactly(5), Period: exactly(130), Distance: exactly(2000), MassFrom: exoplanets.Estimated,
-		},
-		{Name: Bare, Star: "Dogwood", Year: 2005, Way: exoplanets.Other, Method: "Pulsar Timing"},
-		{
-			Name: Long, Star: "ELM-2004-BLG-10203 L", Year: 2005, Way: exoplanets.Microlensing, Method: "Microlensing", Orbit: 3,
-			Width: exactly(14), Mass: exactly(1200), Period: within(2500, 0.001, 0.001), Distance: exactly(7000),
-		},
-	}
-}
 
 // The made-up nebulae that tests look at by name: Kettle is the first of all and
 // the first of the dark ones, Lantern the second of those.
@@ -206,10 +154,9 @@ func text(of string) passage.Passage {
 // one's data.
 func Sources() application.Sources {
 	s := application.Sources{
-		Model: cosmos.New(), System: system(), Catalogue: exoplanets.New(Planets()), Nebulae: atlas(gallery.Nebulae, Clouds()), Galaxies: atlas(gallery.Galaxies, Spirals()),
+		Model: cosmos.New(), System: system(), Nebulae: atlas(gallery.Nebulae, Clouds()), Galaxies: atlas(gallery.Galaxies, Spirals()),
 		Centres: atlas(gallery.Centres, Middles()), Survey: Surveyed(), Stars: stars.New(Suns()), Guide: Guide(), Tracks: Lives(), Shadows: eclipses.New(Shadows()), Cities: cities.New(Towns()), Night: Night(),
 	}
-	s.Catalogue.Dated = "1 January 2006"
 	s.Book.Events, s.Book.Planets = map[string]passage.Passage{}, map[string]passage.Passage{}
 	for _, e := range s.Model.Events() {
 		s.Book.Events[e.Key] = text(e.Name)

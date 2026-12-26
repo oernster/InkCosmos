@@ -16,7 +16,6 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkcosmos/internal/application"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
 )
@@ -33,8 +32,6 @@ type Painter interface {
 	Front() paint.Drawn
 	History(h application.HistoryPage, c application.Charts, credit, says string) paint.Drawn
 	Solar(of application.SolarPage, credit, says string) paint.Drawn
-	Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn
-	Card(c application.Card, credit string) paint.Drawn
 	Gallery(of application.GalleryPage, credit string) paint.Drawn
 	Photograph(n application.PhotographPage, credit, says string) paint.Drawn
 	Filled(n application.PhotographPage) paint.Drawn
@@ -57,7 +54,6 @@ type Painter interface {
 	Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn
 	Find(of application.Search, page int) paint.Drawn
 	Listed(of application.Search, page int) paint.Drawn
-	Filter(of application.Choices) paint.Drawn
 	Pad(pad application.Pad) paint.Drawn
 	// PadOf is where the parts of a pad sit.
 	PadOf(pad application.Pad) layout.Pad
@@ -102,7 +98,6 @@ const (
 	onPage kind = iota
 	onBookmarks
 	onFind
-	onFilter
 	onPad
 	onArticle
 	onPicture // a photograph, filling the screen
@@ -117,8 +112,7 @@ type view struct {
 	note  string // said until the next tap
 	typed string
 	pad   application.Pad
-	only  exoplanets.Filter // the answers, until they are applied
-	stars []int             // the places of those touched
+	stars []int // the places of those touched
 }
 
 // App runs one session. Only the run loop's goroutine touches it; the work
@@ -206,8 +200,6 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.Bookmarks(rows, keeps, v.note, v.page)
 	case onFind:
 		return p.Find(desk.Find(v.typed), v.page)
-	case onFilter:
-		return p.Filter(desk.Choices(v.only))
 	case onPad:
 		return p.Pad(v.pad)
 	case onTouched:
@@ -225,11 +217,6 @@ func (a *App) frame(ctx context.Context) paint.Drawn {
 		return p.History(desk.History(), desk.Charts(), credit, a.fetcher.Says(desk.Article()))
 	case application.Solar:
 		return p.Solar(desk.Solar(), credit, a.fetcher.Says(desk.Article()))
-	case application.Exoplanets:
-		if c, ok := desk.Looking(); ok {
-			return p.Card(c, credit)
-		}
-		return p.Exoplanets(desk.Exoplanets(), credit)
 	case application.Nebulae, application.Galaxies:
 		return a.photographs(p, credit)
 	case application.Kinds:

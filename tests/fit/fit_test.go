@@ -3,7 +3,6 @@
 package fit
 
 import (
-	"cmp"
 	"fmt"
 	"slices"
 	"testing"
@@ -15,7 +14,6 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkcosmos/internal/application"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/passage"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/infrastructure/packed"
@@ -112,13 +110,6 @@ func TestTheFontHasEveryLetter(t *testing.T) {
 			}
 		}
 	}
-	for _, p := range data.Catalogue.Planets {
-		for _, r := range p.Name + p.Star + p.Method {
-			if !has(r) {
-				t.Errorf("%s: the font has no %q", p.Name, r)
-			}
-		}
-	}
 }
 
 // says are the words an article's page may add.
@@ -192,61 +183,7 @@ func TestTheSolarSystemFits(t *testing.T) {
 	})
 }
 
-// FR-060 to FR-063 and FR-067: every year on both charts; every answer of the
-// filter.
-func TestTheExoplanetsFit(t *testing.T) {
-	over(t, func(r rig) {
-		r.Show(application.Exoplanets)
-		page := func(what any) { r.fits(fmt.Sprint(what), r.p.Exoplanets(r.Exoplanets(), r.Credit())) }
-		for year := r.Catalogue.First; year <= r.Catalogue.Last; year++ {
-			r.Year(year)
-			r.BySize(year%2 == 0)
-			page(year)
-		}
-		all := exoplanets.Filter{}
-		for q, group := range r.Choices(all).Groups {
-			for i := range group.Labels {
-				only := application.Answer(all, q, i)
-				r.fits("filter", r.p.Filter(r.Choices(only)))
-				r.Only(only)
-				page(group.Labels[i])
-			}
-		}
-		none := application.Choices{Groups: r.Choices(all).Groups, None: application.NoneLikeThat}
-		r.fits("a filter nothing passes", r.p.Filter(none))
-		// Every question answered at once is named in full.
-		r.Only(exoplanets.Filter{Way: 2, Width: 2, Distance: 2})
-		page("three answers")
-	})
-}
-
-// FR-064 and FR-065: the cards with the most to say.
-func TestTheCardsFit(t *testing.T) {
-	over(t, func(r rig) {
-		r.Show(application.Exoplanets)
-		const most = 40
-		length := map[int]int{}
-		var all []int
-		for i, p := range r.Catalogue.Planets {
-			r.Look(i)
-			c, _ := r.Looking()
-			n := 3*len(p.Name) + len(c.Disputed) + len(c.Note)
-			for _, f := range c.Facts {
-				n += 3*len(f.Value) + len(f.Under)
-			}
-			length[i] = n
-			all = append(all, i)
-		}
-		slices.SortFunc(all, func(i, j int) int { return cmp.Compare(length[j], length[i]) })
-		for _, i := range all[:most] {
-			r.Look(i)
-			c, _ := r.Looking()
-			r.fits(c.Name, r.p.Card(c, r.Credit()))
-		}
-	})
-}
-
-// FR-006, FR-027, FR-045 and FR-066: the lists and the pads.
+// FR-006, FR-027, FR-045 and FR-105: the lists and the pads.
 func TestTheListsFit(t *testing.T) {
 	over(t, func(r rig) {
 		for _, second := range []bool{false, true} {
@@ -272,7 +209,7 @@ func TestTheListsFit(t *testing.T) {
 		rows, keeps := r.Bookmarks()
 		r.fits("bookmarks", r.p.Bookmarks(rows, keeps, application.NoteNotKept, 0))
 		for _, typed := range []string{"", "k", "ogle", "zzzzzzzzzzzzzzzzzzzzzz"} {
-			for _, s := range []application.Subject{application.Exoplanets, application.Nebulae, application.Galaxies, application.Nearby} {
+			for _, s := range []application.Subject{application.Nebulae, application.Galaxies, application.Nearby} {
 				r.Show(s)
 				found := r.Find(typed)
 				for page := range min(3, 1+len(found.Rows)) {

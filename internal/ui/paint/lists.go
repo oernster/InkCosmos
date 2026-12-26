@@ -53,7 +53,7 @@ func (p *Painter) Bookmarks(rows []application.Row, keeps bool, note string, pag
 }
 
 // Find draws the search: what has been typed, a page of what it found, else
-// what is said when it finds none and the keyboard (FR-066, FR-068, FR-113).
+// what is said when it finds none and the keyboard (FR-105, FR-113, FR-123).
 func (p *Painter) Find(of application.Search, page int) Drawn {
 	s, at := p.titled(of.Title), p.g.Lists
 	keys.Typed(s.Canvas, at.Typed, of.Typed, keys.Px)
@@ -106,26 +106,6 @@ func (s *sheet) row(r image.Rectangle, row application.Row, act Act) {
 	s.shrunk(row.Under, image.Pt(r.Min.X, r.Min.Y+underDown), tap.Dx(), canvas.Sans, canvas.Start, layout.LabelPx, layout.LeastPx)
 	s.thin(r.Min.X, r.Max.X, r.Max.Y-2)
 	s.Spot(tap, act, row.At)
-}
-
-// Filter draws the questions with the answers chosen in black and the button
-// that applies them, else says that no planet is like that (FR-067, FR-068).
-func (p *Painter) Filter(of application.Choices) Drawn {
-	s := p.titled(application.FilterTitle)
-	for q, group := range of.Groups {
-		at := p.g.Filter[q]
-		s.StyledText(group.Title, at[0].Min.X, at[0].Min.Y-layout.FilterUp, layout.ReadPx, canvas.Sans, theme.Black, canvas.Start)
-		for i, label := range group.Labels {
-			s.Button(at[i], label, i == group.On, Pick, q*answers+i)
-		}
-	}
-	if r := p.g.Apply; of.None == "" {
-		s.Button(r, of.Apply, false, Apply, 0)
-	} else {
-		s.warn(of.None, image.Pt(r.Min.X, r.Min.Y+r.Dy()/2+screens.LabelDrop(layout.ReadPx)), r.Dx(), 1)
-	}
-	s.bar(0, 1)
-	return s.menu()
 }
 
 // Pad draws the pad for a time or a date, with what is wrong with the last one

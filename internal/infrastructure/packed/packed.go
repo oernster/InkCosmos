@@ -18,7 +18,6 @@ import (
 	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/eclipses"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/galaxies"
 	"inkcosmos/internal/domain/gallery"
 	"inkcosmos/internal/domain/lives"
@@ -29,13 +28,11 @@ import (
 )
 
 // The files, in the folder data beside this one. The folder is built in rather
-// than each file, so that the code compiles without the table of exoplanets,
-// which this repository does not hold until its archive allows it (C-8).
+// than each file, so that cmd/packcosmos compiles while one is still to be made.
 const (
-	PlanetsFile    = "planets.bin"
-	ExoplanetsFile = "exoplanets.bin"
-	WordsFile      = "words.json"
-	folder         = "data"
+	PlanetsFile = "planets.bin"
+	WordsFile   = "words.json"
+	folder      = "data"
 )
 
 //go:embed data
@@ -61,25 +58,24 @@ type Reference struct {
 
 // Data is what the atlas is built from.
 type Data struct {
-	System    *planets.System
-	Catalogue *exoplanets.Catalogue
-	Nebulae   *gallery.Atlas
-	Galaxies  *gallery.Atlas
-	Centres   *gallery.Atlas
-	Survey    galaxies.Survey
-	Stars     *stars.Catalogue
-	Guide     stars.Guide
-	Tracks    *lives.Tracks
-	Shadows   *eclipses.Catalogue
-	Cities    *cities.Atlas
-	Night     []sky.Star
-	Book      passage.Book
+	System   *planets.System
+	Nebulae  *gallery.Atlas
+	Galaxies *gallery.Atlas
+	Centres  *gallery.Atlas
+	Survey   galaxies.Survey
+	Stars    *stars.Catalogue
+	Guide    stars.Guide
+	Tracks   *lives.Tracks
+	Shadows  *eclipses.Catalogue
+	Cities   *cities.Atlas
+	Night    []sky.Star
+	Book     passage.Book
 }
 
 // Sources are d with the model of the cosmic history, which needs no file.
 func (d Data) Sources() application.Sources {
 	return application.Sources{
-		Model: cosmos.New(), System: d.System, Catalogue: d.Catalogue, Nebulae: d.Nebulae, Galaxies: d.Galaxies, Centres: d.Centres, Survey: d.Survey,
+		Model: cosmos.New(), System: d.System, Nebulae: d.Nebulae, Galaxies: d.Galaxies, Centres: d.Centres, Survey: d.Survey,
 		Stars: d.Stars, Guide: d.Guide, Tracks: d.Tracks, Shadows: d.Shadows, Cities: d.Cities, Night: d.Night, Book: d.Book,
 	}
 }
@@ -112,7 +108,6 @@ func Read(in fs.FS) (d Data, err error) {
 		}
 	}
 	read(PlanetsFile, func(raw []byte) (err error) { d.System, err = DecodePlanets(raw); return })
-	read(ExoplanetsFile, func(raw []byte) (err error) { d.Catalogue, err = DecodeExoplanets(raw); return })
 	for _, a := range []struct {
 		Album
 		into **gallery.Atlas
@@ -132,8 +127,7 @@ func Read(in fs.FS) (d Data, err error) {
 
 // The first line of each packed file, which names its format.
 const (
-	planetsMagic    = "InkCosmos planets 3\n"
-	exoplanetsMagic = "InkCosmos exoplanets 1\n"
+	planetsMagic = "InkCosmos planets 3\n"
 )
 
 // More than any one number of a file is.
@@ -141,7 +135,6 @@ const (
 	mostDays  = 1000
 	mostStep  = 1000
 	mostTerms = 32
-	mostYear  = 9999
 )
 
 // curves are the planets' series with the Moon's last.
@@ -215,93 +208,4 @@ func readNumber(r *packing.Reader) float64 {
 		return 0
 	}
 	return v
-}
-
-// The parts a measure may have, as bits of the number written before it.
-const (
-	known = 1 << iota
-	ranged
-	bounds // the limit is written from this bit on
-)
-
-func measure(w *packing.Writer, m exoplanets.Measure) {
-	if !m.Known {
-		w.Count(0)
-		return
-	}
-	has := known + int(m.Bound)*bounds
-	if m.Up > 0 || m.Down > 0 {
-		has += ranged
-	}
-	w.Count(has)
-	number(w, m.Value)
-	if has&ranged != 0 {
-		number(w, m.Up)
-		number(w, m.Down)
-	}
-}
-
-func readMeasure(r *packing.Reader) exoplanets.Measure {
-	has := r.Count(int(exoplanets.Bounds)*bounds - 1)
-	if has&known == 0 {
-		return exoplanets.Measure{}
-	}
-	m := exoplanets.Measure{Known: true, Bound: exoplanets.Bound(has / bounds), Value: readNumber(r)}
-	if has&ranged != 0 {
-		m.Up, m.Down = readNumber(r), readNumber(r)
-	}
-	return m
-}
-
-// EncodeExoplanets packs the table as it was on a day, given in words.
-func EncodeExoplanets(dated string, all []exoplanets.Planet) ([]byte, error) {
-	var w packing.Writer
-	w.Text(dated)
-	w.Count(len(all))
-	for _, p := range all {
-		w.Text(p.Name)
-		w.Text(p.Star)
-		w.Count(p.Year)
-		w.Count(int(p.Way))
-		w.Text(p.Method)
-		disputed := 0
-		if p.Disputed {
-			disputed = 1
-		}
-		w.Count(disputed)
-		w.Count(int(p.WidthFrom))
-		w.Count(int(p.MassFrom))
-		number(&w, p.Orbit)
-		for _, m := range []exoplanets.Measure{p.Width, p.Mass, p.Period, p.Distance} {
-			measure(&w, m)
-		}
-	}
-	return w.Packed(exoplanetsMagic)
-}
-
-// DecodeExoplanets reads a file EncodeExoplanets wrote.
-func DecodeExoplanets(file []byte) (*exoplanets.Catalogue, error) {
-	r, err := packing.Open(file, exoplanetsMagic)
-	if err != nil {
-		return nil, err
-	}
-	dated := r.Text()
-	all := make([]exoplanets.Planet, r.Count(r.Left()))
-	for i := range all {
-		all[i] = exoplanets.Planet{
-			Name: r.Text(), Star: r.Text(), Year: r.Count(mostYear), Way: exoplanets.Way(r.Count(int(exoplanets.Ways) - 1)),
-			Method: r.Text(), Disputed: r.Count(1) == 1,
-			WidthFrom: exoplanets.Basis(r.Count(int(exoplanets.Bases) - 1)), MassFrom: exoplanets.Basis(r.Count(int(exoplanets.Bases) - 1)),
-			Orbit: readNumber(r), Width: readMeasure(r), Mass: readMeasure(r), Period: readMeasure(r), Distance: readMeasure(r),
-		}
-	}
-	if len(all) == 0 {
-		r.Fail(errors.New("no planet"))
-	}
-	if err := r.Done(); err != nil {
-		return nil, err
-	}
-	c := exoplanets.New(all)
-	c.Dated = dated
-	return c, nil
 }

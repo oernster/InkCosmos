@@ -49,8 +49,12 @@ func moves(w *packing.Writer, m stars.Motion) {
 	}
 }
 
-// placed is the bit beside known that says a star has a place.
-const placed = known << 1
+// What a star may have, as bits of the number written before it: a speed that is
+// known and a place.
+const (
+	known = 1 << iota
+	placed
+)
 
 func readMoves(r *packing.Reader) (m stars.Motion) {
 	has := r.Count(known + placed)

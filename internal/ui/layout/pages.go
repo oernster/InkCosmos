@@ -6,7 +6,6 @@ import (
 	"remarkablepro-common/ui/keys"
 
 	"inkcosmos/internal/application"
-	"inkcosmos/internal/domain/exoplanets"
 )
 
 // Front is the front page: the icon beside the app's name over its tagline,
@@ -139,39 +138,6 @@ type Pair struct {
 	Steps [3]image.Rectangle
 }
 
-// Exoplanets is the catalogue's page: a chart with the buttons that choose it
-// and the list of a year's planets.
-type Exoplanets struct {
-	Chart   image.Rectangle
-	Toggles [2]image.Rectangle
-	NoteY   int
-	List    Column
-	// RowsTop is where the rows start, HintStep further down for each line
-	// of what the filter chose.
-	HintStep, RowsTop, RowH, Count int
-}
-
-// Row is the place of row i with a filter's name taking so many lines.
-func (e Exoplanets) Row(i, lines int) image.Rectangle {
-	return rect(e.List.X, e.RowsTop+lines*e.HintStep+i*e.RowH, e.List.Room, e.RowH)
-}
-
-// Arrow is the place of the arrow to the page before or after, i being 0 or 1.
-func (e Exoplanets) Arrow(i, lines int) image.Rectangle {
-	const w, h, down = 140, 96, 24
-	r := rect(e.List.X, e.Row(e.Count, lines).Min.Y+down, w, h)
-	return r.Add(image.Pt(i*(e.List.Room-w), 0))
-}
-
-// Card is the page of one planet of another star.
-type Card struct {
-	Column
-	Drawing image.Rectangle
-	NoteY   int
-	Back    image.Rectangle
-	RowStep int
-}
-
 // Lists is where a list's parts sit: the button over the bookmarks, a list's
 // rows and the search's over its keys.
 type Lists struct {
@@ -181,8 +147,8 @@ type Lists struct {
 	Keys        []keys.Key
 }
 
-// letters are the rows of the search's board: planets have figures in their
-// names.
+// letters are the rows of the search's board: names have figures in
+// them.
 var letters = []string{"1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"}
 
 const (
@@ -215,29 +181,4 @@ func (g *Geometry) lists() {
 			l.Found = append(l.Found, rect(Margin+i*(w+Margin), y, w, rowHeight))
 		}
 	}
-}
-
-// FilterUp is how far over its answers a question's baseline is.
-const FilterUp = 24
-
-func (g *Geometry) filter() {
-	const (
-		across      = 3
-		high, title = 120, 90
-		between     = 40
-	)
-	answers := []int{1 + int(exoplanets.Ways), exoplanets.WidthChoices, exoplanets.DistanceChoices}
-	w := (g.Room() - (across-1)*gap) / across
-	y := listTop
-	for _, n := range answers {
-		y += title
-		var out []image.Rectangle
-		for i := range n {
-			out = append(out, rect(Margin+i%across*(w+gap), y+i/across*(high+gap), w, high))
-		}
-		g.Filter = append(g.Filter, out)
-		y = out[n-1].Max.Y + between
-	}
-	back := g.Reader.StoryBack
-	g.Apply = image.Rect(back.Max.X+between, back.Min.Y, g.Right(), back.Max.Y)
 }

@@ -1,12 +1,10 @@
 package application
 
 import (
-	"math"
 	"strconv"
 	"strings"
 
 	"inkcosmos/internal/domain/cosmos"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
 )
 
@@ -127,50 +125,4 @@ func dayOf(d planets.Date) string {
 func shortDay(d planets.Date) string {
 	const letters = 3
 	return strconv.Itoa(d.Day) + " " + monthNames[d.Month-1][:letters] + " " + strconv.Itoa(d.Year)
-}
-
-// closely stands for a range too narrow for the figures written.
-const closely = "known more closely than this"
-
-// measured writes m by what it is counted in: a limit says so and nothing is
-// "not known". Its range, empty when none is given, follows apart.
-func measured(m exoplanets.Measure, in func(float64) string) (value, between string) {
-	if !m.Known {
-		return NotKnown, ""
-	}
-	value = in(m.Value)
-	switch m.Bound {
-	case exoplanets.AtMost:
-		return "under " + value, ""
-	case exoplanets.AtLeast:
-		return "over " + value, ""
-	}
-	if m.Up > 0 || m.Down > 0 {
-		least, greatest := in(math.Max(0, m.Value-m.Down)), in(m.Value+m.Up)
-		if least == greatest {
-			return value, closely
-		}
-		between = "between " + least + " and " + greatest
-	}
-	return value, between
-}
-
-// inEarths, inTurns and inLightYears are what a planet's figures are counted
-// in: the Earth's own, the time of one turn round its star and light years.
-func inEarths(v float64) string { return figure(v, most) + " × Earth" }
-
-func inTurns(days float64) string {
-	// From three of the Earth's years on a turn is told in years.
-	const longest = 3
-	switch {
-	case days < 1:
-		return of(figure(days*hoursPerDay, few), "hour")
-	case days < longest*daysPerYear:
-		return of(figure(days, most), "day")
-	}
-	return of(large(days/daysPerYear, few), "year")
-}
-
-func inLightYears(parsecs float64) string {
-	return of(figure(parsecs*exoplanets.LightYears, most), "light year")
 }

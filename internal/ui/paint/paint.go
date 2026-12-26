@@ -43,7 +43,7 @@ var menuButtons = [layout.MenuButtons]string{
 
 // Credits are what About says the atlas ships from others (FR-003).
 var Credits = []screens.Credit{
-	{Project: "NASA JPL's DE440, NASA GSFC's eclipses, NASA Exoplanet Archive", Terms: "See About these figures"},
+	{Project: "NASA JPL's DE440, NASA GSFC's eclipses", Terms: "See About these figures"},
 	{Project: "Stars: the HYG database 4.4, by astronexus", Terms: "CC BY-SA 4.0"},
 	{Project: "Lives of stars: METISSE's sample MESA tracks", Terms: "CC BY 4.0"},
 	{Project: "Pictures of nebulae and galaxies: Wikimedia Commons", Terms: "Credited under each"},
@@ -149,7 +149,15 @@ func (s *sheet) menu() Drawn {
 	return Drawn{Frame: s.Img, Spots: s.Spots, Cut: s.Cut}
 }
 
-const ruleWidth = 3
+const (
+	ruleWidth = 3
+	// tickAway and screensDrop place a tick's small label beside an axis: how far
+	// from it and how far under the tick its baseline sits.
+	tickAway    = 14
+	screensDrop = 11
+)
+
+func rectAt(x, y, w, h int) image.Rectangle { return image.Rect(x, y, x+w, y+h) }
 
 // foot draws the credit over a subject's controls and answers the frame. y is
 // how far down the page's own parts reach, which is not into the credit.

@@ -6,13 +6,12 @@ import (
 	"slices"
 	"testing"
 
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/stars"
 )
 
 // NFR-COLOUR-001: whatever the atlas draws is black, white, a grey or one of
-// the seven pure hues; no two ways of finding planets share one.
+// the seven pure hues.
 func TestOnlyPureHuesAndGreys(t *testing.T) {
 	t.Parallel()
 	pure := []string{"ff0000", "ff8000", "ffff00", "00ff00", "00ffff", "0000ff", "8000ff"}
@@ -26,15 +25,6 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 	}
 	for _, c := range stars.AllClasses() {
 		all = append(all, Class(c))
-	}
-	var ways []string
-	for w := range exoplanets.Ways {
-		all = append(all, Way(w))
-		if n := name(Way(w)); slices.Contains(ways, n) {
-			t.Errorf("two ways of finding planets are %s", n)
-		} else {
-			ways = append(ways, n)
-		}
 	}
 	for _, c := range all {
 		if grey := c.R == c.G && c.G == c.B; !grey && !slices.Contains(pure, name(c)) {

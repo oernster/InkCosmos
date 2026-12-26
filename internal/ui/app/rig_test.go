@@ -19,7 +19,6 @@ import (
 	"remarkablepro-common/ui/screens"
 
 	"inkcosmos/internal/application"
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
 	"inkcosmos/testkit"
@@ -53,7 +52,7 @@ func (p *places) find(act paint.Act, at int) (image.Rectangle, bool) {
 type drawn struct {
 	*paint.Painter
 	places *places
-	// boom makes the filter's page panic.
+	// boom makes the pads panic.
 	boom bool
 }
 
@@ -98,14 +97,6 @@ func (p drawn) Solar(of application.SolarPage, credit, says string) paint.Drawn 
 	return p.said(p.Painter.Solar(of, credit, says), "solar %s, %s, by the %d, %s, %s: %s", of.Heading.Big, of.Title, of.Step, moves, strings.Join(dates, " and "), says)
 }
 
-func (p drawn) Exoplanets(of application.ExoplanetsPage, credit string) paint.Drawn {
-	return p.said(p.Painter.Exoplanets(of, credit), "exoplanets %s, sizes %v, from %d: %s", of.Heading.Big, of.BySize, of.From, namesOf(of.Rows))
-}
-
-func (p drawn) Card(c application.Card, credit string) paint.Drawn {
-	return p.said(p.Painter.Card(c, credit), "card %s", c.Name)
-}
-
 func (p drawn) Bookmarks(rows []application.Row, keeps bool, note string, page int) paint.Drawn {
 	return p.said(p.Painter.Bookmarks(rows, keeps, note, page), "bookmarks %d, page %d, keeps %v: %s", len(rows), page, keeps, note)
 }
@@ -127,18 +118,10 @@ func (p drawn) Find(of application.Search, page int) paint.Drawn {
 	return p.said(p.Painter.Find(of, page), "find %q, page %d: %s%s", of.Typed, page, namesOf(of.Rows), of.None)
 }
 
-func (p drawn) Filter(of application.Choices) paint.Drawn {
+func (p drawn) Pad(pad application.Pad) paint.Drawn {
 	if p.boom {
 		panic("paint bug")
 	}
-	var on []int
-	for _, g := range of.Groups {
-		on = append(on, g.On)
-	}
-	return p.said(p.Painter.Filter(of), "filter %v", on)
-}
-
-func (p drawn) Pad(pad application.Pad) paint.Drawn {
 	var digits []string
 	for _, f := range pad.Fields {
 		digits = append(digits, f.Digits)
@@ -208,7 +191,7 @@ func opened(t *testing.T, s application.Subject) *rig {
 	r.sees("front")
 	if s != application.Front {
 		r.does(paint.Open, r.tile(s))
-		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Exoplanets: "exoplanets", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "Nebulae", application.Galaxies: "strip", application.Future: "future", application.Eclipses: "eclipses", application.Sky: "place"}[s])
+		r.sees(map[application.Subject]string{application.History: "history", application.Solar: "solar", application.Nearby: "nearby", application.Kinds: "kinds", application.Lives: "star of", application.Nebulae: "Nebulae", application.Galaxies: "strip", application.Future: "future", application.Eclipses: "eclipses", application.Sky: "place"}[s])
 	}
 	return r
 }
@@ -221,16 +204,6 @@ func (r *rig) tile(s application.Subject) int {
 	}
 	r.t.Fatalf("no tile opens %v", s)
 	return 0
-}
-
-// planet is the place of the planet called name in the catalogue.
-func (r *rig) planet(name string) int {
-	r.t.Helper()
-	i := slices.IndexFunc(testkit.Sources().Catalogue.Planets, func(p exoplanets.Planet) bool { return p.Name == name })
-	if i < 0 {
-		r.t.Fatalf("no planet is called %s", name)
-	}
-	return i
 }
 
 func (r *rig) sees(parts ...string) commonkit.Shown {

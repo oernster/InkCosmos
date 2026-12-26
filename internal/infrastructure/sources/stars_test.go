@@ -71,6 +71,7 @@ func TestStarsThatCannotBeRead(t *testing.T) {
 		"not packed":      []byte("id,hip"),
 		"cut short":       whole[:len(whole)-9],
 		"nothing in it":   listed(t),
+		"no such column":  packedAs(t, strings.Replace(starColumns, "dist", "far", 1)+"1,11,,,1,1,K2III,100,6.4,50"+unplaced),
 		"no such figure":  listed(t, "1,11,,,1,1,K2III,far,6.4,50"+unplaced),
 		"a broken number": listed(t, "1,11,,,B,1,K2III,1,6.4,50"+unplaced),
 	} {

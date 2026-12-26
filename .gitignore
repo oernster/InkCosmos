@@ -37,7 +37,3 @@ go.work.sum
 /build/
 settings.json
 NOTES.md
-
-# The exoplanet table, until its archive says that copies may be passed on
-# (REQUIREMENTS.md C-8, OQ-1); cmd/packcosmos makes it.
-internal/infrastructure/packed/data/exoplanets.bin

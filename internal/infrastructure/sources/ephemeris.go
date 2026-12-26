@@ -1,5 +1,5 @@
 // Package sources turns the published files into what the atlas holds: the
-// planets' positions and the table of exoplanets. Only cmd/packcosmos uses it.
+// planets' positions and the other sources. Only cmd/packcosmos uses it.
 package sources
 
 import (

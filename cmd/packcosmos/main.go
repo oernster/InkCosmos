@@ -6,8 +6,8 @@
 //	go run ./cmd/packcosmos
 //	go run ./cmd/packcosmos -from C:\somewhere
 //
-// The archive of exoplanets and GeoNames serve their tables of today only. To take
-// newer ones, say so; the SHA-256 of each is told, to be written here with the day:
+// GeoNames serves its tables of today only. To take newer ones, say so; the
+// SHA-256 of each is told, to be written here with the day:
 //
 //	go run ./cmd/packcosmos -newer
 //
@@ -78,19 +78,14 @@ const (
 	credits = "SOURCES.md"
 	// patience is how long everything may take.
 	patience = 20 * time.Minute
-	// dated is the day the table was taken.
-	dated = "25 December 2026"
 )
 
-// The sources: JPL's planetary ephemeris DE440 in its short form, the NASA
-// Exoplanet Archive's composite table, the HYG star database and METISSE's sample
-// tracks of stars. NASA's tables of eclipses are in eclipses.go and
+// The sources: JPL's planetary ephemeris DE440 in its short form, the HYG star
+// database and METISSE's sample tracks of stars. NASA's tables of eclipses are in eclipses.go and
 // DESI's of galaxies in galaxies.go.
 var (
 	ephemeris = pinned.Source{Name: "de440s.bsp", Address: "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
 		Sum: "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"}
-	table = pinned.Source{Name: "exoplanets.csv", Address: sources.TableAddress,
-		Sum: "4453f29d235dc502b96ca17fa05b40102684306a9ecf36c5fbaa0a8e85402ac8"}
 	hyg = pinned.Source{Name: "hyg_v44.csv.gz", Address: "https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz",
 		Sum: "00b349893b9a53106dd488d8371e8d2fa586043e500bb3cdb8bff3931682197d"}
 	metisse = pinned.Source{Name: "sample_tracks_solarZ.zip", Address: "https://zenodo.org/records/17513335/files/sample_tracks_solarZ.zip?download=1",
@@ -102,7 +97,7 @@ var rules = pace.Rules{Gap: 300 * time.Millisecond, Limit: time.Minute, Patience
 
 func main() {
 	from := flag.String("from", "", "the folder holding the sources; they are downloaded when none is named")
-	newer := flag.Bool("newer", false, "take the tables of exoplanets and cities whatever their SHA-256 and tell it")
+	newer := flag.Bool("newer", false, "take the table of cities whatever its SHA-256 and tell it")
 	only := flag.Bool("pictures", false, "make the photographs alone")
 	far := flag.Bool("galaxies", false, "make the map of the galaxies alone")
 	places := flag.Bool("positions", false, "make the positions of the planets and the Moon alone")
@@ -157,9 +152,6 @@ func main() {
 
 func pack(ctx context.Context, wiki wikipedia.Source, pictures freepicture.Images, from string, newer bool) error {
 	if err := ephemerides(ctx, from); err != nil {
-		return err
-	}
-	if err := exoplanets(ctx, from, newer); err != nil {
 		return err
 	}
 	if err := catalogue(ctx, from); err != nil {
@@ -282,23 +274,6 @@ func ephemerides(ctx context.Context, from string) error {
 		return err
 	}
 	return os.WriteFile(filepath.Join(filepath.Dir(target), packed.References), raw, 0o644)
-}
-
-func exoplanets(ctx context.Context, from string, newer bool) error {
-	body, err := newest(ctx, table, from, newer)
-	if err != nil {
-		return err
-	}
-	all, err := sources.ReadTable(body)
-	if err != nil {
-		return err
-	}
-	fmt.Println(len(all), "exoplanets")
-	raw, err := packed.EncodeExoplanets(dated, all)
-	if err != nil {
-		return err
-	}
-	return write(packed.ExoplanetsFile, raw)
 }
 
 // words checks what is said against the articles it is from (FR-011).

@@ -108,44 +108,6 @@ func TestRunning(t *testing.T) {
 	r.sees("still")
 }
 
-// FR-060 to FR-068: the years, the sizes, a card, a search and the filter.
-func TestTheExoplanets(t *testing.T) {
-	t.Parallel()
-	r := opened(t, application.Exoplanets)
-	r.along(paint.Found, 0.1)
-	r.sees("exoplanets 2001, sizes false, from 0", testkit.Near)
-	r.does(paint.BySize, 1)
-	r.sees("sizes true")
-	r.does(paint.Look, r.planet(testkit.Near))
-	r.sees("card " + testkit.Near)
-	r.does(paint.ToList, 0)
-	r.sees("exoplanets 2001, sizes true")
-	r.does(paint.Go, layout.NavFirst)
-	r.sees(`find ""`)
-	r.types(letters, "ce")
-	r.key(letters, "", keys.Space)
-	r.sees(`find "ce "`)
-	r.key(letters, "", keys.Delete)
-	r.sees(`find "ce"`, testkit.Disputed)
-	r.does(paint.Look, r.planet(testkit.Disputed))
-	r.sees("card " + testkit.Disputed)
-	r.does(paint.Go, layout.NavSecond)
-	r.sees("filter [0 0 0]")
-	r.does(paint.Pick, 1)
-	r.sees("filter [1 0 0]")
-	// Back leaves everything as it was; only the button applies the answers.
-	r.does(paint.Back, 0)
-	r.sees("card " + testkit.Disputed)
-	r.does(paint.Go, layout.NavSecond)
-	r.sees("filter [0 0 0]")
-	r.does(paint.Pick, 1)
-	r.sees("filter [1 0 0]")
-	r.does(paint.Apply, 0)
-	r.sees("exoplanets 2004")
-	r.does(paint.Go, layout.NavSecond)
-	r.sees("filter [1 0 0]")
-}
-
 // FR-110 to FR-113: the kinds, the gallery's pages, one nebula with its picture
 // filling the screen, its article and a search.
 func TestTheNebulae(t *testing.T) {
@@ -171,7 +133,12 @@ func TestTheNebulae(t *testing.T) {
 	r.sees("Nebulae 2 of kind 3")
 	r.does(paint.Go, layout.NavFirst)
 	r.sees(`find ""`)
-	r.types(letters, "teapot")
+	r.types(letters, "te")
+	r.key(letters, "", keys.Space)
+	r.sees(`find "te "`)
+	r.key(letters, "", keys.Delete)
+	r.sees(`find "te"`)
+	r.types(letters, "apot")
 	r.does(paint.Look, 1)
 	r.sees("photograph Teapot", "2 of 17")
 }
@@ -229,13 +196,11 @@ func TestTurning(t *testing.T) {
 		at    int
 		then  string
 	}{
-		"front":      {application.Front, func(*rig) {}, "front", paint.Open, 0, "history"},
-		"history":    {application.History, func(r *rig) { r.does(paint.Move, -1) }, "Dark energy", paint.Move, 1, "history Today"},
-		"solar":      {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.View, 3, "Venus, by the 1, still, 25 December 2026 with 9"},
-		"exoplanets": {application.Exoplanets, func(r *rig) { r.does(paint.Move, -1) }, "exoplanets 2004", paint.BySize, 1, "exoplanets 2004, sizes true"},
-		"card":       {application.Exoplanets, func(r *rig) { r.does(paint.Look, r.planet(testkit.Long)) }, "card " + testkit.Long, paint.ToList, 0, "exoplanets 2005"},
-		"nebulae":    {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "Nebulae 17 of kind 0, from 12", paint.Sort, 1, "Nebulae 1 of kind 1"},
-		"nebula":     {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "photograph Teapot", paint.Move, 1, "photograph " + testkit.Lantern},
+		"front":   {application.Front, func(*rig) {}, "front", paint.Open, 0, "history"},
+		"history": {application.History, func(r *rig) { r.does(paint.Move, -1) }, "Dark energy", paint.Move, 1, "history Today"},
+		"solar":   {application.Solar, func(r *rig) { r.does(paint.Body, int(planets.Venus)) }, "Venus", paint.View, 3, "Venus, by the 1, still, 25 December 2026 with 9"},
+		"nebulae": {application.Nebulae, func(r *rig) { r.does(paint.From, 12) }, "Nebulae 17 of kind 0, from 12", paint.Sort, 1, "Nebulae 1 of kind 1"},
+		"nebula":  {application.Nebulae, func(r *rig) { r.does(paint.Look, 1) }, "photograph Teapot", paint.Move, 1, "photograph " + testkit.Lantern},
 		"kinds": {application.Kinds, func(r *rig) {
 			r.does(paint.Class, 0)
 			r.sees("class")
@@ -249,12 +214,11 @@ func TestTurning(t *testing.T) {
 			r.sees("photograph")
 			r.does(paint.Fill, 0)
 		}, "filled with Teapot", paint.Back, 0, "photograph Teapot"},
-		"find": {application.Exoplanets, func(r *rig) {
+		"find": {application.Nebulae, func(r *rig) {
 			r.does(paint.Go, layout.NavFirst)
 			r.sees("find")
 			r.key(letters, "b", keys.Typing)
-		}, `find "b"`, paint.Back, 0, "exoplanets 2005"},
-		"filter":    {application.Exoplanets, func(r *rig) { r.does(paint.Go, layout.NavSecond) }, "filter", paint.Pick, 1, "filter [1 0 0]"},
+		}, `find "b"`, paint.Back, 0, "Nebulae 17"},
 		"time":      {application.History, func(r *rig) { r.does(paint.Go, layout.NavFirst) }, "pad Go to a time", paint.Back, 0, "history"},
 		"date":      {application.Solar, func(r *rig) { r.does(paint.Go, layout.NavFirst) }, "pad Go to a date", paint.Field, 2, "in 2"},
 		"bookmarks": {application.Solar, func(r *rig) { r.does(paint.Go, layout.NavBookmarks) }, "bookmarks 0", paint.Keep, 0, "bookmarks 1"},
@@ -303,9 +267,9 @@ func TestAFault(t *testing.T) {
 	r.boom = true
 	r.start()
 	r.sees("front")
-	r.does(paint.Open, r.tile(application.Exoplanets))
-	r.sees("exoplanets")
-	r.does(paint.Go, layout.NavSecond)
+	r.does(paint.Open, r.tile(application.History))
+	r.sees("history")
+	r.does(paint.Go, layout.NavFirst)
 	r.sees("message " + InternalFault + ": paint bug")
 	if !r.log.Says("panic: paint bug") {
 		t.Error("the log does not say what failed")

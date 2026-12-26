@@ -87,31 +87,27 @@ func TestAStateThatCannotBeUsed(t *testing.T) {
 	if d.Subject() != Front || !log.Says("the bookmarks and the place: "+errFull.Error()) {
 		t.Errorf("an unreadable state shows %v", d.Subject())
 	}
+	const gone = Subject(3) // that of a subject no longer in the atlas
 	held := planets.Date{Year: 2000, Month: 2, Day: 3}
 	bad := opened(State{Bookmarks: []Page{
-		{Subject: 99}, {Subject: Front}, {Subject: Exoplanets},
+		{Subject: 99}, {Subject: Front}, {Subject: gone},
 		{Subject: History, History: HistoryAt{Time: 5e12}},
 		{Subject: Solar, Solar: SolarAt{Date: held, Also: planets.Date{Year: 1500, Month: 1, Day: 1}, View: 9, Planet: -1, Step: 9}},
-		{Subject: Exoplanets, Exoplanets: ExoplanetsAt{Year: 2004, From: -5, Planet: "Nowhere b"}},
 		{Subject: History, History: HistoryAt{Time: 1e6, Also: 5e12}},
 	}})
 	rows, _ := bad.Bookmarks()
-	if len(rows) != 5 || rows[0].Name != "Found by 2005" {
+	if len(rows) != 3 {
 		t.Fatalf("the bookmarks are %v", rows)
 	}
-	bad.Return(1)
+	bad.Return(0)
 	same(t, "the time", bad.History().Heading.Big, "Today")
-	bad.Return(2)
+	bad.Return(1)
 	s := bad.Solar()
 	same(t, "the date", s.Maps[0].Date, "3 February 2000")
 	if len(s.Maps) != 1 || s.Title != "Earth" || !s.Views[0].On || s.Step != planets.Month {
 		t.Errorf("the Solar System is %d maps of %s", len(s.Maps), s.Title)
 	}
-	bad.Return(3)
-	if _, ok := bad.Looking(); ok || bad.Exoplanets().From != 0 {
-		t.Error("a planet that is not in the catalogue is looked at")
-	}
-	bad.Return(4)
+	bad.Return(2)
 	same(t, "the times", len(bad.History().Marks), 1)
 }
 
@@ -138,12 +134,6 @@ func TestBookmarks(t *testing.T) {
 	d.Move(1)
 	d.EnterToday(AskDate(true))
 	d.Keep()
-	d.Show(Exoplanets)
-	d.Keep()
-	d.Only(Answer(d.Filter(), 0, 1))
-	d.Keep()
-	d.Look(0)
-	d.Keep()
 	d.Keep() // twice is once
 
 	again := opened(d.kept.State)
@@ -156,19 +146,15 @@ func TestBookmarks(t *testing.T) {
 		}
 	}
 	want := []string{
-		testkit.Near, "Found by 2005, some only", "Found by 2005", "25 Jan 2027 with 25 Dec 2026", "Earth, 25 December 2026",
+		"25 Jan 2027 with 25 Dec 2026", "Earth, 25 December 2026",
 		between + " with 2 million years", between, "Dark energy takes over",
 	}
 	if keeps || !slices.Equal(names, want) {
 		t.Errorf("the bookmarks are %q", names)
 	}
 	again.Return(0)
-	if c, ok := again.Looking(); !ok || c.Name != testkit.Near {
-		t.Error("a planet's bookmark does not show it")
-	}
-	again.Return(3)
 	same(t, "the two dates", len(again.Solar().Maps), 2)
-	again.Return(7)
+	again.Return(4)
 	same(t, "the event", again.History().Title, "Dark energy takes over")
 	same(t, "removing", again.Drop(0), "")
 	if rows, _ := again.Bookmarks(); len(rows) != len(want)-1 || rows[0].Name != want[1] {
@@ -205,7 +191,7 @@ func TestAboutTheseFigures(t *testing.T) {
 	}
 	all := said(Front)
 	for source, want := range map[string][]Subject{
-		"Planck 2018": {History, Future, Galaxies}, "DESI": {Galaxies}, "DE440": {Solar, Sky}, "NASA Exoplanet Archive": {Exoplanets}, "Wikimedia Commons": {Nebulae, Galaxies}, "HYG": {Kinds, Nearby, Sky}, "GeoNames": {Sky}, "METISSE": {Lives},
+		"Planck 2018": {History, Future, Galaxies}, "DESI": {Galaxies}, "DE440": {Solar, Sky}, "Wikimedia Commons": {Nebulae, Galaxies}, "HYG": {Kinds, Nearby, Sky}, "GeoNames": {Sky}, "METISSE": {Lives},
 		"Espenak": {Eclipses}, "Wikipedia": {History, Solar, Nearby, Kinds, Lives, Nebulae, Future, Galaxies, Sky},
 	} {
 		if !strings.Contains(all, source) {
@@ -229,13 +215,12 @@ func TestAboutTheseFigures(t *testing.T) {
 		t.Errorf("rising and setting are credited as %q", c)
 	}
 	same(t, "the front page's credit", on(Front).Credit(), "")
-	same(t, "the credit", on(Exoplanets).Credit(), "Data: NASA Exoplanet Archive, 8 confirmed planets, 1 January 2006.")
 }
 
 // FR-001 and FR-002: every subject has a name and a word for its kind.
 func TestEverySubjectIsNamed(t *testing.T) {
 	t.Parallel()
-	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Exoplanets: "Catalogue", Nearby: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs", Future: "Modelled", Eclipses: "Calculated", Galaxies: "Catalogue", Sky: "Calculated"}
+	kinds := map[Subject]string{History: "Modelled", Solar: "Calculated", Nearby: "Catalogue", Kinds: "Catalogue", Lives: "Modelled", Nebulae: "Photographs", Future: "Modelled", Eclipses: "Calculated", Galaxies: "Catalogue", Sky: "Calculated"}
 	for _, s := range Subjects {
 		if s.String() == "" || s.Kind() != kinds[s] {
 			t.Errorf("subject %d is %q, %q", s, s, s.Kind())
@@ -252,7 +237,7 @@ func TestTheArticle(t *testing.T) {
 	d.Show(Solar)
 	d.Choose(planets.Venus)
 	same(t, "the planet's", d.Article(), "Venus (made up)")
-	d.Show(Exoplanets)
+	d.Show(Nebulae)
 	same(t, "a list's", d.Article(), "")
 }
 

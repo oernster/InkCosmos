@@ -5,7 +5,6 @@
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/inkcosmos-solar-portrait.png).
 The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-history-light-landscape.png),
-[Exoplanets](cmd/screenshot/testdata/inkcosmos-exoplanets-landscape.png),
 [Nearby stars](cmd/screenshot/testdata/inkcosmos-nearby-landscape.png),
 [Life of a star](cmd/screenshot/testdata/inkcosmos-life-landscape.png),
 [Kinds of star](cmd/screenshot/testdata/inkcosmos-kinds-landscape.png),
@@ -44,9 +43,6 @@ likes to wander through the universe.
   their distances and how long their light takes. Four views: the inner planets with
   the asteroid belt, the outer ones, Pluto with Charon and an orrery. Run moves the
   date by itself.
-- **Exoplanets:** the planets found in each year and how, their sizes and orbits,
-  a page for each planet. Find one by name or filter by size, distance and way of
-  finding.
 - **Nearby stars:** the stars within 15, 30 or 80 light years around Sol (the Sun), seen from
   above the Galaxy. Every one within 15 is named; so is every one within 30 on a map
   four times larger. Tap one to be told about it or find it by name. The arrows move them
@@ -93,7 +89,6 @@ this page, as Wikipedia asks. Your place stays on the tablet; Forget this place 
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Cosmic history, Far future | a model with the [Planck 2018](https://arxiv.org/abs/1807.06209) figures |
 | Planets, Moon | [JPL DE440](https://ssd.jpl.nasa.gov/doc/de440_de441.html), refitted to within 100 km |
-| Exoplanets | the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu): 6,488 planets |
 | Life of a star | the [sample star models](https://doi.org/10.5281/zenodo.17513335) of METISSE, made with MESA |
 | Nearby stars, Kinds of star, the stars of the sky | the [HYG star database](https://codeberg.org/astronexus/hyg) 4.4, with the nearest it lacks from Wikipedia's [List of nearest stars](https://en.wikipedia.org/wiki/List_of_nearest_stars) |
 | Places | [GeoNames](https://www.geonames.org): towns of over 5,000 people |
@@ -104,14 +99,6 @@ this page, as Wikipedia asks. Your place stays on the tablet; Forget this place 
 | Fonts | DejaVu Sans and DejaVu Serif, embedded |
 
 ## Install
-
-**It cannot be built from a fresh clone yet.** The exoplanet table is not in this
-repository, since its archive has still to say whether copies may be passed on.
-The build runs the tests first; they need that table.
-[DEVELOPMENT.md](DEVELOPMENT.md#the-data) says how to take today's from the archive
-and what must then be brought up to date.
-
-Once the table is here, the steps are these:
 
 1. Back up your documents first: turning on developer mode erases the tablet.
    [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
@@ -188,7 +175,3 @@ for my own code is also available, separately from the open-source licence: see
 The data and the words built in are other people's work and keep their own terms.
 So do the `golang.org/x` libraries (BSD 3-Clause) and the DejaVu fonts.
 [NOTICE.md](NOTICE.md) says what each licence covers.
-
-This research has made use of the NASA Exoplanet Archive, which is operated by the
-California Institute of Technology, under contract with the National Aeronautics
-and Space Administration under the Exoplanet Exploration Program.

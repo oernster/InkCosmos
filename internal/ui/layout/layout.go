@@ -114,8 +114,6 @@ type Geometry struct {
 	History    History
 	Solar      Solar
 	Pair       Pair
-	Exoplanets Exoplanets
-	Card       Card
 	Nebulae    Gallery
 	Photograph Photograph
 	Galaxies   Galaxies
@@ -129,10 +127,6 @@ type Geometry struct {
 	Rising     Rising
 	Place      Place
 	Lists      Lists
-	// Filter are the answers' buttons, a set for each question; each has its
-	// question over it. Apply is beside Back.
-	Filter [][]image.Rectangle
-	Apply  image.Rectangle
 	// Time, Date, Moment and Position are the pads; Moment is a date with a time of
 	// day.
 	Time, Date, Moment, Position Pad
@@ -179,7 +173,6 @@ func base(l surface.Layout) Geometry {
 	g.front()
 	g.nebulae()
 	g.lists()
-	g.filter()
 	g.place()
 	return g
 }
@@ -206,12 +199,6 @@ func landscape() Geometry {
 		Lines: [2]Column{{X: 40, Room: 970, WordsY: 1066}, {X: 1090, Room: 970, WordsY: 1066}},
 		Years: Years{Y: 1200, Left: 90, Right: 2070}, One: rect(40, 1276, 700, 100), Steps: steps(1370, 1276, 238, 100, 256),
 	}
-	g.Exoplanets = Exoplanets{
-		Chart: image.Rect(150, 210, 1310, 1130), Toggles: [2]image.Rectangle{rect(150, 1230, 570, 100), rect(740, 1230, 570, 100)}, NoteY: 1376,
-		List: side, HintStep: 44, RowsTop: 276, RowH: 100, Count: 9,
-	}
-	g.Exoplanets.List.TitleY = 200
-	g.Card = Card{Drawing: rect(40, 150, 1290, 1060), NoteY: 1264, Column: side, Back: rect(side.X, 1284, side.Room, 100), RowStep: 78}
 	g.Photograph = widePhotograph(side)
 	g.Kinds = wideKinds(side, g.NavRule-kindsFoot)
 	g.Lives = wideLives(side)
@@ -241,11 +228,6 @@ func portrait() Geometry {
 		Lines: [2]Column{{X: 740, Room: 540, WordsY: 500}, {X: 740, Room: 540, WordsY: 1200}},
 		Years: Years{Y: 1716, Left: 110, Right: 1510}, One: rect(60, 1810, 600, 96), Steps: steps(720, 1810, 272, 96, 284),
 	}
-	g.Exoplanets = Exoplanets{
-		Chart: image.Rect(190, 340, 1560, 930), Toggles: [2]image.Rectangle{rect(60, 1030, 740, 96), rect(820, 1030, 740, 96)}, NoteY: 1164,
-		List: at(1226, 0), HintStep: 40, RowsTop: 1286, RowH: 96, Count: 5,
-	}
-	g.Card = Card{Drawing: rect(60, 150, 1500, 700), NoteY: 896, Column: at(1000, 1072), Back: rect(side.X, 1810, side.Room, 96), RowStep: 72}
 	g.Photograph = tallPhotograph(side)
 	g.Kinds = tallKinds(side, g.NavRule-kindsFoot)
 	g.Lives = tallLives(side)

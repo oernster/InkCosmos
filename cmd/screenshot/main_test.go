@@ -16,7 +16,7 @@ import (
 
 // Every screen in both layouts over what is built in, each inspected against
 // its mock-up before it was kept (FR-001, FR-002, FR-020 to FR-029, FR-040 to
-// FR-047, FR-060 to FR-067, FR-110 to FR-113, NFR-COLOUR-002). A plain stand-in
+// FR-047, FR-110 to FR-113, NFR-COLOUR-002). A plain stand-in
 // takes the photographs' places, so that the images stay small.
 func TestTheScreensMatchTheirGoldens(t *testing.T) {
 	about, err := screens.NewAbout(inkcosmos.Manifest, inkcosmos.Logo)

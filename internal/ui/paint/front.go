@@ -52,10 +52,6 @@ func (s *sheet) art(of application.Subject, r image.Rectangle) {
 		s.growing(r)
 	case application.Solar:
 		s.circling(x, y, reach)
-	case application.Exoplanets:
-		const world, planetX, planetY, planet, edge = 0.85, 0.28, 0.2, 0.2, 4
-		s.dot(x, y, reach*world, edge, theme.World)
-		s.Disc(x+reach*planetX, y+reach*planetY, reach*planet, theme.Black)
 	case application.Nearby:
 		s.neighbours(x, y, reach)
 	case application.Kinds:

@@ -8,7 +8,6 @@ import (
 
 	shared "remarkablepro-common/ui/theme"
 
-	"inkcosmos/internal/domain/exoplanets"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/sky"
 	"inkcosmos/internal/domain/stars"
@@ -143,11 +142,3 @@ func Class(c stars.Class) color.RGBA { return classes[c] }
 
 // Body is a planet's colour.
 func Body(b planets.Body) color.RGBA { return bodies[b] }
-
-var ways = [exoplanets.Ways]color.RGBA{
-	exoplanets.Transit: shared.Cyan, exoplanets.RadialVelocity: shared.Red, exoplanets.Microlensing: shared.Green,
-	exoplanets.Imaging: shared.Yellow, exoplanets.Other: shared.Purple,
-}
-
-// Way is the colour of a way of finding planets.
-func Way(w exoplanets.Way) color.RGBA { return ways[w] }

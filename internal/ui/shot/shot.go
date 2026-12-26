@@ -35,14 +35,11 @@ var landing = planets.Date{Year: 1969, Month: 7, Day: 20}
 
 // What else the pictures show.
 const (
-	firstLight  = 380000 // years after the Big Bang
-	foundIn     = 2017
-	sought      = "trap"
-	firstStars  = "180"      // million years after the Big Bang
-	comet       = "09021986" // Halley's last time nearest the Sun
-	sevenWorlds = "TRAPPIST-1 e"
-	horse       = "Horsehead Nebula"
-	pattern     = "but"
+	firstLight = 380000     // years after the Big Bang
+	firstStars = "180"      // million years after the Big Bang
+	comet      = "09021986" // Halley's last time nearest the Sun
+	horse      = "Horsehead Nebula"
+	pattern    = "but"
 )
 
 // typed is p with digits typed in it.
@@ -100,27 +97,6 @@ func Draw(from application.Sources, about screens.About, pictures paint.Pictures
 		if _, ok := d.EnterDate(typed(ask, comet)); ok {
 			solar("solar-two")
 		}
-
-		d.Show(application.Exoplanets)
-		planet := func(name string) { add(name, p.Exoplanets(d.Exoplanets(), d.Credit()).Frame) }
-		d.Year(foundIn)
-		planet("exoplanets")
-		d.BySize(true)
-		planet("exoplanets-size")
-		if i, ok := d.Catalogue.Named(sevenWorlds); ok {
-			d.Look(i)
-			d.Keep()
-			c, _ := d.Looking()
-			add("planet", p.Card(c, d.Credit()).Frame)
-			d.Leave()
-		}
-		add("find", p.Find(d.Find(sought), 0).Frame)
-		const width, small = 1, 1
-		only := application.Answer(d.Filter(), width, small)
-		add("filter", p.Filter(d.Choices(only)).Frame)
-		d.Only(only)
-		d.BySize(false)
-		planet("exoplanets-small")
 
 		for _, s := range slices.Concat(nearby(d, p), kinds(d, p), lives(d, p), future(d, p), eclipses(d, p), galaxies(d, p), overhead(d, p)) {
 			add(s.Name, s.Image)
