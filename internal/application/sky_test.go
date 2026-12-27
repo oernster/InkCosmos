@@ -111,7 +111,7 @@ func TestMovingTheSky(t *testing.T) {
 	}
 	same(t, "now", big(), "25 Dec 2026, 09:00")
 	for digits, note := range map[string]string{
-		"300220010101": "There is no such day in the calendar.", "010118991200": "The atlas runs from 1 January 1900 to 31 December 2100.",
+		"300220010101": "There is no such day in the calendar.", "010118991200": "InkCosmos runs from 1 January 1900 to 31 December 2100.",
 		"010120272400": "There is no such time of day.", "010120272360": "There is no such time of day.",
 	} {
 		if p, ok := d.EnterDate(typed(d.Ask(false), digits)); ok || p.Note != note {

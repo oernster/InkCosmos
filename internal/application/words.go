@@ -70,10 +70,10 @@ var Scales = [planets.Views][2]string{
 // Turn is how long Pluto and Charon take to go round once.
 var Turn = fmt.Sprintf("once in %.1f days", planets.CharonTurns)
 
-var heldDates = fmt.Sprintf("The atlas runs from %s to %s.", dayOf(planets.First), dayOf(planets.Last))
+var heldDates = fmt.Sprintf("InkCosmos runs from %s to %s.", dayOf(planets.First), dayOf(planets.Last))
 
 func heldTimes(now float64) string {
-	return fmt.Sprintf("The atlas runs from %s to %s after the Big Bang.", age(cosmos.Hour), age(now))
+	return fmt.Sprintf("InkCosmos runs from %s to %s after the Big Bang.", age(cosmos.Hour), age(now))
 }
 
 // heading is a time in the two lines a page has for it: the word years goes

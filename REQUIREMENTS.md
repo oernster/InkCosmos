@@ -6,7 +6,7 @@ Appendix C will name the test behind each requirement as each is built.
 
 ### 1.1 Purpose
 
-An atlas of the universe for the reMarkable Paper Pro. It lets the reader move
+A tour of the universe for the reMarkable Paper Pro. It lets the reader move
 through time and distance, from the first hour after the Big Bang to the far
 future and from the planets to the galaxies; it always says whether what it
 shows was observed, calculated or modelled. The figures are built in, so they
@@ -902,7 +902,7 @@ unless they start with `cmd` or `tests`; the golden images are those of
 | FR-180 | `domain/eclipses`: `TestTheEclipsesInOrder`, `TestTheNextEclipse`; `application`: `TestTheListOfEclipses`, `TestTurningThroughTheEclipses`, `TestADateOfEclipses`; `infrastructure/sources`: `TestReadingEclipses`; `infrastructure/packed`: `TestTheEclipsesBuiltIn`; `ui/app`: `TestTheEclipses`; `ui/paint`: `TestTheShadowIsWhole` |
 | FR-181 | `domain/eclipses`: `TestTheShadows`; `ui/paint`: `TestTheShadowIsWhole`; `application`: `TestOneEclipse`; `infrastructure/sources`: `TestEclipsesWithAnArticle`; `tests/fit`: `TestTheEclipsesFit`; the golden images |
 | FR-182 | `application`: `TestAnEclipseFromThePlace`; `tests/fit`: `TestThePlacesFit`; the golden images |
-| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: 0.07 to 1.0 seconds a page, 1.2 to load the data |
+| NFR-SPEED-001, NFR-START-001 | `tests/speed`: `BenchmarkPages`, `BenchmarkLoad`, run on the tablet: under 2 seconds a page at the processor's full speed, 1.2 to load the data |
 | NFR-ACCURATE-001 | `cmd/packcosmos`, which refuses to write a worse fit; `infrastructure/packed`: `TestPositionsAgreeWithTheirSource`, over 200 kept positions a planet |
 | NFR-ACCURATE-002 | `domain/cosmos`: `TestTheModelAgreesWithItsSource`, `TestFiguresAtATime`, `TestTheStepsAreFineEnough` |
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |

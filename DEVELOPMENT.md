@@ -205,7 +205,7 @@ ssh root@<tablet address> "rm -r /home/root/.config/inkcosmos /home/root/.cache/
 | What you see | Why | What to do |
 |---|---|---|
 | "Needs Wi-Fi the first time" | the article is not kept yet and could not be fetched | turn Wi-Fi on, tap "Read about it" again; the log says why |
-| "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the rest of the atlas is not affected |
+| "Wikipedia is busy; try again later" | Wikipedia asked the app to wait | try again later; the rest of the app is not affected |
 | "Cannot reach <address> over SSH." | the tablet is asleep, off the network or the address changed | wake it, check its address |
 | "Copying the app failed" | the binary is in use | close InkCosmos, deploy again |
 | A test passes having run nothing | the anti-virus quarantined the test binary | see the top of [TESTING.md](TESTING.md) |

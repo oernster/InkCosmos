@@ -61,9 +61,11 @@ func (s *sheet) around(at layout.Nearby, of application.NearbyPage) {
 	sin, cos := math.Sincos(turn)
 	names := tags{labels: labels{s: s, within: at.Map.Inset(ruleWidth), px: layout.LeastPx}, every: of.EveryName}
 	ring := func(r float64) float64 { return r / of.Reach * of.Larger * radius }
-	for _, r := range of.Rings {
-		s.Ring(x, y, ring(r), ringWide, theme.Orbit)
-	}
+	s.Shared(at.Map, func(c canvas.Canvas) { // a ring is as large as the map
+		for _, r := range of.Rings {
+			c.Ring(x, y, ring(r), ringWide, theme.Orbit)
+		}
+	})
 	g := grains[slices.IndexFunc(of.Reaches, func(c application.Choice) bool { return c.On })]
 	g.dot *= 1 + (of.Larger-1)*grows
 	size := func(star application.MapStar) float64 { return g.dot * (1 + float64(star.Size)/2) }

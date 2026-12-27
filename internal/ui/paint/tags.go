@@ -96,6 +96,7 @@ func (t *tags) settle(order []*tag) {
 		moves  = 200 // before those left are given up
 		strict = 100 // before lines may cross one another
 	)
+	t.workOut(order, roomy)
 	var over []*tag
 	for _, g := range order {
 		if g.at = t.free(g, order, false); g.at == nil && g.first {
@@ -104,6 +105,9 @@ func (t *tags) settle(order []*tag) {
 		if g.at == nil {
 			over = append(over, g)
 		}
+	}
+	if t.every {
+		t.workOut(over, close, crossed)
 	}
 	due, best := over, make([]*seat, len(order))
 	keep := func() {
@@ -134,6 +138,16 @@ func (t *tags) settle(order []*tag) {
 	for i, g := range order {
 		g.at = best[i]
 	}
+}
+
+// workOut finds the seats of names that are sure to be asked for, on every core at once: a name's
+// seats hang on what stays on the map, never on another name.
+func (t *tags) workOut(of []*tag, allowed ...int) {
+	canvas.Together(len(of), func(i int) {
+		for _, a := range allowed {
+			t.seats(of[i], a)
+		}
+	})
 }
 
 // worth is how much a name counts for beside others.
@@ -271,23 +285,26 @@ func (t *tags) meet(s, o seat) bool {
 // leader is the line from a name to its star.
 type leader struct{ x1, y1, x2, y2 float64 }
 
-// through reports whether the line goes through r.
+// through reports whether the line goes through r. Most of what it is asked about lies wholly to
+// one side of it, which needs no division to tell.
 func (l leader) through(r image.Rectangle) bool {
-	from, to := 0.0, 1.0
-	for _, side := range [][4]float64{
-		{l.x1, l.x2, float64(r.Min.X), float64(r.Max.X)}, {l.y1, l.y2, float64(r.Min.Y), float64(r.Max.Y)},
-	} {
-		at, along, least, most := side[0], side[1]-side[0], side[2], side[3]
-		if along == 0 {
-			if at <= least || at >= most {
-				return false
-			}
-			continue
-		}
-		in, out := (least-at)/along, (most-at)/along
-		from, to = max(from, min(in, out)), min(to, max(in, out))
+	left, top, right, bottom := float64(r.Min.X), float64(r.Min.Y), float64(r.Max.X), float64(r.Max.Y)
+	if max(l.x1, l.x2) <= left || min(l.x1, l.x2) >= right || max(l.y1, l.y2) <= top || min(l.y1, l.y2) >= bottom {
+		return false
 	}
-	return from < to
+	inX, outX := within(l.x1, l.x2-l.x1, left, right)
+	inY, outY := within(l.y1, l.y2-l.y1, top, bottom)
+	return max(inX, inY) < min(outX, outY)
+}
+
+// within is the part of a line, from 0 to 1, that lies between two bounds one way; at is where it
+// starts and along how far it goes. One that does not move that way lies between them all along.
+func within(at, along, least, most float64) (from, to float64) {
+	if along == 0 {
+		return 0, 1
+	}
+	in, out := (least-at)/along, (most-at)/along
+	return max(0, min(in, out)), min(1, max(in, out))
 }
 
 // crosses reports whether two lines cross.

@@ -19,7 +19,7 @@ type Source struct{ Name, Terms string }
 // alone (FR-004).
 var (
 	planck = Source{"Planck 2018 results VI, table 2 (arXiv:1807.06209)", "Published figures, cited."}
-	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are the atlas's own, fitted to it."}
+	de440  = Source{"JPL Planetary Ephemeris DE440, in its short form DE440s", "Free to pass on; the curves here are InkCosmos's own, fitted to it."}
 
 	hyg = Source{"HYG star database, version 4.4", "By astronexus, under CC BY-SA 4.0. The stars here are a part of it."}
 
@@ -104,7 +104,7 @@ func (d *Desk) figuresOf(s Subject) []string {
 			fmt.Sprintf("The %s stars are those brighter than magnitude %.0f, where they stood in 2000; the few that move the most have shifted by a tenth of a degree since or will.", Count(len(d.Night)), sky.Faintest),
 			geonames.line(),
 			"Clocks go by the time zones of the IANA. Future changes to them are not known, so a time far ahead may be an hour out.",
-			"Your place is kept in the atlas's own settings on this tablet. It is sent nowhere and written in no log.",
+			"Your place is kept in InkCosmos's own settings on this tablet. It is sent nowhere and written in no log.",
 			wikipedia.line(),
 		}
 	case Solar:

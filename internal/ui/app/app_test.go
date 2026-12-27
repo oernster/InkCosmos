@@ -35,7 +35,7 @@ func TestTheHistory(t *testing.T) {
 	r.does(paint.Go, layout.NavFirst)
 	r.sees("pad", "[] in 0")
 	r.key(digits, "", layout.Unit)
-	r.sees("pad", "The atlas runs from")
+	r.sees("pad", "InkCosmos runs from")
 	r.types(digits, "38")
 	r.key(digits, "", keys.Delete)
 	r.sees("[3]")
