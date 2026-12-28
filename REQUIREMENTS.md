@@ -81,17 +81,7 @@ Out of scope (decided, not deferred):
 - InkEpoch: REQUIREMENTS.md, the nearest app in shape
 - InkBoard: REQUIREMENTS.md, FR-030 and FR-043 (turning), NFR-COLOUR-002
   (colours)
-- The mock-ups at the root, one per layout (`LAYOUT` and `PORTRAIT`): the front
-  page as first drawn, `-HISTORY`, `-SOLAR`; the front page with
-  all three phases (`-ALL`) and the city lookup (`-PLACE`). Phase 2's are the front
-  page (`-FRONT2`, then `-FRONT3` with Kinds of star), `-STAR`, `-STARS2`, `-NEAR15`,
-  `-NEAR80`, `-NEBULAE` and `-NEBULA`; the Solar System's views (`-INNER`, `-OUTER`,
-  `-PLUTO`, `-ORRERY`); Kinds of star (`-KINDS`, `-KINDM`, `-GROUP`, `-KINDW`,
-  `-KINDD`, `-KINDP`, `-HOLE`, `-HOLE2`, `-STORY`). Phase 3's are Galaxies
-  (`-SLICE`, `-SLICE2`, `-GALAXIES`, `-GALAXY`, `-QUASARS`, `-GIANTS`), Far future
-  (`-FUTURE`, `-FUTURE2`), Sky from here (`-SKY`, `-RISING`), Eclipses (`-ECLIPSES`,
-  `-ECLSUN`, `-ECLMOON`) and the front page (`-FRONT4`).
-  The front pages and the first page of all were drawn with Exoplanets (3.4)
+- The approved screens, one per layout: the golden images in `cmd/screenshot/testdata`
 - Wikimedia Commons: <https://commons.wikimedia.org>
 
 ## 2. Overall description
