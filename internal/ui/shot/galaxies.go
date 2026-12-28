@@ -1,6 +1,8 @@
 package shot
 
 import (
+	"remarkablepro-common/ui/atlas/shots"
+
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/ui/paint"
 )
@@ -10,8 +12,8 @@ const whirlpool = "Whirlpool Galaxy"
 
 // galaxies draws both strips of the sky, the gallery with one galaxy, a quasar and
 // the great black holes.
-func galaxies(d *application.Desk, p *paint.Painter) (out []Shot) {
-	add := func(name string, of paint.Drawn) { out = append(out, Shot{name, of.Frame}) }
+func galaxies(d *application.Desk, p *paint.Painter) (out []shots.Shot) {
+	add := func(name string, of paint.Drawn) { out = append(out, shots.Shot{Name: name, Image: of.Frame}) }
 	d.Show(application.Galaxies)
 	add("galaxies-near", p.GalaxyMap(d.GalaxyMap(), d.Credit(), ""))
 	d.Keep()

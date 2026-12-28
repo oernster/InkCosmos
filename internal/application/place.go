@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"remarkablepro-common/domain/text"
+
 	"inkcosmos/internal/domain/cities"
 	"inkcosmos/internal/domain/sky"
 )
@@ -168,7 +170,7 @@ func (p Pad) Turned(i int) Pad {
 // Instead is what the key says that counts the number in place i the other way.
 func (p Pad) Instead(i int) string {
 	way := sides[i].way(!p.Fields[i].Other)
-	return strings.ToUpper(way[:1]) + way[1:] + " instead"
+	return text.Capital(way) + " instead"
 }
 
 func (s side) way(other bool) string {

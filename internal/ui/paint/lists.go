@@ -99,7 +99,7 @@ func (s *sheet) row(r image.Rectangle, row application.Row, act Act) {
 	if row.Removable {
 		b := image.Rect(r.Max.X-side, r.Min.Y, r.Max.X, r.Max.Y)
 		tap.Max.X = b.Min.X
-		cross(s.Canvas, float64(b.Min.X+side/2), float64(b.Min.Y+b.Dy()/2), reach)
+		screens.Cross(s.Canvas, float64(b.Min.X+side/2), float64(b.Min.Y+b.Dy()/2), reach)
 		s.Spot(b, Remove, row.At)
 	}
 	s.shrunk(row.Name, image.Pt(r.Min.X, r.Min.Y+nameDown), tap.Dx(), canvas.SansBold, canvas.Start, layout.ReadPx, layout.LeastPx)

@@ -1,6 +1,8 @@
 package shot
 
 import (
+	"remarkablepro-common/ui/atlas/shots"
+
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/planets"
 	"inkcosmos/internal/domain/sky"
@@ -20,8 +22,8 @@ const (
 
 // overhead draws the screen that asks for a place, the sky over one and what rises
 // and sets there; then an eclipse as told there.
-func overhead(d *application.Desk, p *paint.Painter) (out []Shot) {
-	add := func(name string, of paint.Drawn) { out = append(out, Shot{name, of.Frame}) }
+func overhead(d *application.Desk, p *paint.Painter) (out []shots.Shot) {
+	add := func(name string, of paint.Drawn) { out = append(out, shots.Shot{Name: name, Image: of.Frame}) }
 	place := func(name, typed string) { add(name, p.Place(d.Places(typed, len(p.Geometry().Place.Rows)), "")) }
 	page := func(name string) { add(name, p.Sky(d.Sky(), d.Credit(), "")) }
 	d.Show(application.Sky)

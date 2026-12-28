@@ -1,6 +1,8 @@
 package shot
 
 import (
+	"remarkablepro-common/ui/atlas/shots"
+
 	"inkcosmos/internal/application"
 	"inkcosmos/internal/domain/cosmos"
 	"inkcosmos/internal/domain/planets"
@@ -12,9 +14,9 @@ const foreseen = "protons"
 
 // future draws the far future: the first thing to come and one that no
 // measurement has confirmed.
-func future(d *application.Desk, p *paint.Painter) (out []Shot) {
+func future(d *application.Desk, p *paint.Painter) (out []shots.Shot) {
 	page := func(name string) {
-		out = append(out, Shot{name, p.Future(d.Future(), d.Credit(), "").Frame})
+		out = append(out, shots.Shot{Name: name, Image: p.Future(d.Future(), d.Credit(), "").Frame})
 	}
 	d.Show(application.Future)
 	page("future")
@@ -44,7 +46,7 @@ var shown = []struct {
 }
 
 // eclipses draws the list of eclipses and one of each kind.
-func eclipses(d *application.Desk, p *paint.Painter) (out []Shot) {
+func eclipses(d *application.Desk, p *paint.Painter) (out []shots.Shot) {
 	d.Show(application.Eclipses)
 	for i, e := range shown {
 		at, ok := d.Shadows.On(int(e.on.Days()))
@@ -55,11 +57,11 @@ func eclipses(d *application.Desk, p *paint.Painter) (out []Shot) {
 		if i == 0 {
 			d.Keep()
 			d.Leave()
-			out = append(out, Shot{"eclipses", p.Eclipses(d.Eclipses(), d.Credit()).Frame})
+			out = append(out, shots.Shot{Name: "eclipses", Image: p.Eclipses(d.Eclipses(), d.Credit()).Frame})
 			d.Look(at)
 		}
 		of, _ := d.EclipseShown()
-		out = append(out, Shot{e.name, p.Eclipse(of, d.Credit(), "").Frame})
+		out = append(out, shots.Shot{Name: e.name, Image: p.Eclipse(of, d.Credit(), "").Frame})
 	}
 	d.Leave()
 	return out

@@ -95,9 +95,3 @@ func (k sign) draw(c canvas.Canvas) {
 		strokes(line{{-18, -28}, {18, -28}, {18, 28}, {0, 12}, {-18, 28}, {-18, -28}})
 	}
 }
-
-// cross draws a cross about x, y, its arms reaching reach along each side.
-func cross(c canvas.Canvas, x, y, reach float64) {
-	const stroke = 9
-	screens.Strokes(c, theme.Black, stroke, line{{x - reach, y - reach}, {x + reach, y + reach}}, line{{x + reach, y - reach}, {x - reach, y + reach}})
-}

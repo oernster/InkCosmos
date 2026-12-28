@@ -9,6 +9,7 @@ import (
 	"slices"
 	"time"
 
+	"remarkablepro-common/ui/atlas/shots"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -17,12 +18,6 @@ import (
 	"inkcosmos/internal/ui/layout"
 	"inkcosmos/internal/ui/paint"
 )
-
-// Shot is one picture and the file name it is saved under.
-type Shot struct {
-	Name  string
-	Image *image.RGBA
-}
 
 // nowhere keeps no state.
 type nowhere struct{}
@@ -51,19 +46,19 @@ func typed(p application.Pad, digits string) application.Pad {
 }
 
 // Draw draws the screens over from with the photographs.
-func Draw(from application.Sources, about screens.About, pictures paint.Pictures) ([]Shot, error) {
+func Draw(from application.Sources, about screens.About, pictures paint.Pictures) ([]shots.Shot, error) {
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		return nil, err
 	}
-	var out []Shot
+	var out []shots.Shot
 	for _, g := range []layout.Geometry{layout.Landscape, layout.Portrait} {
 		p := paint.New(g, fonts, about, pictures)
 		d := application.Open(from, application.Ports{Store: nowhere{}, Log: pictures.Log, Zone: time.LoadLocation, Now: func() time.Time {
 			return time.Date(landing.Year, time.Month(landing.Month), landing.Day, 0, 0, 0, 0, time.UTC)
 		}})
 		add := func(name string, img *image.RGBA) {
-			out = append(out, Shot{"inkcosmos-" + name + "-" + string(g.Layout) + ".png", img})
+			out = append(out, shots.Shot{Name: "inkcosmos-" + name + "-" + string(g.Layout) + ".png", Image: img})
 		}
 		add("front", p.Front().Frame)
 

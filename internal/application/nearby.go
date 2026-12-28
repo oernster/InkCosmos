@@ -7,6 +7,8 @@ import (
 	"strconv"
 	"strings"
 
+	"remarkablepro-common/domain/text"
+
 	"inkcosmos/internal/domain/stars"
 )
 
@@ -155,7 +157,7 @@ func (d *Desk) absent(s stars.Star, n NearbyAt) string {
 func (d *Desk) Nearby() NearbyPage {
 	at := d.page.Nearby
 	r, m := reaches[at.Far], d.mapped(at)
-	p := NearbyPage{Heading: Heading{Big: capital(moved(at.Steps)), Small: arrowsMove, Earlier: at.Steps > -mostSteps, Later: at.Steps < mostSteps}}
+	p := NearbyPage{Heading: Heading{Big: text.Capital(moved(at.Steps)), Small: arrowsMove, Earlier: at.Steps > -mostSteps, Later: at.Steps < mostSteps}}
 	for i, o := range reaches {
 		p.Reaches = append(p.Reaches, Choice{of(Count(int(o.far)), "light year"), i == at.Far})
 	}
@@ -228,9 +230,6 @@ func moved(steps int) string {
 	}
 	return "Today"
 }
-
-// capital starts words with a capital letter.
-func capital(words string) string { return strings.ToUpper(words[:1]) + words[1:] }
 
 func (d *Desk) moveNearby(n int) {
 	at := &d.page.Nearby
