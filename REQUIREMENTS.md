@@ -1,6 +1,6 @@
 # InkCosmos: Requirements
 
-Appendix C will name the test behind each requirement as each is built.
+Appendix C names the test behind each requirement.
 
 ## 1. Introduction
 
@@ -106,7 +106,7 @@ The sources, measured on a computer on 2026-12-25:
 | What | What was measured |
 |---|---|
 | The model | 13.79 billion years to today; 2,932 K at 380,000 years |
-| Planets | The Sun, eight planets, Pluto and the Moon from 1900 to 2100 take 0.86 MB. Against DE440 the worst error is under 100 km, 3 km for the Moon |
+| Planets | The Sun, eight planets, Pluto and the Moon from 1900 to 2100 take 0.53 MB. Against DE440 the worst error is under 100 km for each |
 | Charon | A circle round Pluto fitted to Horizons, turning once in 6.3872 days, is never more than 0.022 degrees out from 1900 to 2100 |
 | DE440 as read here | Eight planets and the Moon agree with Horizons to 0.01 km on four dates |
 | Star models | 85 masses from 0.1 to 300 Suns, one composition. The Sun's model at 4.58 billion years has 0.99 of the Sun's brightness and 1.01 of its width; it stops as a red giant at 12.38 billion years |
@@ -114,7 +114,7 @@ The sources, measured on a computer on 2026-12-25:
 | Maps of the galaxies | DESI measured 2,140,653 bright galaxies, red galaxies and quasars. A strip 1.5 degrees thick holds 40,106 of them within 3 billion light years; one 0.4 degrees thick holds 35,278 within 18 billion. Both take 0.21 MB |
 | Galaxies | 173 with a picture that may be passed on, with 4 of quasars and black holes; whole and small copies take 54 MB |
 | Nebulae | 172 with a picture that may be passed on; whole and small copies take 60 MB |
-| Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.1 MB |
+| Cities | 70,271 places of over 5,000 people in 245 countries and territories; about 64,700 once districts are left out. All of them take 1.35 MB |
 
 Sources in the original plan that were turned down are in Appendix A.
 
@@ -164,7 +164,7 @@ InkCosmos shall name on every subject's page the source of its figures. Where
 Wikipedia's words show, it shall name Wikipedia and its licence as well.
 Acceptance: inspection of the golden images.
 
-**FR-004 About this data** (Must, phase 1)
+**FR-004 About these figures** (Must, phase 1)
 When the reader taps About these figures in the corner menu, InkCosmos shall show
 the subject's sources, their versions and licences, what they leave out and the
 model's assumptions.
@@ -705,7 +705,7 @@ Acceptance: an eclipse of the Moon at local noon says it is below the horizon.
 |---|---|---|
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
-| NFR-ACCURATE-001 | Built-in positions are within 100 km of DE440 at 40,000 dates drawn at random per body, the pieces' joins included | A test over the packed data against kept reference positions; the full 40,000 whenever the data is made |
+| NFR-ACCURATE-001 | Built-in positions are within 100 km of DE440 at moments 1.37 days apart from 1900 to 2100, over 53,000 for each body | A test over the packed data against kept reference positions; all of them whenever the data is made |
 | NFR-ACCURATE-002 | The model's age of the universe is 13.79 billion years to within 0.02; the shares add to 1 to within 1e-9; size rises with time throughout | Domain tests |
 | NFR-COLOUR-001 | Every colour drawn is one of ff0000, ff8000, ffff00, 00ff00, 00ffff, 0000ff and 8000ff, black, white or a grey; photographs keep their own | A test over the theme, as InkEpoch's |
 | NFR-COLOUR-002 | Text on a colour is black with a white edge; without an edge it is black or white, whichever has the higher WCAG 2 contrast | A test over the theme |
@@ -795,7 +795,7 @@ source's end.
 | MPA's grids as the other choice | METISSE's sample tracks | Those grids start at 3 to 5 Suns, so they hold no Sun |
 | SDSS for galaxies | DESI | No terms were found for the SDSS catalogue |
 | Exoplanets | None | No licence to pass on copies of the NASA Exoplanet Archive's table was found |
-| Data packs, downloaded apart | Built into the app | The largest is 58 MB; the tablet has the space |
+| Data packs, downloaded apart | Built into the app | The largest is 60 MB; the tablet has the space |
 | Requests to JPL from the app | None | Positions are built in |
 | Original articles | Wikipedia's own sentences and articles | No text written by AI |
 | Muted colours on off-white | Pure colours on white | Muted shades read as grey on this panel |

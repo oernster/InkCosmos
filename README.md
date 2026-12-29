@@ -14,7 +14,7 @@ The other subjects are [Cosmic history](cmd/screenshot/testdata/inkcosmos-histor
 [Eclipses](cmd/screenshot/testdata/inkcosmos-eclipse-total-landscape.png).*
 
 Explore the universe through space and time on the reMarkable Paper
-Pro. Its figures are built in, so it needs no network.
+Pro. Its figures are built in, so they need no network.
 
 > **Commercial licences available.** InkCosmos is free and open source under
 > GPL-3.0. If those terms do not suit what you are building, such as a
@@ -113,7 +113,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/InkCosmos.git
@@ -146,6 +146,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

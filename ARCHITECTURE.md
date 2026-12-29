@@ -73,9 +73,9 @@ tests/speed                 the pages timed, run on the tablet
 ### 3.1 From the sources to the tablet
 
 `cmd/packcosmos` checks each source file's SHA-256. JPL's positions become short
-series of 13 terms for each planet, Pluto and the Moon from 1900 to 2100, each tried at 40,000 dates
-against the source. HYG's stars that the eye can see or that are
-near are kept with their types, the near ones with where they are and how they move; those
+series from 1900 to 2100, of 13 terms for each planet and Pluto and of 15 for the Moon. Each is
+tried against the source every 1.37 days, at more than 53,000 moments. HYG's stars that the
+eye can see or that are near are kept with their types, the near ones with where they are and how they move; those
 brighter than magnitude 4 are kept once more with their directions, for the sky.
 `stars/neighbours.json` stands beside HYG: the near stars it lacks, the familiar names and the
 stars it lists as near that are not, each with the reason. METISSE's 85 star models are cut to
@@ -156,16 +156,22 @@ Every file is written whole or not at all. Nothing is ever removed to save space
 |---|---|
 | `domain/article`, `application/reading`, `infrastructure/shelf`, `ui/reader` | fetching, keeping and showing a Wikipedia article |
 | `domain/letters`, `ui/keys` | finding by letters, the keys |
+| `domain/passage` | sentences quoted unchanged |
 | `infrastructure/packing`, `pinned`, `answers`, `wikipedia`, `freepicture` | the data's format, its sources by SHA-256, checking the sentences, the photographs' licences and credits |
+| `infrastructure/pace`, `picture`, `webjson` | asking the web while the data is made: one request at a time to a host, pictures, answers in JSON |
 | `ui/album` | the photographs held ready |
 | `infrastructure/launch`, `statefile`, `awake`, `genicon` | the start, the state file, staying awake while fetching, the launcher icon |
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns and taps |
 | `ui/canvas`, `ui/theme`, `ui/spots` | drawing, the pure hues, the places that answer a tap |
 | `ui/screens` | the menu, About, Licence, messages, the controls along the foot, the paged story that an article is |
+| `ui/atlas/shots` | what the pictures of the screens are drawn over |
 | `testkit`, `archtest` | golden images, the fake screen, the stand-in Wikipedia, the guards |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
 
 ## 5. Design decisions
+
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md) says in plain words what was chosen and what each
+choice costs.
 
 | Decision | Chosen | Rejected | Why |
 |---|---|---|---|
