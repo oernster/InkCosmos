@@ -35,7 +35,7 @@ func TestThePartsOfTheKindsStayApart(t *testing.T) {
 	}
 }
 
-// FR-046: the dates on two maps held upright are clear of each map's buttons.
+// FR-047: the dates on two maps held upright are clear of each map's buttons.
 func TestTheDatesOfTwoMapsAreClear(t *testing.T) {
 	t.Parallel()
 	for _, g := range both {
