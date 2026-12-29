@@ -202,8 +202,8 @@ Acceptance: close on Mars in 1969, open on the front page; the Solar System then
 shows Earth today.
 
 **FR-010 Corner menu** (Must, phase 1)
-InkCosmos shall offer in the shared corner menu: About these figures, About,
-Licence, Close InkCosmos and Back.
+InkCosmos shall offer in the shared corner menu, which opens over the page showing: Back, About these figures, About,
+Licence and Close InkCosmos.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)

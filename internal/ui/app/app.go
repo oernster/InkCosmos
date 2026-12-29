@@ -127,7 +127,8 @@ type App struct {
 	fetcher  *reader.Fetcher
 	// tick is when the Solar System's date next moves by itself; nil while it
 	// does not.
-	tick <-chan time.Time
+	tick  <-chan time.Time
+	shown screens.Showing // the page the menu opens over
 }
 
 // pace is how long a date stays before the next: the panel takes about half a
@@ -188,7 +189,7 @@ func (a *App) ticked(ctx context.Context) {
 
 func (a *App) show(d paint.Drawn) {
 	a.spots = d.Spots
-	a.session().Show(d.Frame)
+	a.shown.Show(a.session(), d.Frame)
 }
 
 // frame is what is showing, drawn.

@@ -235,7 +235,7 @@ func (a *App) key(at int) {
 // sources go back to it as About and the licence do.
 func (a *App) menu(ctx context.Context) (gone bool) {
 	for {
-		c, _ := a.session().MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
+		c, _ := a.shown.Over(func() { a.draw(ctx) })(a.session()).MenuWith(ctx, a.d.Info, layout.MenuAbout, layout.MenuLicence, nil, nil)
 		if c == layout.MenuFigures {
 			if c, _ = a.session().Licence(ctx, a.d.Desk.Figures(), nil, nil); c == screens.Back {
 				continue
