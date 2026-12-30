@@ -78,7 +78,7 @@ Every page says whether it shows figures that are modelled, calculated or from a
 catalogue or shows photographs. A figure the source does not have is written "not known". About these
 figures, in the corner menu, gives the sources and what they leave out.
 
-It asks for no account and uses no AI. Nothing leaves the tablet but the
+It asks for no account and has no active AI in the software. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
 this page, as Wikipedia asks. Your place stays on the tablet; Forget this place removes it.
 
